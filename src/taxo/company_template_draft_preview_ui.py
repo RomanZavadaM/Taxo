@@ -264,7 +264,7 @@ def open_company_template_draft_preview(parent, services, draft):
                         )
                     else:
                         save_button.configure(state="normal")
-                        status.set("Не вдалося зберегти snapshot.")
+                        status.set("Не вдалося зберегти підготовлений документ.")
                         messagebox.showerror(
                             "Підготовлений документ",
                             str(payload),
