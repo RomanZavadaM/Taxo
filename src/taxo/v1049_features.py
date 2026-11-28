@@ -78,16 +78,12 @@ def apply_registry_preview(core, preview, *, mode, create_missing=False):
         if created:
             actual_preview = registry.preview_registry_import(core, preview["path"])
 
-    result = registry.apply_registry_import(core, actual_preview, mode=mode)
-    con = core.db()
-    try:
-        reconcile.sync_preview_state(con, actual_preview)
-        con.commit()
-    except Exception:
-        con.rollback()
-        raise
-    finally:
-        con.close()
+    result = registry.apply_registry_import(
+        core,
+        actual_preview,
+        mode=mode,
+        before_commit=lambda con: reconcile.sync_preview_state(con, actual_preview),
+    )
     return result, created, actual_preview
 
 
@@ -352,9 +348,55 @@ def install(core, base_app):
                     )
                     core.messagebox.showinfo(
                         "Звірка",
-                        "Доповнено карток: %d. Створено нових: %d. "
-                        "Знімок реєстру прив'язано до фактичних карток."
-                        % (result.get("updated",0), created),
+                        "Доповнено карток: %d. Створено нових: %d.\n"
+                        "Внесено й перевірено полів: %d.\n"
+                        "Збережено полів оригінального XLSX: %d."
+                        % (
+                            result.get("updated",0),
+                            created,
+                            result.get("verified_fields",0),
+                            result.get("raw_fields",0),
+                        ),
+                        parent=win,
+                    )
+                    if created:
+                        selected_employee.update(id=None, row_plan=None)
+                    refresh_fields()
+                    try: self.refresh_personnel_registry()
+                    except Exception: pass
+                except Exception as exc:
+                    core.messagebox.showerror("Звірка",str(exc),parent=win)
+
+            def update_all_from_registry():
+                if not core.messagebox.askyesno(
+                    "Оновити всі дані з реєстру?",
+                    "Замінити робочі поля Taxo всіма непорожніми значеннями цього державного витягу?\n\n"
+                    "Порожні поля у витягу нічого не очищають. Неоднозначні та конфліктні особи "
+                    "будуть пропущені. Якщо дозволено створення нових карток, вони спочатку "
+                    "створюються, потім XLSX повторно зіставляється.\n\n"
+                    "Після запису Taxo перечитає кожне змінене поле з бази. Якщо перевірка не пройде, "
+                    "весь імпорт буде скасовано.",
+                    parent=win,
+                ):
+                    return
+                try:
+                    result, created, actual_preview = apply_registry_preview(
+                        core,
+                        preview,
+                        mode=registry.IMPORT_UPDATE,
+                        create_missing=bool(create_var.get()),
+                    )
+                    core.messagebox.showinfo(
+                        "Звірка",
+                        "Оновлено карток: %d. Створено нових: %d.\n"
+                        "Внесено й перевірено полів: %d.\n"
+                        "Збережено полів оригінального XLSX: %d."
+                        % (
+                            result.get("updated",0),
+                            created,
+                            result.get("verified_fields",0),
+                            result.get("raw_fields",0),
+                        ),
                         parent=win,
                     )
                     if created:
@@ -369,6 +411,9 @@ def install(core, base_app):
                 actions, text="Зберегти знімок без змін", command=save_compare_snapshot
             ).pack(side="left",padx=(0,8))
             core.ttk.Button(actions,text="Доповнити порожні",command=fill_empty_all).pack(side="left",padx=(0,8))
+            core.ttk.Button(
+                actions,text="Оновити всі з реєстру…",command=update_all_from_registry
+            ).pack(side="left",padx=(0,8))
             core.ttk.Button(actions,text="Прийняти реєстр для поля",command=lambda:decide(reconcile.DECISION_ACCEPT_REGISTRY)).pack(side="left",padx=4)
             core.ttk.Button(actions,text="Залишити Taxo",command=lambda:decide(reconcile.DECISION_KEEP_TAXO)).pack(side="left",padx=4)
             core.ttk.Button(actions,text="Виправити в реєстрі",command=lambda:decide(reconcile.DECISION_FIX_REGISTRY)).pack(side="left",padx=4)
