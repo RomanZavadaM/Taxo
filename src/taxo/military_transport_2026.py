@@ -610,19 +610,43 @@ def worker_links_for_vehicle(con, vehicle_id):
     This relation is intentionally separate from operational driver assignments.
     Employee military-accounting fields are joined only for display/validation;
     the link itself stores identity and validity, not duplicated rank/VOS data.
+    Older workspaces may not yet have every personnel/military column, so the
+    display query degrades to empty values instead of failing the whole window.
     """
     ensure_schema_on_connection(con)
-    return con.execute(
-        """SELECT w.*,e.last_name,e.first_name,e.middle_name,e.birth_date,
-                  e.actual_address,e.registered_address,
-                  m.military_specialty,m.military_rank
-           FROM vehicle_military_transport_workers w
-           LEFT JOIN employees e ON e.id=w.employee_id
-           LEFT JOIN employee_military_profile m ON m.employee_id=w.employee_id
-           WHERE w.vehicle_id=?
-           ORDER BY COALESCE(w.valid_from,''),w.id""",
-        (int(vehicle_id),),
-    ).fetchall()
+    employee_cols = {
+        str(row[1]) for row in con.execute("PRAGMA table_info(employees)").fetchall()
+    }
+    military_exists = con.execute(
+        "SELECT 1 FROM sqlite_master WHERE type='table' AND name='employee_military_profile'"
+    ).fetchone() is not None
+
+    def employee_expr(name):
+        return ("e.%s" % name) if name in employee_cols else ("'' AS %s" % name)
+
+    employee_select = ",".join(
+        employee_expr(name)
+        for name in (
+            "last_name", "first_name", "middle_name", "birth_date",
+            "actual_address", "registered_address",
+        )
+    )
+    if military_exists:
+        military_select = "m.military_specialty,m.military_rank"
+        military_join = "LEFT JOIN employee_military_profile m ON m.employee_id=w.employee_id"
+    else:
+        military_select = "'' AS military_specialty,'' AS military_rank"
+        military_join = ""
+
+    sql = """SELECT w.*,%s,%s
+               FROM vehicle_military_transport_workers w
+               LEFT JOIN employees e ON e.id=w.employee_id
+               %s
+              WHERE w.vehicle_id=?
+              ORDER BY COALESCE(w.valid_from,''),w.id""" % (
+        employee_select, military_select, military_join
+    )
+    return con.execute(sql, (int(vehicle_id),)).fetchall()
 
 
 def delete_worker_link(con, link_id):
