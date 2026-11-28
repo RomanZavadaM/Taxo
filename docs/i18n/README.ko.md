@@ -19,7 +19,7 @@ Windows 10/11 x64 · Windows 7 SP1 x64 · macOS Intel / Apple Silicon · [START 
 **Stable / Latest:** [Taxo 10.24-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.24-r9), 8개 파일, exact source `e3770aa72b0744eee192979a2e569651bac4f257`. 차량 문서 보존 및 backup/restore 보호 기능이 이제 Stable에 포함됩니다.
 
 
-**Current Test:** [Taxo 10.25-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r8), 8개 파일, exact source `c9fb6c5da62ddb95bf45d753d99d9d5870e4511c`. 같은 안전한 템플릿 흐름을 사용자가 이해하기 쉬운 표현으로 정리했습니다: 데이터 입력 → 문서 확인 → 준비된 문서 저장 → Taxo 안에 DOCX 저장 또는 별도 복사본 저장. 내부 필드 ID/유형과 preview/snapshot/immutable 용어는 UI에서 숨겼고 r7의 안전 및 문서 수정은 그대로 유지됩니다. Stable은 10.24-r9입니다.
+**Current Test:** [Taxo 10.25-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r10), 8개 파일, exact source `020d507ba40f565eb2e225d8dcb538188a3909a0`. r9는 일반 운전자와 독립적인 TCC용 직원↔차량 배정을 추가했습니다. r10은 정부 XLSX/Diia 적용을 원자적으로 처리하여 직원 데이터, 군 관련 프로필, 문서, 원본 raw 데이터, 대조 상태와 신규 직원 카드 생성을 하나의 트랜잭션으로 저장하고 오류 시 전체를 롤백합니다. Stable은 10.24-r9입니다.
 
 데이터베이스와 문서는 별도 작업 폴더에 보관하고 업데이트 전에 백업하세요. [사용 설명서(우크라이나어)](../guides/USER_MANUAL.md) · [Quick Start](../guides/QUICK_START.md)
 

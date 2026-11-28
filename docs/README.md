@@ -4,7 +4,7 @@
 
 **Stable / Latest:** [10.24-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.24-r9) — 27.11.2026, 8 файлів, exact source `e3770aa72b0744eee192979a2e569651bac4f257`, vehicle-document persistence + verified backup/restore.
 
-**Current Test:** [10.25-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r8) — human fill→review→save→DOCX workflow; internal field IDs/types and preview/snapshot/immutable jargon hidden from owner-facing UI; exact source `c9fb6c5da62ddb95bf45d753d99d9d5870e4511c`, 8 files, prerelease=true.
+**Current Test:** [10.25-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r10) — r9 separate TCC employee↔vehicle assignment plus r10 atomic government XLSX/Diia application; exact source `020d507ba40f565eb2e225d8dcb538188a3909a0`, 8 files, prerelease=true.
 
 **Попередня Stable:** [10.24-r3](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.24-r3).
 
@@ -19,7 +19,7 @@
 - [Адміністрування й резервні копії](guides/ADMIN_GUIDE.md).
 - [Типові проблеми](guides/TROUBLESHOOTING.md).
 
-## Актуально для Stable 10.24-r9 / Test 10.25-r8
+## Актуально для Stable 10.24-r9 / Test 10.25-r10
 
 Taxo допомагає створювати, редагувати, переглядати й друкувати накази. Паперовий оригінал лишається первинним контролем; позначка паперового підпису не є КЕП і не блокує виправлення робочого запису Taxo.
 

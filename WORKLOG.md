@@ -1900,3 +1900,20 @@
 - Release trigger #687 merged `dbf2f556296b2c2bd80d73127eae73efae55638f`; publisher #46171346030 SUCCESS.
 - [v10.25-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r8) — Test prerelease, 8 canonical assets, exact target `c9fb6c5da62ddb95bf45d753d99d9d5870e4511c`. Stable/Latest remains v10.24-r9.
 - Issue #237 remains OPEN until manual owner UI acceptance r8. Unified document storage remains not started.
+
+
+## 28.11.2026 — 10.25-r10 atomic registry/Diia import published
+
+- Owner clarified that TCC-statement employee may differ from operational driver; r9 was published separately with explicit TCC worker↔vehicle assignment.
+- Audit of government XLSX/Diia import confirmed the current Data Center route reaches the latest registry preview/apply path.
+- Base apply already committed canonical employee/military values, but raw lossless XLSX snapshot and reconciliation historically formed separate transaction boundaries.
+- r10 moves canonical fields, employee military profile, documents, history, raw XLSX and reconciliation into one rollback boundary and verifies every applied field by DB read-back before commit.
+- A second audit found a remaining edge case: a completely new employee card was still committed before the atomic apply. r10 now creates that identity/profile inside the same transaction; failure leaves no half-created card and restores the in-memory preview.
+- Legacy employee schemas without `created_at` are supported.
+- Candidate `1d2b1ec7f439fc8bb85383304f2d30980db90569`: START #46189166208 — 1771 tests PASS; Windows #46189166294; Win7 #46189166202; macOS #46189166417 SUCCESS; Defender/integrity PASS.
+- Product PR #691 merged exact source `020d507ba40f565eb2e225d8dcb538188a3909a0`.
+- Exact-source CI: START #46189742934 — 1771 PASS; Windows #46189742883; Win7 #46189742879; macOS #46189742953 SUCCESS; Defender/integrity PASS.
+- Release trigger #692 merged `35f9734fbc0ead92fb14960e864c74ec3ac29756`; publisher #46190311313 SUCCESS.
+- v10.25-r10 published as Test prerelease with 8 canonical assets, exact target `020d507ba40f565eb2e225d8dcb538188a3909a0`. Stable remains v10.24-r9.
+- Issue #237 remains OPEN; unified document storage remains not started.
+- Version rule: after 10.25-r10, next completed product revision is 10.26-r1.
