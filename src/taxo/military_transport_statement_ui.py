@@ -4,7 +4,10 @@ from __future__ import annotations
 
 from datetime import date, datetime
 
+import entity_choices
+import military_transport_2026 as mt
 import military_transport_statement as statement
+import operations_orders as ops
 
 
 def _alive(widget):
@@ -106,6 +109,312 @@ def _edit_dialog(core, parent, row):
     return result["value"]
 
 
+def _display_day(value):
+    text = str(value or "").strip()
+    if not text:
+        return ""
+    try:
+        return datetime.fromisoformat(text[:10]).strftime("%d.%m.%Y")
+    except Exception:
+        return text
+
+
+def _worker_name(row):
+    manual = str(row["worker_name"] or "").strip() if "worker_name" in row.keys() else ""
+    if manual:
+        return manual
+    return " ".join(
+        str(row[key] or "").strip()
+        for key in ("last_name", "first_name", "middle_name")
+        if key in row.keys() and str(row[key] or "").strip()
+    )
+
+
+def _worker_assignment_dialog(core, parent, vehicle_id, vehicle_row, report_day, on_change):
+    """Edit explicit employee↔vehicle links used only by Appendix 1 / TCC statement."""
+    win = core.tk.Toplevel(parent)
+    plate = str(vehicle_row.get("plate") or "").strip()
+    name = str(vehicle_row.get("name") or "").strip()
+    win.title("Працівники для ТЦК — %s" % (plate or name or "ТЗ"))
+    try:
+        core.fit_window_to_screen(win, 1120, 650, 860, 520)
+        core.configure_toplevel(win, title=win.title(), minsize=(860, 520))
+    except Exception:
+        win.geometry("1120x650")
+        win.minsize(860, 520)
+
+    body = core.ttk.Frame(win, padding=12)
+    body.pack(fill="both", expand=True)
+    core.ttk.Label(
+        body,
+        text="Закріплення працівників за ТЗ саме для відомості ТЦК",
+        style="Title.TLabel",
+    ).pack(anchor="w")
+    core.ttk.Label(
+        body,
+        text=(
+            "Це окреме закріплення і воно НЕ змінює робочі пари водій–ТЗ. "
+            "Працівник для відомості ТЦК може відрізнятися від водія, який звичайно працює на цьому авто. "
+            "Стан відображається на дату %s." % _display_day(report_day)
+        ),
+        wraplength=1060, justify="left",
+    ).pack(anchor="w", pady=(4, 8))
+
+    frame = core.ttk.Frame(body)
+    frame.pack(fill="both", expand=True)
+    frame.rowconfigure(0, weight=1)
+    frame.columnconfigure(0, weight=1)
+    cols = ("employee", "birth", "vos", "rank", "address", "from", "until")
+    tree = core.ttk.Treeview(frame, columns=cols, show="headings", selectmode="browse")
+    for key, label, width in (
+        ("employee", "Працівник", 230),
+        ("birth", "Рік нар.", 80),
+        ("vos", "ВОС", 110),
+        ("rank", "Військове звання", 150),
+        ("address", "Місце проживання", 250),
+        ("from", "З", 95),
+        ("until", "До", 95),
+    ):
+        tree.heading(key, text=label)
+        tree.column(key, width=width, anchor="w")
+    sy = core.ttk.Scrollbar(frame, orient="vertical", command=tree.yview)
+    sx = core.ttk.Scrollbar(frame, orient="horizontal", command=tree.xview)
+    tree.configure(yscrollcommand=sy.set, xscrollcommand=sx.set)
+    tree.grid(row=0, column=0, sticky="nsew")
+    sy.grid(row=0, column=1, sticky="ns")
+    sx.grid(row=1, column=0, sticky="ew")
+
+    rows_by_id = {}
+
+    def reload_rows(select_id=None):
+        for iid in tree.get_children(""):
+            tree.delete(iid)
+        rows_by_id.clear()
+        con = core.db()
+        try:
+            rows = mt.worker_links_for_vehicle(con, vehicle_id)
+        finally:
+            con.close()
+        day = str(report_day)
+        for row in rows:
+            link_id = int(row["id"])
+            iid = str(link_id)
+            rows_by_id[iid] = row
+            birth = str(row["birth_date"] or "").strip()
+            birth_year = birth[:4] if len(birth) >= 4 else ""
+            address = str(row["actual_address"] or row["registered_address"] or "").strip()
+            active = (
+                (not str(row["valid_from"] or "") or str(row["valid_from"]) <= day)
+                and (not str(row["valid_until"] or "") or str(row["valid_until"]) >= day)
+            )
+            name_text = _worker_name(row) or "Працівник не знайдений"
+            if not active:
+                name_text += " · поза датою відомості"
+            tree.insert(
+                "", "end", iid=iid,
+                values=(
+                    name_text,
+                    birth_year or "—",
+                    str(row["military_specialty"] or "").strip() or "—",
+                    str(row["military_rank"] or "").strip() or "—",
+                    address or "—",
+                    _display_day(row["valid_from"]) or "—",
+                    _display_day(row["valid_until"]) or "—",
+                ),
+            )
+        if select_id is not None and str(select_id) in tree.get_children(""):
+            tree.selection_set(str(select_id))
+            tree.focus(str(select_id))
+            tree.see(str(select_id))
+
+    def add_employee():
+        con = core.db()
+        try:
+            choices = entity_choices.list_employee_choices(con, active_only=True)
+        finally:
+            con.close()
+        if not choices:
+            core.messagebox.showinfo(
+                "Працівники для ТЦК",
+                "У базі Taxo немає активних працівників для вибору.",
+                parent=win,
+            )
+            return
+
+        dialog = core.tk.Toplevel(win)
+        dialog.title("Додати працівника для відомості ТЦК")
+        try:
+            core.fit_window_to_screen(dialog, 760, 360, 680, 320)
+        except Exception:
+            dialog.geometry("760x360")
+        form = core.ttk.Frame(dialog, padding=14)
+        form.pack(fill="both", expand=True)
+        form.columnconfigure(1, weight=1)
+
+        labels = [row["label"] for row in choices]
+        by_label = {row["label"]: row for row in choices}
+        employee_var = core.tk.StringVar(value=labels[0])
+        from_var = core.tk.StringVar(value=_display_day(report_day))
+        until_var = core.tk.StringVar(value="")
+        note_var = core.tk.StringVar(value="")
+
+        core.ttk.Label(form, text="Працівник:").grid(row=0, column=0, sticky="w", padx=(0, 10), pady=6)
+        core.ttk.Combobox(
+            form, textvariable=employee_var, values=labels, state="readonly"
+        ).grid(row=0, column=1, sticky="ew", pady=6)
+        core.ttk.Label(form, text="Чинне з:").grid(row=1, column=0, sticky="w", padx=(0, 10), pady=6)
+        core.ttk.Entry(form, textvariable=from_var).grid(row=1, column=1, sticky="ew", pady=6)
+        core.ttk.Label(form, text="Чинне до:").grid(row=2, column=0, sticky="w", padx=(0, 10), pady=6)
+        core.ttk.Entry(form, textvariable=until_var).grid(row=2, column=1, sticky="ew", pady=6)
+        core.ttk.Label(form, text="Примітка:").grid(row=3, column=0, sticky="w", padx=(0, 10), pady=6)
+        core.ttk.Entry(form, textvariable=note_var).grid(row=3, column=1, sticky="ew", pady=6)
+        core.ttk.Label(
+            form,
+            text=(
+                "ПІБ, рік народження та адреса беруться з картки працівника. "
+                "ВОС і військове звання — з «Працівники → Військові дані / Дія»."
+            ),
+            style="Muted.TLabel", wraplength=690, justify="left",
+        ).grid(row=4, column=0, columnspan=2, sticky="w", pady=(10, 6))
+
+        buttons = core.ttk.Frame(form)
+        buttons.grid(row=5, column=0, columnspan=2, sticky="ew", pady=(10, 0))
+
+        def save_employee():
+            choice = by_label.get(employee_var.get())
+            if not choice:
+                return
+            try:
+                valid_from = _parse_day(from_var.get()) if from_var.get().strip() else ""
+                valid_until = _parse_day(until_var.get()) if until_var.get().strip() else ""
+            except Exception as exc:
+                core.messagebox.showerror("Працівники для ТЦК", str(exc), parent=dialog)
+                return
+            con2 = core.db()
+            try:
+                link_id = mt.add_worker_link(
+                    con2,
+                    vehicle_id,
+                    employee_id=int(choice["id"]),
+                    relation_note=note_var.get().strip(),
+                    valid_from=valid_from,
+                    valid_until=valid_until,
+                    source="tcc_statement_manual",
+                )
+                con2.commit()
+            except Exception as exc:
+                con2.rollback()
+                core.messagebox.showerror("Працівники для ТЦК", str(exc), parent=dialog)
+                return
+            finally:
+                con2.close()
+            dialog.destroy()
+            reload_rows(link_id)
+            on_change()
+
+        core.ttk.Button(buttons, text="Скасувати", command=dialog.destroy).pack(side="right")
+        core.ttk.Button(
+            buttons, text="Додати", style="Accent.TButton", command=save_employee
+        ).pack(side="right", padx=(0, 8))
+        dialog.transient(win)
+        try:
+            dialog.grab_set()
+        except Exception:
+            pass
+
+    def copy_operational():
+        con = core.db()
+        copied = 0
+        skipped = 0
+        try:
+            rows = ops.active_driver_assignments(con, vehicle_id, report_day)
+            if not rows:
+                core.messagebox.showinfo(
+                    "Працівники для ТЦК",
+                    "На цю дату немає чинного робочого закріплення водія за вибраним ТЗ.",
+                    parent=win,
+                )
+                return
+            for row in rows:
+                try:
+                    mt.add_worker_link(
+                        con,
+                        vehicle_id,
+                        employee_id=int(row["employee_id"]),
+                        relation_note="Явно скопійовано з робочого закріплення водій–ТЗ",
+                        valid_from=str(row["valid_from"] or report_day),
+                        valid_until=str(row["valid_until"] or ""),
+                        source="copied_from_operational_assignment",
+                    )
+                    copied += 1
+                except ValueError:
+                    skipped += 1
+            con.commit()
+        except Exception as exc:
+            con.rollback()
+            core.messagebox.showerror("Працівники для ТЦК", str(exc), parent=win)
+            return
+        finally:
+            con.close()
+        reload_rows()
+        on_change()
+        core.messagebox.showinfo(
+            "Працівники для ТЦК",
+            "Скопійовано: %d. Уже було / перекривається: %d." % (copied, skipped),
+            parent=win,
+        )
+
+    def remove_selected():
+        selected = tree.selection()
+        if not selected:
+            core.messagebox.showinfo("Працівники для ТЦК", "Виберіть працівника.", parent=win)
+            return
+        link_id = int(selected[0])
+        row = rows_by_id.get(selected[0])
+        if not core.messagebox.askyesno(
+            "Працівники для ТЦК",
+            "Прибрати закріплення «%s» лише з цієї відомості?" % (_worker_name(row) or "Працівник"),
+            parent=win,
+        ):
+            return
+        con = core.db()
+        try:
+            mt.delete_worker_link(con, link_id)
+            con.commit()
+        except Exception as exc:
+            con.rollback()
+            core.messagebox.showerror("Працівники для ТЦК", str(exc), parent=win)
+            return
+        finally:
+            con.close()
+        reload_rows()
+        on_change()
+
+    controls = core.ttk.Frame(body)
+    controls.pack(fill="x", pady=(8, 0))
+    core.ttk.Button(
+        controls, text="Додати працівника…", style="Accent.TButton", command=add_employee
+    ).pack(side="left")
+    core.ttk.Button(
+        controls, text="Взяти робоче закріплення", command=copy_operational
+    ).pack(side="left", padx=6)
+    core.ttk.Button(
+        controls, text="Прибрати", command=remove_selected
+    ).pack(side="left", padx=6)
+    core.ttk.Button(controls, text="Закрити", command=win.destroy).pack(side="right")
+    core.ttk.Label(
+        body,
+        text=(
+            "Дані для друку: ПІБ, рік народження, ВОС, військове звання і місце проживання. "
+            "Якщо якесь поле порожнє, Taxo покаже це перед формуванням PDF/XLSX."
+        ),
+        style="Muted.TLabel", wraplength=1060, justify="left",
+    ).pack(anchor="w", pady=(8, 0))
+    reload_rows()
+    win.transient(parent)
+
+
+
 def install(core, base_app):
     if getattr(core, "_TAXO_1051_STATEMENT_UI_INSTALLED", False):
         return core.App
@@ -176,7 +485,7 @@ def install(core, base_app):
                 ("type", "Тип", 150),
                 ("condition", "Технічний стан", 170),
                 ("value", "Балансова вартість, тис. грн", 180),
-                ("workers", "Працівників", 90),
+                ("workers", "Працівників для ТЦК", 135),
             ):
                 tree.heading(key, text=label)
                 tree.column(key, width=width, anchor="w")
@@ -263,6 +572,26 @@ def install(core, base_app):
                     tree.selection_set(str(vehicle_id))
                     tree.see(str(vehicle_id))
 
+            def edit_tcc_workers():
+                vehicle_id, row = selected_row()
+                if vehicle_id is None:
+                    return
+                try:
+                    day = report_date()
+                except Exception as exc:
+                    core.messagebox.showerror("Відомість", str(exc), parent=win)
+                    return
+
+                def changed():
+                    refresh()
+                    if str(vehicle_id) in tree.get_children():
+                        tree.selection_set(str(vehicle_id))
+                        tree.see(str(vehicle_id))
+
+                _worker_assignment_dialog(
+                    core, win, vehicle_id, row, day, changed
+                )
+
             def set_scope(scope):
                 vehicle_id, row = selected_row()
                 if vehicle_id is None:
@@ -339,6 +668,7 @@ def install(core, base_app):
                     pass
 
             core.ttk.Button(buttons, text="Редагувати реквізити", style="Accent.TButton", command=edit).pack(side="left")
+            core.ttk.Button(buttons, text="Працівники для ТЦК…", command=edit_tcc_workers).pack(side="left", padx=5)
             core.ttk.Button(buttons, text="Власний / балансовий", command=lambda: set_scope(statement.SCOPE_OWN)).pack(side="left", padx=5)
             core.ttk.Button(buttons, text="Не включати", command=lambda: set_scope(statement.SCOPE_EXCLUDED)).pack(side="left", padx=5)
             core.ttk.Button(buttons, text="Оновити", command=refresh).pack(side="left", padx=5)

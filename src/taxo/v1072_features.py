@@ -86,22 +86,10 @@ def _install_statement_sources(core):
     base_xlsx = statement.export_statement_xlsx
 
     def workers_for_statement(con, vehicle_id, as_of):
-        current = ops.active_driver_assignments(con, vehicle_id, as_of)
-        if current:
-            result = []
-            for row in current:
-                result.append({
-                    "worker_name": "",
-                    "last_name": row["last_name"],
-                    "first_name": row["first_name"],
-                    "middle_name": row["middle_name"],
-                    "birth_date": row["birth_date"],
-                    "actual_address": row["actual_address"],
-                    "registered_address": row["registered_address"],
-                    "military_specialty": row["military_specialty"],
-                    "military_rank": row["military_rank"],
-                })
-            return result
+        # The TCC statement has its own explicit worker↔vehicle relation.
+        # Operational driver assignments must never silently replace it:
+        # the employee reported to TCC can legitimately differ from the
+        # person who normally drives the vehicle for day-to-day operations.
         return base_workers(con, vehicle_id, as_of)
 
     def require_approval(report_date, company, rows):

@@ -552,6 +552,30 @@ def add_worker_link(con, vehicle_id, *, employee_id=None, worker_name="", relati
     ensure_schema_on_connection(con)
     if employee_id is None and not str(worker_name or "").strip():
         raise ValueError("Потрібно вибрати працівника або вказати ПІБ вручну.")
+    start = _day_text(valid_from) if valid_from else ""
+    end = _day_text(valid_until) if valid_until else ""
+    if start and end and end < start:
+        raise ValueError("Дата завершення закріплення не може бути раніше дати початку.")
+    if employee_id is not None:
+        existing = con.execute(
+            """SELECT id,valid_from,valid_until
+                 FROM vehicle_military_transport_workers
+                WHERE vehicle_id=? AND employee_id=?
+                ORDER BY id""",
+            (int(vehicle_id), int(employee_id)),
+        ).fetchall()
+        for row in existing:
+            old_start = str(row["valid_from"] or "")
+            old_end = str(row["valid_until"] or "")
+            left_start = start or "0001-01-01"
+            left_end = end or "9999-12-31"
+            right_start = old_start or "0001-01-01"
+            right_end = old_end or "9999-12-31"
+            if left_start <= right_end and right_start <= left_end:
+                raise ValueError(
+                    "Цей працівник уже має чинне або перекривне закріплення "
+                    "за цим ТЗ для відомості ТЦК."
+                )
     now = datetime.now().isoformat(timespec="seconds")
     cur = con.execute(
         """INSERT INTO vehicle_military_transport_workers(
@@ -559,7 +583,7 @@ def add_worker_link(con, vehicle_id, *, employee_id=None, worker_name="", relati
            ) VALUES(?,?,?,?,?,?,?,?)""",
         (int(vehicle_id), int(employee_id) if employee_id is not None else None,
          str(worker_name or "").strip(), str(relation_note or "").strip(),
-         _day_text(valid_from) if valid_from else "", _day_text(valid_until) if valid_until else "",
+         start, end,
          str(source or "manual").strip() or "manual", now),
     )
     return int(cur.lastrowid)
@@ -578,6 +602,77 @@ def workers_for_vehicle(con, vehicle_id, on_date=None):
            ORDER BY w.id""",
         (int(vehicle_id), day_text, day_text),
     ).fetchall()
+
+
+def worker_links_for_vehicle(con, vehicle_id):
+    """Return all explicit TCC-statement worker links for one vehicle.
+
+    This relation is intentionally separate from operational driver assignments.
+    Employee military-accounting fields are joined only for display/validation;
+    the link itself stores identity and validity, not duplicated rank/VOS data.
+    Older workspaces may not yet have every personnel/military column, so the
+    display query degrades to empty values instead of failing the whole window.
+    """
+    ensure_schema_on_connection(con)
+    employee_cols = {
+        str(row[1]) for row in con.execute("PRAGMA table_info(employees)").fetchall()
+    }
+    military_exists = con.execute(
+        "SELECT 1 FROM sqlite_master WHERE type='table' AND name='employee_military_profile'"
+    ).fetchone() is not None
+    military_cols = (
+        {str(row[1]) for row in con.execute(
+            "PRAGMA table_info(employee_military_profile)"
+        ).fetchall()}
+        if military_exists else set()
+    )
+
+    def employee_expr(name):
+        return ("e.%s" % name) if name in employee_cols else ("'' AS %s" % name)
+
+    def military_expr(name):
+        return ("m.%s" % name) if name in military_cols else ("'' AS %s" % name)
+
+    employee_select = ",".join(
+        employee_expr(name)
+        for name in (
+            "last_name", "first_name", "middle_name", "birth_date",
+            "actual_address", "registered_address",
+        )
+    )
+    military_select = ",".join(
+        military_expr(name) for name in ("military_specialty", "military_rank")
+    )
+    military_join = (
+        "LEFT JOIN employee_military_profile m ON m.employee_id=w.employee_id"
+        if "employee_id" in military_cols else ""
+    )
+
+    sql = """SELECT w.*,%s,%s
+               FROM vehicle_military_transport_workers w
+               LEFT JOIN employees e ON e.id=w.employee_id
+               %s
+              WHERE w.vehicle_id=?
+              ORDER BY COALESCE(w.valid_from,''),w.id""" % (
+        employee_select, military_select, military_join
+    )
+    return con.execute(sql, (int(vehicle_id),)).fetchall()
+
+
+def delete_worker_link(con, link_id):
+    """Delete one explicit worker↔vehicle link used only by the TCC statement."""
+    ensure_schema_on_connection(con)
+    row = con.execute(
+        "SELECT id FROM vehicle_military_transport_workers WHERE id=?",
+        (int(link_id),),
+    ).fetchone()
+    if row is None:
+        return False
+    con.execute(
+        "DELETE FROM vehicle_military_transport_workers WHERE id=?",
+        (int(link_id),),
+    )
+    return True
 
 
 def overview_rows(con, today=None):

@@ -62,6 +62,35 @@ def _field_label(scope, field_name):
     return labels.get(field_name, field_name)
 
 
+def apply_registry_preview(core, preview, *, mode, create_missing=False):
+    """Apply one reviewed registry preview without losing links for new employees.
+
+    Missing cards must be created *before* the immutable import/raw snapshot is
+    written.  Then the same XLSX is previewed again so every source row carries
+    the new employee_id into history and lossless raw-field storage.
+    """
+    if mode not in registry.IMPORT_MODES:
+        raise ValueError("Невідомий режим реєстрової звірки: %s" % mode)
+    actual_preview = preview
+    created = 0
+    if create_missing and mode != registry.IMPORT_COMPARE:
+        created = _create_unmatched_employees(core, preview)
+        if created:
+            actual_preview = registry.preview_registry_import(core, preview["path"])
+
+    result = registry.apply_registry_import(core, actual_preview, mode=mode)
+    con = core.db()
+    try:
+        reconcile.sync_preview_state(con, actual_preview)
+        con.commit()
+    except Exception:
+        con.rollback()
+        raise
+    finally:
+        con.close()
+    return result, created, actual_preview
+
+
 def install(core, base_app):
     if getattr(core, "_TAXO_1049_INSTALLED", False):
         return core.App
@@ -282,30 +311,63 @@ def install(core, base_app):
                 try: self.refresh_personnel_registry()
                 except Exception: pass
 
+            def save_compare_snapshot():
+                if not core.messagebox.askyesno(
+                    "Зберегти знімок держреєстру",
+                    "Зберегти цей XLSX як незмінний знімок для звірки, не змінюючи робочі поля Taxo?",
+                    parent=win,
+                ):
+                    return
+                try:
+                    result, _created, _actual = apply_registry_preview(
+                        core, preview, mode=registry.IMPORT_COMPARE, create_missing=False
+                    )
+                    core.messagebox.showinfo(
+                        "Звірка",
+                        "Знімок збережено. Робочі поля Taxo не змінювалися.\n"
+                        "Зіставлено працівників: %d." % result.get("matched", 0),
+                        parent=win,
+                    )
+                    refresh_fields()
+                    try: self.refresh_personnel_registry()
+                    except Exception: pass
+                except Exception as exc:
+                    core.messagebox.showerror("Звірка", str(exc), parent=win)
+
             def fill_empty_all():
                 if not core.messagebox.askyesno(
                     "Доповнити з реєстру",
-                    "Заповнити тільки порожні поля Taxo непорожніми значеннями цього витягу?\n\nНаявні значення не буде замінено.",
+                    "Заповнити тільки порожні поля Taxo непорожніми значеннями цього витягу?\n\n"
+                    "Якщо дозволено створення нових карток, вони спочатку будуть створені, "
+                    "потім XLSX буде повторно зіставлено і лише тоді записано знімок. "
+                    "Наявні значення не буде замінено.",
                     parent=win,
                 ): return
                 try:
-                    result=registry.apply_registry_import(core,preview,mode=registry.IMPORT_FILL_EMPTY)
-                    created=0
-                    if create_var.get():
-                        created=_create_unmatched_employees(core,preview)
-                    con=core.db()
-                    try:
-                        reconcile.sync_preview_state(con,preview); con.commit()
-                    finally: con.close()
-                    core.messagebox.showinfo(
-                        "Звірка", "Доповнено карток: %d. Створено нових: %d." % (result.get("updated",0),created), parent=win
+                    result, created, actual_preview = apply_registry_preview(
+                        core,
+                        preview,
+                        mode=registry.IMPORT_FILL_EMPTY,
+                        create_missing=bool(create_var.get()),
                     )
+                    core.messagebox.showinfo(
+                        "Звірка",
+                        "Доповнено карток: %d. Створено нових: %d. "
+                        "Знімок реєстру прив'язано до фактичних карток."
+                        % (result.get("updated",0), created),
+                        parent=win,
+                    )
+                    if created:
+                        selected_employee.update(id=None, row_plan=None)
                     refresh_fields()
                     try: self.refresh_personnel_registry()
                     except Exception: pass
                 except Exception as exc:
                     core.messagebox.showerror("Звірка",str(exc),parent=win)
 
+            core.ttk.Button(
+                actions, text="Зберегти знімок без змін", command=save_compare_snapshot
+            ).pack(side="left",padx=(0,8))
             core.ttk.Button(actions,text="Доповнити порожні",command=fill_empty_all).pack(side="left",padx=(0,8))
             core.ttk.Button(actions,text="Прийняти реєстр для поля",command=lambda:decide(reconcile.DECISION_ACCEPT_REGISTRY)).pack(side="left",padx=4)
             core.ttk.Button(actions,text="Залишити Taxo",command=lambda:decide(reconcile.DECISION_KEEP_TAXO)).pack(side="left",padx=4)
