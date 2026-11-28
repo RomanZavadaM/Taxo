@@ -167,6 +167,23 @@ def mark_data_received(con, cycle_id, import_id=None):
             "Спочатку отримайте відомості з Дії та імпортуйте/звірте XLSX у Taxo. "
             "Саме відкриття сервісу Дії не є отриманням або звірянням даних."
         )
+    imported_at = str(imported["imported_at"] or "").strip()
+    started_at = str(row["started_at"] or "").strip()
+    if not imported_at:
+        raise ValueError("У вибраного імпорту немає дати. Повторіть імпорт актуального XLSX.")
+    try:
+        imported_time = datetime.fromisoformat(imported_at)
+        started_time = datetime.fromisoformat(started_at)
+    except ValueError as exc:
+        raise ValueError(
+            "Не вдалося підтвердити, що XLSX імпортовано в межах поточного циклу Дії. "
+            "Повторіть імпорт актуального файла."
+        ) from exc
+    if imported_time < started_time:
+        raise ValueError(
+            "Останній імпорт зроблено до початку поточного циклу Дії. "
+            "Отримайте актуальний XLSX у Дії та імпортуйте його в Taxo."
+        )
     now = _now()
     con.execute(
         """UPDATE military_diia_reconciliation_cycles
