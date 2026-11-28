@@ -620,9 +620,18 @@ def worker_links_for_vehicle(con, vehicle_id):
     military_exists = con.execute(
         "SELECT 1 FROM sqlite_master WHERE type='table' AND name='employee_military_profile'"
     ).fetchone() is not None
+    military_cols = (
+        {str(row[1]) for row in con.execute(
+            "PRAGMA table_info(employee_military_profile)"
+        ).fetchall()}
+        if military_exists else set()
+    )
 
     def employee_expr(name):
         return ("e.%s" % name) if name in employee_cols else ("'' AS %s" % name)
+
+    def military_expr(name):
+        return ("m.%s" % name) if name in military_cols else ("'' AS %s" % name)
 
     employee_select = ",".join(
         employee_expr(name)
@@ -631,12 +640,13 @@ def worker_links_for_vehicle(con, vehicle_id):
             "actual_address", "registered_address",
         )
     )
-    if military_exists:
-        military_select = "m.military_specialty,m.military_rank"
-        military_join = "LEFT JOIN employee_military_profile m ON m.employee_id=w.employee_id"
-    else:
-        military_select = "'' AS military_specialty,'' AS military_rank"
-        military_join = ""
+    military_select = ",".join(
+        military_expr(name) for name in ("military_specialty", "military_rank")
+    )
+    military_join = (
+        "LEFT JOIN employee_military_profile m ON m.employee_id=w.employee_id"
+        if "employee_id" in military_cols else ""
+    )
 
     sql = """SELECT w.*,%s,%s
                FROM vehicle_military_transport_workers w
