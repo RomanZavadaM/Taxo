@@ -552,6 +552,30 @@ def add_worker_link(con, vehicle_id, *, employee_id=None, worker_name="", relati
     ensure_schema_on_connection(con)
     if employee_id is None and not str(worker_name or "").strip():
         raise ValueError("Потрібно вибрати працівника або вказати ПІБ вручну.")
+    start = _day_text(valid_from) if valid_from else ""
+    end = _day_text(valid_until) if valid_until else ""
+    if start and end and end < start:
+        raise ValueError("Дата завершення закріплення не може бути раніше дати початку.")
+    if employee_id is not None:
+        existing = con.execute(
+            """SELECT id,valid_from,valid_until
+                 FROM vehicle_military_transport_workers
+                WHERE vehicle_id=? AND employee_id=?
+                ORDER BY id""",
+            (int(vehicle_id), int(employee_id)),
+        ).fetchall()
+        for row in existing:
+            old_start = str(row["valid_from"] or "")
+            old_end = str(row["valid_until"] or "")
+            left_start = start or "0001-01-01"
+            left_end = end or "9999-12-31"
+            right_start = old_start or "0001-01-01"
+            right_end = old_end or "9999-12-31"
+            if left_start <= right_end and right_start <= left_end:
+                raise ValueError(
+                    "Цей працівник уже має чинне або перекривне закріплення "
+                    "за цим ТЗ для відомості ТЦК."
+                )
     now = datetime.now().isoformat(timespec="seconds")
     cur = con.execute(
         """INSERT INTO vehicle_military_transport_workers(
@@ -559,7 +583,7 @@ def add_worker_link(con, vehicle_id, *, employee_id=None, worker_name="", relati
            ) VALUES(?,?,?,?,?,?,?,?)""",
         (int(vehicle_id), int(employee_id) if employee_id is not None else None,
          str(worker_name or "").strip(), str(relation_note or "").strip(),
-         _day_text(valid_from) if valid_from else "", _day_text(valid_until) if valid_until else "",
+         start, end,
          str(source or "manual").strip() or "manual", now),
     )
     return int(cur.lastrowid)
