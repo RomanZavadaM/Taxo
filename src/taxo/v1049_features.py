@@ -8,7 +8,7 @@ import inspect
 
 import personnel_registry as registry
 import personnel_reconciliation as reconcile
-from v1048_features import _create_unmatched_employees
+from v1048_features import _create_unmatched_employees, _prepare_unmatched_employees_in_transaction
 
 APP_VERSION = "10.4-r9"
 
@@ -75,36 +75,62 @@ def apply_registry_preview(core, preview, *, mode, create_missing=False):
         raise ValueError("Невідомий режим реєстрової звірки: %s" % mode)
     actual_preview = preview
     created = 0
-    if create_missing and mode != registry.IMPORT_COMPARE:
-        created = _create_unmatched_employees(core, preview)
-        if created:
-            actual_preview = registry.preview_registry_import(core, preview["path"])
-
     apply_params = {}
     try:
         apply_params = inspect.signature(registry.apply_registry_import).parameters
     except (TypeError, ValueError):
         pass
-    if "before_commit" in apply_params:
+
+    atomic_prepare = (
+        create_missing
+        and mode != registry.IMPORT_COMPARE
+        and "prepare" in apply_params
+        and "before_commit" in apply_params
+    )
+    if atomic_prepare:
         result = registry.apply_registry_import(
             core,
             actual_preview,
             mode=mode,
-            before_commit=lambda con: reconcile.sync_preview_state(con, actual_preview),
+            prepare=lambda con: _prepare_unmatched_employees_in_transaction(
+                con, actual_preview
+            ),
+            before_commit=lambda con: reconcile.sync_preview_state(
+                con, actual_preview
+            ),
         )
+        created = int(result.get("created", 0))
     else:
-        # Compatibility path for older extensions/test doubles. Current Taxo
-        # runtime uses the atomic before_commit path above.
-        result = registry.apply_registry_import(core, actual_preview, mode=mode)
-        con = core.db()
-        try:
-            reconcile.sync_preview_state(con, actual_preview)
-            con.commit()
-        except Exception:
-            con.rollback()
-            raise
-        finally:
-            con.close()
+        # Compatibility fallback for historical/test-double apply functions.
+        # Current Taxo runtime takes the atomic path above.
+        if create_missing and mode != registry.IMPORT_COMPARE:
+            created = _create_unmatched_employees(core, preview)
+            if created:
+                actual_preview = registry.preview_registry_import(
+                    core, preview["path"]
+                )
+        if "before_commit" in apply_params:
+            result = registry.apply_registry_import(
+                core,
+                actual_preview,
+                mode=mode,
+                before_commit=lambda con: reconcile.sync_preview_state(
+                    con, actual_preview
+                ),
+            )
+        else:
+            result = registry.apply_registry_import(
+                core, actual_preview, mode=mode
+            )
+            con = core.db()
+            try:
+                reconcile.sync_preview_state(con, actual_preview)
+                con.commit()
+            except Exception:
+                con.rollback()
+                raise
+            finally:
+                con.close()
     return result, created, actual_preview
 
 
