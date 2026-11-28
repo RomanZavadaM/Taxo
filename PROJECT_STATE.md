@@ -31,3 +31,5 @@ Next completed product revision after 10.25-r10 is **10.26-r1**.
 
 Maintenance remains separate: architecture #290, Feature Loss/UI #275/#556, docs-only CI #251. Draft #543/#395 remain open.
 Automatic mailbox sync, external integrations, OCR/AI APPLY and physical attachment purge remain blocked without explicit owner decision.
+
+Історична контрольна точка Taxo 10.3 / `v10.3`: `7d2044d2cad00acdd7d6fccdad2ffc037dc2bf60`.
