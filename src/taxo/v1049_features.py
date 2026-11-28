@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from datetime import date, datetime
 
+import inspect
+
 import personnel_registry as registry
 import personnel_reconciliation as reconcile
 from v1048_features import _create_unmatched_employees
@@ -78,12 +80,31 @@ def apply_registry_preview(core, preview, *, mode, create_missing=False):
         if created:
             actual_preview = registry.preview_registry_import(core, preview["path"])
 
-    result = registry.apply_registry_import(
-        core,
-        actual_preview,
-        mode=mode,
-        before_commit=lambda con: reconcile.sync_preview_state(con, actual_preview),
-    )
+    apply_params = {}
+    try:
+        apply_params = inspect.signature(registry.apply_registry_import).parameters
+    except (TypeError, ValueError):
+        pass
+    if "before_commit" in apply_params:
+        result = registry.apply_registry_import(
+            core,
+            actual_preview,
+            mode=mode,
+            before_commit=lambda con: reconcile.sync_preview_state(con, actual_preview),
+        )
+    else:
+        # Compatibility path for older extensions/test doubles. Current Taxo
+        # runtime uses the atomic before_commit path above.
+        result = registry.apply_registry_import(core, actual_preview, mode=mode)
+        con = core.db()
+        try:
+            reconcile.sync_preview_state(con, actual_preview)
+            con.commit()
+        except Exception:
+            con.rollback()
+            raise
+        finally:
+            con.close()
     return result, created, actual_preview
 
 
