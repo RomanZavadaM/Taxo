@@ -196,6 +196,98 @@ class RegistryImportAtomicR10Tests(unittest.TestCase):
         self.assertTrue(rows)
         self.assertTrue(all(row["state"] == reconcile.STATE_MATCH for row in rows if row["registry_value"]))
 
+    def test_missing_employee_is_created_and_fully_imported_in_one_transaction(self):
+        con = self.core.db()
+        con.execute("DELETE FROM employees")
+        con.commit()
+        con.close()
+
+        preview = self.preview()
+        self.assertEqual(preview["plan"][0]["status"], "unmatched")
+
+        result, created, used_preview = apply_registry_preview(
+            self.core,
+            preview,
+            mode=registry.IMPORT_FILL_EMPTY,
+            create_missing=True,
+        )
+
+        self.assertEqual(created, 1)
+        self.assertEqual(result["created"], 1)
+        self.assertEqual(result["verified_fields"], result["applied_fields"])
+        self.assertGreater(result["verified_fields"], 0)
+        self.assertGreater(result["raw_fields"], 0)
+        self.assertIs(used_preview, preview)
+        self.assertIsNotNone(preview["plan"][0]["employee_id"])
+
+        con = self.core.db()
+        employee = con.execute("SELECT * FROM employees").fetchone()
+        military = con.execute(
+            "SELECT * FROM employee_military_profile WHERE employee_id=?",
+            (employee["id"],),
+        ).fetchone()
+        raw_employee_ids = {
+            row["employee_id"]
+            for row in con.execute(
+                "SELECT employee_id FROM employee_registry_raw_fields"
+            ).fetchall()
+        }
+        imports = con.execute(
+            "SELECT COUNT(*) FROM employee_registry_imports"
+        ).fetchone()[0]
+        con.close()
+
+        self.assertEqual(employee["rnokpp"], "1234567890")
+        self.assertEqual(employee["birth_date"], "1990-02-01")
+        self.assertEqual(military["military_rank"], "солдат")
+        self.assertEqual(military["military_specialty"], "123456")
+        self.assertEqual(raw_employee_ids, {employee["id"]})
+        self.assertEqual(imports, 1)
+
+    def test_missing_employee_is_rolled_back_when_raw_snapshot_fails(self):
+        con = self.core.db()
+        con.execute("DELETE FROM employees")
+        con.commit()
+        con.close()
+
+        preview = self.preview()
+        self.assertEqual(preview["plan"][0]["status"], "unmatched")
+
+        def fail_raw(**_kwargs):
+            raise RuntimeError("synthetic new-card raw failure")
+
+        registry._IMPORT_BEFORE_COMMIT_HOOK = fail_raw
+        with self.assertRaisesRegex(RuntimeError, "synthetic new-card raw failure"):
+            apply_registry_preview(
+                self.core,
+                preview,
+                mode=registry.IMPORT_FILL_EMPTY,
+                create_missing=True,
+            )
+
+        # The in-memory preview must also be restored: retrying the same dialog
+        # may not point at an employee ID that was rolled back from SQLite.
+        self.assertIsNone(preview["plan"][0]["employee_id"])
+        self.assertEqual(preview["plan"][0]["status"], "unmatched")
+
+        con = self.core.db()
+        employee_count = con.execute("SELECT COUNT(*) FROM employees").fetchone()[0]
+        military_count = con.execute(
+            "SELECT COUNT(*) FROM employee_military_profile"
+        ).fetchone()[0]
+        import_count = con.execute(
+            "SELECT COUNT(*) FROM employee_registry_imports"
+        ).fetchone()[0]
+        raw_count = con.execute(
+            "SELECT COUNT(*) FROM employee_registry_raw_fields"
+        ).fetchone()[0]
+        con.close()
+
+        self.assertEqual(employee_count, 0)
+        self.assertEqual(military_count, 0)
+        self.assertEqual(import_count, 0)
+        self.assertEqual(raw_count, 0)
+
     def test_bulk_update_action_is_explicit_in_current_ui(self):
         source = (Path(__file__).resolve().parents[1] / "src" / "taxo" / "v1049_features.py").read_text("utf-8")
         self.assertIn("Оновити всі з реєстру…", source)
