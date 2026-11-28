@@ -3,10 +3,14 @@ import inspect
 import sqlite3
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
 
+import diia_reconciliation as diia
 import military_transport_2026 as mt
 import military_transport_statement as statement
 import military_transport_statement_ui as statement_ui
+import v1049_features as v1049
 import v1072_features as v1072
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -107,6 +111,144 @@ class TccWorkerAssignmentR9Test(unittest.TestCase):
         self.assertIn("працівника для відомості ТЦК", source)
         self.assertIn("не вказано ВОС", source)
         self.assertIn("не вказано військове звання", source)
+
+
+class PersonnelRegistryApplyR9Test(unittest.TestCase):
+    def test_new_cards_are_created_before_registry_snapshot_is_written(self):
+        events = []
+        original_preview = {"path": "state.xlsx", "plan": [{"employee_id": None}]}
+        actual_preview = {"path": "state.xlsx", "plan": [{"employee_id": 77}]}
+
+        class FakeCon:
+            def commit(self):
+                events.append("commit")
+            def rollback(self):
+                events.append("rollback")
+            def close(self):
+                events.append("close")
+
+        core = SimpleNamespace(db=lambda: FakeCon())
+
+        def create_missing(_core, preview):
+            self.assertIs(preview, original_preview)
+            events.append("create")
+            return 1
+
+        def repreview(_core, path):
+            self.assertEqual(path, "state.xlsx")
+            events.append("repreview")
+            return actual_preview
+
+        def apply_import(_core, preview, mode):
+            self.assertIs(preview, actual_preview)
+            self.assertEqual(mode, v1049.registry.IMPORT_FILL_EMPTY)
+            events.append("apply")
+            return {"updated": 0, "matched": 1}
+
+        def sync(_con, preview):
+            self.assertIs(preview, actual_preview)
+            events.append("sync")
+
+        with patch.object(v1049, "_create_unmatched_employees", side_effect=create_missing),              patch.object(v1049.registry, "preview_registry_import", side_effect=repreview),              patch.object(v1049.registry, "apply_registry_import", side_effect=apply_import),              patch.object(v1049.reconcile, "sync_preview_state", side_effect=sync):
+            result, created, used_preview = v1049.apply_registry_preview(
+                core,
+                original_preview,
+                mode=v1049.registry.IMPORT_FILL_EMPTY,
+                create_missing=True,
+            )
+
+        self.assertEqual(created, 1)
+        self.assertEqual(result["matched"], 1)
+        self.assertIs(used_preview, actual_preview)
+        self.assertLess(events.index("create"), events.index("repreview"))
+        self.assertLess(events.index("repreview"), events.index("apply"))
+        self.assertLess(events.index("apply"), events.index("sync"))
+
+    def test_compare_snapshot_does_not_create_missing_cards(self):
+        events = []
+        preview = {"path": "state.xlsx", "plan": [{"employee_id": None}]}
+
+        class FakeCon:
+            def commit(self): events.append("commit")
+            def rollback(self): events.append("rollback")
+            def close(self): events.append("close")
+
+        core = SimpleNamespace(db=lambda: FakeCon())
+        with patch.object(v1049, "_create_unmatched_employees") as create_mock,              patch.object(
+                 v1049.registry,
+                 "apply_registry_import",
+                 side_effect=lambda _core, used, mode: (
+                     events.append("apply") or {"matched": 0, "mode": mode}
+                 ),
+             ),              patch.object(v1049.reconcile, "sync_preview_state", side_effect=lambda _con, _p: events.append("sync")):
+            result, created, used_preview = v1049.apply_registry_preview(
+                core,
+                preview,
+                mode=v1049.registry.IMPORT_COMPARE,
+                create_missing=True,
+            )
+        create_mock.assert_not_called()
+        self.assertEqual(created, 0)
+        self.assertIs(used_preview, preview)
+        self.assertEqual(result["mode"], v1049.registry.IMPORT_COMPARE)
+
+    def test_registry_preview_ui_exposes_compare_snapshot_action(self):
+        source = inspect.getsource(v1049)
+        self.assertIn("Зберегти знімок без змін", source)
+        self.assertIn("Знімок збережено. Робочі поля Taxo не змінювалися.", source)
+        self.assertIn("спочатку будуть створені", source)
+
+
+class DiiaCycleImportFreshnessR9Test(unittest.TestCase):
+    def setUp(self):
+        self.con = sqlite3.connect(":memory:")
+        self.con.row_factory = sqlite3.Row
+        self.con.execute(
+            """CREATE TABLE employee_registry_imports(
+                   id INTEGER PRIMARY KEY AUTOINCREMENT,
+                   source_kind TEXT DEFAULT '',
+                   source_name TEXT DEFAULT '',
+                   file_sha256 TEXT DEFAULT '',
+                   imported_at TEXT NOT NULL,
+                   total_rows INTEGER DEFAULT 0,
+                   mode TEXT DEFAULT 'compare'
+               )"""
+        )
+        diia.ensure_schema_on_connection(self.con)
+
+    def tearDown(self):
+        self.con.close()
+
+    def test_current_diia_cycle_rejects_import_older_than_cycle_start(self):
+        self.con.execute(
+            """INSERT INTO employee_registry_imports(
+                   source_kind,source_name,file_sha256,imported_at,total_rows,mode
+               ) VALUES(?,?,?,?,?,?)""",
+            ("military_registry_personal", "old.xlsx", "old", "2000-01-01T00:00:00", 1, "compare"),
+        )
+        cycle = diia.start_cycle(self.con, edrpou="12345678", year=2026)
+        self.con.commit()
+
+        with self.assertRaisesRegex(ValueError, "до початку поточного циклу Дії"):
+            diia.mark_data_received(self.con, cycle["id"])
+
+        current_import_id = self.con.execute(
+            """INSERT INTO employee_registry_imports(
+                   source_kind,source_name,file_sha256,imported_at,total_rows,mode
+               ) VALUES(?,?,?,?,?,?)""",
+            (
+                "military_registry_personal",
+                "current.xlsx",
+                "new",
+                str(cycle["started_at"]),
+                1,
+                "compare",
+            ),
+        ).lastrowid
+        marked = diia.mark_data_received(self.con, cycle["id"], import_id=current_import_id)
+        self.assertEqual(marked["registry_import_id"], current_import_id)
+        self.assertEqual(marked["status"], diia.STATUS_DATA_RECEIVED)
+
 
 
 if __name__ == "__main__":
