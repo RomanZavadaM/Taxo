@@ -19,7 +19,7 @@ Windows 10/11 x64 · Windows 7 SP1 x64 · macOS Intel / Apple Silicon · [START 
 **Stable / Latest:** [Taxo 10.24-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.24-r9)、8 ファイル、exact source `e3770aa72b0744eee192979a2e569651bac4f257`。車両文書の保存と backup/restore 保護は現在の Stable に含まれます。
 
 
-**Current Test:** [Taxo 10.25-r7](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r7)、8 ファイル、exact source `76f2f7c8868154374457dc7c094a2c25ed2547d2`。既存の会社用コピーはエラーではなく開かれるようになり、ライブラリには直接「入力／準備」へ進む操作と分かりやすい文書種別を追加しました。新しいプログラムでは会社設定の承認者を候補として表示でき、指導 DOCX は A4、署名表は内部番号ではなく役職を表示します。Stable は 10.24-r9 のままです。
+**Current Test:** [Taxo 10.25-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r8)、8 ファイル、exact source `c9fb6c5da62ddb95bf45d753d99d9d5870e4511c`。同じ安全なテンプレート処理を、データ入力 → 文書確認 → 準備済み文書の保存 → Taxo 内またはコピーとして DOCX 保存、という分かりやすい表示にしました。内部フィールド ID/型や preview/snapshot/immutable の技術用語は UI に表示しません。r7 の安全性と文書修正は維持されています。Stable は 10.24-r9 のままです。
 
 データベースと文書は別の作業フォルダーに保存し、更新前にバックアップしてください。[利用者ガイド（ウクライナ語）](../guides/USER_MANUAL.md) · [Quick Start](../guides/QUICK_START.md)
 

@@ -1886,3 +1886,17 @@
 - Release trigger #684 merged `d5ee59f84fbc3d1d28e835978ca3eff87ee9555a`; publisher #46150624080 SUCCESS.
 - [v10.25-r7](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r7) — Test prerelease, 8 canonical assets, exact target `76f2f7c8868154374457dc7c094a2c25ed2547d2`. Stable/Latest remains v10.24-r9.
 - Issue #237 remains OPEN until manual owner UI acceptance of r7. Unified document storage is explicitly not started.
+
+
+## 28.11.2026 — 10.25-r8 owner-facing template UX published
+
+- Додатковий віртуальний прохід r7 показав, що функції працюють, але користувач бачив технічні слова in-memory / preview / snapshot / immutable та внутрішні ID/типи полів.
+- r8 не змінює persistence/provenance: внутрішні PreparedDocuments snapshot, SHA-256 та exact-source контроль залишились.
+- Користувацький шлях спрощено до «Заповніть дані для документа» → «Перевірити документ» → «Зберегти підготовлений документ» → «Зберегти DOCX у Taxo» / «Зберегти копію DOCX…».
+- UI surface gate навмисно не послаблено: чотири перейменування записані як явні approved replacements; будь-яке інше зникнення дій лишається failure.
+- Candidate `76518b0ddfcdef4c44bfb7986492e9cc0ce4fb10`: START #46170060819 — 1754 tests PASS; Windows #46170060824; Win7 #46170060813; macOS #46170060829 — SUCCESS; Defender/integrity PASS.
+- Product PR #686 merged exact issued source `c9fb6c5da62ddb95bf45d753d99d9d5870e4511c`.
+- Exact-source CI: START #46170541611 — 1754 tests PASS; Windows #46170541555; Win7 #46170541606; macOS #46170541577 — SUCCESS; Defender/integrity PASS.
+- Release trigger #687 merged `dbf2f556296b2c2bd80d73127eae73efae55638f`; publisher #46171346030 SUCCESS.
+- [v10.25-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r8) — Test prerelease, 8 canonical assets, exact target `c9fb6c5da62ddb95bf45d753d99d9d5870e4511c`. Stable/Latest remains v10.24-r9.
+- Issue #237 remains OPEN until manual owner UI acceptance r8. Unified document storage remains not started.

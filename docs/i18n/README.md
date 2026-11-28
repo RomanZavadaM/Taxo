@@ -3,7 +3,7 @@
 Головний і нормативний опис продукту — [український README](../../README.md).
 
 - **Stable / Latest:** [10.24-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.24-r9), 8 файлів, exact source `e3770aa72b0744eee192979a2e569651bac4f257`, prerelease=false.
-- **Current Test:** [10.25-r7](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r7), 8 files, exact source `76f2f7c8868154374457dc7c094a2c25ed2547d2`, prerelease=true; library UX fixes, direct fill/prepare path, human types, signer suggestion and A4 briefing DOCX/signature sheet.
+- **Current Test:** [10.25-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r8), 8 files, exact source `c9fb6c5da62ddb95bf45d753d99d9d5870e4511c`, prerelease=true; human fill→review→save→DOCX workflow, hidden technical field IDs/types and preview/snapshot/immutable wording; r7 safety/document fixes preserved.
 - Українська документація залишається джерелом повних інструкцій і технічного стану.
 
 ## Переклади

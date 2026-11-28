@@ -1,9 +1,9 @@
 # Taxo — стан продукту
 
-**Актуально:** 28.11.2026 після публікації 10.25-r7 Test.
+**Актуально:** 28.11.2026 після публікації 10.25-r8 Test.
 
 - **Stable / Latest:** [10.24-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.24-r9), exact source `e3770aa72b0744eee192979a2e569651bac4f257`, 8 файлів, prerelease=false.
-- **Current Test:** [10.25-r7](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r7), exact source `76f2f7c8868154374457dc7c094a2c25ed2547d2`, 8 files, prerelease=true; existing-copy open path + direct fill/prepare workflow + human template kinds + signer suggestion + A4 briefing DOCX/signature sheet.
+- **Current Test:** [10.25-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r8), exact source `c9fb6c5da62ddb95bf45d753d99d9d5870e4511c`, 8 files, prerelease=true; human fill→review→save→DOCX workflow, no visible preview/snapshot/immutable jargon or internal field IDs/types; r7 persistence/document fixes preserved.
 - **r7 exact-source CI:** START #46149545768 — 1749 tests PASS; Windows #46149545770; Win7 #46149545728; macOS #46149545741 — SUCCESS; Defender/integrity PASS. Publisher #46150624080 SUCCESS.
 - Підтверджені версії та точні перевірки — у [поточному стані](../PROJECT_STATE.md).
 
@@ -51,3 +51,5 @@ Stable 10.24-r9 не змінювати без прямого рішення в�
 [Індекс релізів](releases/RELEASE_INDEX.md) · [Інструкція користувача](guides/USER_MANUAL.md) · [Відновлення роботи](../START_HERE.md)
 
 **Copyright © 2026 Roman Zavada (Роман Завада). All rights reserved.** Taxo — proprietary software.
+
+10.25-r8 опублікована як Current Test після додаткового віртуального UX-аудиту r7. Внутрішня безпечна snapshot/SHA/exact-source механіка не змінена; змінено лише користувацькі назви та підказки. Issue #237 лишається відкритим до ручного owner acceptance r8; unified document storage ще не починається.
