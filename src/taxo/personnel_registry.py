@@ -660,7 +660,7 @@ def _upsert_document_hint(con, employee_id, doc, source_kind, source_name, now):
         )
 
 
-def apply_registry_import(core, preview, mode=IMPORT_UPDATE):
+def apply_registry_import(core, preview, mode=IMPORT_UPDATE, before_commit=None):
     if mode not in IMPORT_MODES:
         raise ValueError("Невідомий режим реєстрової звірки: %s" % mode)
     path=preview["path"]
@@ -763,6 +763,10 @@ def apply_registry_import(core, preview, mode=IMPORT_UPDATE):
                 )
             verified_fields += 1
 
+        reconciled_fields=0
+        if callable(before_commit):
+            reconciled_fields=int(before_commit(con) or 0)
+
         con.execute(
             """UPDATE employee_registry_imports
                SET matched_rows=?,updated_rows=?,skipped_rows=?,warning_count=? WHERE id=?""",
@@ -772,7 +776,7 @@ def apply_registry_import(core, preview, mode=IMPORT_UPDATE):
         return {"import_id":import_id,"total":len(plan),"matched":matched,"updated":updated,
                 "skipped":skipped,"warnings":warnings,"potential_changes":potential_changes,
                 "applied_fields":len(expected_applied),"verified_fields":verified_fields,
-                "raw_fields":raw_fields,
+                "raw_fields":raw_fields,"reconciled_fields":reconciled_fields,
                 "local_only":len(preview.get("local_only") or []),"mode":mode,
                 "source_kind":parsed["source_kind"],"source_name":parsed["source_name"]}
     except Exception:
