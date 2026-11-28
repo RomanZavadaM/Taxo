@@ -81,13 +81,13 @@ class DiiaCycleR7Tests(unittest.TestCase):
 
     def test_local_preparation_stages_never_set_annual_official_status(self):
         con = connect(self.db_path)
+        cycle = diia.start_cycle(con, edrpou="12345678", year=2026)
         con.execute(
             """INSERT INTO employee_registry_imports(
                  source_kind,source_name,file_sha256,imported_at,total_rows,mode
                ) VALUES(?,?,?,?,?,?)""",
-            ("military_registry_employees", "state.xlsx", "abc", "2026-09-28T10:00:00", 1, "compare"),
+            ("military_registry_employees", "state.xlsx", "abc", cycle["started_at"], 1, "compare"),
         )
-        cycle = diia.start_cycle(con, edrpou="12345678", year=2026)
         diia.mark_data_received(con, cycle["id"])
         diia.mark_updates_completed(con, cycle["id"], note="розбіжностей немає")
         status = military.annual_reconciliation_status(con, today=date(2026, 9, 28))
@@ -97,13 +97,13 @@ class DiiaCycleR7Tests(unittest.TestCase):
 
     def test_external_fixation_is_the_only_step_that_writes_diia_official_record(self):
         con = connect(self.db_path)
+        cycle = diia.start_cycle(con, edrpou="12345678", year=2026)
         con.execute(
             """INSERT INTO employee_registry_imports(
                  source_kind,source_name,file_sha256,imported_at,total_rows,mode
                ) VALUES(?,?,?,?,?,?)""",
-            ("military_registry_employees", "state.xlsx", "abc", "2026-09-28T10:00:00", 1, "compare"),
+            ("military_registry_employees", "state.xlsx", "abc", cycle["started_at"], 1, "compare"),
         )
-        cycle = diia.start_cycle(con, edrpou="12345678", year=2026)
         diia.mark_data_received(con, cycle["id"])
         diia.mark_updates_completed(con, cycle["id"], note="заяви опрацьовано")
         fixed = diia.record_external_fixation(
@@ -127,13 +127,13 @@ class DiiaCycleR7Tests(unittest.TestCase):
 
     def test_fixation_requires_reference_or_result_and_completed_preparation(self):
         con = connect(self.db_path)
+        cycle = diia.start_cycle(con, edrpou="12345678", year=2026)
         con.execute(
             """INSERT INTO employee_registry_imports(
                  source_kind,source_name,file_sha256,imported_at,total_rows,mode
                ) VALUES(?,?,?,?,?,?)""",
-            ("military_registry_employees", "state.xlsx", "abc", "2026-09-28T10:00:00", 1, "compare"),
+            ("military_registry_employees", "state.xlsx", "abc", cycle["started_at"], 1, "compare"),
         )
-        cycle = diia.start_cycle(con, edrpou="12345678", year=2026)
         with self.assertRaisesRegex(ValueError, "отримано"):
             diia.record_external_fixation(con, cycle["id"], date(2026, 9, 28), result="ok")
         diia.mark_data_received(con, cycle["id"])
