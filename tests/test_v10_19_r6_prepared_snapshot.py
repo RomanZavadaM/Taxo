@@ -282,7 +282,7 @@ class PreparedDocumentR6Tests(unittest.TestCase):
 
     def test_preview_save_action_is_snapshot_only_and_worker_has_no_tk_reads(self):
         source = inspect.getsource(company_template_draft_preview_ui)
-        self.assertIn('"Зберегти підготовлену чернетку"', source)
+        self.assertIn('"Зберегти підготовлений документ"', source)
         self.assertIn("create_prepared_snapshot", source)
         self.assertIn("Taxo-prepared-document-snapshot-save", source)
         self.assertIn('state="disabled"', source)
