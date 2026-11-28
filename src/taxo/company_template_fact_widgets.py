@@ -177,7 +177,7 @@ class PairControl:
             self.frame,
             text=(
                 "Додавайте конкретні пари водій–ТЗ. "
-                "У preview зберігаються стабільні ID та snapshot-реквізити."
+                "Taxo збереже вибрані дані разом із підготовленим документом."
             ),
             justify="left",
             wraplength=760,
@@ -332,4 +332,7 @@ def build_fact_control(
         return pair_control(parent, variable, catalog)
     if typ in ("sections", "table_rows"):
         return long_text_control(parent, variable)
-    raise ValueError("Для типу %s ще немає UI-контролу" % typ)
+    raise ValueError(
+        "Це поле поки не можна заповнити у цій формі. "
+        "Оновіть шаблон або зверніться до адміністратора."
+    )

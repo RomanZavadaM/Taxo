@@ -36,7 +36,7 @@ def open_company_template_draft_form(
 
     workspace_root = services.workspace.root
     win = Toplevel(parent)
-    win.title("Taxo — Підготувати чернетку")
+    win.title("Taxo — Заповнення шаблону")
     try:
         from window_layout import fit_window_to_screen
         fit_window_to_screen(win, 900, 720, 720, 500)
@@ -50,14 +50,14 @@ def open_company_template_draft_form(
 
     ttk.Label(
         outer,
-        text="Підготувати чернетку з власного шаблону",
+        text="Заповніть дані для документа",
         font=("TkDefaultFont", 13, "bold"),
     ).grid(row=0, column=0, sticky="w")
 
     status = ttk.Label(
         outer,
         text=(
-            "Завантажую поля шаблону та чинні реєстри Taxo…"
+            "Завантажую поля. Дані, які вже є в Taxo, буде підставлено автоматично…"
         ),
         justify="left",
         wraplength=820,
@@ -85,7 +85,7 @@ def open_company_template_draft_form(
     footer.grid(row=3, column=0, sticky="ew", pady=(8, 0))
     footer.columnconfigure(0, weight=1)
     preview_button = ttk.Button(
-        footer, text="Переглянути чернетку", state="disabled"
+        footer, text="Перевірити документ", state="disabled"
     )
     preview_button.grid(row=0, column=1, padx=(4, 8))
     close_button = ttk.Button(footer, text="Закрити")
@@ -172,11 +172,11 @@ def open_company_template_draft_form(
         state["loading"] = False
         status.configure(
             text=(
-                "Власна редакція r%d · SHA-256 %s… "
-                "Це лише підготовка preview: шаблон і бізнес-дані не змінюються."
+                "Власна редакція r%d. "
+                "Доступні дані Taxo вже підставлено; перевірте решту полів. "
+                "Початковий шаблон не змінюється."
                 % (
                     definition.edit_revision,
-                    definition.source_sha256[:12],
                 )
             )
         )
@@ -224,7 +224,7 @@ def open_company_template_draft_form(
             facts = collect_facts()
         except ValueError as exc:
             messagebox.showerror(
-                "Поля чернетки", str(exc), parent=win
+                "Поля документа", str(exc), parent=win
             )
             return
 
@@ -232,7 +232,7 @@ def open_company_template_draft_form(
         definition = state["definition"]
         state["rendering"] = True
         preview_button.configure(state="disabled")
-        status.configure(text="Готую in-memory чернетку…")
+        status.configure(text="Готую документ для перевірки…")
 
         def worker():
             with _FORM_RENDER_SLOT:
@@ -268,10 +268,10 @@ def open_company_template_draft_form(
                     else:
                         state["loading"] = False
                         status.configure(
-                            text="Не вдалося відкрити форму чернетки."
+                            text="Не вдалося відкрити форму заповнення."
                         )
                         messagebox.showerror(
-                            "Чернетка шаблону", str(payload), parent=win
+                            "Заповнення шаблону", str(payload), parent=win
                         )
                 elif kind == "render":
                     state["rendering"] = False
@@ -279,11 +279,10 @@ def open_company_template_draft_form(
                     definition = state["definition"]
                     status.configure(
                         text=(
-                            "Власна редакція r%d · SHA-256 %s… "
-                            "Чернетка не зберігається автоматично."
+                            "Власна редакція r%d. Документ готовий до перевірки. "
+                            "Далі його можна зберегти в Taxo або як DOCX."
                             % (
                                 definition.edit_revision,
-                                definition.source_sha256[:12],
                             )
                         )
                     )
@@ -291,7 +290,7 @@ def open_company_template_draft_form(
                         open_company_template_draft_preview(win, services, payload)
                     else:
                         messagebox.showerror(
-                            "Не вдалося підготувати чернетку",
+                            "Не вдалося підготувати документ",
                             str(payload),
                             parent=win,
                         )

@@ -24,6 +24,20 @@ UI_METHODS = {
 }
 UI_PARENT_PATHS = ("src/taxo/", "main.py", "taxo_app.py")
 
+# Explicit owner-facing wording replacements. The action and route stay the same;
+# only the visible label becomes clearer. A replacement is accepted only while
+# the new literal action is still present with the same UI kind/count.
+APPROVED_LABEL_REPLACEMENTS = {
+    ("src/taxo/company_template_draft_form_ui.py", "Button", "Переглянути чернетку"):
+        "Перевірити документ",
+    ("src/taxo/company_template_draft_preview_ui.py", "Button", "Зберегти підготовлену чернетку"):
+        "Зберегти підготовлений документ",
+    ("src/taxo/company_template_draft_preview_ui.py", "Button", "Експорт DOCX…"):
+        "Зберегти копію DOCX…",
+    ("src/taxo/company_template_draft_preview_ui.py", "Button", "Зберегти DOCX у каталозі Taxo"):
+        "Зберегти DOCX у Taxo",
+}
+
 
 def _method_name(call):
     func = call.func
@@ -121,16 +135,39 @@ class FullTaxoButtonSurfaceGateTests(unittest.TestCase):
                 continue
             new_path = PROJECT / filename
             new = new_path.read_text(encoding="utf-8") if new_path.is_file() else ""
+            new_actions = visible_static_actions(new) if new else Counter()
             for (kind, label), count in removed_actions(
                 visible_static_actions(old),
-                visible_static_actions(new) if new else Counter(),
+                new_actions,
             ).items():
+                replacement = APPROVED_LABEL_REPLACEMENTS.get(
+                    (filename, kind, label)
+                )
+                if replacement and new_actions[(kind, replacement)] >= count:
+                    continue
                 missing.append("%s: %s %r x%d" % (filename, kind, label, count))
         self.assertEqual(
             missing, [],
             "User-visible actions disappeared since Git base. Restore them, "
             "or document an explicitly approved replacement route and "
             "update this safeguard intentionally:\n" + "\n".join(missing),
+        )
+
+    def test_approved_label_replacement_is_explicit_and_same_action_kind(self):
+        key = (
+            "src/taxo/company_template_draft_form_ui.py",
+            "Button",
+            "Переглянути чернетку",
+        )
+        self.assertEqual(
+            APPROVED_LABEL_REPLACEMENTS[key],
+            "Перевірити документ",
+        )
+        self.assertEqual(
+            visible_static_actions(
+                'ttk.Button(parent, text="Перевірити документ", command=preview)'
+            )[("Button", "Перевірити документ")],
+            1,
         )
 
     def test_negative_mutation_catches_removed_button_and_menu(self):

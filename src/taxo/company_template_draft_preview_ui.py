@@ -30,7 +30,7 @@ def open_company_template_draft_preview(parent, services, draft):
 
     workspace_root = services.workspace.root
     win = Toplevel(parent)
-    win.title("Taxo — Чернетка документа")
+    win.title("Taxo — Підготовлений документ")
     try:
         from window_layout import fit_window_to_screen
         fit_window_to_screen(win, 1020, 720, 760, 500)
@@ -44,16 +44,16 @@ def open_company_template_draft_preview(parent, services, draft):
 
     ttk.Label(
         body,
-        text=draft.title or "Чернетка документа",
+        text=draft.title or "Підготовлений документ",
         font=("TkDefaultFont", 13, "bold"),
     ).grid(row=0, column=0, sticky="w")
 
     ttk.Label(
         body,
         text=(
-            "Перегляд у пам’яті. Шаблон і бізнес-дані не змінюються. "
-            "Джерело: власна редакція r%d · SHA-256 %s…"
-            % (draft.edit_revision, draft.source_sha256[:12])
+            "Перевірте текст перед збереженням. Початковий шаблон і дані Taxo не змінюються. "
+            "Джерело: власна редакція r%d."
+            % draft.edit_revision
         ),
         justify="left",
         wraplength=940,
@@ -80,8 +80,8 @@ def open_company_template_draft_preview(parent, services, draft):
 
     status = StringVar(
         value=(
-            "Snapshot ще не створено. Спочатку зафіксуйте чернетку; "
-            "DOCX експортується лише з immutable snapshot-а."
+            "Документ ще не збережено. Натисніть «Зберегти підготовлений документ»; "
+            "після цього можна зберегти DOCX у Taxo або окремою копією."
         )
     )
     ttk.Label(
@@ -93,19 +93,19 @@ def open_company_template_draft_preview(parent, services, draft):
 
     save_button = ttk.Button(
         footer,
-        text="Зберегти підготовлену чернетку",
+        text="Зберегти підготовлений документ",
     )
     save_button.grid(row=0, column=1, padx=(8, 6))
 
     export_button = ttk.Button(
         footer,
-        text="Експорт DOCX…",
+        text="Зберегти копію DOCX…",
         state="disabled",
     )
     export_button.grid(row=0, column=2, padx=(0, 6))
 
     register_button = ttk.Button(
-        footer, text="Зберегти DOCX у каталозі Taxo", state="disabled"
+        footer, text="Зберегти DOCX у Taxo", state="disabled"
     )
     register_button.grid(row=1, column=1, columnspan=2, sticky="e", pady=(6, 0))
 
@@ -130,8 +130,8 @@ def open_company_template_draft_preview(parent, services, draft):
             return
         if state["saving"] or state["exporting"] or state["registering"]:
             messagebox.showinfo(
-                "Підготовлена чернетка",
-                "Збереження або експорт документа ще виконується.",
+                "Підготовлений документ",
+                "Збереження документа ще виконується.",
                 parent=win,
             )
             return
@@ -151,7 +151,7 @@ def open_company_template_draft_preview(parent, services, draft):
             return
         state["saving"] = True
         save_button.configure(state="disabled")
-        status.set("Зберігаю immutable snapshot у PreparedDocuments…")
+        status.set("Зберігаю підготовлений документ у Taxo…")
 
         def worker():
             with _SNAPSHOT_WRITER_SLOT:
@@ -195,7 +195,7 @@ def open_company_template_draft_preview(parent, services, draft):
         snapshot_id = state["snapshot_id"]
         state["exporting"] = True
         export_button.configure(state="disabled")
-        status.set("Створюю editable DOCX з immutable snapshot-а…")
+        status.set("Створюю копію DOCX…")
 
         def worker():
             with _DOCX_EXPORT_SLOT:
@@ -226,7 +226,7 @@ def open_company_template_draft_preview(parent, services, draft):
         snapshot_id = state["snapshot_id"]
         state["registering"] = True
         register_button.configure(state="disabled")
-        status.set("Зберігаю документ у каталозі Taxo…")
+        status.set("Зберігаю DOCX у Taxo…")
 
         def worker():
             with _DOCX_EXPORT_SLOT:
@@ -259,15 +259,14 @@ def open_company_template_draft_preview(parent, services, draft):
                         export_button.configure(state="normal")
                         register_button.configure(state="normal")
                         status.set(
-                            "Збережено immutable snapshot %s · SHA-256 %s… "
-                            "DOCX можна експортувати з цього exact snapshot-а."
-                            % (payload.snapshot_id, payload.sha256[:12])
+                            "Підготовлений документ збережено в Taxo. "
+                            "Тепер можна зберегти DOCX у Taxo або окремою копією."
                         )
                     else:
                         save_button.configure(state="normal")
-                        status.set("Не вдалося зберегти snapshot.")
+                        status.set("Не вдалося зберегти підготовлений документ.")
                         messagebox.showerror(
-                            "Підготовлена чернетка",
+                            "Підготовлений документ",
                             str(payload),
                             parent=win,
                         )
@@ -276,22 +275,22 @@ def open_company_template_draft_preview(parent, services, draft):
                     if ok:
                         state["registered"] = True
                         status.set(
-                            "DOCX збережено в каталозі Taxo: %s. "
-                            "Це підготовлений документ, не підтверджений підпис."
+                            "DOCX збережено в Taxo: %s. "
+                            "Це підготовлений документ; підпис і проведення ним не підтверджуються."
                             % payload.name
                         )
                     else:
                         register_button.configure(state="normal")
                         status.set("Документ не вдалося зареєструвати.")
                         messagebox.showerror(
-                            "Каталог документів", str(payload), parent=win
+                            "Збереження DOCX", str(payload), parent=win
                         )
                 elif kind == "docx":
                     state["exporting"] = False
                     export_button.configure(state="normal")
                     if ok:
                         status.set(
-                            "DOCX створено з immutable snapshot-а: %s"
+                            "Копію DOCX збережено: %s"
                             % payload.name
                         )
                     else:
