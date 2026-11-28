@@ -233,11 +233,24 @@ def _prepare_unmatched_employees_in_transaction(con, preview):
             # Leave the row unmatched so the normal apply loop skips it.
             continue
 
-        cur = con.execute(
-            """INSERT INTO employees(last_name,first_name,middle_name,active,created_at)
-               VALUES(?,?,?,1,?)""",
-            (last, first, middle, now),
-        )
+        employee_cols = {
+            str(row[1]) for row in con.execute("PRAGMA table_info(employees)").fetchall()
+        }
+        if "created_at" in employee_cols:
+            cur = con.execute(
+                """INSERT INTO employees(
+                       last_name,first_name,middle_name,active,created_at
+                   ) VALUES(?,?,?,1,?)""",
+                (last, first, middle, now),
+            )
+        else:
+            # Legacy workspaces can predate the created_at column.  Creating a
+            # registry-backed card must remain compatible with that schema.
+            cur = con.execute(
+                """INSERT INTO employees(last_name,first_name,middle_name,active)
+                   VALUES(?,?,?,1)""",
+                (last, first, middle),
+            )
         employee_id = int(cur.lastrowid)
         con.execute(
             "INSERT OR IGNORE INTO employee_military_profile(employee_id) VALUES(?)",
