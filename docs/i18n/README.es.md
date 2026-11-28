@@ -19,7 +19,7 @@ Windows 10/11 x64 · Windows 7 SP1 x64 · macOS Intel / Apple Silicon · [START 
 **Stable / Latest:** [Taxo 10.24-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.24-r9), 8 archivos, fuente exacta `e3770aa72b0744eee192979a2e569651bac4f257`. Las protecciones de documentos de vehículos y backup/restore forman ahora parte de la versión estable.
 
 
-**Current Test:** [Taxo 10.25-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r8), 8 archivos, fuente exacta `c9fb6c5da62ddb95bf45d753d99d9d5870e4511c`. El mismo flujo seguro de plantillas ahora usa lenguaje claro: rellenar datos, revisar el documento, guardar el documento preparado y después guardar el DOCX en Taxo o como copia. Ya no se muestran IDs/tipos internos ni jerga preview/snapshot/immutable; se conservan las correcciones de seguridad y documentos de r7. Stable sigue siendo 10.24-r9.
+**Current Test:** [Taxo 10.25-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r10), 8 archivos, fuente exacta `020d507ba40f565eb2e225d8dcb538188a3909a0`. r9 añadió una asignación empleado↔vehículo propia de la declaración TCC e independiente del conductor operativo. r10 hace atómica la aplicación de XLSX estatales/Diia: datos del empleado, perfil militar, documentos, fuente bruta y conciliación se guardan juntos, incluida la creación de una ficha nueva; cualquier fallo revierte todo. Stable sigue siendo 10.24-r9.
 
 Guarde bases y documentos en una carpeta de trabajo separada y haga una copia antes de actualizar. [Manual de usuario (ucraniano)](../guides/USER_MANUAL.md) · [Quick Start](../guides/QUICK_START.md)
 

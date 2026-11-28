@@ -2,7 +2,7 @@
 
 **Stable/Latest:** [10.24-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.24-r9), exact source `e3770aa72b0744eee192979a2e569651bac4f257`, 8 canonical assets, prerelease=false, GitHub Latest. Promotion PR #651 / publisher #46014386874 — SUCCESS.
 
-**Current Test:** [10.25-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r8), exact source `c9fb6c5da62ddb95bf45d753d99d9d5870e4511c`, 8 assets, prerelease=true.
+**Current Test:** [10.25-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r10), exact source `020d507ba40f565eb2e225d8dcb538188a3909a0`, 8 assets, prerelease=true.
 
 **Previous Stable:** [10.24-r3](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.24-r3).
 
@@ -15,6 +15,6 @@
 
 r7 не змінює бізнес-правила наказів. Вона додає наскрізний live-control «Учасники / ТЗ»: add/edit/remove синхронізують відкритий preview, DOCX/PDF звіряються з frozen participant snapshot, history та full backup/restore зберігають identity/role/note/snapshot/sequence.
 
-Stable/Latest лишається 10.24-r9. Current Test 10.25-r8 доводить owner-facing UX Бібліотеки/підготовки: fill → review → save → DOCX, без внутрішніх ID/типів і preview/snapshot/immutable жаргону. Безпечна persistence/provenance механіка r7 не змінена. Issue #237 лишається open до ручного owner UI acceptance r8; unified document storage ще не починається.
+Stable/Latest лишається 10.24-r9. Current Test 10.25-r10 включає окреме r9-закріплення працівника для відомості ТЦК та атомарне застосування державних XLSX/Дії: картка працівника, військовий профіль, документи, raw-знімок і reconciliation мають один rollback-контур із read-back перед commit. Issue #237 лишається OPEN до ручного owner acceptance; unified document storage ще не починається.
 
 Automatic e-mail/mailbox sync, external integrations, OCR/AI APPLY і physical attachment purge лишаються окремими рішеннями. Історичні аудити не переписувати заднім числом; актуальний стан — у CHECKPOINT_CURRENT/PROJECT_STATE.

@@ -55,11 +55,11 @@
 
 **10.24-r8 опублікована як Current Test; Stable/Latest лишається 10.24-r3.** Бізнес-правила наказів, схема БД і формати документів не змінювалися. r8 перевіряє, що після повного закриття й повторного відкриття UI наказ знову читається з SQLite без втрати номера, дати, теми, стану, ролі/примітки учасника, frozen snapshot та sequence. Перехід «Чернетка» → «Діє в Taxo» не повинен змінювати participant data. r7-контроль add/edit/remove, live preview, DOCX/PDF і backup/restore лишається чинним.
 
-## Current Test 10.25-r8 — зрозумілий шлях підготовки документа
+## Current Test 10.25-r10 — ТЦК та надійний імпорт державних XLSX / Дія
 
-**10.25-r8 опублікована як окремий Test; Stable/Latest лишається 10.24-r9.** r8 не змінює безпечну механіку збереження, а доводить користування: «Заповніть дані» → «Перевірити документ» → «Зберегти підготовлений документ» → DOCX. З користувацьких вікон прибрано технічні `preview/snapshot/immutable` формулювання, а у «Полях для заповнення» приховано внутрішні ID та типи. Весь функціонал r7 — existing-copy, direct fill/prepare, signer suggestion, A4 та лист підписів із посадою — збережений.
+**10.25-r10 опублікована як окремий Test; Stable/Latest лишається 10.24-r9.** r9 окремо додав працівника для відомості ТЦК, незалежного від робочого водія. r10 довів імпорт державних XLSX/Дії: робочі поля, нова картка за потреби, військовий профіль, документи, raw-знімок і звірка записуються одним rollback-контуром; перед commit кожне змінене поле перечитується з БД.
 
-Candidate START: **1743 tests PASS**; exact-source START/Windows/Win7/macOS — SUCCESS; Defender/integrity PASS. Exact source: `f4950ddb7efcada08f8fe73a5bc9470776163462`. Publisher #46128959017 — SUCCESS. Реальна база власника не використовувалась.
+Candidate START: **1771 tests PASS**; exact-source START/Windows/Win7/macOS — SUCCESS; Defender/integrity PASS. Exact source: `020d507ba40f565eb2e225d8dcb538188a3909a0`. Publisher #46190311313 — SUCCESS. Реальна база власника не використовувалась.
 
 **Потрібне повторне ручне UI-приймання власником.** До нього Issue #237 не закривається і єдине сховище документів не починається як новий великий блок.
 
@@ -108,7 +108,7 @@ Virtual acceptance: candidate START **1718/1718 PASS**, 4/4 r1 scenarios; exact-
 - **macOS Stable:** [Apple Silicon](https://github.com/RomanZavadaM/Taxo/releases/download/v10.24-r9/Taxo_v10_24_candidate_r9_macOS_arm64_Portable.zip) · [Intel](https://github.com/RomanZavadaM/Taxo/releases/download/v10.24-r9/Taxo_v10_24_candidate_r9_macOS_x86_64_Portable.zip)
 - **Stable START/SHA256:** [START ZIP](https://github.com/RomanZavadaM/Taxo/releases/download/v10.24-r9/Taxo_v10_24_candidate_r9_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.24-r9/SHA256SUMS_v10_24_r9.txt)
 
-**Current Test: [Taxo 10.25-r6](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r6)** — exact source `f4950ddb7efcada08f8fe73a5bc9470776163462`, 8 файлів, prerelease.
+**Current Test: [Taxo 10.25-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r10)** — exact source `020d507ba40f565eb2e225d8dcb538188a3909a0`, 8 файлів, prerelease. Previous Test: [10.25-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r9).
 
 ## Початок роботи та дані
 

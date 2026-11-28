@@ -19,7 +19,7 @@ Windows 10/11 x64 · Windows 7 SP1 x64 · macOS Intel / Apple Silicon · [START 
 **Stable / Latest:** [Taxo 10.24-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.24-r9)、8 ファイル、exact source `e3770aa72b0744eee192979a2e569651bac4f257`。車両文書の保存と backup/restore 保護は現在の Stable に含まれます。
 
 
-**Current Test:** [Taxo 10.25-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r8)、8 ファイル、exact source `c9fb6c5da62ddb95bf45d753d99d9d5870e4511c`。同じ安全なテンプレート処理を、データ入力 → 文書確認 → 準備済み文書の保存 → Taxo 内またはコピーとして DOCX 保存、という分かりやすい表示にしました。内部フィールド ID/型や preview/snapshot/immutable の技術用語は UI に表示しません。r7 の安全性と文書修正は維持されています。Stable は 10.24-r9 のままです。
+**Current Test:** [Taxo 10.25-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r10)、8 ファイル、exact source `020d507ba40f565eb2e225d8dcb538188a3909a0`。r9 では通常の運転者とは独立した TCC 用の従業員↔車両割当を追加しました。r10 では政府 XLSX / Diia の適用を原子的にし、従業員データ、軍事情報、文書、raw source、照合、新規カード作成を同一トランザクションで保存し、エラー時はすべてロールバックします。Stable は 10.24-r9 のままです。
 
 データベースと文書は別の作業フォルダーに保存し、更新前にバックアップしてください。[利用者ガイド（ウクライナ語）](../guides/USER_MANUAL.md) · [Quick Start](../guides/QUICK_START.md)
 

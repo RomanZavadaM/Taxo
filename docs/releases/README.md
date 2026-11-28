@@ -2,10 +2,11 @@
 
 **Stable / Latest:** [10.24-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.24-r9) — 8 файлів, exact source `e3770aa72b0744eee192979a2e569651bac4f257`, prerelease=false, GitHub Latest.
 
-**Current Test:** [10.25-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r8) — exact source `c9fb6c5da62ddb95bf45d753d99d9d5870e4511c`, 8 files, prerelease=true.
+**Current Test:** [10.25-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r10) — exact source `020d507ba40f565eb2e225d8dcb538188a3909a0`, 8 files, prerelease=true.
 
 **Previous stable:** [10.24-r3](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.24-r3).
 
+- [Примітки 10.25-r10](RELEASE_NOTES_v10.25-r10.md)
 - [Примітки 10.25-r8](RELEASE_NOTES_v10.25-r8.md)
 - [Примітки 10.25-r7](RELEASE_NOTES_v10.25-r7.md)
 - [Примітки 10.25-r6](RELEASE_NOTES_v10.25-r6.md)
