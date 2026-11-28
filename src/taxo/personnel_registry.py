@@ -7,6 +7,7 @@ No employee is silently created from a registry extract.
 """
 from __future__ import annotations
 
+import copy
 import hashlib
 import json
 import re
@@ -26,6 +27,10 @@ IMPORT_MODE_LABELS = {
     IMPORT_FILL_EMPTY: "Доповнити порожні поля",
     IMPORT_UPDATE: "Оновити з реєстру + доповнити",
 }
+
+# Optional extension installed by personnel_registry_lossless. It runs inside
+# the same DB transaction as the canonical field updates.
+_IMPORT_BEFORE_COMMIT_HOOK = None
 
 DOCUMENT_TYPES = (
     "Паспорт громадянина України",
@@ -656,7 +661,7 @@ def _upsert_document_hint(con, employee_id, doc, source_kind, source_name, now):
         )
 
 
-def apply_registry_import(core, preview, mode=IMPORT_UPDATE):
+def apply_registry_import(core, preview, mode=IMPORT_UPDATE, before_commit=None, prepare=None):
     if mode not in IMPORT_MODES:
         raise ValueError("Невідомий режим реєстрової звірки: %s" % mode)
     path=preview["path"]
@@ -667,8 +672,18 @@ def apply_registry_import(core, preview, mode=IMPORT_UPDATE):
     plan=preview["plan"]
     now=datetime.now().isoformat(timespec="seconds")
     con=core.db()
+    original_plan=None
+    created=0
     try:
         ensure_schema_on_connection(con)
+        if callable(prepare):
+            # The prepare hook may create previously missing employee identities
+            # and update the in-memory plan so the same transaction can write all
+            # registry-supplied fields, history, documents and raw XLSX rows.
+            # Preserve the preview so a rollback never leaves it pointing at IDs
+            # that were rolled back from SQLite.
+            original_plan=copy.deepcopy(plan)
+            created=int(prepare(con) or 0)
         cur=con.execute(
             """INSERT INTO employee_registry_imports(
                    source_kind,source_name,file_sha256,imported_at,total_rows,mode
@@ -678,6 +693,7 @@ def apply_registry_import(core, preview, mode=IMPORT_UPDATE):
         import_id=cur.lastrowid
         matched=updated=skipped=warnings=0
         potential_changes=0
+        expected_applied=[]
         for row_plan in plan:
             warnings += len(row_plan.get("notes") or [])
             employee_id=row_plan.get("employee_id")
@@ -692,6 +708,10 @@ def apply_registry_import(core, preview, mode=IMPORT_UPDATE):
             if employee_changes:
                 sql="UPDATE employees SET "+", ".join(c["field"]+"=?" for c in employee_changes)+" WHERE id=?"
                 con.execute(sql,[c["new"] for c in employee_changes]+[employee_id])
+                expected_applied.extend(
+                    (int(employee_id),"employee",change["field"],_text(change["new"]))
+                    for change in employee_changes
+                )
             military_changes=[c for c in selected_changes if c["scope"]=="military"]
             _ensure_profile(con,employee_id)
             if military_changes:
@@ -699,6 +719,10 @@ def apply_registry_import(core, preview, mode=IMPORT_UPDATE):
                 con.execute(sql,[c["new"] for c in military_changes]+[
                     parsed["source_kind"],parsed["source_name"],now,now,employee_id
                 ])
+                expected_applied.extend(
+                    (int(employee_id),"military",change["field"],_text(change["new"]))
+                    for change in military_changes
+                )
             else:
                 con.execute(
                     """UPDATE employee_military_profile SET last_source_kind=?,last_source_name=?,last_verified_at=?,updated_at=?
@@ -722,6 +746,38 @@ def apply_registry_import(core, preview, mode=IMPORT_UPDATE):
             if mode!=IMPORT_COMPARE:
                 for doc in item.get("documents",[]):
                     _upsert_document_hint(con,employee_id,doc,parsed["source_kind"],parsed["source_name"],now)
+        raw_fields=0
+        hook=_IMPORT_BEFORE_COMMIT_HOOK
+        if callable(hook):
+            raw_fields=int(hook(
+                con=con,import_id=int(import_id),preview=preview,
+                parsed=parsed,now=now
+            ) or 0)
+
+        verified_fields=0
+        for employee_id,scope,field,new_value in expected_applied:
+            if scope=="employee":
+                actual_row=con.execute(
+                    "SELECT %s AS value FROM employees WHERE id=?" % field,
+                    (int(employee_id),),
+                ).fetchone()
+            else:
+                actual_row=con.execute(
+                    "SELECT %s AS value FROM employee_military_profile WHERE employee_id=?" % field,
+                    (int(employee_id),),
+                ).fetchone()
+            actual=_text(actual_row["value"] if actual_row is not None else "")
+            if actual!=_text(new_value):
+                raise RuntimeError(
+                    "Не вдалося підтвердити запис поля %s для працівника #%s. "
+                    "Імпорт повністю скасовано." % (field,employee_id)
+                )
+            verified_fields += 1
+
+        reconciled_fields=0
+        if callable(before_commit):
+            reconciled_fields=int(before_commit(con) or 0)
+
         con.execute(
             """UPDATE employee_registry_imports
                SET matched_rows=?,updated_rows=?,skipped_rows=?,warning_count=? WHERE id=?""",
@@ -730,10 +786,15 @@ def apply_registry_import(core, preview, mode=IMPORT_UPDATE):
         con.commit()
         return {"import_id":import_id,"total":len(plan),"matched":matched,"updated":updated,
                 "skipped":skipped,"warnings":warnings,"potential_changes":potential_changes,
+                "created":created,
+                "applied_fields":len(expected_applied),"verified_fields":verified_fields,
+                "raw_fields":raw_fields,"reconciled_fields":reconciled_fields,
                 "local_only":len(preview.get("local_only") or []),"mode":mode,
                 "source_kind":parsed["source_kind"],"source_name":parsed["source_name"]}
     except Exception:
         con.rollback()
+        if original_plan is not None:
+            plan[:] = original_plan
         raise
     finally:
         con.close()

@@ -189,6 +189,102 @@ def _create_unmatched_employees(core, preview):
         con.close()
 
 
+
+def _prepare_unmatched_employees_in_transaction(con, preview):
+    """Create unmatched employee identities inside the caller's transaction.
+
+    Unlike the historical _create_unmatched_employees() helper, this function
+    intentionally does not commit and does not write registry-supplied working
+    fields itself.  It mutates the preview rows with the new employee_id and a
+    normal change list so personnel_registry.apply_registry_import() writes,
+    verifies and commits the entire registry payload atomically.
+    """
+    parsed = preview["parsed"]
+    now = datetime.now().isoformat(timespec="seconds")
+    personnel_registry.ensure_schema_on_connection(con)
+    created = 0
+    for row_plan in preview["plan"]:
+        if row_plan.get("status") != "unmatched":
+            continue
+        item = row_plan["item"]
+        last = _text(item.get("last_name"))
+        first = _text(item.get("first_name"))
+        middle = _text(item.get("middle_name"))
+        if not last or not first:
+            continue
+
+        rnokpp = _text(item.get("personal", {}).get("rnokpp"))
+        duplicate = None
+        if rnokpp:
+            duplicate = con.execute(
+                "SELECT id FROM employees WHERE rnokpp=? LIMIT 1", (rnokpp,)
+            ).fetchone()
+        if duplicate is None:
+            duplicate = con.execute(
+                """SELECT id FROM employees
+                   WHERE lower(trim(last_name))=lower(trim(?))
+                     AND lower(trim(first_name))=lower(trim(?))
+                     AND lower(trim(COALESCE(middle_name,'')))=lower(trim(?))
+                   LIMIT 1""",
+                (last, first, middle),
+            ).fetchone()
+        if duplicate is not None:
+            # A concurrent/late duplicate must never be silently overwritten.
+            # Leave the row unmatched so the normal apply loop skips it.
+            continue
+
+        employee_cols = {
+            str(row[1]) for row in con.execute("PRAGMA table_info(employees)").fetchall()
+        }
+        if "created_at" in employee_cols:
+            cur = con.execute(
+                """INSERT INTO employees(
+                       last_name,first_name,middle_name,active,created_at
+                   ) VALUES(?,?,?,1,?)""",
+                (last, first, middle, now),
+            )
+        else:
+            # Legacy workspaces can predate the created_at column.  Creating a
+            # registry-backed card must remain compatible with that schema.
+            cur = con.execute(
+                """INSERT INTO employees(last_name,first_name,middle_name,active)
+                   VALUES(?,?,?,1)""",
+                (last, first, middle),
+            )
+        employee_id = int(cur.lastrowid)
+        con.execute(
+            "INSERT OR IGNORE INTO employee_military_profile(employee_id) VALUES(?)",
+            (employee_id,),
+        )
+
+        changes = []
+        for field, value in (item.get("personal") or {}).items():
+            value = _text(value)
+            if value:
+                changes.append(
+                    personnel_registry._change("employee", field, "", value)
+                )
+        for field, value in (item.get("military") or {}).items():
+            value = _text(value)
+            if value:
+                changes.append(
+                    personnel_registry._change("military", field, "", value)
+                )
+
+        row_plan["employee_id"] = employee_id
+        row_plan["employee_name"] = " ".join(
+            part for part in (last, first, middle) if part
+        )
+        row_plan["match_quality"] = "created_from_registry"
+        row_plan["status"] = "update" if changes else "no_changes"
+        row_plan["changes"] = changes
+        row_plan.setdefault("notes", []).append(
+            "Картку створено в межах цього атомарного імпорту."
+        )
+        created += 1
+    return created
+
+
 def install(core, base_app):
     if getattr(core, "_TAXO_1048_INSTALLED", False):
         return core.App

@@ -225,7 +225,7 @@ def install(registry):
 
     original_ensure = registry.ensure_schema_on_connection
     original_parse = registry.parse_registry_xlsx
-    original_apply = registry.apply_registry_import
+    previous_hook = getattr(registry, "_IMPORT_BEFORE_COMMIT_HOOK", None)
 
     registry.MILITARY_FIELD_LABELS.setdefault("registry_note", "Примітка державного витягу")
 
@@ -236,41 +236,35 @@ def install(registry):
         parsed = original_parse(path)
         return _attach_raw_fields(registry, parsed, path)
 
-    def apply_registry_import(core, preview, mode=registry.IMPORT_UPDATE):
-        result = original_apply(core, preview, mode=mode)
-        con = core.db()
-        try:
-            ensure_schema(con)
-            now = datetime.now().isoformat(timespec="seconds")
-            parsed = preview.get("parsed") or {}
-            for row_plan in preview.get("plan") or []:
-                item = row_plan.get("item") or {}
-                employee_id = row_plan.get("employee_id")
-                for raw in item.get("raw_fields") or []:
-                    con.execute(
-                        """INSERT OR REPLACE INTO employee_registry_raw_fields(
-                               import_id,employee_id,source_kind,source_name,file_sha256,source_row,
-                               field_order,field_key,source_header,raw_value,canonical_scope,
-                               canonical_field,canonical_value,transfer_status,transfer_note,imported_at
-                           ) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
-                        (result["import_id"], employee_id, parsed.get("source_kind", ""),
-                         parsed.get("source_name", ""), preview.get("file_sha256", ""),
-                         item.get("source_row"), int(raw.get("field_order", 0)), raw.get("field_key", ""),
-                         raw.get("source_header", ""), raw.get("raw_value", ""),
-                         raw.get("canonical_scope", ""), raw.get("canonical_field", ""),
-                         raw.get("canonical_value", ""), raw.get("transfer_status", STATUS_SOURCE_ONLY),
-                         raw.get("transfer_note", ""), now),
-                    )
-            con.commit()
-        except Exception:
-            con.rollback()
-            raise
-        finally:
-            con.close()
-        return result
+    def store_raw_fields(*, con, import_id, preview, parsed, now):
+        count = 0
+        if callable(previous_hook):
+            count += int(previous_hook(
+                con=con, import_id=import_id, preview=preview, parsed=parsed, now=now
+            ) or 0)
+        for row_plan in preview.get("plan") or []:
+            item = row_plan.get("item") or {}
+            employee_id = row_plan.get("employee_id")
+            for raw in item.get("raw_fields") or []:
+                con.execute(
+                    """INSERT OR REPLACE INTO employee_registry_raw_fields(
+                           import_id,employee_id,source_kind,source_name,file_sha256,source_row,
+                           field_order,field_key,source_header,raw_value,canonical_scope,
+                           canonical_field,canonical_value,transfer_status,transfer_note,imported_at
+                       ) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+                    (int(import_id), employee_id, parsed.get("source_kind", ""),
+                     parsed.get("source_name", ""), preview.get("file_sha256", ""),
+                     item.get("source_row"), int(raw.get("field_order", 0)), raw.get("field_key", ""),
+                     raw.get("source_header", ""), raw.get("raw_value", ""),
+                     raw.get("canonical_scope", ""), raw.get("canonical_field", ""),
+                     raw.get("canonical_value", ""), raw.get("transfer_status", STATUS_SOURCE_ONLY),
+                     raw.get("transfer_note", ""), now),
+                )
+                count += 1
+        return count
 
     registry.ensure_schema_on_connection = ensure_schema
     registry.parse_registry_xlsx = parse_registry_xlsx
-    registry.apply_registry_import = apply_registry_import
+    registry._IMPORT_BEFORE_COMMIT_HOOK = store_raw_fields
     registry._TAXO_1054_LOSSLESS = True
     return registry
