@@ -111,11 +111,10 @@ def open_template_preview(parent, library_root, app_version, template_id, revisi
                 "",
             ]
             for v in result.variables:
-                lines.append("%s  [%s]  •  %s" % (
-                    v.label, v.variable_type, "обов'язкове" if v.required else "необов'язкове"
+                lines.append("%s — %s" % (
+                    v.label,
+                    "обов'язкове поле" if v.required else "необов'язкове поле",
                 ))
-                if v.label != v.name:
-                    lines.append("    ID: " + v.name)
             if not result.variables:
                 lines.append("Полів для заповнення не визначено.")
             if result.description:
