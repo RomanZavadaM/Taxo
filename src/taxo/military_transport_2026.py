@@ -580,6 +580,43 @@ def workers_for_vehicle(con, vehicle_id, on_date=None):
     ).fetchall()
 
 
+def worker_links_for_vehicle(con, vehicle_id):
+    """Return all explicit TCC-statement worker links for one vehicle.
+
+    This relation is intentionally separate from operational driver assignments.
+    Employee military-accounting fields are joined only for display/validation;
+    the link itself stores identity and validity, not duplicated rank/VOS data.
+    """
+    ensure_schema_on_connection(con)
+    return con.execute(
+        """SELECT w.*,e.last_name,e.first_name,e.middle_name,e.birth_date,
+                  e.actual_address,e.registered_address,
+                  m.military_specialty,m.military_rank
+           FROM vehicle_military_transport_workers w
+           LEFT JOIN employees e ON e.id=w.employee_id
+           LEFT JOIN employee_military_profile m ON m.employee_id=w.employee_id
+           WHERE w.vehicle_id=?
+           ORDER BY COALESCE(w.valid_from,''),w.id""",
+        (int(vehicle_id),),
+    ).fetchall()
+
+
+def delete_worker_link(con, link_id):
+    """Delete one explicit worker↔vehicle link used only by the TCC statement."""
+    ensure_schema_on_connection(con)
+    row = con.execute(
+        "SELECT id FROM vehicle_military_transport_workers WHERE id=?",
+        (int(link_id),),
+    ).fetchone()
+    if row is None:
+        return False
+    con.execute(
+        "DELETE FROM vehicle_military_transport_workers WHERE id=?",
+        (int(link_id),),
+    )
+    return True
+
+
 def overview_rows(con, today=None):
     """Return informational rows without creating any legal conclusion."""
     ensure_schema_on_connection(con)
