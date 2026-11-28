@@ -78,16 +78,12 @@ def apply_registry_preview(core, preview, *, mode, create_missing=False):
         if created:
             actual_preview = registry.preview_registry_import(core, preview["path"])
 
-    result = registry.apply_registry_import(core, actual_preview, mode=mode)
-    con = core.db()
-    try:
-        reconcile.sync_preview_state(con, actual_preview)
-        con.commit()
-    except Exception:
-        con.rollback()
-        raise
-    finally:
-        con.close()
+    result = registry.apply_registry_import(
+        core,
+        actual_preview,
+        mode=mode,
+        before_commit=lambda con: reconcile.sync_preview_state(con, actual_preview),
+    )
     return result, created, actual_preview
 
 
