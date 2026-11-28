@@ -184,7 +184,7 @@ class PreparedDocumentDocxR7Tests(unittest.TestCase):
 
     def test_preview_enables_docx_only_after_snapshot_commit(self):
         source = inspect.getsource(company_template_draft_preview_ui)
-        self.assertIn('"Експорт DOCX…"', source)
+        self.assertIn('"Зберегти копію DOCX…"', source)
         self.assertIn("export_prepared_snapshot_docx", source)
         self.assertIn("Taxo-prepared-document-docx-export", source)
         self.assertIn('state="disabled"', source)
