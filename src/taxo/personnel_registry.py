@@ -7,6 +7,7 @@ No employee is silently created from a registry extract.
 """
 from __future__ import annotations
 
+import copy
 import hashlib
 import json
 import re
@@ -660,7 +661,7 @@ def _upsert_document_hint(con, employee_id, doc, source_kind, source_name, now):
         )
 
 
-def apply_registry_import(core, preview, mode=IMPORT_UPDATE, before_commit=None):
+def apply_registry_import(core, preview, mode=IMPORT_UPDATE, before_commit=None, prepare=None):
     if mode not in IMPORT_MODES:
         raise ValueError("Невідомий режим реєстрової звірки: %s" % mode)
     path=preview["path"]
@@ -671,8 +672,18 @@ def apply_registry_import(core, preview, mode=IMPORT_UPDATE, before_commit=None)
     plan=preview["plan"]
     now=datetime.now().isoformat(timespec="seconds")
     con=core.db()
+    original_plan=None
+    created=0
     try:
         ensure_schema_on_connection(con)
+        if callable(prepare):
+            # The prepare hook may create previously missing employee identities
+            # and update the in-memory plan so the same transaction can write all
+            # registry-supplied fields, history, documents and raw XLSX rows.
+            # Preserve the preview so a rollback never leaves it pointing at IDs
+            # that were rolled back from SQLite.
+            original_plan=copy.deepcopy(plan)
+            created=int(prepare(con) or 0)
         cur=con.execute(
             """INSERT INTO employee_registry_imports(
                    source_kind,source_name,file_sha256,imported_at,total_rows,mode
@@ -775,12 +786,15 @@ def apply_registry_import(core, preview, mode=IMPORT_UPDATE, before_commit=None)
         con.commit()
         return {"import_id":import_id,"total":len(plan),"matched":matched,"updated":updated,
                 "skipped":skipped,"warnings":warnings,"potential_changes":potential_changes,
+                "created":created,
                 "applied_fields":len(expected_applied),"verified_fields":verified_fields,
                 "raw_fields":raw_fields,"reconciled_fields":reconciled_fields,
                 "local_only":len(preview.get("local_only") or []),"mode":mode,
                 "source_kind":parsed["source_kind"],"source_name":parsed["source_name"]}
     except Exception:
         con.rollback()
+        if original_plan is not None:
+            plan[:] = original_plan
         raise
     finally:
         con.close()
