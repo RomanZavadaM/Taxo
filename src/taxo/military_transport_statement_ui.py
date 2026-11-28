@@ -485,7 +485,7 @@ def install(core, base_app):
                 ("type", "Тип", 150),
                 ("condition", "Технічний стан", 170),
                 ("value", "Балансова вартість, тис. грн", 180),
-                ("workers", "Працівників", 90),
+                ("workers", "Працівників для ТЦК", 135),
             ):
                 tree.heading(key, text=label)
                 tree.column(key, width=width, anchor="w")
@@ -572,6 +572,26 @@ def install(core, base_app):
                     tree.selection_set(str(vehicle_id))
                     tree.see(str(vehicle_id))
 
+            def edit_tcc_workers():
+                vehicle_id, row = selected_row()
+                if vehicle_id is None:
+                    return
+                try:
+                    day = report_date()
+                except Exception as exc:
+                    core.messagebox.showerror("Відомість", str(exc), parent=win)
+                    return
+
+                def changed():
+                    refresh()
+                    if str(vehicle_id) in tree.get_children():
+                        tree.selection_set(str(vehicle_id))
+                        tree.see(str(vehicle_id))
+
+                _worker_assignment_dialog(
+                    core, win, vehicle_id, row, day, changed
+                )
+
             def set_scope(scope):
                 vehicle_id, row = selected_row()
                 if vehicle_id is None:
@@ -648,6 +668,7 @@ def install(core, base_app):
                     pass
 
             core.ttk.Button(buttons, text="Редагувати реквізити", style="Accent.TButton", command=edit).pack(side="left")
+            core.ttk.Button(buttons, text="Працівники для ТЦК…", command=edit_tcc_workers).pack(side="left", padx=5)
             core.ttk.Button(buttons, text="Власний / балансовий", command=lambda: set_scope(statement.SCOPE_OWN)).pack(side="left", padx=5)
             core.ttk.Button(buttons, text="Не включати", command=lambda: set_scope(statement.SCOPE_EXCLUDED)).pack(side="left", padx=5)
             core.ttk.Button(buttons, text="Оновити", command=refresh).pack(side="left", padx=5)
