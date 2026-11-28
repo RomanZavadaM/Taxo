@@ -333,7 +333,7 @@ def statement_issues(con, as_of=None):
         if not row["residual_value"]:
             missing.append("залишкова вартість")
         if row["worker_count"] == 0:
-            missing.append("працівник")
+            missing.append("працівника для відомості ТЦК")
         if missing:
             issues.append(
                 "%s: не заповнено %s." % (row["plate"] or row["name"], ", ".join(missing))
