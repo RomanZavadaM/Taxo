@@ -1,11 +1,11 @@
 # Випуски Taxo
 
-**Стан:** 28.11.2026: Stable/Latest 10.24-r9; Current Test 10.25-r7.
+**Стан:** 28.11.2026: Stable/Latest 10.24-r9; Current Test 10.25-r8.
 
 | Лінія | Версія | Призначення |
 |---|---|---|
 | Стабільна / Latest | [10.24-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.24-r9) | 8 canonical assets; vehicle-document Taxo-owned copy + source path/size/SHA-256; selected backup/restore validation incl. archived records. Exact source e3770aa72b0744eee192979a2e569651bac4f257; promotion PR #651 merged 3dfefa67ad9385ac18c8ee182c0a99a5a5a0effa; publisher #46014386874 SUCCESS; prerelease=false; GitHub Latest. |
-| Поточна тестова | [10.25-r7](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r7) | 8 canonical assets; existing-copy open path, direct fill/prepare workflow, human template kinds, signer suggestion, A4 briefing DOCX and position-based signature sheet. Exact source 76f2f7c8868154374457dc7c094a2c25ed2547d2; candidate START #46149046990 1749 tests PASS; exact-source START #46149545768, Windows #46149545770, Win7 #46149545728, macOS #46149545741 SUCCESS; publisher #46150624080 SUCCESS; prerelease=true. |
+| Поточна тестова | [10.25-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r8) | 8 canonical assets; human fill→review→save→DOCX workflow, internal field IDs/types and preview/snapshot/immutable wording hidden while r7 safety/provenance stays intact. Exact source c9fb6c5da62ddb95bf45d753d99d9d5870e4511c; candidate START #46170060819 1754 tests PASS; exact-source START #46170541611, Windows #46170541555, Win7 #46170541606, macOS #46170541577 SUCCESS; publisher #46171346030 SUCCESS; prerelease=true. |
 | Попередня тестова | [10.25-r6](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r6) | 8 canonical assets; manual-acceptance fixes for program bases/lines/event addendum/DOCX; exact source f4950ddb7efcada08f8fe73a5bc9470776163462; prerelease=true. |
 | Попередня тестова | [10.25-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r4) | Event briefing + explicit manual conducted fact; exact source ed3b79a96659aa011f60fa7912092fbc15157cdb; prerelease=true. |
 | Попередня тестова | [10.25-r3](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r3) | 8 canonical assets; immutable program revisions + cumulative employee selection + exact prepared DOCX link/SHA-256; exact source 0c76b38b3aa3970245f430bee2bde7b5c062c5dd; prerelease=true. |
@@ -78,7 +78,7 @@
 | Архівна | [10.12-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.12-r10) | Варіант повернення. |
 | Архівна | [10.10-r5](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.10-r5) | Попередній контрольний випуск. |
 
-[Усі випуски та файли](https://github.com/RomanZavadaM/Taxo/releases) · [Stable 10.24-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.24-r9) · [Current Test 10.25-r6](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r6) · [Поточний стан](../../PROJECT_STATE.md).
+[Усі випуски та файли](https://github.com/RomanZavadaM/Taxo/releases) · [Stable 10.24-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.24-r9) · [Current Test 10.25-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r8) · [Поточний стан](../../PROJECT_STATE.md).
 
 v10.23-r3 навмисно не публікувався за рішенням власника; номер не перевикористовується.
 

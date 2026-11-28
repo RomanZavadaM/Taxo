@@ -1,46 +1,46 @@
 # HANDOFF_CURRENT — Taxo
 
-**28.11.2026 — Stable/Latest = 10.24-r9; Current Test = 10.25-r7.**
+**28.11.2026 — Stable/Latest = 10.24-r9; Current Test = 10.25-r8.**
 
 - **Stable/Latest:** [v10.24-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.24-r9), exact source `e3770aa72b0744eee192979a2e569651bac4f257`, 8 canonical assets, prerelease=false, GitHub Latest.
-- **Current Test:** [v10.25-r7](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r7), exact issued source `76f2f7c8868154374457dc7c094a2c25ed2547d2`, 8 canonical assets, prerelease=true.
-- Release-trigger main: `d5ee59f84fbc3d1d28e835978ca3eff87ee9555a` before this recovery checkpoint.
+- **Current Test:** [v10.25-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r8), exact issued source `c9fb6c5da62ddb95bf45d753d99d9d5870e4511c`, 8 canonical assets, prerelease=true.
+- Release-trigger main before this recovery checkpoint: `dbf2f556296b2c2bd80d73127eae73efae55638f`.
 
-## 10.25-r7 — завершено
+## 10.25-r8 — завершено
 
-r7 виправляє проблеми, знайдені власником під час ручного приймання r6:
+r8 доводить той самий блок Бібліотеки шаблонів / Інструктажів після додаткового віртуального проходу r7:
 
-1. «Створити власну копію» більше не завершується помилкою, якщо копія цієї редакції вже існує: Taxo знаходить її та відкриває.
-2. У Бібліотеці є прямий шлях «Заповнити поля / підготувати»; вкладка «Поля для заповнення» пояснює, де виконувати заповнення.
-3. Технічні типи `order` / `instruction_program` / `notice` показуються людськими українськими назвами.
-4. Старі звичні дії «Створити власну копію» і «Підготувати чернетку» збережені.
-5. Для нової програми «Затвердив» пропонується з `signer_position + signer_name` картки підприємства; користувач може змінити значення, старі immutable редакції не переписуються.
-6. Prepared DOCX явно A4; у листі ознайомлення друкуються ПІБ + посада, а внутрішній/табельний номер не виставляється на папір.
-7. Новий планувальний шлях показує людську редакцію програми `rN`, при цьому exact ID лишається у структурованих даних/legacy-сумісності.
-8. Prepared як і раніше не означає conducted або paper-signed. Реальна база власника автоматичними тестами не відкривалась.
+1. Робочий шлях у формі читається людською мовою: **«Заповніть дані для документа» → «Перевірити документ»**.
+2. У вікні підготовленого документа далі видно **«Зберегти підготовлений документ» → «Зберегти DOCX у Taxo» / «Зберегти копію DOCX…»**.
+3. Користувацькі повідомлення більше не показують `in-memory`, `preview`, `snapshot`, `immutable` та інший внутрішній жаргон.
+4. Вкладка «Поля для заповнення» більше не показує внутрішні ID та технічні типи змінних — лише назву поля та його обов'язковість.
+5. Підказка пар водій–ТЗ також переведена на звичайну мову.
+6. Внутрішня безпечна механіка PreparedDocuments snapshot, SHA-256, immutable source і exact provenance **не послаблена**.
+7. UI surface gate не вимкнений: чотири перейменування кнопок записані як явні дозволені заміни, а будь-яке інше зникнення видимої дії й далі валить regression.
+8. r7 функціонал лишається: existing-copy open path, прямий fill/prepare, людські типи шаблонів, signer suggestion, A4 DOCX, посада замість внутрішнього номера.
+9. Реальна робоча база власника автоматичними тестами не відкривалась.
 
-## Перевірка і публікація r7
+## Перевірка і публікація r8
 
-- Candidate exact head `8498b91f794a402d13ef2b6c2f855e5694003730`: START #46149046990 — **1749 tests PASS**; Windows #46149046880; Win7 #46149046913; macOS #46149046865 — SUCCESS; Defender/integrity PASS.
-- Exact issued source `76f2f7c8868154374457dc7c094a2c25ed2547d2`: START #46149545768 — **1749 tests PASS**; Windows #46149545770; Win7 #46149545728; macOS #46149545741 — SUCCESS; Defender/integrity PASS.
-- Product PR #683 merged as `76f2f7c8868154374457dc7c094a2c25ed2547d2`.
-- Release trigger #684 merged as `d5ee59f84fbc3d1d28e835978ca3eff87ee9555a`.
-- Publisher #46150624080 — SUCCESS.
-- Release `v10.25-r7`: 8 canonical assets, prerelease=true, draft=false, exact target `76f2f7c8868154374457dc7c094a2c25ed2547d2`.
+- Candidate exact head `76518b0ddfcdef4c44bfb7986492e9cc0ce4fb10`: START #46170060819 — **1754 tests PASS**; Windows #46170060824; Win7 #46170060813; macOS #46170060829 — SUCCESS; Defender/integrity PASS.
+- Exact issued source `c9fb6c5da62ddb95bf45d753d99d9d5870e4511c`: START #46170541611 — **1754 tests PASS**; Windows #46170541555; Win7 #46170541606; macOS #46170541577 — SUCCESS; Defender/integrity PASS.
+- Product PR #686 merged as `c9fb6c5da62ddb95bf45d753d99d9d5870e4511c`.
+- Release trigger #687 merged as `dbf2f556296b2c2bd80d73127eae73efae55638f`.
+- Publisher #46171346030 — SUCCESS.
+- Release `v10.25-r8`: 8 canonical assets, prerelease=true, draft=false, exact target `c9fb6c5da62ddb95bf45d753d99d9d5870e4511c`.
 - Stable/Latest лишається `v10.24-r9`.
 
 ## Що далі
 
-**Issue #237 НЕ закривати до ручного owner UI acceptance r7.**
+**Issue #237 НЕ закривати до ручного owner UI acceptance r8.**
 
 Під час приймання насамперед перевірити:
-- Бібліотека → «Створити власну копію» для шаблону, копія якого вже існує: має відкритися існуюча копія без червоної помилки;
-- «Заповнити поля / підготувати» → зрозуміла форма заповнення;
-- вкладка «Поля для заповнення» → зрозуміле пояснення наступної дії;
-- людські назви типів у Бібліотеці;
-- нова програма → автоматична пропозиція затверджувача з картки підприємства, з можливістю редагування;
-- prepared DOCX → A4, «ЗАТВЕРДЖЕНО», людська редакція `rN`, ПІБ + посада у листі підписів, без внутрішнього номера;
-- попередні r6/r5 сценарії: бібліотечна основа, квартали БДР/ОП, люди, prepared/conducted, event addendum, history, reopen, X/Закрити/Скасувати, мале вікно.
+- Бібліотека → існуюча власна копія відкривається без червоної помилки;
+- «Заповнити поля / підготувати» → форма зрозуміла без технічних термінів;
+- «Поля для заповнення» → немає внутрішніх ID/типів;
+- шлях «Перевірити документ» → «Зберегти підготовлений документ» → DOCX зрозумілий;
+- prepared DOCX: A4, «ЗАТВЕРДЖЕНО», людська редакція `rN`, ПІБ + посада, без внутрішнього номера;
+- попередні r7/r6/r5 сценарії: програми, квартали БДР/ОП, люди, event addendum, prepared/conducted, history, reopen, X/Закрити/Скасувати, мале вікно.
 
 **Єдине сховище документів поки НЕ починати.** Лише після owner acceptance вирішувати, чи закривати #237 і переходити до наступного великого блоку.
 

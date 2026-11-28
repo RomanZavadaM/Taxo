@@ -19,7 +19,7 @@ Windows 10/11 x64 · Windows 7 SP1 x64 · macOS Intel / Apple Silicon · [START 
 **Stable / Latest:** [Taxo 10.24-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.24-r9), 8 assets, exact source `e3770aa72b0744eee192979a2e569651bac4f257`. The vehicle-document persistence and backup/restore protections described here are now the stable release.
 
 
-**Current Test:** [Taxo 10.25-r7](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r7), 8 assets, exact source `76f2f7c8868154374457dc7c094a2c25ed2547d2`. Existing company-template copies now open instead of producing an error; the library has a direct fill/prepare action and human-readable document types; new programs can suggest the configured company signer; briefing DOCX output is A4 and the signature sheet uses employee position instead of the internal number. Stable remains 10.24-r9.
+**Current Test:** [Taxo 10.25-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r8), 8 assets, exact source `c9fb6c5da62ddb95bf45d753d99d9d5870e4511c`. The same safe template workflow now uses owner-facing language: fill data, review the document, save the prepared document, then save DOCX in Taxo or as a copy. Internal field IDs/types and preview/snapshot/immutable jargon are hidden from the UI; r7 safety and document fixes remain intact. Stable remains 10.24-r9.
 
 ## Data and documentation
 
