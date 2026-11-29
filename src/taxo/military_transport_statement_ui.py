@@ -414,6 +414,46 @@ def _worker_assignment_dialog(core, parent, vehicle_id, vehicle_row, report_day,
     win.transient(parent)
 
 
+def open_vehicle_tcc_worker_assignments(
+    core, parent, vehicle_id, report_day=None, on_change=None
+):
+    """Open the explicit TCC employee↔vehicle assignment for one vehicle.
+
+    This is the same assignment used by Appendix 1.  It deliberately does not
+    infer or copy an operational driver unless the user presses the explicit
+    «Взяти робоче закріплення» action inside the dialog.
+    """
+    day = _parse_day(report_day or date.today().isoformat())
+    con = core.db()
+    try:
+        row = con.execute(
+            "SELECT id,name,plate FROM vehicles WHERE id=?",
+            (int(vehicle_id),),
+        ).fetchone()
+    finally:
+        con.close()
+    if row is None:
+        core.messagebox.showinfo(
+            "Працівники для ТЦК",
+            "Вибраний транспортний засіб не знайдено.",
+            parent=parent,
+        )
+        return False
+    vehicle_row = {
+        "vehicle_id": int(row["id"]),
+        "name": str(row["name"] or ""),
+        "plate": str(row["plate"] or ""),
+    }
+    _worker_assignment_dialog(
+        core,
+        parent,
+        int(vehicle_id),
+        vehicle_row,
+        day,
+        on_change if callable(on_change) else (lambda: None),
+    )
+    return True
+
 
 def install(core, base_app):
     if getattr(core, "_TAXO_1051_STATEMENT_UI_INSTALLED", False):
