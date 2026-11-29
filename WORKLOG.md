@@ -1926,3 +1926,15 @@
 - Publisher #46289575653 — SUCCESS. Release v10.25-r10: prerelease=false, draft=false, GitHub Latest, 8 assets, tag target remains `020d507ba40f565eb2e225d8dcb538188a3909a0`.
 - Owner acceptance finding: TCC employee↔vehicle relation exists and remains independent from operational driver, but the edit path is hidden inside the statement window. Next product revision 10.26-r1 must expose «Працівники для ТЦК…» from the selected vehicle context.
 - Unified document storage remains not started.
+
+
+## 29.11.2026 — 10.26-r1 Current Test published
+- Owner feedback on Stable 10.25-r10: TCC employee↔vehicle relation existed but was only manageable from the statement window.
+- 10.26-r1 adds direct «Працівники для ТЦК…» action to the selected vehicle toolbar while reusing the existing explicit TCC assignment dialog/storage.
+- Operational driver assignment remains separate; no silent copy. «Взяти робоче закріплення» remains an explicit user action.
+- Candidate PR #696 merged; exact product source `38bee1cfe3ff18172a634bb972384cc89cc1c24e`.
+- Exact-source CI: START #46291940290 = 1776/1776 PASS; Windows #46291940374, Win7 #46291940350, macOS #46291940315 SUCCESS; Defender/integrity PASS.
+- Release-trigger PR #697 merged `d6b3f579ec7684955043c632276e954d1059423d`.
+- Published [v10.26-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r1) with 8 canonical assets, prerelease=true, target `38bee1cfe3ff18172a634bb972384cc89cc1c24e`.
+- Stable/Latest remains [v10.25-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r10).
+- Issue #237 remains OPEN until manual owner acceptance. Unified document storage remains not started.
