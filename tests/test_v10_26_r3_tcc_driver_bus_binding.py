@@ -116,6 +116,40 @@ class TccDriverBusBindingR3Test(unittest.TestCase):
         self.assertIn('row["worker_names"] or "—"', source)
         self.assertNotIn('row["residual_value"] or "—", row["worker_count"]', source)
 
+    def test_tcc_assignment_must_cover_statement_date(self):
+        self.assertTrue(
+            statement_ui._require_report_day_coverage(
+                "2026-12-20", "2027-06-19", "2026-12-20"
+            )
+        )
+        with self.assertRaisesRegex(ValueError, "пізніша за дату відомості"):
+            statement_ui._require_report_day_coverage(
+                "2026-12-21", "", "2026-12-20"
+            )
+        with self.assertRaisesRegex(ValueError, "раніша за дату відомості"):
+            statement_ui._require_report_day_coverage(
+                "", "2026-12-19", "2026-12-20"
+            )
+
+    def test_assignment_is_read_back_before_commit(self):
+        source = inspect.getsource(statement_ui._worker_assignment_dialog)
+        self.assertIn("_require_report_day_coverage", source)
+        self.assertIn(
+            "mt.workers_for_vehicle(con2, vehicle_id, report_day)",
+            source,
+        )
+        self.assertIn("Збереження скасовано", source)
+
+    def test_export_blocks_own_vehicle_without_persisted_tcc_driver(self):
+        source = inspect.getsource(statement_ui.install)
+        self.assertIn("missing_tcc_workers", source)
+        self.assertIn(
+            "Сформувати відомість без закріпленого водія / працівника",
+            source,
+        )
+        self.assertIn("edit_tcc_workers()", source)
+        self.assertIn('text="Водій для ТЦК…"', source)
+
     def test_vehicle_card_uses_next_tcc_reporting_deadline(self):
         source = inspect.getsource(r3._open_vehicle_tcc_driver_binding)
         self.assertIn("mt.next_reporting_deadline(date.today())", source)
