@@ -61,7 +61,7 @@
 
 Контрольний promotion-прогін: **1771/1771 PASS**; Windows, Windows 7 і macOS — SUCCESS, Windows Defender/integrity — PASS. Реальна робоча база власника автоматичними тестами не відкривалася і не змінювалася.
 
-**Відома межа UX:** працівник для ТЦК зараз ведеться правильно як окрема пара «ТЗ ↔ працівник для ТЦК», але керування цією парою заховане у вікні відомості. Issue #237 лишається OPEN. Наступна продуктова ревізія **10.26-r1** має дати пряму дію «Працівники для ТЦК…» у контексті вибраного автомобіля, не змішуючи її з робочою парою водій↔ТЗ.
+**Історична межа UX 10.25-r10:** керування ТЦК-парою було заховане у відомості; це виправлено у Stable 10.26-r1 прямою дією з картки ТЗ. Редагування чинного ТЦК-закріплення без remove + re-add виправлено у Current Test 10.26-r2; Issue #237 лишається OPEN до ручного приймання.
 
 
 ## Stable / Latest 10.26-r1 — працівники для ТЦК безпосередньо в картці ТЗ
@@ -71,6 +71,12 @@
 Робоча пара водій↔ТЗ лишається окремою. Taxo не підставляє робочого водія автоматично; **«Взяти робоче закріплення»** працює тільки як явна дія користувача. Кнопка використовує адаптивну панель ТЗ і не повинна витісняти інші дії у вузькому вікні.
 
 Exact source: `38bee1cfe3ff18172a634bb972384cc89cc1c24e`. START: **1776/1776 PASS**; Windows, Windows 7 і macOS Intel/ARM — SUCCESS; Defender/integrity — PASS. Release має 8 canonical assets, prerelease=false і є GitHub Latest. Issue #237 лишається OPEN через відомий UX-дефект редагування чинного TCC-закріплення.
+
+## Current Test 10.26-r2 — редагування чинного ТЦК-закріплення
+
+**10.26-r2 опублікована 29.11.2026 як окремий Test; Stable/Latest лишається 10.26-r1.** У вікні **«Працівники для ТЦК»** додано явне **«Редагувати…»** і редагування подвійним кліком. Строк чинності та примітку можна змінити без видалення й повторного додавання; примітка видима в таблиці, перевірка перекривних строків збережена. Робоча пара водій↔ТЗ не змінюється, а текст видалення прямо пояснює область дії.
+
+Exact source: `5bf46477780f86de5e5ad42276a29bfdee70ed10`. START: **1780/1780 PASS**; Windows, Windows 7 і macOS Intel/ARM — SUCCESS; Defender/integrity — PASS. Release має 8 canonical assets і prerelease=true. Issue #237 лишається OPEN до ручного приймання власником.
 
 ## Previous Test 10.25-r5 — повне віртуальне приймання Інструктажів
 
@@ -117,7 +123,7 @@ Virtual acceptance: candidate START **1718/1718 PASS**, 4/4 r1 scenarios; exact-
 - **macOS:** [Apple Silicon](https://github.com/RomanZavadaM/Taxo/releases/download/v10.26-r1/Taxo_v10_26_candidate_r1_macOS_arm64_Portable.zip) · [Intel](https://github.com/RomanZavadaM/Taxo/releases/download/v10.26-r1/Taxo_v10_26_candidate_r1_macOS_x86_64_Portable.zip)
 - **Stable START / контрольні суми:** [10.26-r1 START](https://github.com/RomanZavadaM/Taxo/releases/download/v10.26-r1/Taxo_v10_26_candidate_r1_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.26-r1/SHA256SUMS_v10_26_r1.txt)
 
-Попередня Stable / rollback checkpoint: [10.25-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r10). Новішого Test після Stable 10.26-r1 ще немає.
+Попередня Stable / rollback checkpoint: [10.25-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r10). **Current Test:** [10.26-r2](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r2), exact source `5bf46477780f86de5e5ad42276a29bfdee70ed10`, 8 файлів, prerelease=true.
 
 
 ## Початок роботи та дані
