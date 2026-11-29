@@ -22,7 +22,7 @@ class BriefingPlanningR1PrepTests(unittest.TestCase):
         self.assertIn("Taxo 10.25-r10 - START", start)
         self.assertIn("briefing_planner.py", start)
         self.assertEqual((root / ".release" / "full-current").read_text("utf-8"), "10.25-r10\n")
-        self.assertEqual((root / ".release" / "stable-current").read_text("utf-8"), "10.24-r9\n")
+        self.assertEqual((root / ".release" / "stable-current").read_text("utf-8"), "10.25-r10\n")
 
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory(prefix="taxo_1025_r1_")
