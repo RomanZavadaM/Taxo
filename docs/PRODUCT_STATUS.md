@@ -1,12 +1,14 @@
 # Taxo — стан продукту
 
-**Актуально:** 29.11.2026 після promotion 10.26-r1 у Stable/Latest.
+**Актуально:** 29.11.2026 після публікації 10.26-r2 як Current Test; Stable/Latest лишається 10.26-r1.
 
 - **Stable / Latest:** [10.26-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r1), exact source `38bee1cfe3ff18172a634bb972384cc89cc1c24e`, 8 файлів, prerelease=false, GitHub Latest.
 - **Previous Stable / rollback:** [10.25-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r10), exact source `020d507ba40f565eb2e225d8dcb538188a3909a0`, 8 файлів.
-- Новішого Test після Stable 10.26-r1 ще немає.
-- **10.26-r1:** «Працівники для ТЦК…» доступні безпосередньо з вибраного ТЗ; використовується те саме окреме TCC-закріплення, без автоматичної підміни робочим водієм.
-- **Exact-source CI:** START #46291940290 — 1776 PASS; Windows #46291940374; Win7 #46291940350; macOS #46291940315 — SUCCESS; Defender/integrity PASS. Publisher #46293063554 SUCCESS; promotion publisher #46299110501 SUCCESS.
+- **Current Test:** [10.26-r2](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r2), exact source `5bf46477780f86de5e5ad42276a29bfdee70ed10`, 8 файлів, prerelease=true.
+- **10.26-r1 Stable:** «Працівники для ТЦК…» доступні безпосередньо з вибраного ТЗ; використовується те саме окреме TCC-закріплення, без автоматичної підміни робочим водієм.
+- **10.26-r2 Test:** чинне TCC-закріплення можна редагувати кнопкою «Редагувати…» або подвійним кліком; змінюються строки/примітка, overlap guard збережений, робоча пара водій↔ТЗ не змінюється.
+- **Stable r1 exact-source CI:** START #46291940290 — 1776 PASS; Windows #46291940374; Win7 #46291940350; macOS #46291940315 — SUCCESS; Defender/integrity PASS. Promotion publisher #46299110501 SUCCESS.
+- **Test r2 exact-source CI:** START #46303617483 — 1780 PASS; Windows #46303617279; Win7 #46303617281; macOS #46303617233 — SUCCESS; Defender/integrity PASS. Publisher #46304908466 SUCCESS.
 - Підтверджені версії та точні перевірки — у [поточному стані](../PROJECT_STATE.md).
 
 **У попередній Stable 10.24-r9** виправлено давню слабкість документів ТЗ, що існувала від 10.2-r1: запис у БД міг лишитися без фізичного файла, а початковий source path не зберігався. Нові/замінені копії є Taxo-owned файлами у `Data/VehicleDocuments` із source path, size та SHA-256. UI показує реальну наявність/втрату/пошкодження; selected backup перевіряє bytes, може забрати доступний legacy external/source файл у staging archive, restore повторно перевіряє копії, а архівування запису не видаляє файл. Publisher #46004721962 — SUCCESS; exact release target `e3770aa72b0744eee192979a2e569651bac4f257`.
@@ -57,3 +59,8 @@ Stable 10.24-r9 не змінювати без прямого рішення в�
 10.25-r8 опублікована як Current Test після додаткового віртуального UX-аудиту r7. Внутрішня безпечна snapshot/SHA/exact-source механіка не змінена; змінено лише користувацькі назви та підказки. Issue #237 лишається відкритим до ручного owner acceptance r8; unified document storage ще не починається.
 
 10.25-r10 опублікована як Current Test. r9 був окремим попереднім Test. Issue #237 лишається відкритим до ручного owner acceptance; unified document storage не починається. Наступна продуктова ревізія після r10 — 10.26-r1.
+
+
+## 10.26-r2 pending manual acceptance
+
+Issue #237 лишається відкритим до ручної перевірки власником: «Авто → Працівники для ТЦК…», редагування кнопкою/подвійним кліком, persistence строків і примітки після повторного відкриття, ВОС/звання/адреса, незалежність від робочого водія та зрозуміле видалення. Єдине сховище документів до цього не починається.
