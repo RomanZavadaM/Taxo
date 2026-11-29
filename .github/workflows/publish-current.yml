@@ -1,5 +1,5 @@
 name: Publish current Taxo release
-# One-time FULL Test checkpoint: Taxo 10.26-r1 exact clean main 38bee1cfe3ff18172a634bb972384cc89cc1c24e; Stable remains 10.25-r10.
+# One-time FULL Test checkpoint: Taxo 10.26-r2 exact clean main 5bf46477780f86de5e5ad42276a29bfdee70ed10; Stable remains 10.26-r1.
 
 on:
   workflow_dispatch:
