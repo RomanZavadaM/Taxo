@@ -1948,3 +1948,14 @@
 - Static acceptance gap: no in-place Edit action or double-click edit handler for an existing TCC assignment; validity dates/note require remove + add again.
 - Remove confirmation says «лише з цієї відомості», which may imply statement-local scope although the same explicit TCC employee↔vehicle relation is reused.
 - Findings recorded in Issue #237; no 10.26-r2 started because manual owner acceptance remains the next permitted action.
+
+
+## 29.11.2026 — 10.26-r1 promoted to Stable/Latest
+- Owner reported that the expected new Stable was not visible on the Releases page.
+- Live reconciliation confirmed v10.26-r1 was still prerelease=true while v10.25-r10 remained Latest.
+- Promotion PR #701 updated only the Stable marker, release notes and stale Stable regression expectations; product exact source remained immutable `38bee1cfe3ff18172a634bb972384cc89cc1c24e`.
+- Promotion head `635cbde41c8154d4ca152f6826955f60a82a168b`: START #46298544046, Windows #46298544109, Win7 #46298543982, macOS #46298544175 — SUCCESS; Defender/integrity PASS.
+- PR #701 merged `bcc78dae69422b7638f904ba38766ff59d9d07c3`; publisher #46299110501 SUCCESS.
+- GitHub release v10.26-r1 now has 8 canonical assets, prerelease=false, draft=false, GitHub Latest, tag target still `38bee1cfe3ff18172a634bb972384cc89cc1c24e`.
+- Previous Stable / rollback is v10.25-r10.
+- Known TCC in-place edit UX gap remains tracked in Issue #237.

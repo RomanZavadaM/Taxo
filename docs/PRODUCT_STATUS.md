@@ -1,11 +1,12 @@
 # Taxo — стан продукту
 
-**Актуально:** 29.11.2026 після публікації 10.26-r1 Test.
+**Актуально:** 29.11.2026 після promotion 10.26-r1 у Stable/Latest.
 
-- **Stable / Latest:** [10.25-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r10), exact source `020d507ba40f565eb2e225d8dcb538188a3909a0`, 8 файлів, prerelease=false, GitHub Latest.
-- **Current Test:** [10.26-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r1), exact source `38bee1cfe3ff18172a634bb972384cc89cc1c24e`, 8 файлів, prerelease=true.
+- **Stable / Latest:** [10.26-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r1), exact source `38bee1cfe3ff18172a634bb972384cc89cc1c24e`, 8 файлів, prerelease=false, GitHub Latest.
+- **Previous Stable / rollback:** [10.25-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r10), exact source `020d507ba40f565eb2e225d8dcb538188a3909a0`, 8 файлів.
+- Новішого Test після Stable 10.26-r1 ще немає.
 - **10.26-r1:** «Працівники для ТЦК…» доступні безпосередньо з вибраного ТЗ; використовується те саме окреме TCC-закріплення, без автоматичної підміни робочим водієм.
-- **Exact-source CI:** START #46291940290 — 1776 PASS; Windows #46291940374; Win7 #46291940350; macOS #46291940315 — SUCCESS; Defender/integrity PASS. Publisher #46293063554 SUCCESS.
+- **Exact-source CI:** START #46291940290 — 1776 PASS; Windows #46291940374; Win7 #46291940350; macOS #46291940315 — SUCCESS; Defender/integrity PASS. Publisher #46293063554 SUCCESS; promotion publisher #46299110501 SUCCESS.
 - Підтверджені версії та точні перевірки — у [поточному стані](../PROJECT_STATE.md).
 
 **У попередній Stable 10.24-r9** виправлено давню слабкість документів ТЗ, що існувала від 10.2-r1: запис у БД міг лишитися без фізичного файла, а початковий source path не зберігався. Нові/замінені копії є Taxo-owned файлами у `Data/VehicleDocuments` із source path, size та SHA-256. UI показує реальну наявність/втрату/пошкодження; selected backup перевіряє bytes, може забрати доступний legacy external/source файл у staging archive, restore повторно перевіряє копії, а архівування запису не видаляє файл. Publisher #46004721962 — SUCCESS; exact release target `e3770aa72b0744eee192979a2e569651bac4f257`.
