@@ -29,4 +29,6 @@
 - Taxo 10.3 / `v10.3` — immutable historical rollback source `7d2044d2cad00acdd7d6fccdad2ffc037dc2bf60`. This anchor is retained for regression and installer/bundle compatibility checks; it does not change the current Stable/Latest assignment.
 
 ## Next
-Stable/readme normalization is the current closure task. After it is merged, the next product line may proceed from the plan in START_HERE/HANDOFF; unified document storage remains a separate next task and was not mixed into 10.26-r2.
+Stable/readme normalization is complete: docs PR #707 merged as `b5b4fc368248d22512aef3497e23b2943891db46`.
+
+The next product line may proceed from START_HERE/HANDOFF. Unified document storage remains the separate next task and was not mixed into 10.26-r2.
