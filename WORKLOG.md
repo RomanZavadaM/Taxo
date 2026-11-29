@@ -1,3 +1,15 @@
+## 29.11.2026 — 10.26-r2 → Stable/Latest + README normalization
+
+- За прямим рішенням власника поточний перевірений `v10.26-r2` переведено з Test у **Stable/Latest**.
+- Promotion PR #706: stable-current → 10.26-r2; regression guards синхронізовано; release notes оновлено. PR-head START — 1780/1780 PASS; Windows/Win7/macOS — SUCCESS; Defender/integrity PASS.
+- PR #706 merged as `ae680a61eb5ecaffad2ca999dc60abe8422eb434`.
+- Publisher #46307587812 — SUCCESS; існуючий release `v10.26-r2` став prerelease=false / GitHub Latest без перебудови 8 assets і без пересування тега.
+- Exact product source лишився immutable `5bf46477780f86de5e5ad42276a29bfdee70ed10`.
+- Issue #237 закрито як completed.
+- README очищено від застарілого release-changelog як головного опису: нагорі тепер фактичний Stable 10.26-r2, короткий опис функцій і прямі stable-download links. Українська + EN/DE/ES/FR/KO/JA приведені до одного стану.
+- docs/releases, PROJECT_STATE і HANDOFF_CURRENT синхронізовано: новішого Current Test після Stable 10.26-r2 немає.
+- Єдине сховище документів цим кроком не починалося.
+
 ## 29.11.2026 — 10.26-r2 TCC assignment edit / Current Test
 
 - Виправлено відомий UX-дефект 10.26-r1: чинне TCC employee↔vehicle закріплення тепер має явне «Редагувати…» та редагування подвійним кліком.
