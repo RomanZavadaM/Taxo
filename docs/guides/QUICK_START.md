@@ -1,6 +1,10 @@
 # Короткий старт — Taxo 10.26-r2
 
-> **Актуально 29.11.2026:** Stable/Latest — **10.26-r2**, exact product source `5bf46477780f86de5e5ad42276a29bfdee70ed10`, 8 assets, prerelease=false, GitHub Latest. Новішого Current Test немає. У r2 чинне TCC-закріплення редагується кнопкою «Редагувати…» або подвійним кліком: змінюються строки й примітка, робоча пара водій↔ТЗ не змінюється. Issue #237 CLOSED / completed.
+> **Актуально 29.11.2026:** Stable/Latest — **10.26-r2**, exact product source `5bf46477780f86de5e5ad42276a29bfdee70ed10`, 8 assets, prerelease=false, GitHub Latest. Current Test — **10.26-r3**, exact product source `9bc49065483b26a58064ce6f632bc82751018504`, 8 assets, prerelease=true. У r3 ТЦК-закріплення мусить діяти на дату відомості; ПІБ іде в таблицю/PDF/XLSX з persisted link, а export own/balance ТЗ без працівника блокується. Issue #710 OPEN до ручного приймання.
+
+## Поточний Test для перевірки ТЦК
+
+Для ручного приймання 10.26-r3 використовуйте [release v10.26-r3](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r3). Stable для звичайного встановлення нижче лишається 10.26-r2 до окремого рішення власника.
 
 ## Варіанти запуску
 
