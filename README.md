@@ -53,4 +53,4 @@
 
 Для продовження розробки джерелом істини є [START_HERE.md](START_HERE.md), фактичний GitHub і поточні handoff/state-файли. Видані теги не пересуваються і номери ревізій не використовуються повторно; Stable змінюється лише прямим рішенням власника.
 
-Copyright © 2026 Roman Zavada (Роман Завада). All rights reserved. [LICENSE](LICENSE.md).
+Taxo is **proprietary software**. Copyright © 2026 Roman Zavada (Роман Завада). All rights reserved. [LICENSE.md](LICENSE.md).
