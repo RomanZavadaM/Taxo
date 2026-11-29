@@ -1,3 +1,16 @@
+## 29.11.2026 — 10.26-r2 TCC assignment edit / Current Test
+
+- Виправлено відомий UX-дефект 10.26-r1: чинне TCC employee↔vehicle закріплення тепер має явне «Редагувати…» та редагування подвійним кліком.
+- Без remove + re-add змінюються строки чинності й примітка; примітка видима в таблиці; overlap guard збережений; робоча пара водій↔ТЗ не змінюється.
+- Перший candidate START на `f7797dc...` запустив 1780 тестів і впав лише на 6 version-guard очікуваннях, де механічно було помилково змінено `stable-current` на r2. Product logic не була причиною; guards повернено на Stable r1.
+- Product PR #703 final head `7abbf832d00facc130577db0667c8cfede7c2120`: START #46303054122 — 1780/1780 PASS; Windows #46303054094, Win7 #46303054071, macOS #46303054103 — SUCCESS; Defender/integrity PASS.
+- PR #703 merged; exact product source `5bf46477780f86de5e5ad42276a29bfdee70ed10`.
+- Exact-source main: START #46303617483 — 1780/1780 PASS; Windows #46303617279, Win7 #46303617281, macOS #46303617233 — SUCCESS; Defender/integrity PASS.
+- Release-trigger PR #704 змінював лише одноразовий comment у publisher workflow; його повна матриця також SUCCESS. Merged as `f76b422d09e6a8ec76b557dea138c4a23dd96789`.
+- Publisher #46304908466 SUCCESS → [v10.26-r2](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r2), 8 canonical assets, prerelease=true, exact target `5bf46477780f86de5e5ad42276a29bfdee70ed10`.
+- Stable/Latest лишається [v10.26-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r1).
+- Issue #237 лишається OPEN до ручного owner acceptance r2. Unified document storage не починається.
+
 ## 27.11.2026 — 10.25-r5 full Instructions acceptance / Current Test
 
 - Фінальний stage 10.25 не додає нових бізнес-правил; одним synthetic workspace зв'язує r1–r4.

@@ -2,10 +2,11 @@
 
 **Stable / Latest:** [10.26-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r1) — 8 файлів, exact source `38bee1cfe3ff18172a634bb972384cc89cc1c24e`, prerelease=false, GitHub Latest.
 
-**Current Test:** новішого Test після Stable 10.26-r1 ще немає.
+**Current Test:** [10.26-r2](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r2) — 8 файлів, exact source `5bf46477780f86de5e5ad42276a29bfdee70ed10`, prerelease=true; редагування чинного ТЦК-закріплення без видалення й повторного додавання.
 
 **Previous stable / rollback:** [10.25-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r10).
 
+- [Примітки 10.26-r2](RELEASE_NOTES_v10.26-r2.md)
 - [Примітки 10.26-r1](RELEASE_NOTES_v10.26-r1.md)
 - [Примітки 10.25-r10](RELEASE_NOTES_v10.25-r10.md)
 - [Примітки 10.25-r8](RELEASE_NOTES_v10.25-r8.md)

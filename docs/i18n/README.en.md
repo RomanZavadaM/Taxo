@@ -8,7 +8,9 @@ Taxo is a desktop system for transport companies: staff and vehicles, schedules 
 
 **Stable / Latest: [Taxo 10.26-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r1).** 8 assets, exact product source `38bee1cfe3ff18172a634bb972384cc89cc1c24e`, prerelease=false, GitHub Latest.
 
-**Previous Stable / rollback:** [Taxo 10.25-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r10). There is no newer Test release yet.
+**Current Test:** [Taxo 10.26-r2](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r2), 8 assets, exact product source `5bf46477780f86de5e5ad42276a29bfdee70ed10`, prerelease=true. Existing TCC employee↔vehicle assignments can now be edited in place (validity dates/note) via **Edit…** or double-click; the operational driver assignment remains separate. Issue #237 remains open until manual owner acceptance.
+
+**Previous Stable / rollback:** [Taxo 10.25-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r10).
 
 ## Downloads
 

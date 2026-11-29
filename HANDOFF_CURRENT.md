@@ -1,34 +1,36 @@
 # HANDOFF_CURRENT — Taxo
 
-**29.11.2026 — Stable/Latest = 10.26-r1. Новішого Test ще немає.**
+**29.11.2026 — Stable/Latest = 10.26-r1; Current Test = 10.26-r2.**
 
 - **Stable/Latest:** [v10.26-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r1), exact product source `38bee1cfe3ff18172a634bb972384cc89cc1c24e`, 8 canonical assets, prerelease=false, GitHub Latest.
+- **Current Test:** [v10.26-r2](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r2), exact product source `5bf46477780f86de5e5ad42276a29bfdee70ed10`, 8 canonical assets, prerelease=true.
 - **Previous Stable / rollback:** [v10.25-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r10), exact source `020d507ba40f565eb2e225d8dcb538188a3909a0`, 8 canonical assets.
 
-## 10.26-r1 — ТЦК-працівник у контексті автомобіля
+## 10.26-r2 — редагування ТЦК-закріплення
 
-- У панелі вибраного ТЗ додано пряму дію **«Працівники для ТЦК…»**.
-- Вона відкриває той самий explicit TCC employee↔vehicle store/dialog, що й відомість ТЦК.
-- ПІБ, рік народження, ВОС, військове звання, адреса та строки лишаються в одному механізмі.
-- Робоча пара водій↔ТЗ не змішується з TCC-парою; автоматичної підміни немає.
-- **«Взяти робоче закріплення»** лишається тільки явною дією користувача.
-- Кнопка включена в чинне адаптивне компонування панелі ТЗ.
+- У вікні **«Працівники для ТЦК»** для чинного закріплення є явна дія **«Редагувати…»**.
+- Подвійний клік по рядку відкриває те саме редагування.
+- Без видалення й повторного додавання змінюються **строк чинності** та **примітка**.
+- Примітка показується окремою колонкою.
+- Перевірка не дозволяє створити перекривні строки для того самого працівника й ТЗ.
+- Працівник і автомобіль під час такого редагування не підміняються; робоча пара водій↔ТЗ лишається окремою.
+- Текст видалення уточнений: прибирається саме ТЦК-закріплення для вибраного ТЗ, робоча пара не змінюється.
 
 ## Перевірка і публікація
 
-- Candidate head `6cb059e61c636a578bdef8b18219b1c61b7d3cd3`: START #46291451834 — **1776/1776 PASS**; Windows #46291451741, Win7 #46291451617, macOS #46291451619 — SUCCESS; Defender/integrity PASS.
-- Product PR #696 merged → exact source `38bee1cfe3ff18172a634bb972384cc89cc1c24e`.
-- Exact-source START #46291940290 — **1776/1776 PASS**; Windows #46291940374, Win7 #46291940350, macOS #46291940315 — SUCCESS; Defender/integrity PASS.
-- Release trigger PR #697 merged as `d6b3f579ec7684955043c632276e954d1059423d`.
-- Publisher #46293063554 — SUCCESS.
-- Release `v10.26-r1`: 8 canonical assets, prerelease=false, GitHub Latest, exact target `38bee1cfe3ff18172a634bb972384cc89cc1c24e`.
-- Promotion PR #701 merged as `bcc78dae69422b7638f904ba38766ff59d9d07c3`; publisher #46299110501 — SUCCESS.
+- Product PR #703, final head `7abbf832d00facc130577db0667c8cfede7c2120`: START #46303054122 — **1780/1780 PASS**; Windows #46303054094, Win7 #46303054071, macOS #46303054103 — SUCCESS; Defender/integrity PASS.
+- PR #703 merged → exact product source `5bf46477780f86de5e5ad42276a29bfdee70ed10`.
+- Exact-source main: START #46303617483 — **1780/1780 PASS**; Windows #46303617279, Win7 #46303617281, macOS #46303617233 — SUCCESS; Defender/integrity PASS.
+- Release-trigger PR #704 merged as `f76b422d09e6a8ec76b557dea138c4a23dd96789`.
+- Publisher #46304908466 — SUCCESS.
+- Release `v10.26-r2`: 8 canonical assets, prerelease=true, exact target `5bf46477780f86de5e5ad42276a29bfdee70ed10`.
+- Stable/Latest **не змінено**: `v10.26-r1` лишається GitHub Latest.
 
 ## Що далі
 
-**Наступна дія — виправити відомий UX-дефект редагування TCC-закріплення в наступній продуктовій ревізії.** Pre-acceptance static review уже знайшов відомий UX-дефект: у діалозі є «Додати працівника…», «Взяти робоче закріплення» і «Прибрати», але немає явного «Редагувати»/double-click edit для чинного TCC-закріплення. Тому строки/примітку зараз можна змінити лише через «прибрати → додати заново». Також текст видалення «лише з цієї відомості» може вводити в оману щодо області дії. Під час ручного приймання перевірити це окремо разом із ВОС/званням/адресою та незалежністю від робочого водія.
+**Наступна дія — ручне приймання 10.26-r2 власником.** Перевірити маршрут **Авто → вибране ТЗ → «Працівники для ТЦК…»**: кнопку «Редагувати…», подвійний клік, збереження строків і примітки після повторного відкриття, ВОС/військове звання/адресу, незалежність від робочого водія та зрозуміле видалення.
 
-Issue #237 лишається OPEN до цього ручного приймання.
+Issue #237 лишається **OPEN** до цього ручного приймання.
 
 **Єдине сховище документів поки НЕ починати.**
 

@@ -8,7 +8,9 @@ Taxo は運送事業者向けのデスクトップシステムです。従業員
 
 **Stable / Latest: [Taxo 10.26-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r1).** 8 ファイル、正確な product source `38bee1cfe3ff18172a634bb972384cc89cc1c24e`、prerelease=false、GitHub Latest。
 
-**前の Stable / rollback:** [Taxo 10.25-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r10)。これより新しい Test リリースはまだありません。
+**Current Test:** [Taxo 10.26-r2](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r2)、8 ファイル、正確な product source `5bf46477780f86de5e5ad42276a29bfdee70ed10`、prerelease=true。既存の TCC 従業員↔車両割当は **「編集…」** またはダブルクリックで有効期間とメモを直接変更でき、業務用の運転者割当は別のままです。Issue #237 は所有者の手動確認まで OPEN です。
+
+**前の Stable / rollback:** [Taxo 10.25-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r10)。
 
 ## ダウンロード
 
