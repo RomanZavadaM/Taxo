@@ -6,17 +6,14 @@ Taxo は運送事業者向けのデスクトップシステムです。従業員
 
 ## 現在のリリース
 
-**Stable / Latest: [Taxo 10.25-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r10).** 8 ファイル、正確な product source `020d507ba40f565eb2e225d8dcb538188a3909a0`、prerelease=false、GitHub Latest。前の Stable / rollback checkpoint: [10.24-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.24-r9)。
+**Stable / Latest: [Taxo 10.25-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r10).** 8 ファイル、正確な product source `020d507ba40f565eb2e225d8dcb538188a3909a0`、prerelease=false、GitHub Latest。
 
-10.25-r10 には、教育・安全指導の一連の流れ、通常の運転者割当とは独立した TCC 報告用の明示的な従業員↔車両割当、commit 前の read-back と失敗時の完全 rollback を備えた政府 XLSX/Diia の原子的な適用が含まれます。
-
-**既知の UX 制限:** TCC 従業員割当は現在 TCC 帳票ウィンドウから管理します。次の製品リビジョン **10.26-r1** では、通常の運転者割当と混在させず、選択した車両から直接「TCC 従業員…」を管理できるようにします。
+**Current Test: [Taxo 10.26-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r1).** 8 ファイル、正確な product source `38bee1cfe3ff18172a634bb972384cc89cc1c24e`、prerelease=true。選択した車両から直接「TCC 従業員…」を開けるようになりました。同じ明示的な TCC 従業員↔車両割当を再利用し、通常の運転者割当とは分離したままです。通常の作業割当を取り込む操作はユーザーの明示的な操作のままです。所有者による手動受入れ（Issue #237）はまだ必要です。
 
 ## ダウンロード
 
-Windows 10/11 x64 · Windows 7 SP1 x64 · macOS Intel / Apple Silicon · [START ZIP](https://github.com/RomanZavadaM/Taxo/releases/download/v10.25-r10/Taxo_v10_25_candidate_r10_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.25-r10/SHA256SUMS_v10_25_r10.txt)
-
-これより新しい Test リリースはまだありません。次に許可される製品リビジョンは 10.26-r1 です。
+Stable: Windows 10/11 x64 · Windows 7 SP1 x64 · macOS Intel / Apple Silicon。  
+Current Test: [START ZIP](https://github.com/RomanZavadaM/Taxo/releases/download/v10.26-r1/Taxo_v10_26_candidate_r1_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.26-r1/SHA256SUMS_v10_26_r1.txt)。
 
 ## データと文書
 
