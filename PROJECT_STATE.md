@@ -25,5 +25,8 @@
 - Release `v10.26-r2`: prerelease=false, GitHub Latest, exact target `5bf46477780f86de5e5ad42276a29bfdee70ed10`.
 - Issue #237 — CLOSED / completed.
 
+## Historical immutable rollback anchors
+- Taxo 10.3 / `v10.3` — immutable historical rollback source `7d2044d2cad00acdd7d6fccdad2ffc037dc2bf60`. This anchor is retained for regression and installer/bundle compatibility checks; it does not change the current Stable/Latest assignment.
+
 ## Next
 Stable/readme normalization is the current closure task. After it is merged, the next product line may proceed from the plan in START_HERE/HANDOFF; unified document storage remains a separate next task and was not mixed into 10.26-r2.
