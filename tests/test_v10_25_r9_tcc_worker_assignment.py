@@ -88,7 +88,7 @@ class TccWorkerAssignmentR9Test(unittest.TestCase):
 
     def test_statement_ui_exposes_separate_tcc_worker_workflow(self):
         source = inspect.getsource(statement_ui)
-        self.assertIn("Працівники для ТЦК…", source)
+        self.assertIn("Водій для ТЦК…", source)
         self.assertIn("Додати працівника…", source)
         self.assertIn("Взяти робоче закріплення", source)
         self.assertIn("НЕ змінює робочі пари водій–ТЗ", source)

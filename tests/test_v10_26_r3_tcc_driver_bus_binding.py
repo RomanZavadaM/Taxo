@@ -4,8 +4,12 @@ from __future__ import annotations
 
 import inspect
 import sqlite3
+import tempfile
 import unittest
 from pathlib import Path
+
+from openpyxl import load_workbook
+from pypdf import PdfReader
 
 import military_transport_2026 as mt
 import military_transport_statement as statement
@@ -102,6 +106,46 @@ class TccDriverBusBindingR3Test(unittest.TestCase):
         june_rows = statement.collect_statement_rows(self.con, "2027-06-20")
         self.assertEqual([row["worker_name"] for row in june_rows], ["Водій Другий"])
 
+    def test_persisted_driver_is_present_in_xlsx_and_pdf(self):
+        mt.add_worker_link(
+            self.con,
+            10,
+            employee_id=1,
+            valid_from="2026-12-20",
+            valid_until="2027-06-19",
+            source="tcc_statement_driver_manual",
+        )
+        rows = statement.collect_statement_rows(self.con, "2026-12-20")
+        self.assertEqual([row["worker_name"] for row in rows], ["Водій Перший"])
+
+        with tempfile.TemporaryDirectory(prefix="taxo_tcc_r3_") as td:
+            folder = Path(td)
+            xlsx_path = folder / "statement.xlsx"
+            statement.export_statement_xlsx(
+                xlsx_path,
+                "2026-12-20",
+                statement.company_details(self.con),
+                rows,
+            )
+            wb = load_workbook(xlsx_path, read_only=True, data_only=True)
+            try:
+                self.assertEqual(wb["Відомість"]["H6"].value, "Водій Перший")
+            finally:
+                wb.close()
+
+            pdf_path = folder / "statement.pdf"
+            statement.export_statement_pdf(
+                pdf_path,
+                "2026-12-20",
+                statement.company_details(self.con),
+                rows,
+            )
+            pdf_text = "\n".join(
+                page.extract_text() or ""
+                for page in PdfReader(str(pdf_path)).pages
+            )
+            self.assertIn("Водій Перший", pdf_text)
+
     def test_ui_is_driver_first_but_keeps_explicit_other_employee_option(self):
         source = inspect.getsource(statement_ui._worker_assignment_dialog)
         self.assertIn("entity_choices.list_driver_choices", source)
@@ -115,6 +159,40 @@ class TccDriverBusBindingR3Test(unittest.TestCase):
         self.assertIn('"Водій / працівник для ТЦК"', source)
         self.assertIn('row["worker_names"] or "—"', source)
         self.assertNotIn('row["residual_value"] or "—", row["worker_count"]', source)
+
+    def test_tcc_assignment_must_cover_statement_date(self):
+        self.assertTrue(
+            statement_ui._require_report_day_coverage(
+                "2026-12-20", "2027-06-19", "2026-12-20"
+            )
+        )
+        with self.assertRaisesRegex(ValueError, "пізніша за дату відомості"):
+            statement_ui._require_report_day_coverage(
+                "2026-12-21", "", "2026-12-20"
+            )
+        with self.assertRaisesRegex(ValueError, "раніша за дату відомості"):
+            statement_ui._require_report_day_coverage(
+                "", "2026-12-19", "2026-12-20"
+            )
+
+    def test_assignment_is_read_back_before_commit(self):
+        source = inspect.getsource(statement_ui._worker_assignment_dialog)
+        self.assertIn("_require_report_day_coverage", source)
+        self.assertIn(
+            "mt.workers_for_vehicle(con2, vehicle_id, report_day)",
+            source,
+        )
+        self.assertIn("Збереження скасовано", source)
+
+    def test_export_blocks_own_vehicle_without_persisted_tcc_driver(self):
+        source = inspect.getsource(statement_ui.install)
+        self.assertIn("missing_tcc_workers", source)
+        self.assertIn(
+            "Сформувати відомість без закріпленого водія / працівника",
+            source,
+        )
+        self.assertIn("edit_tcc_workers()", source)
+        self.assertIn('text="Водій для ТЦК…"', source)
 
     def test_vehicle_card_uses_next_tcc_reporting_deadline(self):
         source = inspect.getsource(r3._open_vehicle_tcc_driver_binding)
