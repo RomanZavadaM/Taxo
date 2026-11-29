@@ -1,6 +1,6 @@
-# Taxo — current checkpoint
+# CHECKPOINT_CURRENT — Taxo
 
-**29.11.2026 — Stable/Latest 10.26-r1; новішого Test ще немає.**
+**29.11.2026 — Stable/Latest 10.26-r1; Current Test 10.26-r2.**
 
 ## Stable / Latest
 - v10.26-r1
@@ -8,21 +8,27 @@
 - 8 canonical assets
 - prerelease=false, GitHub Latest
 - promotion PR #701 → main `bcc78dae69422b7638f904ba38766ff59d9d07c3`
-- publisher #46299110501: SUCCESS
+
+## Current Test
+- v10.26-r2
+- exact product source `5bf46477780f86de5e5ad42276a29bfdee70ed10`
+- 8 canonical assets
+- prerelease=true
+- product PR #703; release-trigger PR #704; publisher #46304908466 SUCCESS
+- exact-source START #46303617483 — 1780/1780 PASS
+- Windows #46303617279, Win7 #46303617281, macOS #46303617233 — SUCCESS
+- Windows/Win7 Defender + post-scan integrity PASS
 
 ## Previous stable / rollback
 - v10.25-r10
 - exact source `020d507ba40f565eb2e225d8dcb538188a3909a0`
+- 8 canonical assets
 
 ## Acceptance
-10.26-r1 exposes «Працівники для ТЦК…» directly for the selected vehicle while preserving the separate operational driver↔vehicle assignment.
+Stable 10.26-r1 exposes «Працівники для ТЦК…» directly for the selected vehicle while preserving the separate operational driver↔vehicle assignment.
 
-Issue #237: OPEN until manual owner acceptance.
-Unified document storage: NOT STARTED.
+Current Test 10.26-r2 fixes the known in-place edit gap: explicit «Редагувати…», double-click edit, validity dates/note update without remove + re-add, visible note column, overlap guard and clearer remove semantics.
 
+Issue #237 remains OPEN until manual owner UI acceptance. Verify persistence after reopen, VOS/rank/address and independence from the operational driver.
 
-## Known pre-acceptance UX gap
-- Existing TCC assignment cannot be edited in place in 10.26-r1; only Add / Copy operational / Remove are exposed.
-- Validity dates/note therefore require remove + re-add.
-- Remove confirmation wording «лише з цієї відомості» may be misleading for the shared TCC assignment scope.
-- Issue #237 remains OPEN. No next product revision until owner acceptance.
+**Unified document storage remains NOT STARTED.**
