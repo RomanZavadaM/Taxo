@@ -64,6 +64,14 @@
 **Відома межа UX:** працівник для ТЦК зараз ведеться правильно як окрема пара «ТЗ ↔ працівник для ТЦК», але керування цією парою заховане у вікні відомості. Issue #237 лишається OPEN. Наступна продуктова ревізія **10.26-r1** має дати пряму дію «Працівники для ТЦК…» у контексті вибраного автомобіля, не змішуючи її з робочою парою водій↔ТЗ.
 
 
+## Current Test 10.26-r1 — працівники для ТЦК безпосередньо в картці ТЗ
+
+**10.26-r1 опублікована як Test; Stable/Latest лишається 10.25-r10.** Для вибраного автомобіля у панелі ТЗ додано пряму дію **«Працівники для ТЦК…»**. Вона відкриває той самий явний список TCC-закріплень, що й відомість: ПІБ, рік народження, ВОС, військове звання, місце проживання та строки чинності.
+
+Робоча пара водій↔ТЗ лишається окремою. Taxo не підставляє робочого водія автоматично; **«Взяти робоче закріплення»** працює тільки як явна дія користувача. Кнопка використовує адаптивну панель ТЗ і не повинна витісняти інші дії у вузькому вікні.
+
+Exact source: `38bee1cfe3ff18172a634bb972384cc89cc1c24e`. START: **1776/1776 PASS**; Windows, Windows 7 і macOS Intel/ARM — SUCCESS; Defender/integrity — PASS. Release має 8 canonical assets, prerelease=true. Issue #237 лишається OPEN до ручного приймання власником.
+
 ## Previous Test 10.25-r5 — повне віртуальне приймання Інструктажів
 
 **10.25-r5 опублікована як окремий Test; Stable/Latest лишається 10.24-r9.** Це фінальний контрольний випуск лінії 10.25 без нових бізнес-правил: program revision → regular plan → frozen працівники → exact DOCX/link/SHA-256 → reopen → event → explicit manual conducted fact → regular overdue, але не conducted → full backup/restore → повна рівність даних і файлів → повторне планування після restore без дублів.
@@ -107,9 +115,10 @@ Virtual acceptance: candidate START **1718/1718 PASS**, 4/4 r1 scenarios; exact-
 - **Windows 10/11 x64:** [інсталятор](https://github.com/RomanZavadaM/Taxo/releases/download/v10.25-r10/Taxo_v10_25_candidate_r10_Setup_Windows_x64.exe) · [portable](https://github.com/RomanZavadaM/Taxo/releases/download/v10.25-r10/Taxo_v10_25_candidate_r10_Windows_x64_Portable.zip)
 - **Windows 7 SP1 x64:** [інсталятор](https://github.com/RomanZavadaM/Taxo/releases/download/v10.25-r10/Taxo_v10_25_candidate_r10_Setup_Windows7_x64.exe) · [portable](https://github.com/RomanZavadaM/Taxo/releases/download/v10.25-r10/Taxo_v10_25_candidate_r10_Windows7_x64_Portable.zip)
 - **macOS:** [Apple Silicon](https://github.com/RomanZavadaM/Taxo/releases/download/v10.25-r10/Taxo_v10_25_candidate_r10_macOS_arm64_Portable.zip) · [Intel](https://github.com/RomanZavadaM/Taxo/releases/download/v10.25-r10/Taxo_v10_25_candidate_r10_macOS_x86_64_Portable.zip)
-- **START / контрольні суми:** [START ZIP](https://github.com/RomanZavadaM/Taxo/releases/download/v10.25-r10/Taxo_v10_25_candidate_r10_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.25-r10/SHA256SUMS_v10_25_r10.txt)
+- **Stable START / контрольні суми:** [10.25-r10 START](https://github.com/RomanZavadaM/Taxo/releases/download/v10.25-r10/Taxo_v10_25_candidate_r10_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.25-r10/SHA256SUMS_v10_25_r10.txt)
+- **Current Test 10.26-r1:** [START ZIP](https://github.com/RomanZavadaM/Taxo/releases/download/v10.26-r1/Taxo_v10_26_candidate_r1_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.26-r1/SHA256SUMS_v10_26_r1.txt)
 
-Попередня Stable / rollback checkpoint: [10.24-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.24-r9). Нового Test після 10.25-r10 ще немає; наступна дозволена продуктова ревізія — **10.26-r1**.
+Попередня Stable / rollback checkpoint: [10.24-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.24-r9). **Current Test: [10.26-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r1)**, exact source `38bee1cfe3ff18172a634bb972384cc89cc1c24e`, 8 assets, prerelease=true.
 
 
 ## Початок роботи та дані

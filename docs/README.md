@@ -4,7 +4,7 @@
 
 **Stable / Latest:** [10.25-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r10) — 29.11.2026, 8 файлів, exact source `020d507ba40f565eb2e225d8dcb538188a3909a0`, prerelease=false, GitHub Latest; Інструктажі + окреме TCC-закріплення + атомарний XLSX/Дія apply.
 
-**Наступний Test:** ще не опублікований. Наступна дозволена продуктова ревізія — **10.26-r1**: пряме керування працівником для ТЦК з картки/панелі вибраного ТЗ.
+**Current Test:** [10.26-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r1) — exact source `38bee1cfe3ff18172a634bb972384cc89cc1c24e`, 8 файлів, prerelease=true; пряме керування «Працівники для ТЦК…» з контексту вибраного ТЗ.
 
 **Попередня Stable / rollback:** [10.24-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.24-r9).
 
@@ -28,6 +28,7 @@ Taxo допомагає створювати, редагувати, перегл
 ## Випуски та стан
 
 - [Stable 10.25-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r10) — 8 assets, exact source `020d507ba40f565eb2e225d8dcb538188a3909a0`, Інструктажі, окремий працівник ТЦК та атомарний XLSX/Дія apply
+- [Current Test 10.26-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r1) — direct TCC employee↔vehicle control from selected vehicle; exact source `38bee1cfe3ff18172a634bb972384cc89cc1c24e`; 8 assets; prerelease=true
 - [Previous Stable 10.24-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.24-r9) — Taxo-owned копії документів ТЗ, source path/size/SHA-256 і перевірений backup/restore
 - [Previous Test 10.25-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r9) — explicit TCC employee↔vehicle assignment independent from operational driver
 - [Previous Test 10.25-r3](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r3) — program revisions + cumulative employee selection + exact prepared DOCX link/SHA-256
@@ -36,6 +37,7 @@ Taxo допомагає створювати, редагувати, перегл
 - [Test 10.24-r7](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.24-r7) — end-to-end live-control «Учасники / ТЗ»; Stable не змінює
 - [Test 10.24-r6](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.24-r6) — full live-control correspondence actions; Stable не змінює
 - [Попередній Test 10.24-r5](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.24-r5) — logical cases/threads без копіювання листів
+- [Що нового у 10.26-r1](releases/RELEASE_NOTES_v10.26-r1.md)
 - [Що нового у 10.25-r10](releases/RELEASE_NOTES_v10.25-r10.md)
 - [Що нового у 10.25-r5](releases/RELEASE_NOTES_v10.25-r5.md)
 - [Що нового у 10.25-r4](releases/RELEASE_NOTES_v10.25-r4.md)

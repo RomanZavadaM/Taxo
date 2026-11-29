@@ -4,19 +4,16 @@
 
 Taxo is a desktop system for transport companies: staff and vehicles, schedules and work time, waybills, orders, documents, maintenance, reports and backups.
 
-## Current release
+## Current releases
 
-**Stable / Latest: [Taxo 10.25-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r10).** 8 assets, exact product source `020d507ba40f565eb2e225d8dcb538188a3909a0`, prerelease=false, GitHub Latest. Previous stable / rollback checkpoint: [10.24-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.24-r9).
+**Stable / Latest: [Taxo 10.25-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r10).** 8 assets, exact product source `020d507ba40f565eb2e225d8dcb538188a3909a0`, prerelease=false, GitHub Latest.
 
-10.25-r10 includes the completed Instructions/briefing workflow, an explicit TCC-statement employee↔vehicle assignment independent from the operational driver, and atomic government XLSX/Diia application with read-back before commit and full rollback on failure.
-
-**Known UX limitation:** TCC employee assignment is currently managed from the TCC statement window. The next product revision, **10.26-r1**, will expose “TCC employees…” directly for the selected vehicle while keeping it separate from the operational driver assignment.
+**Current Test: [Taxo 10.26-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r1).** 8 assets, exact product source `38bee1cfe3ff18172a634bb972384cc89cc1c24e`, prerelease=true. The selected vehicle now has a direct “TCC employees…” action. It reuses the same explicit TCC employee↔vehicle assignment and keeps it separate from the operational driver. Copying the operational assignment remains an explicit user action. Manual owner acceptance is still pending (Issue #237).
 
 ## Downloads
 
-Windows 10/11 x64 · Windows 7 SP1 x64 · macOS Intel / Apple Silicon · [START ZIP](https://github.com/RomanZavadaM/Taxo/releases/download/v10.25-r10/Taxo_v10_25_candidate_r10_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.25-r10/SHA256SUMS_v10_25_r10.txt)
-
-There is no newer Test release yet. The next allowed product revision is 10.26-r1.
+Stable: Windows 10/11 x64 · Windows 7 SP1 x64 · macOS Intel / Apple Silicon.  
+Current Test: [START ZIP](https://github.com/RomanZavadaM/Taxo/releases/download/v10.26-r1/Taxo_v10_26_candidate_r1_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.26-r1/SHA256SUMS_v10_26_r1.txt).
 
 ## Data and documentation
 

@@ -1,10 +1,11 @@
 # Taxo — стан продукту
 
-**Актуально:** 28.11.2026 після публікації 10.25-r10 Test.
+**Актуально:** 29.11.2026 після публікації 10.26-r1 Test.
 
-- **Stable / Latest:** [10.24-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.24-r9), exact source `e3770aa72b0744eee192979a2e569651bac4f257`, 8 файлів, prerelease=false.
-- **Current Test:** [10.25-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r10), exact source `020d507ba40f565eb2e225d8dcb538188a3909a0`, 8 files, prerelease=true; r9 TCC-specific worker assignment + r10 atomic government XLSX/Diia apply with DB read-back and full rollback including new-card creation.
-- **r7 exact-source CI:** START #46149545768 — 1749 tests PASS; Windows #46149545770; Win7 #46149545728; macOS #46149545741 — SUCCESS; Defender/integrity PASS. Publisher #46150624080 SUCCESS.
+- **Stable / Latest:** [10.25-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r10), exact source `020d507ba40f565eb2e225d8dcb538188a3909a0`, 8 файлів, prerelease=false, GitHub Latest.
+- **Current Test:** [10.26-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r1), exact source `38bee1cfe3ff18172a634bb972384cc89cc1c24e`, 8 файлів, prerelease=true.
+- **10.26-r1:** «Працівники для ТЦК…» доступні безпосередньо з вибраного ТЗ; використовується те саме окреме TCC-закріплення, без автоматичної підміни робочим водієм.
+- **Exact-source CI:** START #46291940290 — 1776 PASS; Windows #46291940374; Win7 #46291940350; macOS #46291940315 — SUCCESS; Defender/integrity PASS. Publisher #46293063554 SUCCESS.
 - Підтверджені версії та точні перевірки — у [поточному стані](../PROJECT_STATE.md).
 
 **У попередній Stable 10.24-r9** виправлено давню слабкість документів ТЗ, що існувала від 10.2-r1: запис у БД міг лишитися без фізичного файла, а початковий source path не зберігався. Нові/замінені копії є Taxo-owned файлами у `Data/VehicleDocuments` із source path, size та SHA-256. UI показує реальну наявність/втрату/пошкодження; selected backup перевіряє bytes, може забрати доступний legacy external/source файл у staging archive, restore повторно перевіряє копії, а архівування запису не видаляє файл. Publisher #46004721962 — SUCCESS; exact release target `e3770aa72b0744eee192979a2e569651bac4f257`.

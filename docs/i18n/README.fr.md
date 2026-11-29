@@ -4,19 +4,16 @@
 
 Taxo est un système de bureau pour les entreprises de transport : personnel et véhicules, horaires et temps de travail, feuilles de route, ordres, documents, maintenance, rapports et sauvegardes.
 
-## Version actuelle
+## Versions actuelles
 
-**Stable / Latest : [Taxo 10.25-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r10).** 8 fichiers, source produit exacte `020d507ba40f565eb2e225d8dcb538188a3909a0`, prerelease=false, GitHub Latest. Stable précédent / point de retour : [10.24-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.24-r9).
+**Stable / Latest : [Taxo 10.25-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r10).** 8 fichiers, source exacte `020d507ba40f565eb2e225d8dcb538188a3909a0`, prerelease=false, GitHub Latest.
 
-10.25-r10 comprend le flux complet des instructions/formations, une affectation explicite employé↔véhicule pour le relevé TCC indépendante du conducteur opérationnel, ainsi que l’application atomique des XLSX/Diia publics avec relecture avant commit et rollback complet en cas d’échec.
-
-**Limite UX connue :** l’affectation TCC est actuellement gérée depuis la fenêtre du relevé TCC. La prochaine révision **10.26-r1** ajoutera « Employés pour TCC… » directement pour le véhicule sélectionné, sans la confondre avec l’affectation du conducteur opérationnel.
+**Current Test : [Taxo 10.26-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r1).** 8 fichiers, source exacte `38bee1cfe3ff18172a634bb972384cc89cc1c24e`, prerelease=true. Le véhicule sélectionné propose maintenant directement « Employés pour TCC… ». La même affectation explicite employé↔véhicule TCC est réutilisée et reste séparée du conducteur opérationnel. Copier l’affectation opérationnelle reste une action explicite de l’utilisateur. L’acceptation manuelle du propriétaire reste à faire (Issue #237).
 
 ## Téléchargements
 
-Windows 10/11 x64 · Windows 7 SP1 x64 · macOS Intel / Apple Silicon · [START ZIP](https://github.com/RomanZavadaM/Taxo/releases/download/v10.25-r10/Taxo_v10_25_candidate_r10_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.25-r10/SHA256SUMS_v10_25_r10.txt)
-
-Il n’existe pas encore de Test plus récent. La prochaine révision produit autorisée est 10.26-r1.
+Stable : Windows 10/11 x64 · Windows 7 SP1 x64 · macOS Intel / Apple Silicon.  
+Current Test : [START ZIP](https://github.com/RomanZavadaM/Taxo/releases/download/v10.26-r1/Taxo_v10_26_candidate_r1_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.26-r1/SHA256SUMS_v10_26_r1.txt).
 
 ## Données et documentation
 
