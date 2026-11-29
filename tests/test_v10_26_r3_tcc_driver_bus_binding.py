@@ -4,8 +4,12 @@ from __future__ import annotations
 
 import inspect
 import sqlite3
+import tempfile
 import unittest
 from pathlib import Path
+
+from openpyxl import load_workbook
+from pypdf import PdfReader
 
 import military_transport_2026 as mt
 import military_transport_statement as statement
@@ -101,6 +105,46 @@ class TccDriverBusBindingR3Test(unittest.TestCase):
         self.assertEqual(june["worker_names"], "Водій Другий")
         june_rows = statement.collect_statement_rows(self.con, "2027-06-20")
         self.assertEqual([row["worker_name"] for row in june_rows], ["Водій Другий"])
+
+    def test_persisted_driver_is_present_in_xlsx_and_pdf(self):
+        mt.add_worker_link(
+            self.con,
+            10,
+            employee_id=1,
+            valid_from="2026-12-20",
+            valid_until="2027-06-19",
+            source="tcc_statement_driver_manual",
+        )
+        rows = statement.collect_statement_rows(self.con, "2026-12-20")
+        self.assertEqual([row["worker_name"] for row in rows], ["Водій Перший"])
+
+        with tempfile.TemporaryDirectory(prefix="taxo_tcc_r3_") as td:
+            folder = Path(td)
+            xlsx_path = folder / "statement.xlsx"
+            statement.export_statement_xlsx(
+                xlsx_path,
+                "2026-12-20",
+                statement.company_details(self.con),
+                rows,
+            )
+            wb = load_workbook(xlsx_path, read_only=True, data_only=True)
+            try:
+                self.assertEqual(wb["Відомість"]["H6"].value, "Водій Перший")
+            finally:
+                wb.close()
+
+            pdf_path = folder / "statement.pdf"
+            statement.export_statement_pdf(
+                pdf_path,
+                "2026-12-20",
+                statement.company_details(self.con),
+                rows,
+            )
+            pdf_text = "\n".join(
+                page.extract_text() or ""
+                for page in PdfReader(str(pdf_path)).pages
+            )
+            self.assertIn("Водій Перший", pdf_text)
 
     def test_ui_is_driver_first_but_keeps_explicit_other_employee_option(self):
         source = inspect.getsource(statement_ui._worker_assignment_dialog)
