@@ -112,7 +112,7 @@ class TccDriverBusBindingR3Test(unittest.TestCase):
 
     def test_statement_table_displays_names_not_only_count(self):
         source = inspect.getsource(statement_ui.install)
-        self.assertIn('"Водій / працівник для ТЦК"', source)
+        self.assertIn('"Працівників для ТЦК — водій / інший працівник"', source)
         self.assertIn('row["worker_names"] or "—"', source)
         self.assertNotIn('row["residual_value"] or "—", row["worker_count"]', source)
 
