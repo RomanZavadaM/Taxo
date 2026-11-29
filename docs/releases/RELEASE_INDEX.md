@@ -1,10 +1,11 @@
 # Випуски Taxo
 
-**Стан:** 29.11.2026: Stable/Latest 10.26-r1; новішого Test ще немає.
+**Стан:** 29.11.2026: Stable/Latest 10.26-r1; Current Test 10.26-r2.
 
 | Лінія | Версія | Призначення |
 |---|---|---|
 | Стабільна / Latest | [10.26-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r1) | 8 canonical assets; direct «Працівники для ТЦК…» from selected vehicle; explicit TCC employee↔vehicle relation remains separate from operational driver. Exact source 38bee1cfe3ff18172a634bb972384cc89cc1c24e; START #46291940290 1776 PASS; Windows #46291940374, Win7 #46291940350, macOS #46291940315 SUCCESS; Defender/integrity PASS; promotion PR #701 merged bcc78dae69422b7638f904ba38766ff59d9d07c3; publisher #46299110501 SUCCESS; prerelease=false; GitHub Latest. |
+| Поточна тестова | [10.26-r2](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r2) | 8 canonical assets; explicit «Редагувати…»/double-click for existing TCC assignment; validity dates/note edit in place; note column; overlap guard; operational driver remains separate. Exact source 5bf46477780f86de5e5ad42276a29bfdee70ed10; START #46303617483 1780 PASS; Windows #46303617279, Win7 #46303617281, macOS #46303617233 SUCCESS; Defender/integrity PASS; publisher #46304908466 SUCCESS; prerelease=true. |
 | Попередня стабільна / rollback | [10.25-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r10) | 8 canonical assets; Instructions line + explicit TCC worker↔vehicle assignment + atomic government XLSX/Diia application. Exact source 020d507ba40f565eb2e225d8dcb538188a3909a0. |
 | Попередня стабільна | [10.24-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.24-r9) | 8 canonical assets; vehicle-document Taxo-owned copy + source path/size/SHA-256; selected backup/restore validation incl. archived records. |
 | Попередня тестова | [10.25-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r9) | Separate explicit TCC worker↔vehicle assignment independent from operational driver; exact source dee3deded61026ad5e40a91f3406b6f012665e61; 8 assets; prerelease=true. |
@@ -79,7 +80,7 @@
 | Архівна | [10.12-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.12-r10) | Варіант повернення. |
 | Архівна | [10.10-r5](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.10-r5) | Попередній контрольний випуск. |
 
-[Усі випуски та файли](https://github.com/RomanZavadaM/Taxo/releases) · [Stable 10.24-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.24-r9) · [Current Test 10.25-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r10) · [Поточний стан](../../PROJECT_STATE.md).
+[Усі випуски та файли](https://github.com/RomanZavadaM/Taxo/releases) · [Stable 10.26-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r1) · [Current Test 10.26-r2](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r2) · [Поточний стан](../../PROJECT_STATE.md).
 
 v10.23-r3 навмисно не публікувався за рішенням власника; номер не перевикористовується.
 
