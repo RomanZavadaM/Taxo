@@ -1,28 +1,35 @@
 # HANDOFF_CURRENT — Taxo
 
-**29.11.2026 — Stable/Latest = 10.25-r10. Новішого Test ще немає.**
+**29.11.2026 — Stable/Latest = 10.25-r10; Current Test = 10.26-r1.**
 
-- **Stable/Latest:** [v10.25-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r10), exact product source `020d507ba40f565eb2e225d8dcb538188a3909a0`, 8 canonical assets, prerelease=false, draft=false, GitHub Latest.
+- **Stable/Latest:** [v10.25-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r10), exact product source `020d507ba40f565eb2e225d8dcb538188a3909a0`, 8 canonical assets, prerelease=false, GitHub Latest.
+- **Current Test:** [v10.26-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r1), exact product source `38bee1cfe3ff18172a634bb972384cc89cc1c24e`, 8 canonical assets, prerelease=true, draft=false.
 - **Previous Stable / rollback:** [v10.24-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.24-r9), exact source `e3770aa72b0744eee192979a2e569651bac4f257`.
-- Stable promotion PR #694 merged as `6ad07f953e840472f4cc235259983370ba6a33d6`.
-- Promotion verification head `594d132e9636b9112a4b88ece3417cae97ff794c`: START #46289013149 — **1771/1771 PASS**; Windows #46289013131, Win7 #46289013175, macOS #46289013219 — SUCCESS; Windows Defender/integrity PASS.
-- Publisher #46289575653 — SUCCESS; existing immutable release was promoted, tag/source/assets were not rebuilt or moved.
 
-## Підтверджений функціонал Stable 10.25-r10
+## 10.26-r1 — ТЦК-працівник у контексті автомобіля
 
-- Лінія Інструктажів: програми/редакції, квартальне планування, подієві заходи, frozen participants, підготовка і людський fill→review→save→DOCX шлях.
-- Відомість ТЦК: окреме явне закріплення працівника за ТЗ, незалежне від робочого водія; ВОС, військове звання, адреса і строки.
-- Державні XLSX / Дія: compare/fill-empty/update, атомарне застосування робочих полів, військового профілю, документів, lossless raw snapshot і reconciliation з read-back перед commit та повним rollback.
+- У панелі вибраного ТЗ додано пряму дію **«Працівники для ТЦК…»**.
+- Вона відкриває той самий explicit TCC employee↔vehicle store/dialog, що й відомість ТЦК.
+- ПІБ, рік народження, ВОС, військове звання, адреса та строки лишаються в одному механізмі.
+- Робоча пара водій↔ТЗ не змішується з TCC-парою; автоматичної підміни немає.
+- **«Взяти робоче закріплення»** лишається тільки явною дією користувача.
+- Кнопка включена в чинне адаптивне компонування панелі ТЗ.
 
-## Відомий acceptance-дефект
+## Перевірка і публікація
 
-29.11 власник підтвердив: TCC-закріплення за даними є, але керування ним заховане у вікні відомості. У картці/панелі вибраного авто має бути пряма дія **«Працівники для ТЦК…»**. Робоча пара водій↔ТЗ лишається окремою; автоматичної підміни не робити. Feedback записано в Issue #237.
+- Candidate head `6cb059e61c636a578bdef8b18219b1c61b7d3cd3`: START #46291451834 — **1776/1776 PASS**; Windows #46291451741, Win7 #46291451617, macOS #46291451619 — SUCCESS; Defender/integrity PASS.
+- Product PR #696 merged → exact source `38bee1cfe3ff18172a634bb972384cc89cc1c24e`.
+- Exact-source START #46291940290 — **1776/1776 PASS**; Windows #46291940374, Win7 #46291940350, macOS #46291940315 — SUCCESS; Defender/integrity PASS.
+- Release trigger PR #697 merged as `d6b3f579ec7684955043c632276e954d1059423d`.
+- Publisher #46293063554 — SUCCESS.
+- Release `v10.26-r1`: 8 canonical assets, prerelease=true, exact target `38bee1cfe3ff18172a634bb972384cc89cc1c24e`.
+- Stable/Latest лишається `v10.25-r10`.
 
 ## Що далі
 
-**Єдина наступна продуктова дія: 10.26-r1 — винести керування окремим працівником для ТЦК у контекст вибраного ТЗ, використавши чинне TCC assignment storage/dialog, і пройти regression + Test release.**
+**Єдина наступна дія — ручне owner acceptance 10.26-r1:** у картці/панелі ТЗ вибрати автомобіль → «Працівники для ТЦК…» → додати/змінити/прибрати TCC-працівника; перевірити строки, ВОС/звання/адресу і те, що робочий водій не підставляється автоматично.
 
-Issue #237 лишається OPEN до повторного ручного owner acceptance 10.26-r1.
+Issue #237 лишається OPEN до цього ручного приймання.
 
 **Єдине сховище документів поки НЕ починати.**
 

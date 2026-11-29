@@ -1,10 +1,11 @@
 # Випуски Taxo
 
-**Стан:** 29.11.2026: Stable/Latest 10.25-r10; новішого Test ще немає.
+**Стан:** 29.11.2026: Stable/Latest 10.25-r10; Current Test 10.26-r1.
 
 | Лінія | Версія | Призначення |
 |---|---|---|
 | Стабільна / Latest | [10.25-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r10) | 8 canonical assets; Instructions line + explicit TCC worker↔vehicle assignment + atomic government XLSX/Diia application. Exact product source 020d507ba40f565eb2e225d8dcb538188a3909a0; promotion PR #694 merged 6ad07f953e840472f4cc235259983370ba6a33d6; START #46289013149 1771 PASS; Windows #46289013131, Win7 #46289013175, macOS #46289013219 SUCCESS; publisher #46289575653 SUCCESS; prerelease=false; GitHub Latest. |
+| Поточна тестова | [10.26-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r1) | 8 canonical assets; direct «Працівники для ТЦК…» from selected vehicle; explicit TCC employee↔vehicle relation remains separate from operational driver. Exact source 38bee1cfe3ff18172a634bb972384cc89cc1c24e; START #46291940290 1776 PASS; Windows #46291940374, Win7 #46291940350, macOS #46291940315 SUCCESS; Defender/integrity PASS; publisher #46293063554 SUCCESS; prerelease=true. |
 | Попередня стабільна / rollback | [10.24-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.24-r9) | 8 canonical assets; vehicle-document Taxo-owned copy + source path/size/SHA-256; selected backup/restore validation incl. archived records. Exact source e3770aa72b0744eee192979a2e569651bac4f257. |
 | Попередня тестова | [10.25-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r9) | Separate explicit TCC worker↔vehicle assignment independent from operational driver; exact source dee3deded61026ad5e40a91f3406b6f012665e61; 8 assets; prerelease=true. |
 | Попередня тестова | [10.25-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r4) | Event briefing + explicit manual conducted fact; exact source ed3b79a96659aa011f60fa7912092fbc15157cdb; prerelease=true. |
