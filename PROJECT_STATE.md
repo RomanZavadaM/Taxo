@@ -25,6 +25,8 @@
 ## Next
 Issue #237 remains OPEN until manual owner acceptance of 10.26-r1.
 
+Pre-acceptance static review found a known UX gap: existing TCC assignment has Add / Copy operational / Remove but no in-place Edit path; validity dates/note currently require remove + re-add. Remove confirmation also says «лише з цієї відомості», which may misstate the scope of the shared TCC employee↔vehicle assignment.
+
 **Next action is acceptance, not another product revision. Unified document storage remains NOT STARTED.**
 
 Maintenance remains separate: architecture #290, Feature Loss/UI #275/#556, docs-only CI #251. Draft #543/#395 remain open.
