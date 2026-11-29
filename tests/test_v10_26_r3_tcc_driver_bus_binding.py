@@ -1,0 +1,144 @@
+# -*- coding: utf-8 -*-
+"""10.26-r3 regression: visible driver↔bus binding for the TCC statement."""
+from __future__ import annotations
+
+import inspect
+import sqlite3
+import unittest
+from pathlib import Path
+
+import military_transport_2026 as mt
+import military_transport_statement as statement
+import military_transport_statement_ui as statement_ui
+import v1026_r3_tcc_driver_bus_binding as r3
+import feature_layers
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def make_db():
+    con = sqlite3.connect(":memory:")
+    con.row_factory = sqlite3.Row
+    con.executescript(
+        """
+        PRAGMA foreign_keys=ON;
+        CREATE TABLE vehicles(
+            id INTEGER PRIMARY KEY,
+            name TEXT NOT NULL,
+            plate TEXT DEFAULT '',
+            make_model TEXT DEFAULT '',
+            year INTEGER,
+            active INTEGER DEFAULT 1,
+            created_at TEXT NOT NULL
+        );
+        CREATE TABLE employees(
+            id INTEGER PRIMARY KEY,
+            last_name TEXT NOT NULL,
+            first_name TEXT NOT NULL,
+            middle_name TEXT DEFAULT '',
+            active INTEGER DEFAULT 1
+        );
+        INSERT INTO vehicles(id,name,plate,make_model,year,active,created_at)
+        VALUES(10,'Автобус БАЗ','BC0010AA','БАЗ А079',2015,1,'2026-11-29T00:00:00');
+        """
+    )
+    statement.ensure_schema_on_connection(con)
+    statement.set_vehicle_statement_data(
+        con,
+        10,
+        report_scope=statement.SCOPE_OWN,
+        vehicle_type="Автобус",
+        technical_condition="Справний",
+        residual_book_value_thousand_uah="100",
+    )
+    return con
+
+
+def add_employee(con, employee_id, last_name, first_name):
+    con.execute(
+        """INSERT INTO employees(
+               id,last_name,first_name,middle_name,active,birth_date,actual_address
+           ) VALUES(?,?,?,?,?,?,?)""",
+        (employee_id,last_name,first_name,"",1,"1980-01-01","м. Львів"),
+    )
+    con.execute(
+        """INSERT INTO employee_military_profile(
+               employee_id,military_specialty,military_rank
+           ) VALUES(?,?,?)""",
+        (employee_id,"837037","солдат"),
+    )
+
+
+class TccDriverBusBindingR3Test(unittest.TestCase):
+    def setUp(self):
+        self.con = make_db()
+        add_employee(self.con, 1, "Водій", "Перший")
+        add_employee(self.con, 2, "Водій", "Другий")
+
+    def tearDown(self):
+        self.con.close()
+
+    def test_overview_shows_actual_person_for_same_report_date(self):
+        mt.add_worker_link(
+            self.con, 10, employee_id=1,
+            valid_from="2026-12-20", valid_until="2027-06-19",
+            source="tcc_statement_driver_manual",
+        )
+        mt.add_worker_link(
+            self.con, 10, employee_id=2,
+            valid_from="2027-06-20",
+            source="tcc_statement_driver_manual",
+        )
+
+        dec = statement.statement_overview(self.con, "2026-12-20")[0]
+        self.assertEqual(dec["worker_count"], 1)
+        self.assertEqual(dec["worker_names"], "Водій Перший")
+        dec_rows = statement.collect_statement_rows(self.con, "2026-12-20")
+        self.assertEqual([row["worker_name"] for row in dec_rows], ["Водій Перший"])
+
+        june = statement.statement_overview(self.con, "2027-06-20")[0]
+        self.assertEqual(june["worker_count"], 1)
+        self.assertEqual(june["worker_names"], "Водій Другий")
+        june_rows = statement.collect_statement_rows(self.con, "2027-06-20")
+        self.assertEqual([row["worker_name"] for row in june_rows], ["Водій Другий"])
+
+    def test_ui_is_driver_first_but_keeps_explicit_other_employee_option(self):
+        source = inspect.getsource(statement_ui._worker_assignment_dialog)
+        self.assertIn("entity_choices.list_driver_choices", source)
+        self.assertIn('text="Закріпити водія…"', source)
+        self.assertIn('text="Додати працівника…"', source)
+        self.assertIn("tcc_statement_driver_manual", source)
+        self.assertIn("tcc_statement_employee_manual", source)
+
+    def test_statement_table_displays_names_not_only_count(self):
+        source = inspect.getsource(statement_ui.install)
+        self.assertIn('"Водій / працівник для ТЦК"', source)
+        self.assertIn('row["worker_names"] or "—"', source)
+        self.assertNotIn('row["residual_value"] or "—", row["worker_count"]', source)
+
+    def test_vehicle_card_uses_next_tcc_reporting_deadline(self):
+        source = inspect.getsource(r3._open_vehicle_tcc_driver_binding)
+        self.assertIn("mt.next_reporting_deadline(date.today())", source)
+        self.assertIn("report_day=report_day", source)
+        button = inspect.getsource(r3._upgrade_vehicle_tcc_button)
+        self.assertIn('text="Водій для ТЦК…"', button)
+
+    def test_r3_layer_is_after_r1_layer(self):
+        ids = feature_layers.feature_layer_ids()
+        self.assertIn("v1026-r1-tcc-vehicle-assignment", ids)
+        self.assertIn("v1026-r3-tcc-driver-bus-binding", ids)
+        self.assertLess(
+            ids.index("v1026-r1-tcc-vehicle-assignment"),
+            ids.index("v1026-r3-tcc-driver-bus-binding"),
+        )
+
+    def test_candidate_identity_is_r3_and_stable_stays_r2(self):
+        self.assertEqual((ROOT / "VERSION.txt").read_text("utf-8"), "Version: 10.26-r3\n")
+        self.assertIn('APP_VERSION = "10.26-r3"', (ROOT / "main.py").read_text("utf-8"))
+        self.assertIn("Taxo 10.26-r3", (ROOT / "START.bat").read_text("utf-8"))
+        self.assertEqual((ROOT / ".release" / "full-current").read_text("utf-8"), "10.26-r3\n")
+        self.assertEqual((ROOT / ".release" / "stable-current").read_text("utf-8"), "10.26-r2\n")
+
+
+if __name__ == "__main__":
+    unittest.main()
