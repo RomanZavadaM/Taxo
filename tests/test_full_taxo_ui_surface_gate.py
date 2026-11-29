@@ -36,6 +36,8 @@ APPROVED_LABEL_REPLACEMENTS = {
         "Зберегти копію DOCX…",
     ("src/taxo/company_template_draft_preview_ui.py", "Button", "Зберегти DOCX у каталозі Taxo"):
         "Зберегти DOCX у Taxo",
+    ("src/taxo/military_transport_statement_ui.py", "Button", "Працівники для ТЦК…"):
+        "Водій для ТЦК…",
 }
 
 
