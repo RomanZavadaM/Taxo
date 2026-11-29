@@ -1,33 +1,35 @@
 # HANDOFF_CURRENT — Taxo
 
-**29.11.2026 — Stable/Latest = 10.26-r2; новішого Current Test немає.**
+**29.11.2026 — Stable/Latest = 10.26-r2; Current Test = 10.26-r3.**
 
 - **Stable/Latest:** [v10.26-r2](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r2), exact product source `5bf46477780f86de5e5ad42276a29bfdee70ed10`, 8 canonical assets, prerelease=false, GitHub Latest.
+- **Current Test:** [v10.26-r3](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r3), exact product source `9bc49065483b26a58064ce6f632bc82751018504`, 8 canonical assets, prerelease=true.
 - **Previous Stable / rollback:** [v10.26-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r1), exact source `38bee1cfe3ff18172a634bb972384cc89cc1c24e`, 8 assets.
-- **Older rollback:** [v10.25-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r10), exact source `020d507ba40f565eb2e225d8dcb538188a3909a0`, 8 assets.
 
-## 10.26-r2 — ТЦК-закріплення
+## 10.26-r3 — водій / працівник для відомості ТЦК
 
-- У картці вибраного ТЗ є пряма дія **«Працівники для ТЦК…»**.
-- Для чинного закріплення є **«Редагувати…»** і редагування подвійним кліком.
-- Без видалення й повторного додавання змінюються **строк чинності** та **примітка**.
-- Примітка показується окремою колонкою.
-- Перевірка не дозволяє перекривні строки для того самого працівника й ТЗ.
-- Робоча пара водій↔ТЗ лишається окремою; Taxo не підміняє її ТЦК-закріпленням.
-- Видалення прямо повідомляє, що прибирається саме ТЦК-закріплення для вибраного ТЗ.
+- У картці ТЗ основний вхід — **«Водій для ТЦК…»**; основний список бере активних водіїв.
+- Окремо лишено **«Додати працівника…»**, бо для ТЦК може бути потрібна інша особа, ніж робочий водій.
+- ТЦК-закріплення не підміняє operational driver↔vehicle і не створюється з нього мовчки.
+- Нове або відредаговане закріплення мусить діяти **на дату відомості**.
+- Після запису Taxo перечитує persisted link на ту саму дату до commit; якщо зв'язок не читається, зміна скасовується.
+- У таблиці відомості показується ПІБ фактично закріпленого водія / працівника на дату відомості.
+- PDF/XLSX беруть того самого persisted працівника і ту саму дату.
+- Для ТЗ «Власний / балансовий парк» без persisted ТЦК-водія/працівника експорт блокується й пропонується перейти до закріплення; порожня графа більше не є звичайним шляхом.
 
-## Перевірка і promotion
+## Перевірка і випуск
 
-- Product exact source: `5bf46477780f86de5e5ad42276a29bfdee70ed10`.
-- Exact-source main: START #46303617483 — **1780/1780 PASS**; Windows #46303617279, Win7 #46303617281, macOS #46303617233 — SUCCESS; Defender/integrity PASS.
-- Test publisher #46304908466 — SUCCESS.
-- Stable promotion PR #706 merged as `ae680a61eb5ecaffad2ca999dc60abe8422eb434`.
-- Stable publisher #46307587812 — SUCCESS.
-- `v10.26-r2` — 8 assets, prerelease=false, GitHub Latest, exact target `5bf46477780f86de5e5ad42276a29bfdee70ed10`.
-- Issue #237 — CLOSED / completed.
+- Final product PR #714 merged; exact product source: `9bc49065483b26a58064ce6f632bc82751018504`.
+- Exact-source main: START #46313632300 — **1790/1790 PASS**; Windows #46313632171, Win7 #46313632186, macOS #46313632195 — SUCCESS; Defender/integrity PASS.
+- Старий release-trigger #715 для неповного source `1590082...` закрито як superseded і не використано.
+- Final release-trigger PR #716 merged as `507dafe6749f3667dbcc008ee32449c17c024f66`.
+- Publisher #46314751795 — SUCCESS.
+- `v10.26-r3` — 8 canonical assets, prerelease=true, exact target `9bc49065483b26a58064ce6f632bc82751018504`.
+- Stable/Latest лишається `v10.26-r2`.
+- Issue #710 — **OPEN**, до ручного приймання власником.
 
 ## Що далі
 
-README/локалізації та release/state docs під Stable 10.26-r2 завершені й злиті PR #707 як `b5b4fc368248d22512aef3497e23b2943891db46`.
+Наступна безпечна дія — **ручне приймання v10.26-r3 власником** саме по сценарію ТЦК: закріпити водія → закрити/відкрити → побачити ПІБ у відомості → сформувати PDF/XLSX і перевірити ПІБ. Stable не просувати без прямого рішення власника.
 
-Наступний продуктний крок брати тільки з актуального START_HERE/плану. **Єдине сховище документів** лишається окремою наступною лінією і в 10.26-r2 не змішувалося.
+**Єдине сховище документів** лишається окремою наступною продуктною лінією; її preflight зафіксовано в Issue #289, але нову кодову ревізію до закриття цього checkpoint не починати.
