@@ -6,19 +6,19 @@ Taxo は運送事業者向けのデスクトップシステムです。従業員
 
 ## 現在のリリース
 
-**Stable / Latest: [Taxo 10.26-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r1).** 8 ファイル、正確な product source `38bee1cfe3ff18172a634bb972384cc89cc1c24e`、prerelease=false、GitHub Latest。
+**Stable / Latest: [Taxo 10.26-r2](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r2).** 8 ファイル、正確な product source `5bf46477780f86de5e5ad42276a29bfdee70ed10`、prerelease=false、GitHub Latest。
 
-**Current Test:** [Taxo 10.26-r2](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r2)、8 ファイル、正確な product source `5bf46477780f86de5e5ad42276a29bfdee70ed10`、prerelease=true。既存の TCC 従業員↔車両割当は **「編集…」** またはダブルクリックで有効期間とメモを直接変更でき、業務用の運転者割当は別のままです。Issue #237 は所有者の手動確認まで OPEN です。
+**これより新しい Test リリースはありません。** 前の Stable / rollback: [Taxo 10.26-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r1)。
 
-**前の Stable / rollback:** [Taxo 10.25-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r10)。
+10.26-r2 では TCC の従業員↔車両割当と業務用の運転者↔車両割当を分離したまま維持します。既存の TCC 割当の有効期間とメモは **「編集…」** またはダブルクリックで削除・再追加せずに変更でき、重複する期間は引き続き拒否されます。
 
 ## ダウンロード
 
-Stable: [START ZIP](https://github.com/RomanZavadaM/Taxo/releases/download/v10.26-r1/Taxo_v10_26_candidate_r1_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.26-r1/SHA256SUMS_v10_26_r1.txt).
+Stable: [START ZIP](https://github.com/RomanZavadaM/Taxo/releases/download/v10.26-r2/Taxo_v10_26_candidate_r2_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.26-r2/SHA256SUMS_v10_26_r2.txt) · [完全なリリース](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r2)。
 
 ## データと文書
 
-データベースと文書は別の作業フォルダーに保存し、更新前にバックアップしてください。[ユーザーガイド（ウクライナ語）](../guides/USER_MANUAL.md) · [クイックスタート](../guides/QUICK_START.md)
+データベースと文書は別の作業フォルダーに保存し、更新前にバックアップしてください。[ユーザーガイド（ウクライナ語）](../guides/USER_MANUAL.md) · [クイックスタート](../guides/QUICK_START.md) · [リリース履歴](../releases/RELEASE_INDEX.md)。
 
 開発は [START_HERE.md](../../START_HERE.md) から開始します。ウクライナ語 README と実際の GitHub 状態が正本です。
 
