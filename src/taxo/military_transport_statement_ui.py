@@ -340,7 +340,7 @@ def _worker_assignment_dialog(core, parent, vehicle_id, vehicle_row, report_day,
 
         core.ttk.Button(buttons, text="Скасувати", command=dialog.destroy).pack(side="right")
         core.ttk.Button(
-            buttons, text="Зберегти",
+            buttons, text="Додати",
             style="Accent.TButton", command=save_person
         ).pack(side="right", padx=(0, 8))
         dialog.transient(win)
@@ -642,7 +642,7 @@ def install(core, base_app):
                 ("type", "Тип", 150),
                 ("condition", "Технічний стан", 170),
                 ("value", "Балансова вартість, тис. грн", 180),
-                ("workers", "Водій / працівник для ТЦК", 280),
+                ("workers", "Працівників для ТЦК — водій / інший працівник", 300),
             ):
                 tree.heading(key, text=label)
                 tree.column(key, width=width, anchor="w")
