@@ -4,7 +4,7 @@
 
 **Stable / Latest:** [10.25-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r10) — 29.11.2026, 8 файлів, exact source `020d507ba40f565eb2e225d8dcb538188a3909a0`, prerelease=false, GitHub Latest; Інструктажі + окреме TCC-закріплення + атомарний XLSX/Дія apply.
 
-**Наступний Test:** ще не опублікований. Наступна дозволена продуктова ревізія — **10.26-r1**: пряме керування працівником для ТЦК з картки/панелі вибраного ТЗ.
+**Current Test:** [10.26-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r1) — 29.11.2026, 8 файлів, exact source `38bee1cfe3ff18172a634bb972384cc89cc1c24e`, prerelease=true; пряма дія «Працівники для ТЦК…» у контексті вибраного ТЗ, окремо від робочого водія.
 
 **Попередня Stable / rollback:** [10.24-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.24-r9).
 
@@ -19,7 +19,7 @@
 - [Адміністрування й резервні копії](guides/ADMIN_GUIDE.md).
 - [Типові проблеми](guides/TROUBLESHOOTING.md).
 
-## Актуально для Stable 10.25-r10
+## Актуально для Stable 10.25-r10 / Test 10.26-r1
 
 Taxo допомагає створювати, редагувати, переглядати й друкувати накази. Паперовий оригінал лишається первинним контролем; позначка паперового підпису не є КЕП і не блокує виправлення робочого запису Taxo.
 
@@ -27,6 +27,7 @@ Taxo допомагає створювати, редагувати, перегл
 
 ## Випуски та стан
 
+- [Current Test 10.26-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r1) — 8 assets, exact source `38bee1cfe3ff18172a634bb972384cc89cc1c24e`; direct TCC employee assignment from selected vehicle; START 1776 PASS; Windows/Win7/macOS SUCCESS
 - [Stable 10.25-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r10) — 8 assets, exact source `020d507ba40f565eb2e225d8dcb538188a3909a0`, Інструктажі, окремий працівник ТЦК та атомарний XLSX/Дія apply
 - [Previous Stable 10.24-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.24-r9) — Taxo-owned копії документів ТЗ, source path/size/SHA-256 і перевірений backup/restore
 - [Previous Test 10.25-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r9) — explicit TCC employee↔vehicle assignment independent from operational driver

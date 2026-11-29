@@ -4,24 +4,14 @@
 
 Taxo es un sistema de escritorio para empresas de transporte: personal y vehículos, horarios y jornada laboral, hojas de ruta, órdenes, documentos, mantenimiento, informes y copias de seguridad.
 
-## Versión actual
+## Versiones actuales
 
-**Stable / Latest: [Taxo 10.25-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r10).** 8 archivos, fuente exacta del producto `020d507ba40f565eb2e225d8dcb538188a3909a0`, prerelease=false, GitHub Latest. Stable anterior / punto de rollback: [10.24-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.24-r9).
+**Stable / Latest:** [Taxo 10.25-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r10), exact source `020d507ba40f565eb2e225d8dcb538188a3909a0`, 8 assets.
 
-10.25-r10 incluye el flujo completo de instrucciones/capacitaciones, una asignación explícita empleado↔vehículo para el informe TCC independiente del conductor operativo y la aplicación atómica de XLSX/Diia estatales con lectura de verificación antes del commit y rollback total en caso de error.
+**Current Test:** [Taxo 10.26-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r1), exact source `38bee1cfe3ff18172a634bb972384cc89cc1c24e`, 8 assets, prerelease=true. 10.26-r1 ofrece “Empleados para TCC…” directamente para el vehículo seleccionado y mantiene esa asignación separada del conductor operativo.
 
-**Límite UX conocido:** la asignación TCC se gestiona actualmente desde la ventana del informe TCC. La próxima revisión **10.26-r1** añadirá “Empleados para TCC…” directamente para el vehículo seleccionado sin mezclarlo con la asignación normal del conductor.
+Windows 10/11 x64 · Windows 7 SP1 x64 · macOS Intel / Apple Silicon · [START ZIP](https://github.com/RomanZavadaM/Taxo/releases/download/v10.26-r1/Taxo_v10_26_candidate_r1_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.26-r1/SHA256SUMS_v10_26_r1.txt)
 
-## Descargas
+Development starts with [START_HERE.md](../../START_HERE.md). The Ukrainian README and live GitHub state are authoritative.
 
-Windows 10/11 x64 · Windows 7 SP1 x64 · macOS Intel / Apple Silicon · [START ZIP](https://github.com/RomanZavadaM/Taxo/releases/download/v10.25-r10/Taxo_v10_25_candidate_r10_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.25-r10/SHA256SUMS_v10_25_r10.txt)
-
-Todavía no hay una versión Test más nueva. La siguiente revisión permitida es 10.26-r1.
-
-## Datos y documentación
-
-Guarde bases de datos y documentos en una carpeta de trabajo separada y haga una copia antes de actualizar. [Manual de usuario (ucraniano)](../guides/USER_MANUAL.md) · [Inicio rápido](../guides/QUICK_START.md)
-
-El desarrollo comienza con [START_HERE.md](../../START_HERE.md). El README ucraniano y el estado real de GitHub son la referencia principal.
-
-Copyright © 2026 Roman Zavada (Роман Завада). Todos los derechos reservados. [LICENSE](../../LICENSE.md).
+Copyright © 2026 Roman Zavada (Роман Завада). All rights reserved. [LICENSE](../../LICENSE.md).
