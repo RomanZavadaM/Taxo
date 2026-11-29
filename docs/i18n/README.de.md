@@ -8,7 +8,9 @@ Taxo ist ein Desktop-System für Transportunternehmen: Personal und Fahrzeuge, D
 
 **Stable / Latest: [Taxo 10.26-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r1).** 8 Dateien, exakte Produktquelle `38bee1cfe3ff18172a634bb972384cc89cc1c24e`, prerelease=false, GitHub Latest.
 
-**Vorheriger Stable-/Rollback-Stand:** [Taxo 10.25-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r10). Es gibt noch keinen neueren Test-Release.
+**Current Test:** [Taxo 10.26-r2](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r2), 8 Dateien, exakte Produktquelle `5bf46477780f86de5e5ad42276a29bfdee70ed10`, prerelease=true. Bestehende TCC-Zuordnungen Mitarbeiter↔Fahrzeug können nun direkt über **„Bearbeiten…“** oder Doppelklick geändert werden (Gültigkeitszeitraum/Notiz); die betriebliche Fahrerzuordnung bleibt getrennt. Issue #237 bleibt bis zur manuellen Abnahme offen.
+
+**Vorheriger Stable-/Rollback-Stand:** [Taxo 10.25-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r10).
 
 ## Downloads
 
