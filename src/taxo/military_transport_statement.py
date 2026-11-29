@@ -227,7 +227,11 @@ def statement_overview(con, as_of=None):
         if scope not in VALID_SCOPES:
             scope = SCOPE_UNKNOWN
         identity = _vehicle_identity(row, vcols)
-        worker_count = len(_workers_for_statement(con, row["id"], day))
+        workers = _workers_for_statement(con, row["id"], day)
+        worker_names = [
+            name for name in (_statement_worker_name(worker) for worker in workers)
+            if name
+        ]
         result.append({
             "vehicle_id": int(row["id"]),
             "name": str(row["name"] or ""),
@@ -237,7 +241,8 @@ def statement_overview(con, as_of=None):
             "vehicle_type": identity["vehicle_type"],
             "technical_condition": identity["technical_condition"],
             "residual_value": identity["residual_value"],
-            "worker_count": worker_count,
+            "worker_count": len(workers),
+            "worker_names": "; ".join(worker_names),
             "statement_note": str(row["statement_note"] or ""),
         })
     return result
@@ -260,6 +265,23 @@ def _workers_for_statement(con, vehicle_id, as_of):
     ).fetchall()
 
 
+def _statement_worker_name(worker):
+    if worker is None:
+        return ""
+    manual = str(worker["worker_name"] or "").strip()
+    if manual:
+        return manual
+    return " ".join(
+        value
+        for value in (
+            str(worker["last_name"] or "").strip(),
+            str(worker["first_name"] or "").strip(),
+            str(worker["middle_name"] or "").strip(),
+        )
+        if value
+    )
+
+
 def collect_statement_rows(con, as_of=None):
     """Collect official Appendix 1 rows for explicitly marked own/balance vehicles."""
     day = _iso_day(as_of or date.today())
@@ -279,15 +301,7 @@ def collect_statement_rows(con, as_of=None):
             if worker is None:
                 worker_name = birth_year = specialty = rank = residence = ""
             else:
-                worker_name = str(worker["worker_name"] or "").strip()
-                if not worker_name:
-                    worker_name = " ".join(
-                        x for x in (
-                            str(worker["last_name"] or "").strip(),
-                            str(worker["first_name"] or "").strip(),
-                            str(worker["middle_name"] or "").strip(),
-                        ) if x
-                    )
+                worker_name = _statement_worker_name(worker)
                 birth = str(worker["birth_date"] or "").strip()
                 birth_year = birth[:4] if len(birth) >= 4 else ""
                 specialty = str(worker["military_specialty"] or "").strip()
