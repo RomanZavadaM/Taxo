@@ -1940,3 +1940,11 @@
 - [v10.26-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r1) published with 8 canonical assets, prerelease=true, exact target `38bee1cfe3ff18172a634bb972384cc89cc1c24e`.
 - Stable/Latest remains v10.25-r10.
 - Issue #237 stays open until manual owner acceptance of 10.26-r1. Unified document storage remains not started.
+
+
+## 29.11.2026 — 10.26-r1 pre-acceptance static review
+- Current Test remains v10.26-r1; Stable/Latest remains v10.25-r10.
+- Direct «Працівники для ТЦК…» is present in the selected vehicle context and reuses the explicit TCC assignment store/dialog.
+- Static acceptance gap: no in-place Edit action or double-click edit handler for an existing TCC assignment; validity dates/note require remove + add again.
+- Remove confirmation says «лише з цієї відомості», which may imply statement-local scope although the same explicit TCC employee↔vehicle relation is reused.
+- Findings recorded in Issue #237; no 10.26-r2 started because manual owner acceptance remains the next permitted action.

@@ -23,3 +23,10 @@
 
 Issue #237: OPEN until manual owner acceptance.
 Unified document storage: NOT STARTED.
+
+
+## Known pre-acceptance UX gap
+- Existing TCC assignment cannot be edited in place in 10.26-r1; only Add / Copy operational / Remove are exposed.
+- Validity dates/note therefore require remove + re-add.
+- Remove confirmation wording «лише з цієї відомості» may be misleading for the shared TCC assignment scope.
+- Issue #237 remains OPEN. No next product revision until owner acceptance.
