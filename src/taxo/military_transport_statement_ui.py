@@ -130,6 +130,24 @@ def _worker_name(row):
     )
 
 
+def _require_report_day_coverage(valid_from, valid_until, report_day):
+    """Require the saved TCC link to be active on the statement date."""
+    day = str(report_day or "").strip()
+    if not day:
+        raise ValueError("Не визначено дату відомості ТЦК.")
+    if valid_from and str(valid_from) > day:
+        raise ValueError(
+            "Дата початку закріплення пізніша за дату відомості. "
+            "Закріплення має діяти на дату %s." % _display_day(day)
+        )
+    if valid_until and str(valid_until) < day:
+        raise ValueError(
+            "Дата завершення закріплення раніша за дату відомості. "
+            "Закріплення має діяти на дату %s." % _display_day(day)
+        )
+    return True
+
+
 def _worker_assignment_dialog(core, parent, vehicle_id, vehicle_row, report_day, on_change):
     """Edit explicit employee↔vehicle links used only by Appendix 1 / TCC statement."""
     win = core.tk.Toplevel(parent)
@@ -309,6 +327,7 @@ def _worker_assignment_dialog(core, parent, vehicle_id, vehicle_row, report_day,
             try:
                 valid_from = _parse_day(from_var.get()) if from_var.get().strip() else ""
                 valid_until = _parse_day(until_var.get()) if until_var.get().strip() else ""
+                _require_report_day_coverage(valid_from, valid_until, report_day)
             except Exception as exc:
                 core.messagebox.showerror("Працівники для ТЦК", str(exc), parent=dialog)
                 return
@@ -327,6 +346,15 @@ def _worker_assignment_dialog(core, parent, vehicle_id, vehicle_row, report_day,
                         else "tcc_statement_employee_manual"
                     ),
                 )
+                active_link_ids = {
+                    int(item["id"])
+                    for item in mt.workers_for_vehicle(con2, vehicle_id, report_day)
+                }
+                if link_id not in active_link_ids:
+                    raise RuntimeError(
+                        "Закріплення не читається на дату відомості. "
+                        "Збереження скасовано."
+                    )
                 con2.commit()
             except Exception as exc:
                 con2.rollback()
@@ -398,6 +426,7 @@ def _worker_assignment_dialog(core, parent, vehicle_id, vehicle_row, report_day,
             try:
                 valid_from = _parse_day(from_var.get()) if from_var.get().strip() else ""
                 valid_until = _parse_day(until_var.get()) if until_var.get().strip() else ""
+                _require_report_day_coverage(valid_from, valid_until, report_day)
             except Exception as exc:
                 core.messagebox.showerror("Працівники для ТЦК", str(exc), parent=dialog)
                 return
@@ -410,6 +439,15 @@ def _worker_assignment_dialog(core, parent, vehicle_id, vehicle_row, report_day,
                     valid_from=valid_from,
                     valid_until=valid_until,
                 )
+                active_link_ids = {
+                    int(item["id"])
+                    for item in mt.workers_for_vehicle(con2, vehicle_id, report_day)
+                }
+                if link_id not in active_link_ids:
+                    raise RuntimeError(
+                        "Закріплення не читається на дату відомості. "
+                        "Збереження скасовано."
+                    )
                 con2.commit()
             except Exception as exc:
                 con2.rollback()
@@ -616,7 +654,9 @@ def install(core, base_app):
                 body,
                 text=(
                     statement.FORM_REFERENCE + ". До відомості потрапляють тільки ТЗ, для яких явно "
-                    "встановлено «Власний / балансовий парк». Наряд або статус «визначено» для цього не потрібні."
+                    "встановлено «Власний / балансовий парк». Для кожного такого ТЗ перед друком потрібно "
+                    "явно закріпити водія / працівника для ТЦК на дату відомості. "
+                    "Наряд або статус «визначено» для цього не потрібні."
                 ),
                 wraplength=1200, justify="left",
             ).pack(anchor="w", pady=(3, 8))
@@ -778,17 +818,49 @@ def install(core, base_app):
                     return
                 con = core.db()
                 try:
+                    overview = statement.statement_overview(con, day)
                     rows = statement.collect_statement_rows(con, day)
                     issues = statement.statement_issues(con, day)
                     company = statement.company_details(con)
                 finally:
                     con.close()
+                missing_tcc_workers = [
+                    row for row in overview
+                    if row["report_scope"] == statement.SCOPE_OWN
+                    and int(row["worker_count"] or 0) == 0
+                ]
                 if not rows:
                     core.messagebox.showinfo(
                         "Відомість",
                         "Немає жодного ТЗ, явно позначеного як «Власний / балансовий парк».",
                         parent=win,
                     )
+                    return
+                if missing_tcc_workers:
+                    first = missing_tcc_workers[0]
+                    iid = str(first["vehicle_id"])
+                    if iid in tree.get_children():
+                        tree.selection_set(iid)
+                        tree.focus(iid)
+                        tree.see(iid)
+                    labels = [
+                        (row["plate"] or row["name"] or ("ТЗ #%s" % row["vehicle_id"]))
+                        for row in missing_tcc_workers
+                    ]
+                    preview = ", ".join(labels[:5])
+                    if len(labels) > 5:
+                        preview += " та ще %d" % (len(labels) - 5)
+                    if core.messagebox.askyesno(
+                        "Немає водія для ТЦК",
+                        (
+                            "Сформувати відомість без закріпленого водія / працівника "
+                            "для власного ТЗ не можна.\n\n"
+                            "Без закріплення: %s.\n\n"
+                            "Перейти до закріплення для першого ТЗ зараз?"
+                        ) % preview,
+                        parent=win,
+                    ):
+                        edit_tcc_workers()
                     return
                 if issues:
                     preview = "\n".join("• " + item for item in issues[:12])
@@ -825,7 +897,7 @@ def install(core, base_app):
                     pass
 
             core.ttk.Button(buttons, text="Редагувати реквізити", style="Accent.TButton", command=edit).pack(side="left")
-            core.ttk.Button(buttons, text="Працівники для ТЦК…", command=edit_tcc_workers).pack(side="left", padx=5)
+            core.ttk.Button(buttons, text="Водій для ТЦК…", command=edit_tcc_workers).pack(side="left", padx=5)
             core.ttk.Button(buttons, text="Власний / балансовий", command=lambda: set_scope(statement.SCOPE_OWN)).pack(side="left", padx=5)
             core.ttk.Button(buttons, text="Не включати", command=lambda: set_scope(statement.SCOPE_EXCLUDED)).pack(side="left", padx=5)
             core.ttk.Button(buttons, text="Оновити", command=refresh).pack(side="left", padx=5)
