@@ -1,8 +1,8 @@
 # Релізи Taxo
 
-**Stable / Latest:** [10.24-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.24-r9) — 8 файлів, exact source `e3770aa72b0744eee192979a2e569651bac4f257`, prerelease=false, GitHub Latest.
+**Stable / Latest:** [10.25-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r10) — 8 файлів, exact source `020d507ba40f565eb2e225d8dcb538188a3909a0`, prerelease=false, GitHub Latest.
 
-**Current Test:** [10.25-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r10) — exact source `020d507ba40f565eb2e225d8dcb538188a3909a0`, 8 files, prerelease=true.
+**Новішого Test ще немає.** Наступна продуктова ревізія — 10.26-r1 (TCC assignment у контексті вибраного ТЗ).
 
 **Previous stable:** [10.24-r3](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.24-r3).
 

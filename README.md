@@ -12,7 +12,7 @@
 - **Транспорт і СТОІР.** Картки ТЗ, пробіг, документи, технічне обслуговування, ремонти та контроль готовності.
 - **Експлуатація.** Шляхові листи, накази, закріплення водій–ТЗ, учасники наказів, DOCX/PDF/JPG, перегляд і друк.
 - **Документи.** Власні шаблони, контрольовані Word-редакції, PDF/друк, сховище готових документів, скани паперових оригіналів, окрема відмітка паперового підпису, фільтри та власні папки.
-- **Кореспонденція.** Вхідні/вихідні журнали, нумерація, контрольовані вкладення, фактичні стани й строки, а у Current Test — логічні справи/теми та ланцюжки листування без копіювання документів.
+- **Кореспонденція.** Вхідні/вихідні журнали, нумерація, контрольовані вкладення, фактичні стани й строки, а також логічні справи/теми та ланцюжки листування без копіювання документів.
 - **Інструктажі й стажування.** Редаговані програми, відомості підписів, листи стажування та каталог створених документів.
 - **Тахограф, звіти й резервування.** Аналогові тахокарти з ручною перевіркою, PDF/Excel-звіти та резервні копії робочого сховища.
 
@@ -47,7 +47,7 @@
 
 **10.24-r6 опублікована як Test; Stable/Latest лишається 10.24-r3.** Це контрольна ревізія без нової бізнес-логіки: у Taxo тепер **55 strict live routes**, із них **17 — кореспонденція**. Критичні дії r1–r5 перевіряються не лише на наявність кнопки, а на mapped + onscreen + usable + activation у живому Tk. Контролюються журнали, створення/відповідь/вкладення/відкриття документа, фактичне отримання/надсилання, стан/історія та всі основні дії зі справами/ланцюжками. Якщо дія зникне, стане недоступною або перестане активуватися, regression має впасти.
 
-## Стабільна 10.24-r9 — збереження копій документів транспортних засобів
+## Попередня стабільна 10.24-r9 — збереження копій документів транспортних засобів
 
 **10.24-r9 — Stable/Latest з 27.11.2026 за прямим рішенням власника після повторного ізольованого тестування; release має 8 canonical assets і exact source `e3770aa72b0744eee192979a2e569651bac4f257`.** Виправлено давню слабкість механізму документів ТЗ, що існувала від 10.2-r1 (21.09.2026): запис у БД міг лишитися, навіть якщо фізичної копії файла вже не було, а початковий шлях не зберігався. Тепер нова/замінена копія зберігається як власний файл Taxo у `Data/VehicleDocuments` разом із source path, розміром і SHA-256; UI показує фактичний стан файла, selected backup з документами ТЗ перевіряє bytes, restore повторно перевіряє їх, а архівування запису не відриває копію. Якщо legacy external/source файл ще існує, повний backup може забрати його у самодостатню workspace-копію всередині архіву. Якщо bytes уже фізично відсутні всюди, Taxo прямо показує втрату й не називає такий backup повним.
 
@@ -55,13 +55,14 @@
 
 **10.24-r8 опублікована як Current Test; Stable/Latest лишається 10.24-r3.** Бізнес-правила наказів, схема БД і формати документів не змінювалися. r8 перевіряє, що після повного закриття й повторного відкриття UI наказ знову читається з SQLite без втрати номера, дати, теми, стану, ролі/примітки учасника, frozen snapshot та sequence. Перехід «Чернетка» → «Діє в Taxo» не повинен змінювати participant data. r7-контроль add/edit/remove, live preview, DOCX/PDF і backup/restore лишається чинним.
 
-## Current Test 10.25-r10 — ТЦК та надійний імпорт державних XLSX / Дія
+## Stable / Latest 10.25-r10 — ТЦК, Інструктажі та надійний імпорт державних XLSX / Дія
 
-**10.25-r10 опублікована як окремий Test; Stable/Latest лишається 10.24-r9.** r9 окремо додав працівника для відомості ТЦК, незалежного від робочого водія. r10 довів імпорт державних XLSX/Дії: робочі поля, нова картка за потреби, військовий профіль, документи, raw-знімок і звірка записуються одним rollback-контуром; перед commit кожне змінене поле перечитується з БД.
+**10.25-r10 — Stable/Latest з 29.11.2026 за прямим рішенням власника.** Release має 8 canonical assets, exact product source `020d507ba40f565eb2e225d8dcb538188a3909a0`, prerelease=false і GitHub Latest. Лінія 10.25 включає планування та підготовку Інструктажів, окреме явне закріплення працівника для відомості ТЦК та атомарне застосування державних XLSX/Дії з read-back перед commit і повним rollback.
 
-Candidate START: **1771 tests PASS**; exact-source START/Windows/Win7/macOS — SUCCESS; Defender/integrity PASS. Exact source: `020d507ba40f565eb2e225d8dcb538188a3909a0`. Publisher #46190311313 — SUCCESS. Реальна база власника не використовувалась.
+Контрольний promotion-прогін: **1771/1771 PASS**; Windows, Windows 7 і macOS — SUCCESS, Windows Defender/integrity — PASS. Реальна робоча база власника автоматичними тестами не відкривалася і не змінювалася.
 
-**Потрібне повторне ручне UI-приймання власником.** До нього Issue #237 не закривається і єдине сховище документів не починається як новий великий блок.
+**Відома межа UX:** працівник для ТЦК зараз ведеться правильно як окрема пара «ТЗ ↔ працівник для ТЦК», але керування цією парою заховане у вікні відомості. Issue #237 лишається OPEN. Наступна продуктова ревізія **10.26-r1** має дати пряму дію «Працівники для ТЦК…» у контексті вибраного автомобіля, не змішуючи її з робочою парою водій↔ТЗ.
+
 
 ## Previous Test 10.25-r5 — повне віртуальне приймання Інструктажів
 
@@ -101,14 +102,15 @@ Virtual acceptance: candidate START **1718/1718 PASS**, 4/4 r1 scenarios; exact-
 
 ## Завантаження
 
-**Stable / Latest: [Taxo 10.24-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.24-r9)** — 8 файлів, exact source `e3770aa72b0744eee192979a2e569651bac4f257`.
+**Stable / Latest: [Taxo 10.25-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r10)** — 8 файлів, exact source `020d507ba40f565eb2e225d8dcb538188a3909a0`.
 
-- **Windows 10/11 x64 (Stable):** [інсталятор](https://github.com/RomanZavadaM/Taxo/releases/download/v10.24-r9/Taxo_v10_24_candidate_r9_Setup_Windows_x64.exe) · [portable](https://github.com/RomanZavadaM/Taxo/releases/download/v10.24-r9/Taxo_v10_24_candidate_r9_Windows_x64_Portable.zip)
-- **Windows 7 SP1 x64 (Stable):** [інсталятор](https://github.com/RomanZavadaM/Taxo/releases/download/v10.24-r9/Taxo_v10_24_candidate_r9_Setup_Windows7_x64.exe) · [portable](https://github.com/RomanZavadaM/Taxo/releases/download/v10.24-r9/Taxo_v10_24_candidate_r9_Windows7_x64_Portable.zip)
-- **macOS Stable:** [Apple Silicon](https://github.com/RomanZavadaM/Taxo/releases/download/v10.24-r9/Taxo_v10_24_candidate_r9_macOS_arm64_Portable.zip) · [Intel](https://github.com/RomanZavadaM/Taxo/releases/download/v10.24-r9/Taxo_v10_24_candidate_r9_macOS_x86_64_Portable.zip)
-- **Stable START/SHA256:** [START ZIP](https://github.com/RomanZavadaM/Taxo/releases/download/v10.24-r9/Taxo_v10_24_candidate_r9_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.24-r9/SHA256SUMS_v10_24_r9.txt)
+- **Windows 10/11 x64:** [інсталятор](https://github.com/RomanZavadaM/Taxo/releases/download/v10.25-r10/Taxo_v10_25_candidate_r10_Setup_Windows_x64.exe) · [portable](https://github.com/RomanZavadaM/Taxo/releases/download/v10.25-r10/Taxo_v10_25_candidate_r10_Windows_x64_Portable.zip)
+- **Windows 7 SP1 x64:** [інсталятор](https://github.com/RomanZavadaM/Taxo/releases/download/v10.25-r10/Taxo_v10_25_candidate_r10_Setup_Windows7_x64.exe) · [portable](https://github.com/RomanZavadaM/Taxo/releases/download/v10.25-r10/Taxo_v10_25_candidate_r10_Windows7_x64_Portable.zip)
+- **macOS:** [Apple Silicon](https://github.com/RomanZavadaM/Taxo/releases/download/v10.25-r10/Taxo_v10_25_candidate_r10_macOS_arm64_Portable.zip) · [Intel](https://github.com/RomanZavadaM/Taxo/releases/download/v10.25-r10/Taxo_v10_25_candidate_r10_macOS_x86_64_Portable.zip)
+- **START / контрольні суми:** [START ZIP](https://github.com/RomanZavadaM/Taxo/releases/download/v10.25-r10/Taxo_v10_25_candidate_r10_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.25-r10/SHA256SUMS_v10_25_r10.txt)
 
-**Current Test: [Taxo 10.25-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r10)** — exact source `020d507ba40f565eb2e225d8dcb538188a3909a0`, 8 файлів, prerelease. Previous Test: [10.25-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r9).
+Попередня Stable / rollback checkpoint: [10.24-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.24-r9). Нового Test після 10.25-r10 ще немає; наступна дозволена продуктова ревізія — **10.26-r1**.
+
 
 ## Початок роботи та дані
 

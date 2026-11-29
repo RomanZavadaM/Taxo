@@ -1,11 +1,11 @@
 # Випуски Taxo
 
-**Стан:** 28.11.2026: Stable/Latest 10.24-r9; Current Test 10.25-r10.
+**Стан:** 29.11.2026: Stable/Latest 10.25-r10; новішого Test ще немає.
 
 | Лінія | Версія | Призначення |
 |---|---|---|
-| Стабільна / Latest | [10.24-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.24-r9) | 8 canonical assets; vehicle-document Taxo-owned copy + source path/size/SHA-256; selected backup/restore validation incl. archived records. Exact source e3770aa72b0744eee192979a2e569651bac4f257; promotion PR #651 merged 3dfefa67ad9385ac18c8ee182c0a99a5a5a0effa; publisher #46014386874 SUCCESS; prerelease=false; GitHub Latest. |
-| Поточна тестова | [10.25-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r10) | 8 canonical assets; r9 TCC-specific worker assignment + r10 atomic government XLSX/Diia application with read-back, lossless raw snapshot, reconciliation and new-card rollback. Exact source 020d507ba40f565eb2e225d8dcb538188a3909a0; candidate START #46189166208 1771 PASS; exact-source START #46189742934, Windows #46189742883, Win7 #46189742879, macOS #46189742953 SUCCESS; publisher #46190311313 SUCCESS; prerelease=true. |
+| Стабільна / Latest | [10.25-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r10) | 8 canonical assets; Instructions line + explicit TCC worker↔vehicle assignment + atomic government XLSX/Diia application. Exact product source 020d507ba40f565eb2e225d8dcb538188a3909a0; promotion PR #694 merged 6ad07f953e840472f4cc235259983370ba6a33d6; START #46289013149 1771 PASS; Windows #46289013131, Win7 #46289013175, macOS #46289013219 SUCCESS; publisher #46289575653 SUCCESS; prerelease=false; GitHub Latest. |
+| Попередня стабільна / rollback | [10.24-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.24-r9) | 8 canonical assets; vehicle-document Taxo-owned copy + source path/size/SHA-256; selected backup/restore validation incl. archived records. Exact source e3770aa72b0744eee192979a2e569651bac4f257. |
 | Попередня тестова | [10.25-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r9) | Separate explicit TCC worker↔vehicle assignment independent from operational driver; exact source dee3deded61026ad5e40a91f3406b6f012665e61; 8 assets; prerelease=true. |
 | Попередня тестова | [10.25-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r4) | Event briefing + explicit manual conducted fact; exact source ed3b79a96659aa011f60fa7912092fbc15157cdb; prerelease=true. |
 | Попередня тестова | [10.25-r3](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r3) | 8 canonical assets; immutable program revisions + cumulative employee selection + exact prepared DOCX link/SHA-256; exact source 0c76b38b3aa3970245f430bee2bde7b5c062c5dd; prerelease=true. |

@@ -2,11 +2,11 @@
 
 Головна мова документації — українська. Публічний короткий опис доступний ще шістьма мовами: [переклади](i18n/README.md).
 
-**Stable / Latest:** [10.24-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.24-r9) — 27.11.2026, 8 файлів, exact source `e3770aa72b0744eee192979a2e569651bac4f257`, vehicle-document persistence + verified backup/restore.
+**Stable / Latest:** [10.25-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r10) — 29.11.2026, 8 файлів, exact source `020d507ba40f565eb2e225d8dcb538188a3909a0`, prerelease=false, GitHub Latest; Інструктажі + окреме TCC-закріплення + атомарний XLSX/Дія apply.
 
-**Current Test:** [10.25-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r10) — r9 separate TCC employee↔vehicle assignment plus r10 atomic government XLSX/Diia application; exact source `020d507ba40f565eb2e225d8dcb538188a3909a0`, 8 files, prerelease=true.
+**Наступний Test:** ще не опублікований. Наступна дозволена продуктова ревізія — **10.26-r1**: пряме керування працівником для ТЦК з картки/панелі вибраного ТЗ.
 
-**Попередня Stable:** [10.24-r3](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.24-r3).
+**Попередня Stable / rollback:** [10.24-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.24-r9).
 
 ## Робота з програмою
 
@@ -19,7 +19,7 @@
 - [Адміністрування й резервні копії](guides/ADMIN_GUIDE.md).
 - [Типові проблеми](guides/TROUBLESHOOTING.md).
 
-## Актуально для Stable 10.24-r9 / Test 10.25-r10
+## Актуально для Stable 10.25-r10
 
 Taxo допомагає створювати, редагувати, переглядати й друкувати накази. Паперовий оригінал лишається первинним контролем; позначка паперового підпису не є КЕП і не блокує виправлення робочого запису Taxo.
 
@@ -27,8 +27,8 @@ Taxo допомагає створювати, редагувати, перегл
 
 ## Випуски та стан
 
-- [Stable 10.24-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.24-r9) — Taxo-owned копії документів ТЗ, source path/size/SHA-256 і перевірений backup/restore
-- [Current Test 10.25-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r10) — r9 separate TCC worker assignment + r10 atomic government XLSX/Diia apply, exact source `020d507ba40f565eb2e225d8dcb538188a3909a0`, 8 files, prerelease=true
+- [Stable 10.25-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r10) — 8 assets, exact source `020d507ba40f565eb2e225d8dcb538188a3909a0`, Інструктажі, окремий працівник ТЦК та атомарний XLSX/Дія apply
+- [Previous Stable 10.24-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.24-r9) — Taxo-owned копії документів ТЗ, source path/size/SHA-256 і перевірений backup/restore
 - [Previous Test 10.25-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r9) — explicit TCC employee↔vehicle assignment independent from operational driver
 - [Previous Test 10.25-r3](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r3) — program revisions + cumulative employee selection + exact prepared DOCX link/SHA-256
 - [Previous Test 10.25-r2](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r2) — «На цей квартал» + exact program revision
