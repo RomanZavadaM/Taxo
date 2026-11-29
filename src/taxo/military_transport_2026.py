@@ -589,6 +589,56 @@ def add_worker_link(con, vehicle_id, *, employee_id=None, worker_name="", relati
     return int(cur.lastrowid)
 
 
+def update_worker_link(con, link_id, *, relation_note="", valid_from="", valid_until=""):
+    """Update validity/note of one explicit TCC worker↔vehicle link.
+
+    The linked vehicle and employee identity are intentionally immutable here.
+    Changing the person remains an explicit remove + add action, while ordinary
+    corrections to dates and the relation note can be made in place.
+    """
+    ensure_schema_on_connection(con)
+    row = con.execute(
+        """SELECT id,vehicle_id,employee_id
+             FROM vehicle_military_transport_workers
+            WHERE id=?""",
+        (int(link_id),),
+    ).fetchone()
+    if row is None:
+        raise ValueError("Закріплення працівника для ТЦК не знайдено.")
+
+    start = _day_text(valid_from) if valid_from else ""
+    end = _day_text(valid_until) if valid_until else ""
+    if start and end and end < start:
+        raise ValueError("Дата завершення закріплення не може бути раніше дати початку.")
+
+    if row["employee_id"] is not None:
+        existing = con.execute(
+            """SELECT id,valid_from,valid_until
+                 FROM vehicle_military_transport_workers
+                WHERE vehicle_id=? AND employee_id=? AND id<>?
+                ORDER BY id""",
+            (int(row["vehicle_id"]), int(row["employee_id"]), int(link_id)),
+        ).fetchall()
+        left_start = start or "0001-01-01"
+        left_end = end or "9999-12-31"
+        for other in existing:
+            right_start = str(other["valid_from"] or "") or "0001-01-01"
+            right_end = str(other["valid_until"] or "") or "9999-12-31"
+            if left_start <= right_end and right_start <= left_end:
+                raise ValueError(
+                    "Цей працівник уже має чинне або перекривне закріплення "
+                    "за цим ТЗ для відомості ТЦК."
+                )
+
+    con.execute(
+        """UPDATE vehicle_military_transport_workers
+              SET relation_note=?,valid_from=?,valid_until=?
+            WHERE id=?""",
+        (str(relation_note or "").strip(), start, end, int(link_id)),
+    )
+    return True
+
+
 def workers_for_vehicle(con, vehicle_id, on_date=None):
     ensure_schema_on_connection(con)
     day_text = _day_text(on_date or date.today())
