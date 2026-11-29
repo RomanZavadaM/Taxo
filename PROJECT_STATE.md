@@ -21,3 +21,5 @@
 Issue #237 remains OPEN until manual owner UI acceptance of 10.26-r1. Do not start a new product revision before that acceptance.
 
 **Unified document storage remains NOT STARTED.**
+
+Історична контрольна точка Taxo 10.3 / `v10.3`: `7d2044d2cad00acdd7d6fccdad2ffc037dc2bf60`.
