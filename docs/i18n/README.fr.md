@@ -4,21 +4,21 @@
 
 Taxo est un système de bureau pour les entreprises de transport : personnel et véhicules, horaires et temps de travail, feuilles de route, ordres, documents, maintenance, rapports et sauvegardes.
 
-## Versions actuelles
+## Version actuelle
 
-**Stable / Latest : [Taxo 10.26-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r1).** 8 fichiers, source exacte `38bee1cfe3ff18172a634bb972384cc89cc1c24e`, prerelease=false, GitHub Latest.
+**Stable / Latest : [Taxo 10.26-r2](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r2).** 8 fichiers, source produit exacte `5bf46477780f86de5e5ad42276a29bfdee70ed10`, prerelease=false, GitHub Latest.
 
-**Current Test :** [Taxo 10.26-r2](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r2), 8 fichiers, source exacte `5bf46477780f86de5e5ad42276a29bfdee70ed10`, prerelease=true. Les affectations TCC existantes employé↔véhicule peuvent maintenant être modifiées directement via **« Modifier… »** ou un double-clic (période de validité/note) ; l’affectation opérationnelle du conducteur reste séparée. Issue #237 reste ouverte jusqu’à la validation manuelle du propriétaire.
+Il n’existe **aucune version Test plus récente**. Stable précédent / rollback : [Taxo 10.26-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r1).
 
-**Stable précédent / rollback :** [Taxo 10.25-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r10).
+10.26-r2 conserve l’affectation TCC employé↔véhicule séparée de l’affectation opérationnelle du conducteur. La période de validité et la note d’une affectation TCC existante peuvent maintenant être modifiées via **« Modifier… »** ou un double-clic sans suppression puis nouvel ajout ; les périodes qui se chevauchent restent bloquées.
 
 ## Téléchargements
 
-Stable : [START ZIP](https://github.com/RomanZavadaM/Taxo/releases/download/v10.26-r1/Taxo_v10_26_candidate_r1_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.26-r1/SHA256SUMS_v10_26_r1.txt).
+Stable : [START ZIP](https://github.com/RomanZavadaM/Taxo/releases/download/v10.26-r2/Taxo_v10_26_candidate_r2_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.26-r2/SHA256SUMS_v10_26_r2.txt) · [Release complet](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r2).
 
 ## Données et documentation
 
-Conservez les bases et documents dans un dossier de travail séparé et sauvegardez-le avant une mise à jour. [Guide utilisateur (ukrainien)](../guides/USER_MANUAL.md) · [Démarrage rapide](../guides/QUICK_START.md)
+Conservez les bases et documents dans un dossier de travail séparé et sauvegardez-le avant une mise à jour. [Guide utilisateur (ukrainien)](../guides/USER_MANUAL.md) · [Démarrage rapide](../guides/QUICK_START.md) · [Historique des versions](../releases/RELEASE_INDEX.md).
 
 Le développement commence par [START_HERE.md](../../START_HERE.md). Le README ukrainien et l’état GitHub réel font autorité.
 
