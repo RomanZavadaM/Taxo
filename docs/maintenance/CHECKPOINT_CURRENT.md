@@ -1,22 +1,22 @@
-# CHECKPOINT_CURRENT — Taxo
+# Taxo — current checkpoint
 
-**28.11.2026 — Stable/Latest 10.24-r9; Current Test 10.25-r10.**
+**29.11.2026 — Stable/Latest 10.25-r10. Новішого Test ще немає.**
 
 ## Stable / Latest
+- v10.25-r10
+- exact product source `020d507ba40f565eb2e225d8dcb538188a3909a0`
+- 8 canonical assets
+- prerelease=false, draft=false, GitHub Latest
+- promotion PR #694 → main `6ad07f953e840472f4cc235259983370ba6a33d6`
+- START #46289013149: 1771/1771 PASS
+- Windows #46289013131, Win7 #46289013175, macOS #46289013219: SUCCESS
+- publisher #46289575653: SUCCESS
+
+## Previous stable / rollback
 - v10.24-r9
 - exact source `e3770aa72b0744eee192979a2e569651bac4f257`
-- 8 canonical assets; prerelease=false; GitHub Latest.
 
-## Current Test
-- v10.25-r10
-- exact source `020d507ba40f565eb2e225d8dcb538188a3909a0`
-- 8 canonical assets; prerelease=true.
-- candidate START #46189166208 — 1771 PASS; Windows #46189166294; Win7 #46189166202; macOS #46189166417 SUCCESS.
-- exact-source START #46189742934 — 1771 PASS; Windows #46189742883; Win7 #46189742879; macOS #46189742953 SUCCESS; Defender/integrity PASS.
-- publisher #46190311313 SUCCESS.
+## Next product work
+10.26-r1: direct TCC employee assignment control from the selected vehicle. Keep TCC employee↔vehicle relation separate from operational driver↔vehicle assignment. Issue #237 stays open through owner acceptance.
 
-## Previous Test
-- v10.25-r9 — separate TCC worker assignment; exact source `dee3deded61026ad5e40a91f3406b6f012665e61`.
-
-## Next
-Manual owner acceptance. Issue #237 remains OPEN. Unified document storage NOT STARTED. Next completed product revision: 10.26-r1.
+Unified document storage: NOT STARTED.

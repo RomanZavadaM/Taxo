@@ -1917,3 +1917,12 @@
 - v10.25-r10 published as Test prerelease with 8 canonical assets, exact target `020d507ba40f565eb2e225d8dcb538188a3909a0`. Stable remains v10.24-r9.
 - Issue #237 remains OPEN; unified document storage remains not started.
 - Version rule: after 10.25-r10, next completed product revision is 10.26-r1.
+
+
+## 29.11.2026 — 10.25-r10 promoted to Stable/Latest + TCC UX acceptance
+- Owner decision: promote existing immutable v10.25-r10 to Stable/Latest.
+- Promotion PR #694 merged as `6ad07f953e840472f4cc235259983370ba6a33d6`.
+- Promotion verification head `594d132e9636b9112a4b88ece3417cae97ff794c`: START #46289013149 — 1771/1771 PASS; Windows #46289013131, Win7 #46289013175, macOS #46289013219 — SUCCESS; Defender/integrity PASS.
+- Publisher #46289575653 — SUCCESS. Release v10.25-r10: prerelease=false, draft=false, GitHub Latest, 8 assets, tag target remains `020d507ba40f565eb2e225d8dcb538188a3909a0`.
+- Owner acceptance finding: TCC employee↔vehicle relation exists and remains independent from operational driver, but the edit path is hidden inside the statement window. Next product revision 10.26-r1 must expose «Працівники для ТЦК…» from the selected vehicle context.
+- Unified document storage remains not started.
