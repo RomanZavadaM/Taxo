@@ -6,14 +6,13 @@ Taxo est un système de bureau pour les entreprises de transport : personnel et 
 
 ## Versions actuelles
 
-**Stable / Latest : [Taxo 10.25-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r10).** 8 fichiers, source exacte `020d507ba40f565eb2e225d8dcb538188a3909a0`, prerelease=false, GitHub Latest.
+**Stable / Latest : [Taxo 10.26-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r1).** 8 fichiers, source exacte `38bee1cfe3ff18172a634bb972384cc89cc1c24e`, prerelease=false, GitHub Latest.
 
-**Current Test : [Taxo 10.26-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r1).** 8 fichiers, source exacte `38bee1cfe3ff18172a634bb972384cc89cc1c24e`, prerelease=true. Le véhicule sélectionné propose maintenant directement « Employés pour TCC… ». La même affectation explicite employé↔véhicule TCC est réutilisée et reste séparée du conducteur opérationnel. Copier l’affectation opérationnelle reste une action explicite de l’utilisateur. L’acceptation manuelle du propriétaire reste à faire (Issue #237).
+**Stable précédent / rollback :** [Taxo 10.25-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r10). Il n’existe pas encore de Test plus récent.
 
 ## Téléchargements
 
-Stable : Windows 10/11 x64 · Windows 7 SP1 x64 · macOS Intel / Apple Silicon.  
-Current Test : [START ZIP](https://github.com/RomanZavadaM/Taxo/releases/download/v10.26-r1/Taxo_v10_26_candidate_r1_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.26-r1/SHA256SUMS_v10_26_r1.txt).
+Stable : [START ZIP](https://github.com/RomanZavadaM/Taxo/releases/download/v10.26-r1/Taxo_v10_26_candidate_r1_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.26-r1/SHA256SUMS_v10_26_r1.txt).
 
 ## Données et documentation
 

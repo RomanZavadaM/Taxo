@@ -15,6 +15,6 @@
 
 r7 не змінює бізнес-правила наказів. Вона додає наскрізний live-control «Учасники / ТЗ»: add/edit/remove синхронізують відкритий preview, DOCX/PDF звіряються з frozen participant snapshot, history та full backup/restore зберігають identity/role/note/snapshot/sequence.
 
-Stable/Latest = 10.25-r10; Current Test = 10.26-r1. TCC-працівника тепер можна редагувати безпосередньо в контексті вибраного авто через той самий explicit assignment mechanism. Issue #237 лишається OPEN до ручного owner acceptance. Unified document storage ще не починається.
+Stable/Latest = 10.26-r1; новішого Test ще немає. TCC-працівника тепер можна редагувати безпосередньо в контексті вибраного авто через той самий explicit assignment mechanism. Issue #237 лишається OPEN через відомий UX-дефект редагування чинного TCC-закріплення. Unified document storage ще не починається.
 
 Automatic e-mail/mailbox sync, external integrations, OCR/AI APPLY і physical attachment purge лишаються окремими рішеннями. Історичні аудити не переписувати заднім числом; актуальний стан — у CHECKPOINT_CURRENT/PROJECT_STATE.

@@ -6,14 +6,13 @@ Taxo は運送事業者向けのデスクトップシステムです。従業員
 
 ## 現在のリリース
 
-**Stable / Latest: [Taxo 10.25-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r10).** 8 ファイル、正確な product source `020d507ba40f565eb2e225d8dcb538188a3909a0`、prerelease=false、GitHub Latest。
+**Stable / Latest: [Taxo 10.26-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r1).** 8 ファイル、正確な product source `38bee1cfe3ff18172a634bb972384cc89cc1c24e`、prerelease=false、GitHub Latest。
 
-**Current Test: [Taxo 10.26-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r1).** 8 ファイル、正確な product source `38bee1cfe3ff18172a634bb972384cc89cc1c24e`、prerelease=true。選択した車両から直接「TCC 従業員…」を開けるようになりました。同じ明示的な TCC 従業員↔車両割当を再利用し、通常の運転者割当とは分離したままです。通常の作業割当を取り込む操作はユーザーの明示的な操作のままです。所有者による手動受入れ（Issue #237）はまだ必要です。
+**前の Stable / rollback:** [Taxo 10.25-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r10)。これより新しい Test リリースはまだありません。
 
 ## ダウンロード
 
-Stable: Windows 10/11 x64 · Windows 7 SP1 x64 · macOS Intel / Apple Silicon。  
-Current Test: [START ZIP](https://github.com/RomanZavadaM/Taxo/releases/download/v10.26-r1/Taxo_v10_26_candidate_r1_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.26-r1/SHA256SUMS_v10_26_r1.txt)。
+Stable: [START ZIP](https://github.com/RomanZavadaM/Taxo/releases/download/v10.26-r1/Taxo_v10_26_candidate_r1_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.26-r1/SHA256SUMS_v10_26_r1.txt).
 
 ## データと文書
 

@@ -1,10 +1,10 @@
 # Релізи Taxo
 
-**Stable / Latest:** [10.25-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r10) — 8 файлів, exact source `020d507ba40f565eb2e225d8dcb538188a3909a0`, prerelease=false, GitHub Latest.
+**Stable / Latest:** [10.26-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r1) — 8 файлів, exact source `38bee1cfe3ff18172a634bb972384cc89cc1c24e`, prerelease=false, GitHub Latest.
 
-**Current Test:** [10.26-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r1) — 8 файлів, exact source `38bee1cfe3ff18172a634bb972384cc89cc1c24e`, prerelease=true; «Працівники для ТЦК…» безпосередньо у контексті вибраного ТЗ.
+**Current Test:** новішого Test після Stable 10.26-r1 ще немає.
 
-**Previous stable:** [10.24-r3](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.24-r3).
+**Previous stable / rollback:** [10.25-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r10).
 
 - [Примітки 10.26-r1](RELEASE_NOTES_v10.26-r1.md)
 - [Примітки 10.25-r10](RELEASE_NOTES_v10.25-r10.md)
