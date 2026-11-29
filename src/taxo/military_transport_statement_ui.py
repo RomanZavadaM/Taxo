@@ -173,7 +173,8 @@ def _worker_assignment_dialog(core, parent, vehicle_id, vehicle_row, report_day,
         text=(
             "Основний сценарій — закріпити водія за цим автобусом/ТЗ для відомості ТЦК. "
             "За потреби можна окремо вибрати іншого працівника. "
-            "Це НЕ змінює робочу пару водій–ТЗ. "
+            "Це окреме закріплення для відомості ТЦК. "
+            "Воно НЕ змінює робочі пари водій–ТЗ. "
             "Стан і звіт перевіряються на дату %s." % _display_day(report_day)
         ),
         wraplength=1060, justify="left",
@@ -367,10 +368,16 @@ def _worker_assignment_dialog(core, parent, vehicle_id, vehicle_row, report_day,
             on_change()
 
         core.ttk.Button(buttons, text="Скасувати", command=dialog.destroy).pack(side="right")
-        core.ttk.Button(
-            buttons, text="Закріпити" if driver_only else "Додати",
-            style="Accent.TButton", command=save_person
-        ).pack(side="right", padx=(0, 8))
+        if driver_only:
+            core.ttk.Button(
+                buttons, text="Закріпити",
+                style="Accent.TButton", command=save_person
+            ).pack(side="right", padx=(0, 8))
+        else:
+            core.ttk.Button(
+                buttons, text="Додати",
+                style="Accent.TButton", command=save_person
+            ).pack(side="right", padx=(0, 8))
         dialog.transient(win)
         try:
             dialog.grab_set()
