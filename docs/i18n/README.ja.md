@@ -2,27 +2,26 @@
 
 🇺🇦 [Українська](../../README.md) · 🇬🇧 [English](README.en.md) · 🇩🇪 [Deutsch](README.de.md) · 🇪🇸 [Español](README.es.md) · 🇫🇷 [Français](README.fr.md) · 🇰🇷 [한국어](README.ko.md) · 🇯🇵 [日本語](README.ja.md)
 
-Taxo は運送事業者向けのデスクトップアプリです。従業員・車両、勤務予定・労働時間、運行記録、命令書、文書、整備、帳票、バックアップを管理します。
+Taxo は運送事業者向けのデスクトップシステムです。従業員と車両、勤務表と労働時間、運行書類、命令書、文書、整備、レポート、バックアップを扱います。
 
-## 以前の Stable 10.24-r3
+## 現在のリリース
 
-**10.24-r3 は 2026年11月23日の所有者の明示的な決定により Stable/Latest に昇格しました。** 10.23-r4 の受け入れ済み機能に加え、r1–r3 の連絡文書機能を含みます。受信/送信ジャーナル、安全な番号付け、管理された添付、検索、日付/カレンダー、並べ替え、文書カード、作成・返信・添付・文書を開く操作があります。送信日が空なら、実際に送信済みとはみなしません。
+**Stable / Latest: [Taxo 10.25-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r10).** 8 ファイル、正確な product source `020d507ba40f565eb2e225d8dcb538188a3909a0`、prerelease=false、GitHub Latest。前の Stable / rollback checkpoint: [10.24-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.24-r9)。
 
-37 の厳格な live UI 経路で表示・画面内配置・利用可能性・操作実行を検証します。START、Windows、Windows 7、macOS Intel/Apple Silicon は成功し、Windows/Win7 は Defender と整合性検査も通過しました。全機能の完全な網羅 (#556) と命令書のより広い end-to-end 監査 (#553) は引き続き未完了です。
+10.25-r10 には、教育・安全指導の一連の流れ、通常の運転者割当とは独立した TCC 報告用の明示的な従業員↔車両割当、commit 前の read-back と失敗時の完全 rollback を備えた政府 XLSX/Diia の原子的な適用が含まれます。
+
+**既知の UX 制限:** TCC 従業員割当は現在 TCC 帳票ウィンドウから管理します。次の製品リビジョン **10.26-r1** では、通常の運転者割当と混在させず、選択した車両から直接「TCC 従業員…」を管理できるようにします。
 
 ## ダウンロード
 
-**Stable / Latest: [Taxo 10.24-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.24-r9).** 以前の Stable: [10.24-r3](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.24-r3).
+Windows 10/11 x64 · Windows 7 SP1 x64 · macOS Intel / Apple Silicon · [START ZIP](https://github.com/RomanZavadaM/Taxo/releases/download/v10.25-r10/Taxo_v10_25_candidate_r10_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.25-r10/SHA256SUMS_v10_25_r10.txt)
 
-Windows 10/11 x64 · Windows 7 SP1 x64 · macOS Intel / Apple Silicon · [START ZIP](https://github.com/RomanZavadaM/Taxo/releases/download/v10.24-r9/Taxo_v10_24_candidate_r9_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.24-r9/SHA256SUMS_v10_24_r9.txt)
+これより新しい Test リリースはまだありません。次に許可される製品リビジョンは 10.26-r1 です。
 
-**Stable / Latest:** [Taxo 10.24-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.24-r9)、8 ファイル、exact source `e3770aa72b0744eee192979a2e569651bac4f257`。車両文書の保存と backup/restore 保護は現在の Stable に含まれます。
+## データと文書
 
+データベースと文書は別の作業フォルダーに保存し、更新前にバックアップしてください。[ユーザーガイド（ウクライナ語）](../guides/USER_MANUAL.md) · [クイックスタート](../guides/QUICK_START.md)
 
-**Current Test:** [Taxo 10.25-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r10)、8 ファイル、exact source `020d507ba40f565eb2e225d8dcb538188a3909a0`。r9 では通常の運転者とは独立した TCC 用の従業員↔車両割当を追加しました。r10 では政府 XLSX / Diia の適用を原子的にし、従業員データ、軍事情報、文書、raw source、照合、新規カード作成を同一トランザクションで保存し、エラー時はすべてロールバックします。Stable は 10.24-r9 のままです。
-
-データベースと文書は別の作業フォルダーに保存し、更新前にバックアップしてください。[利用者ガイド（ウクライナ語）](../guides/USER_MANUAL.md) · [Quick Start](../guides/QUICK_START.md)
-
-開発: [START_HERE.md](../../START_HERE.md).
+開発は [START_HERE.md](../../START_HERE.md) から開始します。ウクライナ語 README と実際の GitHub 状態が正本です。
 
 Copyright © 2026 Roman Zavada (Роман Завада). All rights reserved. [LICENSE](../../LICENSE.md).

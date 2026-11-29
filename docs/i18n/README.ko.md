@@ -2,27 +2,26 @@
 
 🇺🇦 [Українська](../../README.md) · 🇬🇧 [English](README.en.md) · 🇩🇪 [Deutsch](README.de.md) · 🇪🇸 [Español](README.es.md) · 🇫🇷 [Français](README.fr.md) · 🇰🇷 [한국어](README.ko.md) · 🇯🇵 [日本語](README.ja.md)
 
-Taxo는 운송업체용 데스크톱 프로그램으로 직원과 차량, 일정과 근무시간, 운행일지, 명령서, 문서, 정비, 보고서와 백업을 관리합니다.
+Taxo는 운송 사업자를 위한 데스크톱 시스템입니다. 직원과 차량, 근무표와 근로시간, 운행 문서, 명령서, 문서 관리, 정비, 보고서 및 백업을 다룹니다.
 
-## 이전 Stable 10.24-r3
+## 현재 버전
 
-**10.24-r3는 2026년 11월 23일 소유자의 명시적 결정으로 Stable/Latest로 승격되었습니다.** 10.23-r4의 승인된 기능에 더해 r1–r3 서신 기능이 포함됩니다. 수신/발신 저널, 안전한 번호 부여, 제어 첨부, 검색, 날짜/달력, 정렬 가능한 표, 서신 카드, 새 서신·답변·첨부·문서 열기 기능을 제공합니다. 발송일이 비어 있으면 실제 발송으로 간주하지 않습니다.
+**Stable / Latest: [Taxo 10.25-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r10).** 8개 파일, 정확한 제품 소스 `020d507ba40f565eb2e225d8dcb538188a3909a0`, prerelease=false, GitHub Latest. 이전 Stable / rollback 지점: [10.24-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.24-r9).
 
-37개의 엄격한 live UI 경로가 표시 여부, 화면 내 위치, 사용 가능 상태와 실제 활성화를 검사합니다. START, Windows, Windows 7, macOS Intel/Apple Silicon 검사가 성공했으며 Windows/Win7은 Defender와 무결성 검사도 통과했습니다. 전체 기능 완전 커버리지(#556)와 더 넓은 명령서 end-to-end 감사(#553)는 계속 진행 중입니다.
+10.25-r10에는 교육/안전 지시 전체 흐름, 일반 운전자 배정과 분리된 TCC 보고용 명시적 직원↔차량 배정, 그리고 commit 전 재확인과 오류 시 전체 rollback을 포함한 정부 XLSX/Diia 원자적 적용이 포함됩니다.
+
+**알려진 UX 한계:** TCC 직원 배정은 현재 TCC 보고서 창에서 관리합니다. 다음 제품 버전 **10.26-r1**에서는 일반 운전자 배정과 섞지 않고 선택한 차량에서 바로 “TCC 직원…”을 관리할 수 있게 합니다.
 
 ## 다운로드
 
-**Stable / Latest: [Taxo 10.24-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.24-r9).** 이전 Stable: [10.24-r3](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.24-r3).
+Windows 10/11 x64 · Windows 7 SP1 x64 · macOS Intel / Apple Silicon · [START ZIP](https://github.com/RomanZavadaM/Taxo/releases/download/v10.25-r10/Taxo_v10_25_candidate_r10_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.25-r10/SHA256SUMS_v10_25_r10.txt)
 
-Windows 10/11 x64 · Windows 7 SP1 x64 · macOS Intel / Apple Silicon · [START ZIP](https://github.com/RomanZavadaM/Taxo/releases/download/v10.24-r9/Taxo_v10_24_candidate_r9_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.24-r9/SHA256SUMS_v10_24_r9.txt)
+아직 더 새로운 Test 릴리스는 없습니다. 다음 허용 제품 버전은 10.26-r1입니다.
 
-**Stable / Latest:** [Taxo 10.24-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.24-r9), 8개 파일, exact source `e3770aa72b0744eee192979a2e569651bac4f257`. 차량 문서 보존 및 backup/restore 보호 기능이 이제 Stable에 포함됩니다.
+## 데이터와 문서
 
+데이터베이스와 문서는 별도의 작업 폴더에 보관하고 업데이트 전에 백업하십시오. [사용자 안내서(우크라이나어)](../guides/USER_MANUAL.md) · [빠른 시작](../guides/QUICK_START.md)
 
-**Current Test:** [Taxo 10.25-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r10), 8개 파일, exact source `020d507ba40f565eb2e225d8dcb538188a3909a0`. r9는 일반 운전자와 독립적인 TCC용 직원↔차량 배정을 추가했습니다. r10은 정부 XLSX/Diia 적용을 원자적으로 처리하여 직원 데이터, 군 관련 프로필, 문서, 원본 raw 데이터, 대조 상태와 신규 직원 카드 생성을 하나의 트랜잭션으로 저장하고 오류 시 전체를 롤백합니다. Stable은 10.24-r9입니다.
+개발 작업은 [START_HERE.md](../../START_HERE.md)에서 시작합니다. 우크라이나어 README와 실제 GitHub 상태가 기준입니다.
 
-데이터베이스와 문서는 별도 작업 폴더에 보관하고 업데이트 전에 백업하세요. [사용 설명서(우크라이나어)](../guides/USER_MANUAL.md) · [Quick Start](../guides/QUICK_START.md)
-
-개발: [START_HERE.md](../../START_HERE.md).
-
-Copyright © 2026 Roman Zavada (Роман Завада). 모든 권리 보유. [LICENSE](../../LICENSE.md).
+Copyright © 2026 Roman Zavada (Роман Завада). All rights reserved. [LICENSE](../../LICENSE.md).
