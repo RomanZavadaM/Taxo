@@ -3,8 +3,10 @@
 Головний і нормативний опис продукту — [український README](../../README.md).
 
 - **Stable / Latest:** [10.26-r2](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r2), 8 файлів, exact product source `5bf46477780f86de5e5ad42276a29bfdee70ed10`, prerelease=false, GitHub Latest.
-- **Current Test:** новішого Test після Stable 10.26-r2 немає.
+- **Current Test:** [10.26-r3](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r3), 8 файлів, exact product source `9bc49065483b26a58064ce6f632bc82751018504`, prerelease=true.
 - **Попередня Stable / rollback:** [10.26-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r1).
+
+10.26-r3 завершує driver-first ТЦК-сценарій: persisted закріплення повинно діяти на дату відомості, а own/balance export без працівника блокується; Issue #710 OPEN до ручного приймання.
 
 10.26-r2 зберігає окреме TCC employee↔vehicle закріплення і додає пряме «Редагувати…»/подвійний клік для строків та примітки без remove + re-add; робочий водій лишається окремим. Issue #237 закрито як completed.
 

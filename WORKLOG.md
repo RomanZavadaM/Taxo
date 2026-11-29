@@ -1,3 +1,17 @@
+## 29.11.2026 — 10.26-r3 Current Test: завершено persisted водія ТЦК
+
+- Власник уточнив ручний дефект: «вибраний» водій міг не бути фактично активним ТЦК-закріпленням на дату відомості, а PDF/XLSX дозволяли порожню графу.
+- Issue #710 уточнено наскрізними критеріями; operational driver↔vehicle не підміняє TCC relation автоматично.
+- PR #713 перевірив fix на candidate: exact `6b15abf1fbec60d916c51524aa75c2495a39fb01`; START 1790/1790, Windows/Win7/macOS SUCCESS, Defender/integrity PASS.
+- Паралельний PR #711 встиг злити початковий r3 у main до #713; оскільки tag/release ще не існували, виправлення інтегровано в ту саму невидану r3 через PR #714.
+- PR #714 merged; final exact product source `9bc49065483b26a58064ce6f632bc82751018504`.
+- Exact-source main: START #46313632300 — 1790/1790 PASS; Windows #46313632171, Win7 #46313632186, macOS #46313632195 — SUCCESS; Defender/integrity PASS.
+- Старий trigger #715 для неповного source `1590082...` закрито як superseded.
+- Final trigger #716 merged as `507dafe6749f3667dbcc008ee32449c17c024f66`; publisher #46314751795 SUCCESS.
+- Published Test `v10.26-r3`: 8 canonical assets, prerelease=true, exact target `9bc49065483b26a58064ce6f632bc82751018504`.
+- Stable/Latest лишається v10.26-r2.
+- Issue #710 лишається OPEN до ручного owner acceptance. Unified document storage не стартує до recovery/acceptance checkpoint.
+
 ## 29.11.2026 — Stable 10.26-r2 documentation closure
 
 - Docs PR #707 merged as `b5b4fc368248d22512aef3497e23b2943891db46`.

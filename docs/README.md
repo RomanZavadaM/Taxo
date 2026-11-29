@@ -4,7 +4,7 @@
 
 **Stable / Latest:** [10.26-r2](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r2) — 29.11.2026, 8 файлів, exact product source `5bf46477780f86de5e5ad42276a29bfdee70ed10`, prerelease=false, GitHub Latest.
 
-**Current Test:** новішого Test після Stable 10.26-r2 немає.
+**Current Test:** [10.26-r3](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r3) — 8 файлів, exact product source `9bc49065483b26a58064ce6f632bc82751018504`, prerelease=true.
 
 **Попередня Stable / rollback:** [10.26-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r1).
 
@@ -28,7 +28,7 @@ Taxo допомагає створювати, редагувати, перегл
 ## Випуски та стан
 
 - [Stable 10.26-r2](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r2) — 8 assets, exact source `5bf46477780f86de5e5ad42276a29bfdee70ed10`; direct TCC employee↔vehicle control + in-place validity/note edit; prerelease=false, GitHub Latest
-- Current Test — новішого Test після Stable 10.26-r2 немає
+- [Current Test 10.26-r3](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r3) — persisted ТЦК-водій на дату відомості, same worker in PDF/XLSX, blank own/balance export blocked; Issue #710 OPEN
 - [Previous Stable 10.26-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r1) — direct TCC employee↔vehicle control from selected vehicle
 - [Older rollback 10.25-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r10) — Instructions line + explicit TCC worker↔vehicle assignment + atomic government XLSX/Diia apply
 - [Previous Stable 10.24-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.24-r9) — Taxo-owned копії документів ТЗ, source path/size/SHA-256 і перевірений backup/restore
@@ -39,6 +39,7 @@ Taxo допомагає створювати, редагувати, перегл
 - [Test 10.24-r7](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.24-r7) — end-to-end live-control «Учасники / ТЗ»; Stable не змінює
 - [Test 10.24-r6](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.24-r6) — full live-control correspondence actions; Stable не змінює
 - [Попередній Test 10.24-r5](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.24-r5) — logical cases/threads без копіювання листів
+- [Що нового у 10.26-r3](releases/RELEASE_NOTES_v10.26-r3.md)
 - [Що нового у 10.26-r2](releases/RELEASE_NOTES_v10.26-r2.md)
 - [Що нового у 10.26-r1](releases/RELEASE_NOTES_v10.26-r1.md)
 - [Що нового у 10.25-r10](releases/RELEASE_NOTES_v10.25-r10.md)
