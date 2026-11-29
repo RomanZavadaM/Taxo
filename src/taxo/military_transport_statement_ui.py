@@ -135,7 +135,7 @@ def _worker_assignment_dialog(core, parent, vehicle_id, vehicle_row, report_day,
     win = core.tk.Toplevel(parent)
     plate = str(vehicle_row.get("plate") or "").strip()
     name = str(vehicle_row.get("name") or "").strip()
-    win.title("Працівники для ТЦК — %s" % (plate or name or "ТЗ"))
+    win.title("Водій / працівник для ТЦК — %s" % (plate or name or "ТЗ"))
     try:
         core.fit_window_to_screen(win, 1120, 650, 860, 520)
         core.configure_toplevel(win, title=win.title(), minsize=(860, 520))
@@ -147,15 +147,16 @@ def _worker_assignment_dialog(core, parent, vehicle_id, vehicle_row, report_day,
     body.pack(fill="both", expand=True)
     core.ttk.Label(
         body,
-        text="Закріплення працівників за ТЗ саме для відомості ТЦК",
+        text="Закріплення водія / працівника за ТЗ для відомості ТЦК",
         style="Title.TLabel",
     ).pack(anchor="w")
     core.ttk.Label(
         body,
         text=(
-            "Це окреме закріплення і воно НЕ змінює робочі пари водій–ТЗ. "
-            "Працівник для відомості ТЦК може відрізнятися від водія, який звичайно працює на цьому авто. "
-            "Стан відображається на дату %s." % _display_day(report_day)
+            "Основний сценарій — закріпити водія за цим автобусом/ТЗ для відомості ТЦК. "
+            "За потреби можна окремо вибрати іншого працівника. "
+            "Це НЕ змінює робочу пару водій–ТЗ. "
+            "Стан і звіт перевіряються на дату %s." % _display_day(report_day)
         ),
         wraplength=1060, justify="left",
     ).pack(anchor="w", pady=(4, 8))
@@ -229,26 +230,42 @@ def _worker_assignment_dialog(core, parent, vehicle_id, vehicle_row, report_day,
             tree.focus(str(select_id))
             tree.see(str(select_id))
 
-    def add_employee():
+    def add_person(driver_only=True):
         con = core.db()
         try:
-            choices = entity_choices.list_employee_choices(con, active_only=True)
+            choices = (
+                entity_choices.list_driver_choices(con, active_only=True)
+                if driver_only
+                else entity_choices.list_employee_choices(con, active_only=True)
+            )
         finally:
             con.close()
         if not choices:
+            if driver_only:
+                message = (
+                    "У базі Taxo немає активних водіїв для вибору. "
+                    "Перевірте роль «Водій» у картці працівника або скористайтесь "
+                    "«Додати працівника…», якщо для ТЦК потрібна інша особа."
+                )
+            else:
+                message = "У базі Taxo немає активних працівників для вибору."
             core.messagebox.showinfo(
                 "Працівники для ТЦК",
-                "У базі Taxo немає активних працівників для вибору.",
+                message,
                 parent=win,
             )
             return
 
         dialog = core.tk.Toplevel(win)
-        dialog.title("Додати працівника для відомості ТЦК")
+        dialog.title(
+            "Закріпити водія для відомості ТЦК"
+            if driver_only
+            else "Додати працівника для відомості ТЦК"
+        )
         try:
-            core.fit_window_to_screen(dialog, 760, 360, 680, 320)
+            core.fit_window_to_screen(dialog, 760, 390, 680, 340)
         except Exception:
-            dialog.geometry("760x360")
+            dialog.geometry("760x390")
         form = core.ttk.Frame(dialog, padding=14)
         form.pack(fill="both", expand=True)
         form.columnconfigure(1, weight=1)
@@ -260,7 +277,9 @@ def _worker_assignment_dialog(core, parent, vehicle_id, vehicle_row, report_day,
         until_var = core.tk.StringVar(value="")
         note_var = core.tk.StringVar(value="")
 
-        core.ttk.Label(form, text="Працівник:").grid(row=0, column=0, sticky="w", padx=(0, 10), pady=6)
+        core.ttk.Label(
+            form, text="Водій:" if driver_only else "Працівник:"
+        ).grid(row=0, column=0, sticky="w", padx=(0, 10), pady=6)
         core.ttk.Combobox(
             form, textvariable=employee_var, values=labels, state="readonly"
         ).grid(row=0, column=1, sticky="ew", pady=6)
@@ -274,7 +293,8 @@ def _worker_assignment_dialog(core, parent, vehicle_id, vehicle_row, report_day,
             form,
             text=(
                 "ПІБ, рік народження та адреса беруться з картки працівника. "
-                "ВОС і військове звання — з «Працівники → Військові дані / Дія»."
+                "ВОС і військове звання — з «Працівники → Військові дані / Дія». "
+                "Це закріплення використає саме відомість ТЦК на вказану дату."
             ),
             style="Muted.TLabel", wraplength=690, justify="left",
         ).grid(row=4, column=0, columnspan=2, sticky="w", pady=(10, 6))
@@ -282,7 +302,7 @@ def _worker_assignment_dialog(core, parent, vehicle_id, vehicle_row, report_day,
         buttons = core.ttk.Frame(form)
         buttons.grid(row=5, column=0, columnspan=2, sticky="ew", pady=(10, 0))
 
-        def save_employee():
+        def save_person():
             choice = by_label.get(employee_var.get())
             if not choice:
                 return
@@ -301,7 +321,11 @@ def _worker_assignment_dialog(core, parent, vehicle_id, vehicle_row, report_day,
                     relation_note=note_var.get().strip(),
                     valid_from=valid_from,
                     valid_until=valid_until,
-                    source="tcc_statement_manual",
+                    source=(
+                        "tcc_statement_driver_manual"
+                        if driver_only
+                        else "tcc_statement_employee_manual"
+                    ),
                 )
                 con2.commit()
             except Exception as exc:
@@ -316,7 +340,8 @@ def _worker_assignment_dialog(core, parent, vehicle_id, vehicle_row, report_day,
 
         core.ttk.Button(buttons, text="Скасувати", command=dialog.destroy).pack(side="right")
         core.ttk.Button(
-            buttons, text="Додати", style="Accent.TButton", command=save_employee
+            buttons, text="Закріпити" if driver_only else "Додати",
+            style="Accent.TButton", command=save_person
         ).pack(side="right", padx=(0, 8))
         dialog.transient(win)
         try:
@@ -475,8 +500,13 @@ def _worker_assignment_dialog(core, parent, vehicle_id, vehicle_row, report_day,
     controls = core.ttk.Frame(body)
     controls.pack(fill="x", pady=(8, 0))
     core.ttk.Button(
-        controls, text="Додати працівника…", style="Accent.TButton", command=add_employee
+        controls, text="Закріпити водія…", style="Accent.TButton",
+        command=lambda: add_person(True)
     ).pack(side="left")
+    core.ttk.Button(
+        controls, text="Додати працівника…",
+        command=lambda: add_person(False)
+    ).pack(side="left", padx=(6, 0))
     core.ttk.Button(
         controls, text="Редагувати…", command=edit_selected
     ).pack(side="left", padx=(6, 0))
@@ -490,6 +520,7 @@ def _worker_assignment_dialog(core, parent, vehicle_id, vehicle_row, report_day,
     core.ttk.Label(
         body,
         text=(
+            "У таблиці вище показано, кого саме закріплено за цим автобусом/ТЗ на дату відомості. "
             "Дані для друку: ПІБ, рік народження, ВОС, військове звання і місце проживання. "
             "Якщо якесь поле порожнє, Taxo покаже це перед формуванням PDF/XLSX."
         ),
@@ -611,7 +642,7 @@ def install(core, base_app):
                 ("type", "Тип", 150),
                 ("condition", "Технічний стан", 170),
                 ("value", "Балансова вартість, тис. грн", 180),
-                ("workers", "Працівників для ТЦК", 135),
+                ("workers", "Водій / працівник для ТЦК", 280),
             ):
                 tree.heading(key, text=label)
                 tree.column(key, width=width, anchor="w")
@@ -655,7 +686,7 @@ def install(core, base_app):
                         values=(
                             row["plate"] or "—", row["name"], row["scope_label"],
                             row["vehicle_type"] or "—", row["technical_condition"] or "—",
-                            row["residual_value"] or "—", row["worker_count"],
+                            row["residual_value"] or "—", row["worker_names"] or "—",
                         ),
                         tags=(row["report_scope"],),
                     )
