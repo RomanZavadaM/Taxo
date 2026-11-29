@@ -8,7 +8,7 @@ Taxo es un sistema de escritorio para empresas de transporte: personal y vehícu
 
 **Stable / Latest: [Taxo 10.26-r2](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r2).** 8 archivos, fuente exacta del producto `5bf46477780f86de5e5ad42276a29bfdee70ed10`, prerelease=false, GitHub Latest.
 
-**No hay una versión Test más reciente.** Stable anterior / rollback: [Taxo 10.26-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r1).
+**Current Test: [Taxo 10.26-r3](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r3).** 8 archivos, fuente exacta `9bc49065483b26a58064ce6f632bc82751018504`, prerelease=true. r3 exige que la asignación TCC guardada sea válida en la fecha del informe y bloquea PDF/XLSX para vehículos propios/de balance sin conductor/empleado TCC asignado. Issue #710 sigue abierto para la aceptación manual. Stable anterior / rollback: [Taxo 10.26-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r1).
 
 10.26-r2 mantiene separada la asignación TCC empleado↔vehículo de la asignación operativa del conductor. La vigencia y la nota de una asignación TCC existente ahora pueden modificarse mediante **«Editar…»** o doble clic sin eliminar y volver a añadir; los períodos solapados siguen bloqueados.
 
