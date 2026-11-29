@@ -1,3 +1,11 @@
+## 29.11.2026 — Stable 10.26-r2 documentation closure
+
+- Docs PR #707 merged as `b5b4fc368248d22512aef3497e23b2943891db46`.
+- Final docs-head `4b271c59c691a57517da6e17390027e1d8b7d8a2`: START 1780/1780 PASS; Windows/Win7/macOS SUCCESS; Defender/integrity PASS.
+- Public README now shows Stable/Latest 10.26-r2 first, direct stable download links and no newer Test; EN/DE/ES/FR/KO/JA match.
+- Historical 10.3 rollback and proprietary-license anchors were intentionally retained because regression protects them.
+- Next product work must start from updated START_HERE/HANDOFF; unified document storage remains separate.
+
 ## 29.11.2026 — 10.26-r2 → Stable/Latest + README normalization
 
 - За прямим рішенням власника поточний перевірений `v10.26-r2` переведено з Test у **Stable/Latest**.
