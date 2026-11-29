@@ -81,6 +81,7 @@ from template_library_operations_entry import install as install_template_librar
 from waybill_date_navigation import install as install_waybill_date_navigation
 from correspondence_feature import install as install_correspondence_feature
 from v1026_r1_tcc_vehicle_assignment import install as install_v1026_r1_tcc_vehicle_assignment
+from v1026_r3_tcc_driver_bus_binding import install as install_v1026_r3_tcc_driver_bus_binding
 
 Installer = Callable[..., type]
 
@@ -164,6 +165,7 @@ FEATURE_LAYERS: Tuple[FeatureLayer, ...] = (
     FeatureLayer("v1021-r6-waybill-date-navigation", install_waybill_date_navigation, domain="waybills"),
     FeatureLayer("v1024-r3-correspondence-ui", install_correspondence_feature, domain="correspondence"),
     FeatureLayer("v1026-r1-tcc-vehicle-assignment", install_v1026_r1_tcc_vehicle_assignment, domain="vehicles"),
+    FeatureLayer("v1026-r3-tcc-driver-bus-binding", install_v1026_r3_tcc_driver_bus_binding, domain="vehicles"),
 )
 
 
