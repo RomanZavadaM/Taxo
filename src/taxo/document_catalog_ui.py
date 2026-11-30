@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""One browser for orders and prepared paper documents with safe DOCX history."""
+"""One browser for ready documents from all supported Taxo sources."""
 from __future__ import annotations
 
 import queue
@@ -91,7 +91,7 @@ def open_document_catalog(parent, core, workspace_root, initial_source="all"):
     body.columnconfigure(0, weight=1)
     body.rowconfigure(3, weight=1)
     core.ttk.Label(
-        body, text="Готові документи та накази",
+        body, text="Єдиний каталог документів",
         style="Subtitle.TLabel",
     ).grid(row=0, column=0, sticky="w")
 
@@ -109,6 +109,9 @@ def open_document_catalog(parent, core, workspace_root, initial_source="all"):
         "Підготовлені Word — новіші": "paper",
         "У сховищі": "vault",
         "Накази": "order",
+        "Кореспонденція": "correspondence",
+        "Документи працівників": "employee_document",
+        "Документи ТЗ": "vehicle_document",
     }
     selected_label = next(
         (
@@ -1122,6 +1125,9 @@ def open_document_catalog(parent, core, workspace_root, initial_source="all"):
         source_status.set(" ".join(
             value for value in (
                 result.get("order_status", ""),
+                result.get("correspondence_status", ""),
+                result.get("employee_document_status", ""),
+                result.get("vehicle_document_status", ""),
                 result.get("paper_status", ""),
                 result.get("vault_status", ""),
                 result.get("paper_scan_status", ""),
@@ -1471,6 +1477,44 @@ def open_document_catalog(parent, core, workspace_root, initial_source="all"):
                 parent=win,
             ):
                 copy_for_editing()
+            return
+        if row["source"] in (
+            "correspondence", "employee_document", "vehicle_document"
+        ):
+            path = row.get("file_path")
+            if path is not None:
+                try:
+                    path = Path(path)
+                    if not path.is_file():
+                        raise FileNotFoundError(
+                            "Файл документа відсутній: " + str(path)
+                        )
+                    open_document(
+                        win,
+                        path,
+                        external_opener=core.open_external,
+                    )
+                except Exception as exc:
+                    core.messagebox.showerror(
+                        "Документ", str(exc), parent=win
+                    )
+                return
+            callback_name = str(row.get("source_callback") or "")
+            callback = getattr(parent.winfo_toplevel(), callback_name, None)
+            if callable(callback):
+                try:
+                    callback()
+                except Exception as exc:
+                    core.messagebox.showerror(
+                        "Джерело документа", str(exc), parent=win
+                    )
+                return
+            core.messagebox.showinfo(
+                "Джерело документа",
+                "Файл для прямого відкриття відсутній. "
+                "Відкрийте запис у його вихідному реєстрі.",
+                parent=win,
+            )
             return
         if row["source"] == "order":
             callback = getattr(
