@@ -72,6 +72,7 @@ RUNTIME_ROUTE_TEST_MODULES = {
     "documents.center": "test_v10_12_r7",
     "documents.catalog_filters": "test_feature_preservation_live_documents",
     "documents.catalog_folders": "test_feature_preservation_live_documents",
+    "documents.catalog_source": "test_feature_preservation_live_documents",
     "documents.attestation_resize": "test_v10_23_r3_attestation_resize",
     "documents.catalog_resize": "test_feature_preservation_live_documents",
     "documents.catalog_small_viewport": "test_feature_preservation_live_documents",
