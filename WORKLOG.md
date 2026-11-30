@@ -1,3 +1,14 @@
+## 30.11.2026 — 10.26-r6 documentation/recovery checkpoint verified
+
+- Public multilingual docs/recovery PR #736 merged as `7adae5bf7ac96d70e807e4fa842bb1086a434aea`; final head `715a0c0a0a46baa4fd0fa69ad8fdcf97dc94b697`.
+- #736 verification: START #46445044517 — 1808/1808 PASS; Windows #46445044493, Win7 #46445044247, macOS #46445044316 — SUCCESS; Defender/integrity PASS.
+- Private profile/log synchronized for r6: profile `4f3d5f16f89940df73278432122e3a78fd93731c` then Drive verification `6371cbbcd5b529beb39ebfb428752fefd0613a1b`; development log `b1b1416e0e810615c13be9d82cc49fd8765c2fa7` then `e87b4b054f5e7a890be41d98ba0bdc85235ba243`.
+- Google Drive checkpoint `29_CURRENT_DOCS_2026-11-30_10.26-r6_TEST`, folder `1gJP3zYcQ_xsXZbqJu0pROn6T3GyV6Cml`, contains exactly 10 recovery documents.
+- First multi-document read-back attempt hit Google Docs quota 429 and was not counted as success. Subsequent read-back of README/HANDOFF/PROJECT_STATE/TAXO_PROFILE passed and confirmed r6, exact source `f1ff1428b350f4b6d6879f94c94cfe1375531f63`, publisher #46443441180 and Stable r4.
+- Reconciliation found obsolete parallel release-trigger PR #733; it was closed without merge. Issued r6 release remains guarded PR #735 / publisher #46443441180.
+- Stable/Latest remains v10.26-r4. No new product revision starts until this final recovery refresh is merged and mirrored back to the same Drive checkpoint.
+- Next product action after final Drive refresh: continue Issue #289 from the next live free revision.
+
 ## 30.11.2026 — 10.26-r6 Current Test: точний перехід з єдиного каталогу до джерела
 
 - Issue #289 продовжено другим логічним етапом: read-only каталог r5 збережено, додано окрему дію «Перейти до джерела».
