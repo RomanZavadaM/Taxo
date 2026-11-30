@@ -8,9 +8,9 @@ Taxo는 운송 사업자를 위한 데스크톱 시스템입니다. 직원과 �
 
 **Stable / Latest:** [Taxo 10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4), 8개 canonical assets, 정확한 제품 소스 `956f7804a34218f7264561a3c1e07a7965965cf0`, prerelease=false, GitHub Latest.
 
-**Current main:** Taxo **10.26-r5**, 통합 커밋 `61cf2e6f7cbf28fe8673d02825f204b5d388586e`. 검증된 r5 제품 후보 `6b35349c4593e648d6ae089c8aacbb0468b701fb`는 START **1801/1801**, Windows, Windows 7, macOS Intel/ARM 테스트를 통과했고 Windows/Win7 Defender 및 무결성 검사도 통과했습니다.
+**Current Test:** [Taxo 10.26-r5](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r5), prerelease=true, 8개 canonical assets, 정확한 immutable product/tag target `61cf2e6f7cbf28fe8673d02825f204b5d388586e`. Exact-main Windows, Windows 7, macOS Intel/ARM 및 Windows/Win7 Defender·무결성 검사를 통과했고 publisher #46418443473도 성공했습니다.
 
-**별도의 v10.26-r5 Test/prerelease는 아직 게시되지 않았습니다.** 따라서 아래 다운로드 링크는 Stable r4를 유지합니다.
+**Stable / Latest는 v10.26-r4를 유지합니다.** 새 통합 문서 카탈로그 검증에는 r5를 사용하고, Stable 다운로드 링크는 의도적으로 r4를 유지합니다.
 
 ## r5의 변경 사항
 
