@@ -26,7 +26,7 @@
 - exact-main CI: START #46415744015 — SUCCESS; Windows #46415744040 — SUCCESS; Win7 #46415744087 — SUCCESS; macOS #46415744133 — SUCCESS; Defender/integrity PASS;
 - prerelease=true; 8 canonical assets.
 
-**Current Test:** [v10.26-r5](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r5) — prerelease=true, 8 canonical assets, exact product target `61cf2e6f7cbf28fe8673d02825f204b5d388586e`; publisher #46418443473 — SUCCESS. Тому всі посилання на завантаження нижче правильно ведуть на Stable 10.26-r4.
+Усі посилання на встановлення нижче навмисно ведуть на **Stable 10.26-r4**; Current Test r5 призначений для перевірки нового каталогу документів.
 
 ## Що додано у 10.26-r5
 
