@@ -67,7 +67,7 @@ Final immutable release source `b411ba4e982a97fa2892e8b9dfcef7785959cb05` (relea
 
 - Public multilingual docs/recovery PR #742 merged as `6bdc2a1d4154a4980deea9b9f39f988af4aeabf1`.
 - #742 regression caught a lost historical Taxo 10.3 rollback anchor; it was restored without weakening tests. Corrected head `d664be3718c7d11c148fef1c702523c597fb0007`: START #46476287398, Windows #46476287247, Win7 #46476287287, macOS #46476287297 — SUCCESS.
-- Private `profile/taxo` synchronized through commit `0eda925a33381247eefcdd5fa71f7813fcee5f81`.
+- Private `profile/taxo` synchronized through commit `53c76192db52d2f1f9177f130ad57cf41af23cdf`.
 - Google Drive checkpoint `30_CURRENT_DOCS_2026-11-30_10.26-r7_TEST`, folder `1UL3WtNzRX087bAxGQ5TBz3v_O6E4HF25`, contains exactly 10 recovery documents.
 - Full Drive read-back of all 10 documents succeeded. Version-bearing documents confirm Current Test r7, exact source `b411ba4e982a97fa2892e8b9dfcef7785959cb05`, publisher #46474095549 and Stable/Latest r4; START_HERE is version-neutral by design and was read successfully.
 - GitHub remains canonical; Drive is documentation/recovery backup only.
