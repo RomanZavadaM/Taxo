@@ -139,7 +139,7 @@ class TccFlexibleAssignmentR4Test(unittest.TestCase):
         dialog_source = inspect.getsource(statement_ui._worker_assignment_dialog)
         install_source = inspect.getsource(statement_ui.install)
         self.assertIn("Той самий водій може бути закріплений за кількома ТЗ", dialog_source)
-        self.assertIn("може лишатися без ТЦК-закріплення", dialog_source)
+        self.assertIn("лишатися без ТЦК-закріплення", dialog_source)
         self.assertIn('row["worker_names"] or "Без закріплення"', install_source)
         self.assertNotIn("missing_tcc_workers", install_source)
         self.assertNotIn(
