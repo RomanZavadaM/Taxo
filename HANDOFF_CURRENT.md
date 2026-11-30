@@ -41,15 +41,15 @@ Candidate `6b35349c4593e648d6ae089c8aacbb0468b701fb`:
 
 - Issue #289 не закритий: r5 — лише перший read-only catalog slice;
 - r5 не промотований у Stable/Latest; Stable лишається r4;
-- recovery/docs checkpoint r5 треба завершити й зарезервувати на Drive.
+- recovery/docs closeout завершено: public PR #727 merged as `6ae582d6a2b6b07494d535048baa6b4a7deb2311`; Google Drive checkpoint `28_CURRENT_DOCS_2026-11-30_10.26-r5_TEST`, folder `1205QC3cszZEViV6D9oAatnaQmCOubVWQ`, рівно 10 recovery-документів; read-back PASS.
 
 ## Документація і локалізація
 
-- живі README/довідки синхронізовані зі станом r4 Stable + r5 current main;
+- живі README/довідки синхронізовані зі станом r4 Stable + published r5 Test;
 - public README translations: UA/EN/DE/ES/FR/KO/JA;
 - UI Taxo — український; runtime language switch відсутній;
 - Windows installer — українська + English.
 
 ## Одна наступна дія
 
-**Завершити recovery/docs checkpoint для вже опублікованого Test r5, зробити Drive read-back, потім продовжити Issue #289 з наступної фактично вільної ревізії. Stable/Latest r4 не змінювати без прямої команди власника.**
+**Recovery/docs + Drive closeout для Test r5 завершено. Наступна продуктова дія — продовжити Issue #289 з наступної фактично вільної ревізії. Stable/Latest r4 не змінювати без прямої команди власника.**
