@@ -1,6 +1,6 @@
 # CHECKPOINT_CURRENT — Taxo
 
-**30.11.2026 — Stable/Latest 10.26-r4; current main 10.26-r5; окремий v10.26-r5 Test/prerelease ще не опублікований.**
+**30.11.2026 — Stable/Latest 10.26-r4; Current Test v10.26-r5 опублікований як prerelease=true, 8 canonical assets, exact target `61cf2e6f7cbf28fe8673d02825f204b5d388586e`; publisher #46418443473 — SUCCESS.**
 
 ## Stable / Latest
 - v10.26-r4
