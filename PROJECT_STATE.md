@@ -43,5 +43,12 @@
 ## Historical immutable rollback anchors
 - Taxo 10.3 / `v10.3` — immutable historical rollback source `7d2044d2cad00acdd7d6fccdad2ffc037dc2bf60`. This remains a regression/compatibility anchor and does not change current Stable/Latest 10.26-r4.
 
+## Stable closeout
+- Public docs/recovery PR #723 merged as `df3a97b6b4ed5bc6ee36875d15b420bf2de5b467`.
+- Issue #710 — CLOSED / completed.
+- Private `profile/taxo` + development log synchronized.
+- Google Drive Stable checkpoint `27_STABLE_DOCS_2026-11-30_10.26-r4`, folder `1FH1Aq8PUVplrnHW6foTosRoIteS_43Bi`, exactly 10 recovery documents, read-back PASS.
+- Historical immutable Taxo 10.3 rollback anchor preserved.
+
 ## Next
-Після завершення документаційного/private/Drive stable closeout — Issue #289, єдине сховище документів. Це окрема наступна кодова лінія.
+Stable 10.26-r4 closeout complete. Next product line: Issue #289 — unified document storage. Before code, repeat live recovery and verify the next free revision number.
