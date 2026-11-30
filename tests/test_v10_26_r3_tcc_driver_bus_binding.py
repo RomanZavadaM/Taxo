@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""10.26-r3 regression: visible driver↔bus binding for the TCC statement."""
+"""10.26-r4 regression: visible driver↔bus binding for the TCC statement."""
 from __future__ import annotations
 
 import inspect
