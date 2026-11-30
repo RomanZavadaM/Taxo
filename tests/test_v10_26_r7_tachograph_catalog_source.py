@@ -9,6 +9,7 @@ import unittest
 from pathlib import Path
 
 import document_catalog
+from document_library_collections import create_collection, document_collection_ids, set_document_collections
 import main
 import tachograph
 from workspace import create_workspace_backup_archive, restore_workspace_backup_archive
@@ -169,6 +170,14 @@ class R7TachographCatalogSourceTests(unittest.TestCase):
         )
         self.assertEqual(row["file_state"], "Зовнішній шлях")
         self.assertIsNone(row["file_path"])
+
+    def test_tachograph_source_keeps_stable_my_folder_membership(self):
+        folder = create_collection(self.root, "Тахограф")
+        set_document_collections(self.root, "tachograph_scan:7", (folder.collection_id,))
+        self.assertEqual(
+            document_collection_ids(self.root, "tachograph_scan:7"),
+            (folder.collection_id,),
+        )
 
     def test_source_focus_uses_stable_id_and_disables_legacy_recognition(self):
         module = object.__new__(tachograph.TachographModule)
