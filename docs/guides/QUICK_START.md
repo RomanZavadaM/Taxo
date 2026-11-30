@@ -24,7 +24,7 @@
 
 **Не запускайте `START.bat` прямо з відкритого ZIP.** Архіватор може тимчасово витягнути лише BAT-файл без `requirements.txt` та решти програми.
 
-1. Завантажте [START ZIP 10.26-r2](https://github.com/RomanZavadaM/Taxo/releases/download/v10.26-r4/Taxo_v10_26_candidate_r4_START.zip) з GitHub Release.
+1. Завантажте [START ZIP 10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/download/v10.26-r4/Taxo_v10_26_candidate_r4_START.zip) з GitHub Release.
 2. Виберіть **«Видобути все / Extract all»** або в 7-Zip — **«Extract to…»**.
 3. Відкрийте саме розпаковану папку.
 4. Переконайтеся, що поруч із `START.bat` є `requirements.txt` і `taxo_app.py`.
