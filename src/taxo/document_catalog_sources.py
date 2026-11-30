@@ -70,8 +70,8 @@ def _columns(con, table):
     }
 
 
-def _column_expr(columns, name):
-    return name if name in columns else "''"
+def _column_expr(alias, columns, name):
+    return ("%s.%s" % (alias, name)) if name in columns else "''"
 
 
 def _normalize_day(value):
@@ -301,20 +301,20 @@ def read_employee_document_rows(root):
             ecols = _columns(con, "employees") if "employees" in tables else set()
             select = [
                 "d.id", "d.employee_id",
-                "d.%s" % _column_expr(dcols, "doc_type"),
-                "d.%s" % _column_expr(dcols, "series"),
-                "d.%s" % _column_expr(dcols, "number"),
-                "d.%s" % _column_expr(dcols, "issue_date"),
-                "d.%s" % _column_expr(dcols, "expiry_date"),
-                "d.%s" % _column_expr(dcols, "issuer"),
-                "d.%s" % _column_expr(dcols, "file_path"),
-                "d.%s" % _column_expr(dcols, "active"),
-                "d.%s" % _column_expr(dcols, "created_at"),
-                "d.%s" % _column_expr(dcols, "updated_at"),
+                _column_expr("d", dcols, "doc_type"),
+                _column_expr("d", dcols, "series"),
+                _column_expr("d", dcols, "number"),
+                _column_expr("d", dcols, "issue_date"),
+                _column_expr("d", dcols, "expiry_date"),
+                _column_expr("d", dcols, "issuer"),
+                _column_expr("d", dcols, "file_path"),
+                _column_expr("d", dcols, "active"),
+                _column_expr("d", dcols, "created_at"),
+                _column_expr("d", dcols, "updated_at"),
             ]
             if ecols:
                 select.extend(
-                    "e.%s" % _column_expr(ecols, name)
+                    _column_expr("e", ecols, name)
                     for name in ("last_name", "first_name", "middle_name", "personnel_no")
                 )
                 join = " LEFT JOIN employees e ON e.id=d.employee_id"
@@ -408,21 +408,21 @@ def read_vehicle_document_rows(root):
             vcols = _columns(con, "vehicles") if "vehicles" in tables else set()
             select = [
                 "d.id", "d.vehicle_id",
-                "d.%s" % _column_expr(dcols, "doc_type"),
-                "d.%s" % _column_expr(dcols, "document_no"),
-                "d.%s" % _column_expr(dcols, "issuer"),
-                "d.%s" % _column_expr(dcols, "valid_from"),
-                "d.%s" % _column_expr(dcols, "valid_until"),
-                "d.%s" % _column_expr(dcols, "copy_path"),
-                "d.%s" % _column_expr(dcols, "copy_sha256"),
-                "d.%s" % _column_expr(dcols, "copy_size"),
-                "d.%s" % _column_expr(dcols, "archived"),
-                "d.%s" % _column_expr(dcols, "created_at"),
-                "d.%s" % _column_expr(dcols, "updated_at"),
+                _column_expr("d", dcols, "doc_type"),
+                _column_expr("d", dcols, "document_no"),
+                _column_expr("d", dcols, "issuer"),
+                _column_expr("d", dcols, "valid_from"),
+                _column_expr("d", dcols, "valid_until"),
+                _column_expr("d", dcols, "copy_path"),
+                _column_expr("d", dcols, "copy_sha256"),
+                _column_expr("d", dcols, "copy_size"),
+                _column_expr("d", dcols, "archived"),
+                _column_expr("d", dcols, "created_at"),
+                _column_expr("d", dcols, "updated_at"),
             ]
             if vcols:
                 select.extend(
-                    "v.%s" % _column_expr(vcols, name)
+                    _column_expr("v", vcols, name)
                     for name in ("plate", "make_model", "name")
                 )
                 join = " LEFT JOIN vehicles v ON v.id=d.vehicle_id"
