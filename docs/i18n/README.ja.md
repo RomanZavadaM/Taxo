@@ -8,9 +8,9 @@ Taxo は運送事業者向けのデスクトップシステムです。従業員
 
 **Stable / Latest:** [Taxo 10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4)、8 個の canonical assets、正確な product source `956f7804a34218f7264561a3c1e07a7965965cf0`、prerelease=false、GitHub Latest。
 
-**Current main:** Taxo **10.26-r5**、統合 commit `61cf2e6f7cbf28fe8673d02825f204b5d388586e`。検証済み r5 product candidate `6b35349c4593e648d6ae089c8aacbb0468b701fb` は START **1801/1801**、Windows、Windows 7、macOS Intel/ARM を通過し、Windows/Win7 の Defender・integrity gate も通過しました。
+**Current Test:** [Taxo 10.26-r5](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r5)、prerelease=true、8 個の canonical assets、正確な immutable product/tag target `61cf2e6f7cbf28fe8673d02825f204b5d388586e`。Exact-main の Windows、Windows 7、macOS Intel/ARM、および Windows/Win7 Defender・integrity gate は成功し、publisher #46418443473 も成功しました。
 
-**独立した v10.26-r5 Test/prerelease はまだ公開されていません。** そのため、以下のダウンロード先は Stable r4 のままです。
+**Stable / Latest は v10.26-r4 のままです。** 新しい統合文書カタログの検証には r5 を使用し、Stable のダウンロード先は意図的に r4 のままにします。
 
 ## r5 の変更点
 
