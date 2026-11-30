@@ -8,11 +8,11 @@ Taxo is a desktop system for transport companies: staff and vehicles, schedules 
 
 **Stable / Latest:** [Taxo 10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4), 8 canonical assets, exact product source `956f7804a34218f7264561a3c1e07a7965965cf0`, prerelease=false, GitHub Latest.
 
-**Current Test:** [Taxo 10.26-r5](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r5), prerelease=true, 8 canonical assets, exact immutable product/tag target `61cf2e6f7cbf28fe8673d02825f204b5d388586e`. Exact-main Windows, Windows 7 and macOS Intel/ARM checks passed, including Windows/Win7 Defender and integrity gates; publisher #46418443473 succeeded.
+**Current Test:** [Taxo 10.26-r6](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r6), prerelease=true, 8 canonical assets, exact immutable product/tag target `f1ff1428b350f4b6d6879f94c94cfe1375531f63`. Final exact-source Windows, Windows 7 and macOS Intel/ARM checks passed, including Windows/Win7 Defender and integrity gates; publisher #46443441180 succeeded.
 
-**Stable / Latest remains v10.26-r4.** Use r5 when testing the new unified document catalog; the Stable download links below intentionally remain on r4.
+**Stable / Latest remains v10.26-r4.** Use r6 when testing the unified document catalog and exact source-record navigation; the Stable download links below intentionally remain on r4.
 
-## What r5 adds
+## What r6 adds
 
 The unified Documents catalog now read-only indexes three existing domain sources without moving or duplicating files:
 
@@ -20,7 +20,7 @@ The unified Documents catalog now read-only indexes three existing domain source
 - employee documents from `employee_documents`;
 - vehicle documents from `vehicle_documents`.
 
-Source modules remain the owners of files and metadata. Stable Taxo IDs are used instead of guessing by names. Vehicle managed copies are checked against stored size/SHA256, correspondence attachments use their existing integrity checks, and “My folders” store logical membership only. r5 does not enable OCR/AI APPLY, automatic duplicate merging, or physical file reorganization.
+Source modules remain the owners of files and metadata. Stable Taxo IDs are used instead of guessing by names. r6 adds a separate **“Go to source”** action: correspondence opens the exact letter, an employee document opens the exact register row (including archived records when needed), and a vehicle document opens the exact vehicle and document row. Vehicle managed copies are checked against stored size/SHA256, correspondence attachments use their existing integrity checks, and “My folders” store logical membership only. r6 does not enable OCR/AI APPLY, automatic duplicate merging, or physical file reorganization.
 
 Stable r4 also includes the flexible TCC model: one person may be assigned to several vehicles; one vehicle may have 0, 1 or several TCC people; a vehicle with no assigned person remains in the statement and exports with a blank person field. Operational driver assignments are not silently substituted.
 
