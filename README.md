@@ -9,15 +9,16 @@
 **Stable / Latest: [Taxo 10.26-r2](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r2).**  
 8 canonical assets, exact product source `5bf46477780f86de5e5ad42276a29bfdee70ed10`, `prerelease=false`, GitHub Latest.
 
-**Current Test: [Taxo 10.26-r3](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r3).** 8 canonical assets, exact product source `9bc49065483b26a58064ce6f632bc82751018504`, `prerelease=true`. Stable/Latest лишається 10.26-r2. Попередня Stable / rollback: [Taxo 10.26-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r1).
+**Current Test: [Taxo 10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4).** 8 canonical assets, exact product source `956f7804a34218f7264561a3c1e07a7965965cf0`, `prerelease=true`. Stable/Latest лишається 10.26-r2. Previous Test: [Taxo 10.26-r3](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r3).
 
-### Що перевіряти у Current Test 10.26-r3
+### Що перевіряти у Current Test 10.26-r4
 
-- Основний сценарій ТЦК починається з **водія**, але окремо можна закріпити іншого працівника.
-- Закріплення повинно діяти на дату відомості; після збереження Taxo перевіряє, що воно реально читається на цю дату.
-- У відомості, PDF і XLSX використовується той самий persisted працівник.
-- Для власного / балансового ТЗ без закріпленого водія/працівника експорт блокується замість створення порожньої графи.
-- Робоча пара водій↔ТЗ не змінюється автоматично.
+- Один водій / працівник може бути явно закріплений за **кількома автобусами / ТЗ**, у тому числі на той самий період.
+- Одне ТЗ може мати **0, 1 або кілька** ТЦК-працівників.
+- Власний / балансовий автобус **без водія** лишається у відомості; це допустимо, зокрема для несправного, резервного або неукомплектованого ТЗ.
+- PDF/XLSX формуються і для ТЗ без водія; поле працівника лишається порожнім.
+- Відсутність працівника не є validation error і не блокує експорт.
+- Робоча пара водій↔ТЗ не підміняє ТЦК-закріплення автоматично.
 - Issue #710 лишається відкритим до ручного приймання власником.
 
 ### Що додано у 10.26-r2
@@ -52,12 +53,13 @@
 - **macOS:** [Apple Silicon](https://github.com/RomanZavadaM/Taxo/releases/download/v10.26-r2/Taxo_v10_26_candidate_r2_macOS_arm64_Portable.zip) · [Intel](https://github.com/RomanZavadaM/Taxo/releases/download/v10.26-r2/Taxo_v10_26_candidate_r2_macOS_x86_64_Portable.zip)
 - **START / контрольні суми:** [START ZIP](https://github.com/RomanZavadaM/Taxo/releases/download/v10.26-r2/Taxo_v10_26_candidate_r2_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.26-r2/SHA256SUMS_v10_26_r2.txt)
 
-### Current Test 10.26-r3
+### Current Test 10.26-r4
 
-- [Повний Test release](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r3)
-- **Windows 10/11 x64:** [інсталятор](https://github.com/RomanZavadaM/Taxo/releases/download/v10.26-r3/Taxo_v10_26_candidate_r3_Setup_Windows_x64.exe) · [portable](https://github.com/RomanZavadaM/Taxo/releases/download/v10.26-r3/Taxo_v10_26_candidate_r3_Windows_x64_Portable.zip)
-- **Windows 7 SP1 x64:** [інсталятор](https://github.com/RomanZavadaM/Taxo/releases/download/v10.26-r3/Taxo_v10_26_candidate_r3_Setup_Windows7_x64.exe) · [portable](https://github.com/RomanZavadaM/Taxo/releases/download/v10.26-r3/Taxo_v10_26_candidate_r3_Windows7_x64_Portable.zip)
-- **START / контрольні суми:** [START ZIP](https://github.com/RomanZavadaM/Taxo/releases/download/v10.26-r3/Taxo_v10_26_candidate_r3_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.26-r3/SHA256SUMS_v10_26_r3.txt)
+- [Повний Test release](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4)
+- **Windows 10/11 x64:** [інсталятор](https://github.com/RomanZavadaM/Taxo/releases/download/v10.26-r4/Taxo_v10_26_candidate_r4_Setup_Windows_x64.exe) · [portable](https://github.com/RomanZavadaM/Taxo/releases/download/v10.26-r4/Taxo_v10_26_candidate_r4_Windows_x64_Portable.zip)
+- **Windows 7 SP1 x64:** [інсталятор](https://github.com/RomanZavadaM/Taxo/releases/download/v10.26-r4/Taxo_v10_26_candidate_r4_Setup_Windows7_x64.exe) · [portable](https://github.com/RomanZavadaM/Taxo/releases/download/v10.26-r4/Taxo_v10_26_candidate_r4_Windows7_x64_Portable.zip)
+- **macOS:** [Apple Silicon](https://github.com/RomanZavadaM/Taxo/releases/download/v10.26-r4/Taxo_v10_26_candidate_r4_macOS_arm64_Portable.zip) · [Intel](https://github.com/RomanZavadaM/Taxo/releases/download/v10.26-r4/Taxo_v10_26_candidate_r4_macOS_x86_64_Portable.zip)
+- **START / контрольні суми:** [START ZIP](https://github.com/RomanZavadaM/Taxo/releases/download/v10.26-r4/Taxo_v10_26_candidate_r4_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.26-r4/SHA256SUMS_v10_26_r4.txt)
 
 ## Дані та резервування
 

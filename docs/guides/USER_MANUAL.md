@@ -1,6 +1,6 @@
 # Інструкція для персоналу — Taxo 10.26-r2
 
-> **Актуально 29.11.2026:** Stable/Latest — **10.26-r2**, exact product source `5bf46477780f86de5e5ad42276a29bfdee70ed10`, 8 assets, prerelease=false, GitHub Latest. Current Test — **10.26-r3**, exact product source `9bc49065483b26a58064ce6f632bc82751018504`, 8 assets, prerelease=true. У r3 ТЦК-закріплення мусить діяти на дату відомості; ПІБ іде в таблицю/PDF/XLSX з persisted link, а export own/balance ТЗ без працівника блокується. Issue #710 OPEN до ручного приймання.
+> **Актуально 30.11.2026:** Stable/Latest — **10.26-r2**, exact product source `5bf46477780f86de5e5ad42276a29bfdee70ed10`, 8 assets, prerelease=false, GitHub Latest. Current Test — **10.26-r4**, exact product source `956f7804a34218f7264561a3c1e07a7965965cf0`, 8 assets, prerelease=true. r4: один ТЦК-працівник може бути на кількох ТЗ; ТЗ може мати 0/1/кілька працівників; ТЗ без працівника лишається у відомості й не блокує PDF/XLSX. Issue #710 OPEN до ручного приймання.
 
 Ця інструкція призначена для працівників, які щоденно працюють із Taxo: диспетчера, працівника з обліку робочого часу, кадрового працівника, відповідального за маршрути/транспорт та працівника, який перевіряє тахокарти.
 

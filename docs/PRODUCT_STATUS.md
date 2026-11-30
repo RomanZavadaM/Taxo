@@ -1,12 +1,13 @@
 # Taxo — стан продукту
 
-**Актуально:** 29.11.2026 після публікації 10.26-r3 як Current Test; Stable/Latest лишається 10.26-r2.
+**Актуально:** 30.11.2026 після публікації 10.26-r4 як Current Test; Stable/Latest лишається 10.26-r2.
 
 - **Stable / Latest:** [10.26-r2](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r2), exact product source `5bf46477780f86de5e5ad42276a29bfdee70ed10`, 8 файлів, prerelease=false, GitHub Latest.
-- **Current Test:** [10.26-r3](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r3), exact product source `9bc49065483b26a58064ce6f632bc82751018504`, 8 файлів, prerelease=true.
+- **Current Test:** [10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4), exact product source `956f7804a34218f7264561a3c1e07a7965965cf0`, 8 файлів, prerelease=true.
 - **Previous Stable / rollback:** [10.26-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r1), exact source `38bee1cfe3ff18172a634bb972384cc89cc1c24e`, 8 файлів.
 - **Older rollback:** [10.25-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r10), exact source `020d507ba40f565eb2e225d8dcb538188a3909a0`, 8 файлів.
-- **10.26-r3 Test:** driver-first TCC-закріплення; строк мусить охоплювати дату відомості; persisted read-back перед commit; ПІБ однаковий у таблиці/PDF/XLSX; export own/balance ТЗ без TCC-працівника блокується; Issue #710 OPEN до ручного приймання.
+- **10.26-r4 Test:** flexible TCC many-to-many: один працівник може бути на кількох ТЗ; ТЗ може мати 0/1/кілька працівників; own/balance ТЗ без працівника лишається у відомості й експортується з порожнім полем; Issue #710 OPEN до ручного приймання.
+- **Previous Test 10.26-r3:** persisted TCC link/date/export consistency; надто жорсткий missing-worker blocker виправлено в r4.
 - **10.26-r2 Stable:** окреме TCC employee↔vehicle закріплення з прямим входом «Працівники для ТЦК…» у картці ТЗ; чинний запис редагується через «Редагувати…» або подвійний клік; строки/примітка змінюються без remove + re-add; overlap guard збережений; робоча пара водій↔ТЗ лишається окремою.
 - **Exact-source CI:** START #46303617483 — 1780/1780 PASS; Windows #46303617279; Win7 #46303617281; macOS #46303617233 — SUCCESS; Defender/integrity PASS.
 - Stable promotion PR #706 merged as `ae680a61eb5ecaffad2ca999dc60abe8422eb434`; publisher #46307587812 — SUCCESS; існуючі 8 assets не перебудовувалися, тег не пересувався.
