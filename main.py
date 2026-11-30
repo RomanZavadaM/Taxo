@@ -9557,8 +9557,10 @@ class App(tk.Tk):
     def vehicle_documents(self):
         vehicle_registry_ui.vehicle_documents(self, db, DATA_ROOT)
 
-    def open_vehicle_documents_by_id(self, vehicle_id):
-        vehicle_registry_ui.open_vehicle_documents_by_id(self, db, DATA_ROOT, vehicle_id)
+    def open_vehicle_documents_by_id(self, vehicle_id, document_id=None):
+        vehicle_registry_ui.open_vehicle_documents_by_id(
+            self, db, DATA_ROOT, vehicle_id, document_id=document_id
+        )
 
     def vehicle_document_control(self):
         vehicle_registry_ui.vehicle_document_control(self, db, DATA_ROOT)
