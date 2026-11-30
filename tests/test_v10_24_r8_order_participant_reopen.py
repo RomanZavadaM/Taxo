@@ -52,7 +52,7 @@ class OrderParticipantReopenR8Tests(unittest.TestCase):
         )
         self.assertEqual(
             (root / ".release" / "full-current").read_text("utf-8"),
-            "10.26-r5\n",
+            "10.26-r6\n",
         )
 
     def setUp(self):
