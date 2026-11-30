@@ -8,9 +8,9 @@ Taxo is a desktop system for transport companies: staff and vehicles, schedules 
 
 **Stable / Latest:** [Taxo 10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4), 8 canonical assets, exact product source `956f7804a34218f7264561a3c1e07a7965965cf0`, prerelease=false, GitHub Latest.
 
-**Current main:** Taxo **10.26-r5**, integration commit `61cf2e6f7cbf28fe8673d02825f204b5d388586e`. The verified r5 product candidate `6b35349c4593e648d6ae089c8aacbb0468b701fb` passed **1801/1801** START tests, Windows, Windows 7 and macOS Intel/ARM; Windows/Win7 Defender and integrity gates passed.
+**Current Test:** [Taxo 10.26-r5](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r5), prerelease=true, 8 canonical assets, exact immutable product/tag target `61cf2e6f7cbf28fe8673d02825f204b5d388586e`. Exact-main Windows, Windows 7 and macOS Intel/ARM checks passed, including Windows/Win7 Defender and integrity gates; publisher #46418443473 succeeded.
 
-**A separate v10.26-r5 Test/prerelease has not been published yet.** The download links below therefore remain on Stable r4.
+**Stable / Latest remains v10.26-r4.** Use r5 when testing the new unified document catalog; the Stable download links below intentionally remain on r4.
 
 ## What r5 adds
 
