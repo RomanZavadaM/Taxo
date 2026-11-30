@@ -1,6 +1,6 @@
 # Дані, зберігання та резервування — Taxo 10.x
 
-**Актуальний стан 30.11.2026:** У `main` інтегровано **10.26-r5** (merge `61cf2e6f7cbf28fe8673d02825f204b5d388586e`); перевірений product candidate `6b35349c4593e648d6ae089c8aacbb0468b701fb` пройшов **1801/1801 PASS**, Windows/Win7/macOS та Defender/integrity. Окремий `v10.26-r5` Test/prerelease ще не опублікований; завантажуваним Stable/Latest лишається **10.26-r4**.
+**Актуальний стан 30.11.2026:** **Current Test:** [v10.26-r5](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r5), prerelease=true, 8 canonical assets, exact product/tag target `61cf2e6f7cbf28fe8673d02825f204b5d388586e`; exact-main Windows/Win7/macOS + Defender/integrity — PASS; publisher #46418443473 — SUCCESS. **Stable/Latest лишається 10.26-r4.**
 
 ## Принцип
 
