@@ -39,5 +39,10 @@
 ## Localization
 UI — Ukrainian; installer — UA/EN; README translations — UA/EN/DE/ES/FR/KO/JA.
 
+## Recovery closeout
+- Public docs/recovery PR #727 merged as `6ae582d6a2b6b07494d535048baa6b4a7deb2311`.
+- Drive checkpoint `28_CURRENT_DOCS_2026-11-30_10.26-r5_TEST`, folder `1205QC3cszZEViV6D9oAatnaQmCOubVWQ`, exactly 10 recovery documents; read-back PASS.
+- Private profile/log synchronized.
+
 ## Next
-Finish recovery/docs + Drive read-back for published Test r5, then continue Issue #289 from the next free revision. Do not promote Stable without explicit owner instruction.
+Continue Issue #289 from the next free revision. Do not promote Stable without explicit owner instruction.
