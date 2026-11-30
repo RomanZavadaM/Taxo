@@ -346,7 +346,7 @@ class R5UnifiedDocumentCatalogTests(unittest.TestCase):
         for callback in (
             '"open_correspondence_center"',
             '"open_employee_document_register"',
-            '"vehicle_document_control"',
+            '"open_vehicle_documents_by_id"',
         ):
             self.assertIn(callback, adapters)
 
