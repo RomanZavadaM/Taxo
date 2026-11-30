@@ -1,6 +1,6 @@
 # PROJECT_STATE — Taxo
 
-**Підтверджено 30.11.2026: Stable/Latest = 10.26-r4; Current Test = v10.26-r7, prerelease=true, 8 canonical assets, exact product target `b411ba4e982a97fa2892e8b9dfcef7785959cb05`.**
+**Підтверджено 30.11.2026: Stable/Latest = 10.26-r4; Current Test = v10.26-r8, prerelease=true, 8 canonical assets, exact product target `a4e135f5a620b131d981649090dd31f7da731103`.**
 
 ## Поточний Stable
 - **v10.26-r4**
@@ -10,68 +10,73 @@
 - GitHub Latest
 - previous Stable/rollback: `v10.26-r2`, source `5bf46477780f86de5e5ad42276a29bfdee70ed10`
 
-## Current Test — 10.26-r7
-- application/version identity: `10.26-r7`
-- release: [v10.26-r7](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r7)
-- exact immutable product/tag target: `b411ba4e982a97fa2892e8b9dfcef7785959cb05`
+## Current Test — 10.26-r8
+- application/version identity: `10.26-r8`
+- release: [v10.26-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r8)
+- exact immutable product/tag target: `a4e135f5a620b131d981649090dd31f7da731103`
 - prerelease=true; 8 canonical assets
-- guarded trigger PR #741 merge `a09916b021db42463a7ed03382cbf2db299533ef`; publisher #46474095549 SUCCESS
-- `.release/stable-current = 10.26-r4`; `.release/full-current = 10.26-r7`
+- product PR #748 merged as `a4e135f5a620b131d981649090dd31f7da731103`
+- guarded trigger PR #749 merged as `2d4014b699c16da8505736f9292b079cfb35d955`; publisher #46495365505 SUCCESS
+- `.release/stable-current = 10.26-r4`; `.release/full-current = 10.26-r8`
 - Issue #289 OPEN
 
 ## Unified document catalog
 
-### Sources retained from r5/r6
+### Sources
 - `paper`
 - `vault`
 - `order`
 - `correspondence`
 - `employee_document`
 - `vehicle_document`
+- `tachograph_scan`
+- `stoir_document`
 
-r6 exact source navigation remains: correspondence → exact `correspondence_id`; employee document → exact document ID including archive; vehicle document → exact `vehicle_id + document_id`.
+r6 exact navigation remains for correspondence/employee/vehicle documents. r7 tachograph scans remain bound to exact `discs.id` without auto-recognition side effects.
 
-### r7 source
-- `tachograph_scan` → exact `discs.id`
-- source bytes: `Data/TachographScans`
-- metadata owner: `Data/tachograph_test.sqlite3` / `discs`
-- no second copy in PaperDocuments/DocumentVault
-- source path must resolve inside managed TachographScans tree
-- current size/SHA256 is computed read-only
-- open-file and source-navigation remain separate actions
-- exact source focus does not run legacy recognition or mutate intervals/status
-- logical folder key: `tachograph_scan:<id>`
+### r8 source — STOIR documents
+- bytes: `Data/STOIRDocuments/event_<event_id>/...`
+- metadata: existing main DB / `vehicle_maintenance_documents`
+- stable document ID: `vehicle_maintenance_documents.id`
+- source owner: exact `vehicle_maintenance_events.id` + `vehicle_id`
+- supported first-slice kinds: act, protocol/conclusion, invoice/delivery note, repair/work photo, other STOIR document
+- user source is copied into managed workspace storage; original is not moved/deleted
+- size/SHA-256 + content/path integrity enforced
+- catalog read-only source: `stoir_document`
+- exact source navigation: vehicle + maintenance event
+- logical folder key: `stoir_document:<id>`
+- full workspace backup/restore includes and validates STOIR files
 
 ### Inventory boundaries
-- briefings/instructions/internship/prepared template outputs already flow through PaperDocuments/DocumentVault — do not duplicate;
-- STOIR has no separate managed file tree;
-- tachograph control protocols are DB history, not standalone files;
-- waybill output files require a separate exact persistent file↔row ownership proof before catalog indexing.
+- repair-request attachments are not implemented in r8;
+- OTK protocols already belong to vehicle documents;
+- returned/signed paper scans already belong to DocumentVault;
+- generated `Output` is not a catalog source by itself;
+- no filename/date guessing to manufacture persistent ownership.
 
 ## Backup / restore
-- main + tacho SQLite databases use existing SQLite backup;
-- TachographScans remains an explicit large-tree option in full backup;
-- r7 regression proves exact `discs.id` + scan survives backup/restore when scans are included;
-- catalog does not introduce parallel backup logic.
+- existing main + tacho DB mechanisms remain;
+- STOIR documents are part of normal workspace backup with integrity validation;
+- TachographScans remain under their existing explicit large-tree option;
+- catalog introduces no parallel backup database or source-file relocation.
 
 ## AI / OCR boundary
-- INVENTORY/ANALYZE may be read-only;
-- PROPOSE must remain a proposal;
-- REVIEW is mandatory before explicit APPLY;
-- no automatic APPLY, duplicate merge or physical file resort.
+- ANALYZE/INVENTORY may be read-only;
+- PROPOSE remains a proposal;
+- REVIEW is mandatory;
+- APPLY only after explicit confirmation;
+- no automatic APPLY, duplicate merge or physical source-file resort.
 
-## Доказ r7
-Product candidate `14a649d33f36f736707943447be67901d33a4672`: START #46465249536, Windows #46465249745, Win7 #46465249592, macOS #46465249965 — SUCCESS; Defender/integrity PASS.
+## Доказ r8
+Candidate exact head `e5e74d27140676b0bde78f01372a29e0559709c9`: START #46492039819 — 1823/1823 PASS; Windows #46492039697, Win7 #46492039838, macOS #46492039851 — SUCCESS; Defender/integrity PASS.
 
-Product PR #739 merged as `4d7a40c84df103162c4a02bc4fc19c4188dd9fa0`; exact-main matrix #46466571813/#46466571943/#46466571912/#46466571806 — SUCCESS.
-
-Final immutable release source `b411ba4e982a97fa2892e8b9dfcef7785959cb05`:
-- START #46471877930 — SUCCESS;
-- Windows #46471878052 — SUCCESS;
-- Win7 #46471878583 — SUCCESS;
-- macOS #46471878116 — SUCCESS;
+Final immutable release source `a4e135f5a620b131d981649090dd31f7da731103`:
+- START #46493101879 — 1823/1823 PASS;
+- Windows #46493100956 — SUCCESS;
+- Win7 #46493100866 — SUCCESS;
+- macOS Intel/ARM #46493101025 — SUCCESS;
 - Windows/Win7 Defender/integrity — PASS;
-- publisher #46474095549 — SUCCESS;
+- publisher #46495365505 — SUCCESS;
 - tag target exact; 8 canonical assets; prerelease=true.
 
 ## Прийнята ТЦК-модель — Stable r4
@@ -91,17 +96,15 @@ Final immutable release source `b411ba4e982a97fa2892e8b9dfcef7785959cb05`:
 - Taxo 10.3 / `v10.3` — immutable historical rollback source `7d2044d2cad00acdd7d6fccdad2ffc037dc2bf60`.
 - Stable r4 exact source `956f7804a34218f7264561a3c1e07a7965965cf0`.
 - r6 exact release source `f1ff1428b350f4b6d6879f94c94cfe1375531f63` and Drive checkpoint 29 remain historical evidence.
+- r7 exact source `b411ba4e982a97fa2892e8b9dfcef7785959cb05` and Drive checkpoint `1UL3WtNzRX087bAxGQ5TBz3v_O6E4HF25` remain historical evidence.
 - older rollback tags are immutable.
 
-## Recovery r7
-- Public docs/recovery PR #742 merged as `6bdc2a1d4154a4980deea9b9f39f988af4aeabf1`.
-- Corrected #742 head `d664be3718c7d11c148fef1c702523c597fb0007`: START #46476287398, Windows #46476287247, Win7 #46476287287, macOS #46476287297 — SUCCESS.
-- Regression preserved the immutable Taxo 10.3 / `v10.3` rollback anchor instead of weakening the historical test.
-- Private `profile/taxo` synchronized through `53c76192db52d2f1f9177f130ad57cf41af23cdf`.
-- Drive checkpoint `30_CURRENT_DOCS_2026-11-30_10.26-r7_TEST`, folder `1UL3WtNzRX087bAxGQ5TBz3v_O6E4HF25`, contains exactly 10 recovery docs.
-- Full read-back of all 10 succeeded; r7 exact source/publisher and Stable r4 are confirmed in all version-bearing recovery copies.
+## Recovery r8 — OPEN
+- Private `profile/taxo` synchronized through `d66379b965371a3911d07c8614fbcdb3f873ac0f`.
+- New Drive folder: `30_CURRENT_DOCS_2026-11-30_10.26-r8_TEST` / `1jym0jnGW06M2MuEDIMdJnkJP59DAZxI1`.
+- Public multilingual docs/guides/storage/release index are being synchronized to r8.
+- Drive population/read-back is pending; **do not call r8 recovery CLOSED yet**.
 - GitHub remains canonical; Drive is docs/recovery backup only.
-- **r7 recovery closeout = COMPLETE.**
 
 ## Next
-Start the next product slice in a new chat only after fresh live reconciliation and a new inventory of remaining file/document-bearing domains. Verify the next free revision after r7 before creating it. Stable/Latest r4 must not change without explicit owner instruction.
+Finish r8 documentation/recovery closeout and Drive read-back. Do not start 10.26-r9 and do not change Stable r4 without explicit owner instruction.
