@@ -1,5 +1,5 @@
 name: Publish current Taxo release
-# Test publish trigger: Taxo 10.26-r5 exact source 61cf2e6f7cbf28fe8673d02825f204b5d388586e; full package.
+# Test publish trigger: Taxo 10.26-r6 exact source f1ff1428b350f4b6d6879f94c94cfe1375531f63; full package.
 # Stable promotion: Taxo 10.26-r4 exact product source 956f7804a34218f7264561a3c1e07a7965965cf0; reuse existing 8 verified assets.
 
 on:
