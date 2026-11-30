@@ -2132,3 +2132,15 @@
 - Guarded publisher trigger PR #741 merged as `a09916b021db42463a7ed03382cbf2db299533ef`; publisher #46474095549 SUCCESS.
 - `v10.26-r7` verified prerelease=true, exact tag target `b411ba4e982a97fa2892e8b9dfcef7785959cb05`, exactly 8 canonical assets. GitHub Latest remains Stable `v10.26-r4`.
 - Started post-release multilingual public docs/recovery closeout. r7 recovery remains OPEN until private profile and new Drive checkpoint are synchronized/read back.
+
+
+## 30.11.2026 — 10.26-r7 recovery checkpoint ready to close
+
+- Public multilingual docs/recovery PR #742 first failed START because PROJECT_STATE had accidentally dropped the immutable historical Taxo 10.3 / v10.3 rollback anchor.
+- Restored the exact historical anchor `7d2044d2cad00acdd7d6fccdad2ffc037dc2bf60`; regression was not weakened.
+- Corrected #742 head `d664be3718c7d11c148fef1c702523c597fb0007`: START #46476287398, Windows #46476287247, Win7 #46476287287, macOS #46476287297 — SUCCESS.
+- #742 merged as `6bdc2a1d4154a4980deea9b9f39f988af4aeabf1`.
+- Private profile/log synchronized through `4ae2fcf43f529442374867fc16ce271772313764`.
+- Drive checkpoint `30_CURRENT_DOCS_2026-11-30_10.26-r7_TEST` (folder `1UL3WtNzRX087bAxGQ5TBz3v_O6E4HF25`) contains exactly 10 recovery documents.
+- Full read-back of all 10 documents succeeded. Current version-bearing recovery copies confirm r7 exact source `b411ba4e982a97fa2892e8b9dfcef7785959cb05`, publisher #46474095549 and Stable/Latest r4. START_HERE is version-neutral and was read successfully.
+- This final recovery refresh records all verified external anchors in public current-state files. After merge, the changed recovery docs are mirrored back to the same Drive checkpoint before starting any new product revision.

@@ -94,7 +94,14 @@ Final immutable release source `b411ba4e982a97fa2892e8b9dfcef7785959cb05`:
 - older rollback tags are immutable.
 
 ## Recovery r7
-Public documentation closeout is in progress. Private profile and new Drive checkpoint are still pending in this session; r7 recovery is **not CLOSED** until both are synchronized and read back.
+- Public docs/recovery PR #742 merged as `6bdc2a1d4154a4980deea9b9f39f988af4aeabf1`.
+- Corrected #742 head `d664be3718c7d11c148fef1c702523c597fb0007`: START #46476287398, Windows #46476287247, Win7 #46476287287, macOS #46476287297 — SUCCESS.
+- Regression preserved the immutable Taxo 10.3 / `v10.3` rollback anchor instead of weakening the historical test.
+- Private `profile/taxo` synchronized through `4ae2fcf43f529442374867fc16ce271772313764`.
+- Drive checkpoint `30_CURRENT_DOCS_2026-11-30_10.26-r7_TEST`, folder `1UL3WtNzRX087bAxGQ5TBz3v_O6E4HF25`, contains exactly 10 recovery docs.
+- Full read-back of all 10 succeeded; r7 exact source/publisher and Stable r4 are confirmed in all version-bearing recovery copies.
+- GitHub remains canonical; Drive is docs/recovery backup only.
+- **r7 recovery closeout = COMPLETE.**
 
 ## Next
-Finish r7 recovery closeout. Only then start the next Issue #289 slice from a fresh inventory. Stable/Latest r4 must not change without explicit owner instruction.
+Start the next product slice in a new chat only after fresh live reconciliation and a new inventory of remaining file/document-bearing domains. Verify the next free revision after r7 before creating it. Stable/Latest r4 must not change without explicit owner instruction.
