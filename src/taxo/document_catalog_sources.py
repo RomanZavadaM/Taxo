@@ -1,0 +1,511 @@
+# -*- coding: utf-8 -*-
+"""Read-only adapters for document sources owned by other Taxo domains.
+
+The unified document catalog must not move, rename, copy, delete or rewrite
+source data.  These adapters only normalize already existing correspondence,
+employee-document and vehicle-document records into the catalog row contract.
+"""
+from __future__ import annotations
+
+import hashlib
+import sqlite3
+from datetime import datetime
+from pathlib import Path
+
+from correspondence_attachments import (
+    list_correspondence_attachments,
+    load_correspondence_file,
+)
+from correspondence_registry import (
+    DIRECTION_INCOMING,
+    DIRECTION_OUTGOING,
+    list_correspondence,
+)
+from vehicle_documents import DOCUMENT_TYPES
+from workspace import paths_for, resolved_path
+
+
+CATEGORY_PERSONNEL = "Кадрові"
+CATEGORY_OPERATIONAL = "Експлуатаційні"
+CATEGORY_UNCLASSIFIED = "Не визначено"
+
+SOURCE_CORRESPONDENCE = "correspondence"
+SOURCE_EMPLOYEE_DOCUMENT = "employee_document"
+SOURCE_VEHICLE_DOCUMENT = "vehicle_document"
+
+
+def _readonly_sqlite_uri(file_uri):
+    if file_uri.startswith("file://") and not file_uri.startswith("file:///"):
+        file_uri = "file:////" + file_uri[len("file://"):]
+    return file_uri + "?mode=ro"
+
+
+def _open_main_db(root):
+    db = Path(root) / "Data" / "driver_worktime.sqlite3"
+    if not db.is_file():
+        return None
+    con = sqlite3.connect(
+        _readonly_sqlite_uri(db.resolve().as_uri()),
+        uri=True,
+        timeout=5,
+    )
+    con.row_factory = sqlite3.Row
+    con.execute("PRAGMA query_only=ON")
+    return con
+
+
+def _tables(con):
+    return {
+        str(row[0])
+        for row in con.execute(
+            "SELECT name FROM sqlite_master WHERE type='table'"
+        ).fetchall()
+    }
+
+
+def _columns(con, table):
+    return {
+        str(row[1])
+        for row in con.execute("PRAGMA table_info(%s)" % table).fetchall()
+    }
+
+
+def _column_expr(columns, name):
+    return name if name in columns else "''"
+
+
+def _normalize_day(value):
+    raw = str(value or "").strip()
+    if not raw:
+        return ""
+    for pattern in ("%Y-%m-%d", "%d.%m.%Y"):
+        try:
+            return datetime.strptime(raw, pattern).date().isoformat()
+        except ValueError:
+            pass
+    return raw
+
+
+def _sha256_file(path):
+    digest = hashlib.sha256()
+    with Path(path).open("rb") as handle:
+        while True:
+            chunk = handle.read(1024 * 1024)
+            if not chunk:
+                break
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def _managed_file_state(root, raw_path, managed_root, *, expected_size=0, expected_sha256=""):
+    """Resolve and verify a source-owned file without changing the source record."""
+    raw = str(raw_path or "").strip()
+    if not raw:
+        return {
+            "file_state": "Копію не прикріплено",
+            "file_path": None,
+            "file_size": 0,
+            "file_sha256": "",
+        }
+    if raw.lower().startswith(("http://", "https://")):
+        return {
+            "file_state": "Зовнішнє посилання",
+            "file_path": None,
+            "file_size": 0,
+            "file_sha256": "",
+        }
+
+    try:
+        path = resolved_path(raw, root)
+        if path is None:
+            raise ValueError("шлях не визначено")
+        path = Path(path)
+        path.resolve().relative_to(Path(managed_root).resolve())
+    except (OSError, RuntimeError, ValueError):
+        return {
+            "file_state": "Зовнішній шлях",
+            "file_path": None,
+            "file_size": 0,
+            "file_sha256": "",
+        }
+
+    if not path.is_file():
+        return {
+            "file_state": "Файл не знайдено",
+            "file_path": None,
+            "file_size": 0,
+            "file_sha256": "",
+        }
+
+    try:
+        actual_size = int(path.stat().st_size)
+        actual_hash = _sha256_file(path)
+    except OSError:
+        return {
+            "file_state": "Файл не читається",
+            "file_path": None,
+            "file_size": 0,
+            "file_sha256": "",
+        }
+
+    if expected_size and int(expected_size) != actual_size:
+        return {
+            "file_state": "Копія пошкоджена: змінено розмір",
+            "file_path": None,
+            "file_size": actual_size,
+            "file_sha256": actual_hash,
+        }
+    clean_expected = str(expected_sha256 or "").strip().lower()
+    if clean_expected and clean_expected != actual_hash.lower():
+        return {
+            "file_state": "Копія пошкоджена: SHA256 не збігається",
+            "file_path": None,
+            "file_size": actual_size,
+            "file_sha256": actual_hash,
+        }
+    return {
+        "file_state": "Копія у workspace",
+        "file_path": path,
+        "file_size": actual_size,
+        "file_sha256": actual_hash,
+    }
+
+
+def _employee_label(employee_id, row):
+    values = [
+        str(row[key] or "").strip()
+        for key in ("last_name", "first_name", "middle_name")
+        if key in row.keys() and str(row[key] or "").strip()
+    ]
+    name = " ".join(values) or "Працівник Taxo #%d" % int(employee_id)
+    personnel = (
+        str(row["personnel_no"] or "").strip()
+        if "personnel_no" in row.keys() else ""
+    )
+    suffix = "таб. № %s" % personnel if personnel else "Taxo #%d" % int(employee_id)
+    return "%s · %s" % (name, suffix)
+
+
+def _vehicle_label(vehicle_id, row):
+    values = []
+    for key in ("plate", "make_model", "name"):
+        if key in row.keys():
+            value = str(row[key] or "").strip()
+            if value and value not in values:
+                values.append(value)
+    base = " · ".join(values) or "ТЗ Taxo #%d" % int(vehicle_id)
+    return "%s · Taxo #%d" % (base, int(vehicle_id))
+
+
+def read_correspondence_rows(root):
+    """Normalize correspondence records; attachment verification is read-only."""
+    try:
+        records = list_correspondence(Path(root))
+        attachments = list_correspondence_attachments(Path(root))
+    except (OSError, RuntimeError, UnicodeError, ValueError) as exc:
+        return [], "Кореспонденція: помилка читання — %s" % exc
+
+    by_correspondence = {}
+    for attachment in attachments:
+        by_correspondence.setdefault(attachment.correspondence_id, []).append(attachment)
+
+    rows = []
+    attachment_problems = 0
+    for record in records:
+        active = by_correspondence.get(record.correspondence_id, [])
+        verified_paths = []
+        total_size = 0
+        single_hash = ""
+        problems = 0
+        stored_count = 0
+        for attachment in active:
+            if attachment.source_kind != "stored":
+                continue
+            stored_count += 1
+            try:
+                loaded = load_correspondence_file(
+                    Path(root), attachment.attachment_id
+                )
+                verified_paths.append(loaded.path)
+                total_size += int(loaded.record.size_bytes)
+                if len(active) == 1:
+                    single_hash = str(loaded.record.sha256 or "")
+            except (OSError, RuntimeError, UnicodeError, ValueError):
+                problems += 1
+                attachment_problems += 1
+
+        if problems:
+            file_state = "Вкладень: %d · проблемних: %d" % (len(active), problems)
+        elif active:
+            file_state = "Вкладень: %d" % len(active)
+        elif record.document_ref:
+            file_state = "Посилання на готовий документ"
+        else:
+            file_state = "Вкладень немає"
+
+        file_path = (
+            verified_paths[0]
+            if len(active) == 1 and stored_count == 1 and len(verified_paths) == 1
+            else None
+        )
+        direction_label = (
+            "Вхідна кореспонденція"
+            if record.direction == DIRECTION_INCOMING
+            else "Вихідна кореспонденція"
+            if record.direction == DIRECTION_OUTGOING
+            else "Кореспонденція"
+        )
+        rows.append({
+            "key": (SOURCE_CORRESPONDENCE, record.correspondence_id, 0),
+            "source": SOURCE_CORRESPONDENCE,
+            "sources": (SOURCE_CORRESPONDENCE,),
+            "source_label": "Кореспонденція",
+            "source_id": record.correspondence_id,
+            "date": _normalize_day(record.registration_date),
+            "created_at": str(record.created_at or record.registration_date or ""),
+            "number": str(record.registration_number or record.external_number or ""),
+            "kind": direction_label,
+            "title": str(record.subject or record.summary or ""),
+            "person": str(record.correspondent or ""),
+            "employee_refs": (),
+            "vehicle_refs": (),
+            "entity_text": str(record.correspondent or ""),
+            "category": CATEGORY_UNCLASSIFIED,
+            "file_state": file_state,
+            "file_path": file_path,
+            "file_size": total_size,
+            "file_sha256": single_hash,
+            "origin": "correspondence_registry",
+            "document_status": str(record.status or ""),
+            "revision_label": "",
+            "source_callback": "open_correspondence_center",
+            "source_document_ref": str(record.document_ref or ""),
+        })
+    status = "Кореспонденція: %d." % len(rows)
+    if attachment_problems:
+        status += " Проблемних вкладень: %d." % attachment_problems
+    return rows, status
+
+
+def read_employee_document_rows(root):
+    """Read employee_documents without invoking schema writers or copying files."""
+    try:
+        con = _open_main_db(root)
+        if con is None:
+            return [], "Документи працівників: база ще не створена."
+        try:
+            tables = _tables(con)
+            if "employee_documents" not in tables:
+                return [], "Документи працівників: таблиці ще немає."
+            dcols = _columns(con, "employee_documents")
+            ecols = _columns(con, "employees") if "employees" in tables else set()
+            select = [
+                "d.id", "d.employee_id",
+                "d.%s" % _column_expr(dcols, "doc_type"),
+                "d.%s" % _column_expr(dcols, "series"),
+                "d.%s" % _column_expr(dcols, "number"),
+                "d.%s" % _column_expr(dcols, "issue_date"),
+                "d.%s" % _column_expr(dcols, "expiry_date"),
+                "d.%s" % _column_expr(dcols, "issuer"),
+                "d.%s" % _column_expr(dcols, "file_path"),
+                "d.%s" % _column_expr(dcols, "active"),
+                "d.%s" % _column_expr(dcols, "created_at"),
+                "d.%s" % _column_expr(dcols, "updated_at"),
+            ]
+            if ecols:
+                select.extend(
+                    "e.%s" % _column_expr(ecols, name)
+                    for name in ("last_name", "first_name", "middle_name", "personnel_no")
+                )
+                join = " LEFT JOIN employees e ON e.id=d.employee_id"
+            else:
+                select.extend(["''", "''", "''", "''"])
+                join = ""
+            raw = con.execute(
+                "SELECT " + ",".join(select)
+                + " FROM employee_documents d" + join + " ORDER BY d.id"
+            ).fetchall()
+        finally:
+            con.close()
+    except (sqlite3.Error, OSError, RuntimeError, ValueError) as exc:
+        return [], "Документи працівників: помилка читання — %s" % exc
+
+    managed_root = paths_for(root)["employee_documents"]
+    rows = []
+    problems = 0
+    for item in raw:
+        # The select order above is intentionally stable for old databases.
+        data = {
+            "id": item[0], "employee_id": item[1], "doc_type": item[2],
+            "series": item[3], "number": item[4], "issue_date": item[5],
+            "expiry_date": item[6], "issuer": item[7], "file_path": item[8],
+            "active": item[9], "created_at": item[10], "updated_at": item[11],
+            "last_name": item[12], "first_name": item[13],
+            "middle_name": item[14], "personnel_no": item[15],
+        }
+        label = _employee_label(data["employee_id"], _DictRow(data))
+        file_info = _managed_file_state(
+            root, data["file_path"], managed_root
+        )
+        if file_info["file_state"] in {
+            "Файл не знайдено", "Файл не читається",
+            "Копія пошкоджена: змінено розмір",
+            "Копія пошкоджена: SHA256 не збігається",
+        }:
+            problems += 1
+        series_number = " ".join(
+            value for value in (
+                str(data["series"] or "").strip(),
+                str(data["number"] or "").strip(),
+            ) if value
+        )
+        kind = str(data["doc_type"] or "").strip() or "Документ працівника"
+        rows.append({
+            "key": (SOURCE_EMPLOYEE_DOCUMENT, str(data["id"]), 0),
+            "source": SOURCE_EMPLOYEE_DOCUMENT,
+            "sources": (SOURCE_EMPLOYEE_DOCUMENT,),
+            "source_label": "Документ працівника",
+            "source_id": int(data["id"]),
+            "date": _normalize_day(data["issue_date"]),
+            "created_at": str(data["created_at"] or data["issue_date"] or ""),
+            "number": series_number,
+            "kind": kind,
+            "title": kind,
+            "person": label,
+            "employee_refs": (("employee:%d" % int(data["employee_id"]), label),),
+            "vehicle_refs": (),
+            "entity_text": label,
+            "category": CATEGORY_PERSONNEL,
+            "origin": "employee_documents",
+            "document_status": "Чинний" if int(data["active"] or 0) else "Архівний",
+            "revision_label": "",
+            "source_callback": "open_employee_document_register",
+            "expiry_date": _normalize_day(data["expiry_date"]),
+            "issuer": str(data["issuer"] or ""),
+            **file_info,
+        })
+    status = "Документи працівників: %d." % len(rows)
+    if problems:
+        status += " Проблемних копій: %d." % problems
+    return rows, status
+
+
+class _DictRow(dict):
+    """Tiny mapping with sqlite.Row-compatible keys() for label helpers."""
+
+
+def read_vehicle_document_rows(root):
+    """Read vehicle_documents and verify Taxo-owned copies against stored hashes."""
+    try:
+        con = _open_main_db(root)
+        if con is None:
+            return [], "Документи ТЗ: база ще не створена."
+        try:
+            tables = _tables(con)
+            if "vehicle_documents" not in tables:
+                return [], "Документи ТЗ: таблиці ще немає."
+            dcols = _columns(con, "vehicle_documents")
+            vcols = _columns(con, "vehicles") if "vehicles" in tables else set()
+            select = [
+                "d.id", "d.vehicle_id",
+                "d.%s" % _column_expr(dcols, "doc_type"),
+                "d.%s" % _column_expr(dcols, "document_no"),
+                "d.%s" % _column_expr(dcols, "issuer"),
+                "d.%s" % _column_expr(dcols, "valid_from"),
+                "d.%s" % _column_expr(dcols, "valid_until"),
+                "d.%s" % _column_expr(dcols, "copy_path"),
+                "d.%s" % _column_expr(dcols, "copy_sha256"),
+                "d.%s" % _column_expr(dcols, "copy_size"),
+                "d.%s" % _column_expr(dcols, "archived"),
+                "d.%s" % _column_expr(dcols, "created_at"),
+                "d.%s" % _column_expr(dcols, "updated_at"),
+            ]
+            if vcols:
+                select.extend(
+                    "v.%s" % _column_expr(vcols, name)
+                    for name in ("plate", "make_model", "name")
+                )
+                join = " LEFT JOIN vehicles v ON v.id=d.vehicle_id"
+            else:
+                select.extend(["''", "''", "''"])
+                join = ""
+            raw = con.execute(
+                "SELECT " + ",".join(select)
+                + " FROM vehicle_documents d" + join + " ORDER BY d.id"
+            ).fetchall()
+        finally:
+            con.close()
+    except (sqlite3.Error, OSError, RuntimeError, ValueError) as exc:
+        return [], "Документи ТЗ: помилка читання — %s" % exc
+
+    managed_root = paths_for(root)["vehicle_documents"]
+    rows = []
+    problems = 0
+    for item in raw:
+        data = {
+            "id": item[0], "vehicle_id": item[1], "doc_type": item[2],
+            "document_no": item[3], "issuer": item[4], "valid_from": item[5],
+            "valid_until": item[6], "copy_path": item[7],
+            "copy_sha256": item[8], "copy_size": item[9],
+            "archived": item[10], "created_at": item[11], "updated_at": item[12],
+            "plate": item[13], "make_model": item[14], "name": item[15],
+        }
+        label = _vehicle_label(data["vehicle_id"], _DictRow(data))
+        file_info = _managed_file_state(
+            root,
+            data["copy_path"],
+            managed_root,
+            expected_size=int(data["copy_size"] or 0),
+            expected_sha256=str(data["copy_sha256"] or ""),
+        )
+        if file_info["file_state"] in {
+            "Файл не знайдено", "Файл не читається",
+            "Копія пошкоджена: змінено розмір",
+            "Копія пошкоджена: SHA256 не збігається",
+        }:
+            problems += 1
+        kind = DOCUMENT_TYPES.get(
+            str(data["doc_type"] or ""),
+            str(data["doc_type"] or "").strip() or "Документ ТЗ",
+        )
+        rows.append({
+            "key": (SOURCE_VEHICLE_DOCUMENT, str(data["id"]), 0),
+            "source": SOURCE_VEHICLE_DOCUMENT,
+            "sources": (SOURCE_VEHICLE_DOCUMENT,),
+            "source_label": "Документ ТЗ",
+            "source_id": int(data["id"]),
+            "date": _normalize_day(data["valid_from"]),
+            "created_at": str(data["created_at"] or data["valid_from"] or ""),
+            "number": str(data["document_no"] or ""),
+            "kind": kind,
+            "title": kind,
+            "person": label,
+            "employee_refs": (),
+            "vehicle_refs": (("vehicle:%d" % int(data["vehicle_id"]), label),),
+            "entity_text": label,
+            "category": CATEGORY_OPERATIONAL,
+            "origin": "vehicle_documents",
+            "document_status": "Архівний" if int(data["archived"] or 0) else "Чинний",
+            "revision_label": "",
+            "source_callback": "vehicle_document_control",
+            "valid_until": _normalize_day(data["valid_until"]),
+            "issuer": str(data["issuer"] or ""),
+            **file_info,
+        })
+    status = "Документи ТЗ: %d." % len(rows)
+    if problems:
+        status += " Проблемних копій: %d." % problems
+    return rows, status
+
+
+def read_additional_catalog_sources(root):
+    """Return all non-Paper/Vault/Order sources as one normalized snapshot part."""
+    correspondence, correspondence_status = read_correspondence_rows(root)
+    employees, employee_status = read_employee_document_rows(root)
+    vehicles, vehicle_status = read_vehicle_document_rows(root)
+    return {
+        "rows": correspondence + employees + vehicles,
+        "correspondence_status": correspondence_status,
+        "employee_document_status": employee_status,
+        "vehicle_document_status": vehicle_status,
+    }
