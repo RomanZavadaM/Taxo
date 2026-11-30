@@ -2,73 +2,70 @@
 
 🇺🇦 [Українська](README.md) · 🇬🇧 [English](docs/i18n/README.en.md) · 🇩🇪 [Deutsch](docs/i18n/README.de.md) · 🇪🇸 [Español](docs/i18n/README.es.md) · 🇫🇷 [Français](docs/i18n/README.fr.md) · 🇰🇷 [한국어](docs/i18n/README.ko.md) · 🇯🇵 [日本語](docs/i18n/README.ja.md)
 
-**Taxo — настільна система для роботи автотранспортного підприємства:** працівники й транспорт, графіки та робочий час, шляхові листи, накази, документи, технічне обслуговування, звіти й резервування.
+**Taxo — настільна система для роботи автотранспортного підприємства:** працівники й транспорт, графіки та робочий час, шляхові листи, накази, документи, технічне обслуговування, звіти, ТЦК-відомість та резервування.
 
-## Поточний випуск
+## Stable / Latest
 
-**Stable / Latest: [Taxo 10.26-r2](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r2).**  
-8 canonical assets, exact product source `5bf46477780f86de5e5ad42276a29bfdee70ed10`, `prerelease=false`, GitHub Latest.
+**[Taxo 10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4)** — Stable/Latest від 30.11.2026.
 
-**Current Test: [Taxo 10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4).** 8 canonical assets, exact product source `956f7804a34218f7264561a3c1e07a7965965cf0`, `prerelease=true`. Stable/Latest лишається 10.26-r2. Previous Test: [Taxo 10.26-r3](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r3).
+- exact product source: `956f7804a34218f7264561a3c1e07a7965965cf0`;
+- 8 canonical assets;
+- `prerelease=false`, GitHub Latest;
+- START — **1795/1795 PASS**;
+- Windows, Windows 7, macOS Intel/ARM — SUCCESS;
+- Windows/Win7 Defender та post-scan integrity — PASS.
 
-### Що перевіряти у Current Test 10.26-r4
+**Новішого Current Test зараз немає.** Попередній Stable / rollback: [Taxo 10.26-r2](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r2).
 
-- Один водій / працівник може бути явно закріплений за **кількома автобусами / ТЗ**, у тому числі на той самий період.
-- Одне ТЗ може мати **0, 1 або кілька** ТЦК-працівників.
-- Власний / балансовий автобус **без водія** лишається у відомості; це допустимо, зокрема для несправного, резервного або неукомплектованого ТЗ.
-- PDF/XLSX формуються і для ТЗ без водія; поле працівника лишається порожнім.
-- Відсутність працівника не є validation error і не блокує експорт.
-- Робоча пара водій↔ТЗ не підміняє ТЦК-закріплення автоматично.
-- Issue #710 лишається відкритим до ручного приймання власником.
+## Що входить у 10.26-r4
 
-### Що додано у 10.26-r2
+### ТЦК — водій / працівник ↔ транспорт
+- один водій або працівник може бути явно закріплений за **кількома автобусами / ТЗ**;
+- одне ТЗ може мати **0, 1 або кілька** ТЦК-працівників;
+- несправний, резервний або неукомплектований автобус може лишатися **без закріпленого водія**;
+- такий ТЗ не зникає з відомості; у PDF/XLSX поле працівника може бути порожнім;
+- для ТЗ із працівником використовується явне збережене ТЦК-закріплення на дату відомості;
+- робоча пара водій↔ТЗ не підміняється ТЦК-закріпленням автоматично.
 
-- У картці вибраного ТЗ доступні **«Працівники для ТЦК…»** — окреме явне закріплення працівника за автомобілем для відомості ТЦК.
-- Чинне ТЦК-закріплення можна відкрити через **«Редагувати…»** або подвійний клік.
-- Без видалення й повторного додавання змінюються **строк чинності** та **примітка**; примітка видима у таблиці.
-- Перевірка не дозволяє перекривні строки для того самого працівника й ТЗ.
-- Робоча пара **водій↔ТЗ** залишається окремою: Taxo не підміняє її ТЦК-закріпленням і навпаки.
-- Видалення прямо пояснює, що прибирається лише ТЦК-закріплення для вибраного ТЗ.
+### Основні модулі
+- **Персонал:** картки працівників, ролі, документи, строки дії, графіки, табель і звіти.
+- **Водії та робочий час:** план/факт, частини змін, контроль праці/відпочинку, 60-денний реєстр, бланки підтвердження діяльності.
+- **Експлуатація:** маршрути, шляхові листи, явні пари водій–ТЗ, накази, учасники й транспорт.
+- **Документи:** власні шаблони, підготовлені DOCX/PDF, контрольовані редакції, паперовий підпис, скани, фільтри, дерево та власні папки.
+- **Кореспонденція:** вхідні/вихідні, нумерація, вкладення, стани, строки, справи/теми та ланцюжки.
+- **Інструктажі й стажування:** типові програми, планування, працівники, prepared DOCX, подієві сесії та окремий факт проведення.
+- **Транспорт і СТОІР:** картки ТЗ, пробіг, документи, керовані копії файлів, ТО/ремонти та контроль стану.
+- **Тахограф:** аналогові тахокарти, перевірені інтервали, протоколи.
+- **Резервування:** легкі backup-и та повне перенесення робочого сховища.
 
-Перевірка Stable: START **1780/1780 PASS**; Windows, Windows 7, macOS Intel/ARM — SUCCESS; Windows/Win7 Defender та post-scan integrity — PASS.
+## Мови
 
-## Можливості
+- **Інтерфейс застосунку:** український.
+- **Windows installer:** українська та English.
+- **README / публічний короткий опис:** українська, English, Deutsch, Español, Français, 한국어, 日本語.
 
-- **Працівники та документи.** Картки персоналу й водіїв, ролі, документи, строки дії та локальні вкладення.
-- **Графіки та робочий час.** Планування змін і маршрутів, табель, план/факт, поділені зміни та місячні підсумки.
-- **Контроль водія.** Робота, керування, перерви й відпочинок, звіти та 60-денний реєстр діяльності.
-- **Транспорт і СТОІР.** Картки ТЗ, пробіг, документи, технічне обслуговування, ремонти та контроль готовності.
-- **Експлуатація.** Шляхові листи, накази, явні пари водій–ТЗ, учасники наказів, DOCX/PDF/JPG, перегляд і друк.
-- **Документи.** Власні шаблони, контрольовані Word-редакції, PDF/друк, сховище готових документів, скани паперових оригіналів, паперовий підпис, фільтри та власні папки.
-- **Кореспонденція.** Вхідні/вихідні журнали, нумерація, вкладення, фактичні стани й строки, справи/теми та ланцюжки листування.
-- **Інструктажі й стажування.** Програми, планування, відомості підписів, листи стажування та підготовлені документи.
-- **Тахограф, звіти й резервування.** Аналогові тахокарти, PDF/Excel-звіти та резервні копії робочого сховища.
+Прапори й перекладені README означають переклад документації. **Перемикача мови інтерфейсу в Taxo зараз немає.**
 
 ## Завантаження
 
-**Stable / Latest: [Taxo 10.26-r2](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r2)**
+**Windows 10/11 x64:** [інсталятор](https://github.com/RomanZavadaM/Taxo/releases/download/v10.26-r4/Taxo_v10_26_candidate_r4_Setup_Windows_x64.exe) · [portable](https://github.com/RomanZavadaM/Taxo/releases/download/v10.26-r4/Taxo_v10_26_candidate_r4_Windows_x64_Portable.zip)
 
-- **Windows 10/11 x64:** [інсталятор](https://github.com/RomanZavadaM/Taxo/releases/download/v10.26-r2/Taxo_v10_26_candidate_r2_Setup_Windows_x64.exe) · [portable](https://github.com/RomanZavadaM/Taxo/releases/download/v10.26-r2/Taxo_v10_26_candidate_r2_Windows_x64_Portable.zip)
-- **Windows 7 SP1 x64:** [інсталятор](https://github.com/RomanZavadaM/Taxo/releases/download/v10.26-r2/Taxo_v10_26_candidate_r2_Setup_Windows7_x64.exe) · [portable](https://github.com/RomanZavadaM/Taxo/releases/download/v10.26-r2/Taxo_v10_26_candidate_r2_Windows7_x64_Portable.zip)
-- **macOS:** [Apple Silicon](https://github.com/RomanZavadaM/Taxo/releases/download/v10.26-r2/Taxo_v10_26_candidate_r2_macOS_arm64_Portable.zip) · [Intel](https://github.com/RomanZavadaM/Taxo/releases/download/v10.26-r2/Taxo_v10_26_candidate_r2_macOS_x86_64_Portable.zip)
-- **START / контрольні суми:** [START ZIP](https://github.com/RomanZavadaM/Taxo/releases/download/v10.26-r2/Taxo_v10_26_candidate_r2_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.26-r2/SHA256SUMS_v10_26_r2.txt)
+**Windows 7 SP1 x64:** [інсталятор](https://github.com/RomanZavadaM/Taxo/releases/download/v10.26-r4/Taxo_v10_26_candidate_r4_Setup_Windows7_x64.exe) · [portable](https://github.com/RomanZavadaM/Taxo/releases/download/v10.26-r4/Taxo_v10_26_candidate_r4_Windows7_x64_Portable.zip)
 
-### Current Test 10.26-r4
+**macOS:** [Apple Silicon](https://github.com/RomanZavadaM/Taxo/releases/download/v10.26-r4/Taxo_v10_26_candidate_r4_macOS_arm64_Portable.zip) · [Intel](https://github.com/RomanZavadaM/Taxo/releases/download/v10.26-r4/Taxo_v10_26_candidate_r4_macOS_x86_64_Portable.zip)
 
-- [Повний Test release](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4)
-- **Windows 10/11 x64:** [інсталятор](https://github.com/RomanZavadaM/Taxo/releases/download/v10.26-r4/Taxo_v10_26_candidate_r4_Setup_Windows_x64.exe) · [portable](https://github.com/RomanZavadaM/Taxo/releases/download/v10.26-r4/Taxo_v10_26_candidate_r4_Windows_x64_Portable.zip)
-- **Windows 7 SP1 x64:** [інсталятор](https://github.com/RomanZavadaM/Taxo/releases/download/v10.26-r4/Taxo_v10_26_candidate_r4_Setup_Windows7_x64.exe) · [portable](https://github.com/RomanZavadaM/Taxo/releases/download/v10.26-r4/Taxo_v10_26_candidate_r4_Windows7_x64_Portable.zip)
-- **macOS:** [Apple Silicon](https://github.com/RomanZavadaM/Taxo/releases/download/v10.26-r4/Taxo_v10_26_candidate_r4_macOS_arm64_Portable.zip) · [Intel](https://github.com/RomanZavadaM/Taxo/releases/download/v10.26-r4/Taxo_v10_26_candidate_r4_macOS_x86_64_Portable.zip)
-- **START / контрольні суми:** [START ZIP](https://github.com/RomanZavadaM/Taxo/releases/download/v10.26-r4/Taxo_v10_26_candidate_r4_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.26-r4/SHA256SUMS_v10_26_r4.txt)
+**START / source:** [START ZIP](https://github.com/RomanZavadaM/Taxo/releases/download/v10.26-r4/Taxo_v10_26_candidate_r4_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.26-r4/SHA256SUMS_v10_26_r4.txt)
 
-## Дані та резервування
+## Дані й оновлення
 
-Робочі бази й документи зберігайте в окремій папці робочого сховища та робіть резервну копію перед оновленням. Файли, які Taxo бере під власне зберігання, мають контрольовану копію у workspace; повний backup призначений для відновлення даних разом із такими файлами. Паперовий підпис, скан і криптографічний підпис — різні стани й не повинні підміняти один одного.
+Робочі SQLite-бази, скани, персональні документи та робочі архіви **не входять у release**. Taxo зберігає робочі дані в окремому workspace, тому оновлення програми не повинно вимагати повторного введення даних.
+
+Перед оновленням або масовими змінами зробіть резервну копію. Для перенесення використовуйте штатну **«Повна копія / перенесення…»**.
 
 ## Документація
 
-[Огляд системи](docs/SYSTEM_OVERVIEW.md) · [Посібник користувача](docs/guides/USER_MANUAL.md) · [Короткий старт](docs/guides/QUICK_START.md) · [Експлуатація та СТОІР](docs/guides/OPERATIONS_STOIR_GUIDE.md) · [Історія випусків](docs/releases/RELEASE_INDEX.md)
+[Огляд системи](docs/SYSTEM_OVERVIEW.md) · [Інструкція користувача](docs/guides/USER_MANUAL.md) · [Короткий старт](docs/guides/QUICK_START.md) · [Адміністрування і backup](docs/guides/ADMIN_GUIDE.md) · [Персонал](docs/guides/PERSONNEL_GUIDE.md) · [Звіти](docs/guides/REPORTS_GUIDE.md) · [Тахограф](docs/guides/TACHOGRAPH_GUIDE.md) · [Типові проблеми](docs/guides/TROUBLESHOOTING.md) · [Експлуатація та СТОІР](docs/guides/OPERATIONS_STOIR_GUIDE.md) · [Історія випусків](docs/releases/RELEASE_INDEX.md)
 
-Для продовження розробки джерелом істини є [START_HERE.md](START_HERE.md), фактичний GitHub і поточні handoff/state-файли. Видані теги не пересуваються і номери ревізій не використовуються повторно; Stable змінюється лише прямим рішенням власника.
+Для відновлення розробки джерелом істини є [START_HERE.md](START_HERE.md), актуальні state/handoff-файли та live GitHub.
 
 Taxo is **proprietary software**. Copyright © 2026 Roman Zavada (Роман Завада). All rights reserved. [LICENSE.md](LICENSE.md).

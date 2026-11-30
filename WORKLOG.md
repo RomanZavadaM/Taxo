@@ -1,3 +1,16 @@
+## 30.11.2026 — 10.26-r4 promoted to Stable/Latest + closeout audit
+
+- Власник після ручної перевірки повідомив «вроді працює» і прямо наказав перевести r4 у Stable.
+- Promotion PR #722 final head `9e0523fcaea85bbc2adf389f72f158db7d00c534`; START #46391783235 — 1795/1795 PASS; Windows #46391783290 SUCCESS; macOS #46391783287 SUCCESS.
+- Win7 #46391783220 attempt 1: product regression/build/installer PASS, Defender signature update failed only with external timeout `0x80072ee2`; attempt 2 on the same exact head SUCCESS, Defender/integrity PASS.
+- PR #722 merged as `0ac91fac569faafa41528295ac37495d5074ce8c`.
+- Publisher #46393378846 SUCCESS in stable mode: existing v10.26-r4 reused; no rebuild; tag/source/assets unchanged.
+- v10.26-r4 now prerelease=false / GitHub Latest; exact target `956f7804a34218f7264561a3c1e07a7965965cf0`; 8 canonical assets.
+- Integrity audit r2→r4: no removed product module in src/taxo; feature-layer registry retains all previous layers and adds only the TCC layer; full regression = 1795 tests.
+- Localization audit: application UI is Ukrainian only (no runtime language-switch/i18n mechanism); Windows installer has Ukrainian + English; public README/documentation summary has UA/EN/DE/ES/FR/KO/JA.
+- Current guides/README are being normalized to Stable r4; historical release notes/WORKLOG entries remain historical.
+- Next product line after complete docs/private/Drive closeout: unified document storage, Issue #289.
+
 ## 30.11.2026 — 10.26-r4 Current Test: гнучке ТЦК-закріплення
 
 - Власник уточнив правильну модель: водіїв може бути менше, ніж ТЗ; один водій може бути закріплений за кількома автобусами; ТЗ може лишатися без водія, наприклад якщо несправне.

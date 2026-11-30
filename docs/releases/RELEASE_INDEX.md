@@ -1,11 +1,10 @@
 # Випуски Taxo
 
-**Стан:** 30.11.2026: Stable/Latest 10.26-r2; Current Test 10.26-r4.
+**Стан:** 30.11.2026: Stable/Latest 10.26-r4; новішого Current Test немає.
 
 | Лінія | Версія | Призначення |
 |---|---|---|
-| Поточна тестова | [10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4) | 8 canonical assets; flexible TCC many-to-many; one employee may cover several vehicles; own/balance vehicle may have zero workers and remains in statement/PDF/XLSX. Exact source 956f7804a34218f7264561a3c1e07a7965965cf0; START #46379830771 1795/1795 PASS; Windows #46379830692, Win7 #46379830588, macOS #46379830600 SUCCESS; Defender/integrity PASS; publisher #46381757326 SUCCESS; prerelease=true. |
-| Стабільна / Latest | [10.26-r2](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r2) | 8 canonical assets; explicit «Редагувати…»/double-click for existing TCC assignment; validity dates/note edit in place; note column; overlap guard; operational driver remains separate. Exact source 5bf46477780f86de5e5ad42276a29bfdee70ed10; START #46303617483 1780 PASS; Windows #46303617279, Win7 #46303617281, macOS #46303617233 SUCCESS; Defender/integrity PASS; promotion PR #706 merged ae680a61eb5ecaffad2ca999dc60abe8422eb434; publisher #46307587812 SUCCESS; prerelease=false; GitHub Latest. |
+| Стабільна / Latest | [10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4) | 8 canonical assets; flexible TCC many-to-many; exact source 956f7804a34218f7264561a3c1e07a7965965cf0; START 1795/1795 PASS; Windows/Win7/macOS SUCCESS; Defender/integrity PASS; promotion publisher #46393378846 SUCCESS; prerelease=false; GitHub Latest. |
 | Попередня стабільна / rollback | [10.26-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r1) | 8 canonical assets; direct «Працівники для ТЦК…» from selected vehicle; explicit TCC employee↔vehicle relation remains separate from operational driver. Exact source 38bee1cfe3ff18172a634bb972384cc89cc1c24e; START #46291940290 1776 PASS; Windows #46291940374, Win7 #46291940350, macOS #46291940315 SUCCESS; Defender/integrity PASS; prerelease=false. |
 | Старіша стабільна / rollback | [10.25-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r10) | 8 canonical assets; Instructions line + explicit TCC worker↔vehicle assignment + atomic government XLSX/Diia application. Exact source 020d507ba40f565eb2e225d8dcb538188a3909a0. |
 | Попередня стабільна | [10.24-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.24-r9) | 8 canonical assets; vehicle-document Taxo-owned copy + source path/size/SHA-256; selected backup/restore validation incl. archived records. |
@@ -15,7 +14,7 @@
 | Попередня тестова | [10.25-r2](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r2) | quarter briefing view + direction filter + exact program revision + derived statuses + idempotent explicit plan + strict small-window live route. Exact source f013e244ad42c9d5c101b5c5eacf4f55738fadbd; prerelease=true. |
 | Попередня тестова | [10.25-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r1) | Instructions planning core; exact source 2e0a0df392b5b79b6e2efbf1793df470bf6623f8; prerelease=true. |
 | Попередня тестова | [10.24-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.24-r10) | 8 canonical assets; synthetic Orders end-to-end; exact source 2e35cea72b46ac9c032966e9def195fc306834a5; START 1714/1714; prerelease=true. |
-| Попередня стабільна | [10.24-r3](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.24-r3) | 8 canonical assets; exact source c9cb6b7787d991c5ce612ceec1efb32ecc90891d. |
+| Попередня стабільна | [10.26-r2](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r2) | 8 canonical assets; exact source 5bf46477780f86de5e5ad42276a29bfdee70ed10. |
 | Попередня тестова | [10.24-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.24-r8) | 8 canonical assets; 58 strict live routes; fresh-reopen preservation control for order participants over r7. Exact source d24b1bc96115de52d6088813992aca3b410fe243; publisher #45237831016 SUCCESS; Defender/integrity PASS. |
 | Попередня тестова | [10.24-r7](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.24-r7) | 8 canonical assets; 58 strict live routes; end-to-end order participant control: search/select, edit role/note, add vehicle, remove selected, preview sync; frozen DOCX/PDF participant snapshot + backup/restore. Exact source 4221b8baaeae4fad6ca8b6ebf4640a4a34050e2d; publisher #45220620129 SUCCESS; Defender/integrity PASS. |
 | Попередня тестова | [10.24-r6](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.24-r6) | 8 canonical assets; control-only revision, 55 strict live routes total / 17 correspondence routes, mapped + onscreen + usable + activation. Exact source d713dd2b085216d8ec764fb16a3ab057f01f07ec; publisher #45209524416 SUCCESS; Defender/integrity PASS. |
@@ -81,7 +80,7 @@
 | Архівна | [10.12-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.12-r10) | Варіант повернення. |
 | Архівна | [10.10-r5](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.10-r5) | Попередній контрольний випуск. |
 
-[Усі випуски та файли](https://github.com/RomanZavadaM/Taxo/releases) · [Stable 10.26-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r1) · [Current Test 10.26-r2](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r2) · [Поточний стан](../../PROJECT_STATE.md).
+[Усі випуски та файли](https://github.com/RomanZavadaM/Taxo/releases) · [Stable/Latest 10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4) · [Previous Stable 10.26-r2](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r2) · [Поточний стан](../../PROJECT_STATE.md).
 
 v10.23-r3 навмисно не публікувався за рішенням власника; номер не перевикористовується.
 
