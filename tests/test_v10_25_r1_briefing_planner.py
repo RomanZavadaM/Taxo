@@ -21,7 +21,7 @@ class BriefingPlanningR1PrepTests(unittest.TestCase):
         start = (root / "START.bat").read_text("utf-8")
         self.assertIn("Taxo 10.26-r5 - START", start)
         self.assertIn("briefing_planner.py", start)
-        self.assertEqual((root / ".release" / "full-current").read_text("utf-8"), "10.26-r4\n")
+        self.assertEqual((root / ".release" / "full-current").read_text("utf-8"), "10.26-r5\n")
         self.assertEqual((root / ".release" / "stable-current").read_text("utf-8"), "10.26-r4\n")
 
     def setUp(self):
