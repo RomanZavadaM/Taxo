@@ -691,7 +691,7 @@ def read_stoir_document_rows(root):
         else:
             entity_text = "%s %s" % (vehicle_label, event_type)
         rows.append({
-            "key": (SOURCE_STOIR_DOCUMENT, document_id, 0),
+            "key": (SOURCE_STOIR_DOCUMENT, str(document_id), 0),
             "source": SOURCE_STOIR_DOCUMENT,
             "sources": (SOURCE_STOIR_DOCUMENT,),
             "source_label": "Документ СТОІР",
