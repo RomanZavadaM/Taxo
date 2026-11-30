@@ -58,5 +58,11 @@
 - Taxo 10.3 / `v10.3` — immutable historical rollback source `7d2044d2cad00acdd7d6fccdad2ffc037dc2bf60`.
 - Stable r4 closeout checkpoint і Drive backup лишаються історичними доказами Stable r4.
 
+## r5 recovery closeout
+- Public docs/recovery PR #727 merged as `6ae582d6a2b6b07494d535048baa6b4a7deb2311`.
+- Google Drive checkpoint: `28_CURRENT_DOCS_2026-11-30_10.26-r5_TEST`, folder `1205QC3cszZEViV6D9oAatnaQmCOubVWQ`, exactly 10 recovery documents.
+- Drive read-back verified r5, exact source `61cf2e6f7cbf28fe8673d02825f204b5d388586e`, publisher #46418443473 and no stale pending-status.
+- Private `profile/taxo` synchronized through `e8857c19b6f2ba234be49e4c263a24f4bb91e95c`; private development log through `bedcb614701de48558757f5e3cc36af127d9665b`.
+
 ## Next
-Завершити recovery/docs + Drive checkpoint для опублікованого Test r5, потім продовжити Issue #289 з наступної фактично вільної ревізії. Stable/Latest r4 не змінювати без прямої команди власника.
+Continue Issue #289 from the next actually free revision. Stable/Latest r4 must not change without explicit owner instruction.
