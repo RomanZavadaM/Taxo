@@ -8,7 +8,7 @@ Taxo は運送事業者向けのデスクトップシステムです。従業員
 
 **Stable / Latest: [Taxo 10.26-r2](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r2).** 8 ファイル、正確な product source `5bf46477780f86de5e5ad42276a29bfdee70ed10`、prerelease=false、GitHub Latest。
 
-**Current Test: [Taxo 10.26-r3](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r3)。** 8 ファイル、正確な product source `9bc49065483b26a58064ce6f632bc82751018504`、prerelease=true。r3 では保存された TCC 割当が帳票の日付に有効である必要があり、自社/貸借対照表上の車両に TCC 運転者・従業員が割り当てられていない場合は PDF/XLSX 出力を停止します。Issue #710 は手動受入まで OPEN のままです。前の Stable / rollback: [Taxo 10.26-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r1)。
+**Current Test: [Taxo 10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4)。** 8 ファイル、正確な product source `956f7804a34218f7264561a3c1e07a7965965cf0`、prerelease=true。r4 は柔軟な TCC モデルを復元します。同じ担当者を複数車両に割り当てることができ、1 台の車両は 0 人・1 人・複数人の担当者を持てます。担当者なしの自社/貸借対照表上の車両も帳票に残り、担当者欄を空欄のまま出力できます。Issue #710 は手動受入まで OPEN のままです。
 
 10.26-r2 では TCC の従業員↔車両割当と業務用の運転者↔車両割当を分離したまま維持します。既存の TCC 割当の有効期間とメモは **「編集…」** またはダブルクリックで削除・再追加せずに変更でき、重複する期間は引き続き拒否されます。
 
