@@ -1,3 +1,13 @@
+## 30.11.2026 — 10.26-r6 recovery fully closed
+
+- Final public recovery refresh PR #737 merged as `ad6fcb25a4d6114fd94f3d06c268835dadcbf2c2`; documentation-only validation #46447362458 SUCCESS, product build/security steps correctly skipped.
+- The same Google Drive checkpoint `29_CURRENT_DOCS_2026-11-30_10.26-r6_TEST` (folder `1gJP3zYcQ_xsXZbqJu0pROn6T3GyV6Cml`) remains exactly 10 documents.
+- After #737 merge, HANDOFF_CURRENT / PROJECT_STATE / CHECKPOINT_CURRENT / WORKLOG were refreshed from final public main and read back successfully.
+- Private TAXO_PROFILE final closeout is synchronized; development log records the release, backup verification and final closeout.
+- Obsolete parallel release-trigger PR #733 is closed without merge.
+- Product/release state unchanged: Current Test v10.26-r6, exact target `f1ff1428b350f4b6d6879f94c94cfe1375531f63`, 8 assets, prerelease=true; Stable/Latest v10.26-r4.
+- Stop-rule satisfied. Next product slice should start in a new chat after fresh live revision-number reconciliation and continue Issue #289.
+
 ## 30.11.2026 — 10.26-r6 documentation/recovery checkpoint verified
 
 - Public multilingual docs/recovery PR #736 merged as `7adae5bf7ac96d70e807e4fa842bb1086a434aea`; final head `715a0c0a0a46baa4fd0fa69ad8fdcf97dc94b697`.

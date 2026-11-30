@@ -46,6 +46,9 @@ UI — Ukrainian; installer — UA/EN; README translations — UA/EN/DE/ES/FR/KO
 - Google Drive checkpoint `29_CURRENT_DOCS_2026-11-30_10.26-r6_TEST`, folder `1gJP3zYcQ_xsXZbqJu0pROn6T3GyV6Cml`, exactly 10 recovery docs; README/HANDOFF/PROJECT_STATE/TAXO_PROFILE read-back PASS.
 - Previous r5 Drive checkpoint remains preserved.
 - Obsolete PR #733 closed without merge.
+- Final public recovery PR #737 merged as `ad6fcb25a4d6114fd94f3d06c268835dadcbf2c2`; docs-only validation #46447362458 SUCCESS.
+- HANDOFF_CURRENT / PROJECT_STATE / CHECKPOINT_CURRENT / WORKLOG were refreshed in the same r6 Drive checkpoint after #737 and read back successfully.
+- **Recovery closeout r6: COMPLETE.**
 
 ## Next
-Refresh the changed recovery documents in the same Drive checkpoint after this merge/read-back, then continue Issue #289 from the next free revision. Do not promote Stable without explicit owner instruction.
+In a new chat, reconcile live GitHub, verify the next free revision and continue Issue #289. Do not promote Stable without explicit owner instruction.

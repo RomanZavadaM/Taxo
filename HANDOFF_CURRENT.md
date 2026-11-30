@@ -63,8 +63,11 @@ Final immutable source `f1ff1428b350f4b6d6879f94c94cfe1375531f63`:
 - Google Drive checkpoint `29_CURRENT_DOCS_2026-11-30_10.26-r6_TEST`, folder `1gJP3zYcQ_xsXZbqJu0pROn6T3GyV6Cml`, contains exactly 10 recovery documents.
 - Drive read-back of README/HANDOFF/PROJECT_STATE/TAXO_PROFILE confirms r6, exact source `f1ff1428b350f4b6d6879f94c94cfe1375531f63`, publisher #46443441180 and Stable/Latest r4. A transient first Google Docs 429 was retried and was not counted as PASS.
 - Obsolete parallel release-trigger PR #733 closed without merge; issued r6 release remains #735 / publisher #46443441180.
+- Final recovery refresh PR #737 merged as `ad6fcb25a4d6114fd94f3d06c268835dadcbf2c2`; docs-only validation #46447362458 SUCCESS.
+- After #737 merge, HANDOFF_CURRENT / PROJECT_STATE / CHECKPOINT_CURRENT / WORKLOG were refreshed in the same Drive checkpoint and read back successfully; no stale pending-recovery marker remains in those refreshed copies.
 - GitHub remains canonical; Drive is documentation/recovery backup only.
+- **10.26-r6 recovery is closed.**
 
 ## Одна наступна дія
 
-**Після final recovery merge/Drive refresh продовжити Issue #289 з наступної фактично вільної ревізії. Спочатку знову звірити live GitHub; Stable/Latest r4 не змінювати без прямої команди власника.**
+**У новому чаті виконати fresh live GitHub reconciliation, перевірити наступну фактично вільну ревізію й продовжити Issue #289 наступним логічним slice єдиного каталогу. Stable/Latest r4 не змінювати без прямої команди власника.**
