@@ -14,9 +14,9 @@
 ## Актуальний стан
 
 - **Stable/Latest:** [10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4), exact product source `956f7804a34218f7264561a3c1e07a7965965cf0`, 8 canonical assets, prerelease=false, GitHub Latest.
-- **Current main:** 10.26-r5, merge `61cf2e6f7cbf28fe8673d02825f204b5d388586e`.
-- **Перевірений r5 product candidate:** `6b35349c4593e648d6ae089c8aacbb0468b701fb`, START 1801/1801 PASS; Windows/Win7/macOS + Defender/integrity PASS.
-- **Окремий v10.26-r5 Test/prerelease ще не опублікований.**
+- **Current Test:** [10.26-r5](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r5), prerelease=true, exact target `61cf2e6f7cbf28fe8673d02825f204b5d388586e`, 8 canonical assets.
+- **Publish proof:** exact-main Windows/Win7/macOS + Defender/integrity PASS; guarded publisher #46418443473 SUCCESS.
+
 
 Усі мовні README описують однаковий стан: r5 додає read-only індексацію кореспонденції, документів працівників і документів ТЗ без переносу або дублювання source-файлів.
 
