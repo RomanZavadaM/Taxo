@@ -48,15 +48,16 @@ Fresh inventory перед кодом довів, що після r7 не лиш
 - Automatic APPLY, automatic duplicate merge і physical re-sort не дозволені.
 - Stable/Latest не змінювати без прямої команди власника.
 
-## Recovery r8 — OPEN
+## Recovery r8 — CLOSED / COMPLETE
 
-- Private `profile/taxo` synchronized through `d66379b965371a3911d07c8614fbcdb3f873ac0f`.
-- Drive folder створено: `30_CURRENT_DOCS_2026-11-30_10.26-r8_TEST`, ID `1jym0jnGW06M2MuEDIMdJnkJP59DAZxI1`.
-- Public multilingual README/help/storage/release docs підготовлені в recovery branch.
-- **Drive folder ще не вважати готовим:** 10 recovery docs та final read-back мають бути виконані після merge поточної docs/recovery хвилі.
-- GitHub лишається canonical; Drive — docs/recovery mirror only.
-- **Recovery r8 НЕ CLOSED. Stop-rule: не починати 10.26-r9.**
+- Public multilingual docs/recovery PR #750 merged as `98b30343bde92a8fc282b2c4bcc44a2c3b60ca3d`.
+- Private `profile/taxo` final recovery anchor: `5b6e2a9f995f25476a3cb4ea0f254c56e74868ee`.
+- Drive checkpoint: `30_CURRENT_DOCS_2026-11-30_10.26-r8_TEST`, folder `1jym0jnGW06M2MuEDIMdJnkJP59DAZxI1`.
+- Drive contains exactly 10 standard recovery documents; full read-back of all 10 succeeded after the public docs merge.
+- Version-bearing Drive copies confirm Current Test r8 exact source `a4e135f5a620b131d981649090dd31f7da731103`, publisher #46495365505 and Stable/Latest r4. `START_HERE.md` is intentionally version-neutral.
+- GitHub remains canonical; Drive is docs/recovery mirror only.
+- Recovery stop-rule is satisfied. No 10.26-r9 work was started.
 
 ## Одна наступна дія
 
-**Завершити public docs/recovery merge → заповнити Drive checkpoint рівно 10 recovery-документами → зробити повний read-back → фінально позначити recovery r8 CLOSED/COMPLETE у public/private state.**
+**У новому чаті зробити fresh live reconciliation і продовжити Issue #289 лише з нового inventory реальних file-bearing доменів. Generated `Output` форми не вважати source-документами лише через наявність PDF/DOCX. Stable/Latest r4 не змінювати без прямої команди власника.**

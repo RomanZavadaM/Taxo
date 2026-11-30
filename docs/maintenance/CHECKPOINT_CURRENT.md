@@ -48,13 +48,14 @@ Flexible TCC many-to-many remains unchanged; a vehicle may have zero TCC people 
 ## Localization
 UI — Ukrainian; installer — UA/EN; README translations — UA/EN/DE/ES/FR/KO/JA.
 
-## Recovery closeout — OPEN
-- private `profile/taxo` anchor: `d66379b965371a3911d07c8614fbcdb3f873ac0f`;
-- Drive checkpoint folder created: `30_CURRENT_DOCS_2026-11-30_10.26-r8_TEST` / `1jym0jnGW06M2MuEDIMdJnkJP59DAZxI1`;
-- public multilingual/current docs are being merged;
-- Drive must contain exactly 10 recovery docs and all 10 must be read back after public merge;
-- GitHub remains canonical; Drive is docs/recovery backup only.
-- **Recovery r8 is NOT CLOSED yet.**
+## Recovery closeout — CLOSED / COMPLETE
+- public multilingual docs/recovery PR #750 merged as `98b30343bde92a8fc282b2c4bcc44a2c3b60ca3d`;
+- private `profile/taxo` final recovery anchor: `5b6e2a9f995f25476a3cb4ea0f254c56e74868ee`;
+- Drive checkpoint: `30_CURRENT_DOCS_2026-11-30_10.26-r8_TEST` / `1jym0jnGW06M2MuEDIMdJnkJP59DAZxI1`;
+- folder count: exactly 10 standard recovery documents;
+- full read-back: PASS for all 10; version-bearing copies confirm r8 exact source, publisher #46495365505 and Stable r4; START_HERE is version-neutral by design;
+- GitHub remains canonical; Drive is docs/recovery backup only;
+- recovery stop-rule satisfied; no r9 started.
 
 ## Next
-Finish public docs → populate/read back Drive → final public/private recovery closeout. Do not start r9 before that. Stable r4 remains unchanged without explicit owner instruction.
+Fresh reconciliation in a new chat, then continue Issue #289 from a new inventory of real file-bearing domains. Stable r4 remains unchanged without explicit owner instruction.
