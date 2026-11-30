@@ -222,11 +222,19 @@ def _managed_path(workspace_root, raw_path):
         raise ValueError("Шлях документа СТОІР не визначено.")
     path = Path(path)
     try:
-        path.resolve().relative_to(root)
+        resolved = path.resolve()
+        resolved.relative_to(root)
     except (OSError, RuntimeError, ValueError) as exc:
         raise ValueError("Документ СТОІР знаходиться поза керованим сховищем.") from exc
-    if path.is_symlink():
-        raise ValueError("Символічні посилання у сховищі СТОІР заборонені.")
+    current = path
+    while True:
+        if current.is_symlink():
+            raise ValueError("Символічні посилання у сховищі СТОІР заборонені.")
+        if current.resolve() == root:
+            break
+        if current.parent == current:
+            raise ValueError("Некоректний шлях документа СТОІР.")
+        current = current.parent
     return path
 
 
@@ -379,3 +387,32 @@ def load_event_document(workspace_root, document_id, include_archived=False):
     if actual_hash.lower() != record.sha256.lower():
         raise ValueError("SHA-256 документа СТОІР не збігається.")
     return StoirDocumentObject(record=record, path=path)
+
+
+def validate_all_documents(workspace_root):
+    """Fail closed when any registered STOIR document is missing or changed."""
+    con = _open(workspace_root, readonly=True)
+    if con is None:
+        return 0
+    try:
+        tables = {
+            str(row[0])
+            for row in con.execute(
+                "SELECT name FROM sqlite_master WHERE type='table'"
+            ).fetchall()
+        }
+        if "vehicle_maintenance_documents" not in tables:
+            return 0
+        ids = [
+            int(row[0])
+            for row in con.execute(
+                "SELECT id FROM vehicle_maintenance_documents ORDER BY id"
+            ).fetchall()
+        ]
+    finally:
+        con.close()
+    for document_id in ids:
+        load_event_document(
+            workspace_root, document_id, include_archived=True
+        )
+    return len(ids)
