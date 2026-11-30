@@ -224,7 +224,7 @@ class R7TachographCatalogSourceTests(unittest.TestCase):
         create_workspace_backup_archive(
             self.root,
             archive,
-            app_version="10.26-r7",
+            app_version="10.26-r8",
             include_tacho_scans=True,
         )
         restored = Path(self.temp.name) / "restored"
