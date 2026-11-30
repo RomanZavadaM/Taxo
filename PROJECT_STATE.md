@@ -88,6 +88,7 @@ Final immutable release source `b411ba4e982a97fa2892e8b9dfcef7785959cb05`:
 - public README: UA/EN/DE/ES/FR/KO/JA.
 
 ## Historical anchors
+- Taxo 10.3 / `v10.3` — immutable historical rollback source `7d2044d2cad00acdd7d6fccdad2ffc037dc2bf60`.
 - Stable r4 exact source `956f7804a34218f7264561a3c1e07a7965965cf0`.
 - r6 exact release source `f1ff1428b350f4b6d6879f94c94cfe1375531f63` and Drive checkpoint 29 remain historical evidence.
 - older rollback tags are immutable.
