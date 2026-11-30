@@ -1,6 +1,6 @@
-# Робота з персоналом — Taxo current main 10.26-r5 / Stable 10.26-r4
+# Робота з персоналом — Taxo Current Test 10.26-r5 / Stable 10.26-r4
 
-**Актуальна Stable/Latest:** [10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4). У `main` інтегровано **10.26-r5** (merge `61cf2e6f7cbf28fe8673d02825f204b5d388586e`); перевірений product candidate `6b35349c4593e648d6ae089c8aacbb0468b701fb` пройшов **1801/1801 PASS**, Windows/Win7/macOS та Defender/integrity. Окремий `v10.26-r5` Test/prerelease ще не опублікований; завантажуваним Stable/Latest лишається **10.26-r4**. Історичні назви версій нижче відзначають появу відповідних функцій.
+**Актуальна Stable/Latest:** [10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4). **Current Test:** [v10.26-r5](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r5), prerelease=true, 8 canonical assets, exact product/tag target `61cf2e6f7cbf28fe8673d02825f204b5d388586e`; exact-main Windows/Win7/macOS + Defender/integrity — PASS; publisher #46418443473 — SUCCESS. **Stable/Latest лишається 10.26-r4.** Історичні назви версій нижче відзначають появу відповідних функцій.
 
 ## Для чого цей розділ
 
@@ -252,4 +252,4 @@ PDF розбиває місяць на дві частини для читабе
 
 ## Документи працівника в єдиному каталозі — r5
 
-У `main` 10.26-r5 записи `employee_documents` read-only відображаються у загальному каталозі «Документи». Ідентифікація працівника виконується за стабільним Taxo ID, тому однакові ПІБ не зливають різних людей. Каталог не змінює картку працівника, не переносить файл і не створює другу копію в іншому сховищі.
+У Current Test 10.26-r5 записи `employee_documents` read-only відображаються у загальному каталозі «Документи». Ідентифікація працівника виконується за стабільним Taxo ID, тому однакові ПІБ не зливають різних людей. Каталог не змінює картку працівника, не переносить файл і не створює другу копію в іншому сховищі.
