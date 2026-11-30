@@ -3,11 +3,11 @@
 ## Актуальний стан — 30.11.2026
 
 - **Stable / Latest:** [Taxo 10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4), exact product source `956f7804a34218f7264561a3c1e07a7965965cf0`, 8 canonical assets, prerelease=false, GitHub Latest.
-- **Current Test:** [Taxo 10.26-r5](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r5), prerelease=true, exact immutable product target `61cf2e6f7cbf28fe8673d02825f204b5d388586e`, 8 canonical assets; publisher #46418443473 — SUCCESS.
-- **Exact-main r5 CI:** START #46415744015, Windows #46415744040, Win7 #46415744087, macOS #46415744133 — SUCCESS; Defender/integrity PASS.
-- **Stable / Latest:** r4 не змінювався; r5 лишається Test/prerelease.
+- **Current Test:** [Taxo 10.26-r6](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r6), prerelease=true, exact immutable product target `f1ff1428b350f4b6d6879f94c94cfe1375531f63`, 8 canonical assets; publisher #46443441180 — SUCCESS.
+- **Final exact-source r6 CI:** START #46437287366, Windows #46437287484, Win7 #46437287340, macOS #46437287470 — SUCCESS; Defender/integrity PASS.
+- **Stable / Latest:** r4 не змінювався; r6 лишається Test/prerelease.
 
-r5 починає Issue #289: єдиний read-only каталог додатково індексує кореспонденцію, документи працівників і документи ТЗ без переносу або дублювання source-файлів.
+r6 продовжує Issue #289: єдиний read-only каталог індексує кореспонденцію, документи працівників і документи ТЗ без переносу або дублювання source-файлів та має окремий точний перехід до вихідного запису за stable Taxo ID.
 
 Головна мова застосунку й повної документації — **українська**. Публічний короткий README додатково перекладений [англійською, німецькою, іспанською, французькою, корейською та японською](i18n/README.md). Ці переклади не означають локалізований UI: інтерфейс Taxo зараз український; Windows installer підтримує українську та English.
 
@@ -32,6 +32,7 @@ r5 починає Issue #289: єдиний read-only каталог додатк
 - [HANDOFF_CURRENT](../HANDOFF_CURRENT.md)
 - [PROJECT_STATE](../PROJECT_STATE.md)
 - [Release index](releases/RELEASE_INDEX.md)
+- [Release notes 10.26-r6](releases/RELEASE_NOTES_v10.26-r6.md)
 - [Release notes 10.26-r5](releases/RELEASE_NOTES_v10.26-r5.md)
 - [Stable closeout audit 10.26-r4](maintenance/STABLE_CLOSEOUT_10_26_R4_2026-11-30.md)
 
