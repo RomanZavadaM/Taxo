@@ -8,7 +8,7 @@ Taxo es un sistema de escritorio para empresas de transporte: personal y vehícu
 
 **Stable / Latest: [Taxo 10.26-r2](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r2).** 8 archivos, fuente exacta del producto `5bf46477780f86de5e5ad42276a29bfdee70ed10`, prerelease=false, GitHub Latest.
 
-**Current Test: [Taxo 10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4).** 8 archivos, fuente exacta `956f7804a34218f7264561a3c1e07a7965965cf0`, prerelease=true. r4 restaura el modelo TCC flexible: una persona puede estar asignada a varios vehículos; un vehículo puede tener 0, 1 o varias personas; un vehículo propio/de balance sin asignación permanece en el informe y se exporta con el campo de persona vacío. Issue #710 sigue abierto para la aceptación manual.
+**Current Test: [Taxo 10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4).** 8 archivos, fuente exacta del producto `956f7804a34218f7264561a3c1e07a7965965cf0`, prerelease=true. r4 restaura la asignación TCC flexible many-to-many: un empleado puede estar asignado a varios vehículos; un vehículo propio/de balance puede tener 0/1/varios empleados TCC y, sin empleado, permanece en el informe/PDF/XLSX con los campos de trabajador vacíos. La ausencia de trabajador no bloquea la exportación. Issue #710 sigue abierto para la aceptación manual. Test anterior / rollback: [Taxo 10.26-r3](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r3).
 
 10.26-r2 mantiene separada la asignación TCC empleado↔vehículo de la asignación operativa del conductor. La vigencia y la nota de una asignación TCC existente ahora pueden modificarse mediante **«Editar…»** o doble clic sin eliminar y volver a añadir; los períodos solapados siguen bloqueados.
 
