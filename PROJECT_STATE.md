@@ -99,12 +99,14 @@ Final immutable release source `a4e135f5a620b131d981649090dd31f7da731103`:
 - r7 exact source `b411ba4e982a97fa2892e8b9dfcef7785959cb05` and Drive checkpoint `1UL3WtNzRX087bAxGQ5TBz3v_O6E4HF25` remain historical evidence.
 - older rollback tags are immutable.
 
-## Recovery r8 — OPEN
-- Private `profile/taxo` synchronized through `d66379b965371a3911d07c8614fbcdb3f873ac0f`.
-- New Drive folder: `30_CURRENT_DOCS_2026-11-30_10.26-r8_TEST` / `1jym0jnGW06M2MuEDIMdJnkJP59DAZxI1`.
-- Public multilingual docs/guides/storage/release index are being synchronized to r8.
-- Drive population/read-back is pending; **do not call r8 recovery CLOSED yet**.
-- GitHub remains canonical; Drive is docs/recovery backup only.
+## Recovery r8 — CLOSED / COMPLETE
+- Public multilingual docs/recovery PR #750 merged as `98b30343bde92a8fc282b2c4bcc44a2c3b60ca3d`.
+- Private `profile/taxo` final recovery anchor: `5b6e2a9f995f25476a3cb4ea0f254c56e74868ee`.
+- Drive checkpoint: `30_CURRENT_DOCS_2026-11-30_10.26-r8_TEST` / `1jym0jnGW06M2MuEDIMdJnkJP59DAZxI1`.
+- Drive contains exactly 10 standard recovery documents; full read-back of all 10 succeeded.
+- Version-bearing recovery copies confirm r8 exact source `a4e135f5a620b131d981649090dd31f7da731103`, publisher #46495365505 and Stable r4; START_HERE remains version-neutral.
+- GitHub remains canonical; Drive is documentation/recovery backup only.
+- Recovery stop-rule is satisfied; no r9 work was started.
 
 ## Next
-Finish r8 documentation/recovery closeout and Drive read-back. Do not start 10.26-r9 and do not change Stable r4 without explicit owner instruction.
+Start a new chat with live reconciliation. Continue Issue #289 only after a fresh inventory of real file-bearing domains. Do not treat generated Output as a source by itself, and do not change Stable r4 without explicit owner instruction.

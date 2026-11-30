@@ -2171,3 +2171,13 @@
 - Private profile/log synchronized through `d66379b965371a3911d07c8614fbcdb3f873ac0f`.
 - Drive folder `30_CURRENT_DOCS_2026-11-30_10.26-r8_TEST` / `1jym0jnGW06M2MuEDIMdJnkJP59DAZxI1` created under the same recovery parent.
 - Public multilingual docs/guides/storage/release index are being updated. Recovery r8 remains OPEN until the docs merge, exactly 10 Drive recovery docs are populated and all are read back.
+
+
+## 30.11.2026 — 10.26-r8 recovery fully closed
+
+- Public multilingual docs/recovery PR #750 merged as `98b30343bde92a8fc282b2c4bcc44a2c3b60ca3d`; product source/tag/assets were unchanged.
+- Drive checkpoint `30_CURRENT_DOCS_2026-11-30_10.26-r8_TEST` / `1jym0jnGW06M2MuEDIMdJnkJP59DAZxI1` was populated with exactly 10 standard recovery documents.
+- Full read-back of all 10 succeeded. Version-bearing copies confirm Current Test r8, exact source `a4e135f5a620b131d981649090dd31f7da731103`, publisher #46495365505 and Stable/Latest r4; START_HERE is version-neutral by design.
+- Private TAXO_PROFILE / DEVELOPMENT_LOG final recovery anchor is `5b6e2a9f995f25476a3cb4ea0f254c56e74868ee`.
+- This final public status-marker update records recovery CLOSED / COMPLETE. After merge, HANDOFF_CURRENT / PROJECT_STATE / CHECKPOINT_CURRENT / WORKLOG and TAXO_PROFILE are refreshed in the same Drive checkpoint and read back once more.
+- Issue #289 remains OPEN for a later fresh-inventory slice. No 10.26-r9 work was started. Stable/Latest remains v10.26-r4.
