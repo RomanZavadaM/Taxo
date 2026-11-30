@@ -8,11 +8,11 @@ Taxo est un système de bureau pour les entreprises de transport : personnel et 
 
 **Stable / Latest :** [Taxo 10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4), 8 fichiers canoniques, source produit exacte `956f7804a34218f7264561a3c1e07a7965965cf0`, prerelease=false, GitHub Latest.
 
-**Current Test :** [Taxo 10.26-r5](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r5), prerelease=true, 8 fichiers canoniques, cible immuable exacte produit/tag `61cf2e6f7cbf28fe8673d02825f204b5d388586e`. Les contrôles exact-main Windows, Windows 7 et macOS Intel/ARM ainsi que Defender/intégrité Windows/Win7 ont réussi ; le publisher #46418443473 a réussi.
+**Current Test :** [Taxo 10.26-r6](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r6), prerelease=true, 8 fichiers canoniques, cible immuable exacte produit/tag `f1ff1428b350f4b6d6879f94c94cfe1375531f63`. Les contrôles finaux exact-source Windows, Windows 7 et macOS Intel/ARM ainsi que Defender/intégrité Windows/Win7 ont réussi ; le publisher #46443441180 a réussi.
 
-**Stable / Latest reste v10.26-r4.** Utilisez r5 pour tester le nouveau catalogue unifié de documents ; les liens de téléchargement Stable restent volontairement sur r4.
+**Stable / Latest reste v10.26-r4.** Utilisez r6 pour tester le catalogue unifié et la navigation exacte vers l’enregistrement source ; les liens de téléchargement Stable restent volontairement sur r4.
 
-## Nouveautés de r5
+## Nouveautés de r6
 
 Le catalogue unifié « Documents » indexe maintenant en lecture seule trois sources existantes sans déplacer ni dupliquer les fichiers :
 
@@ -20,7 +20,7 @@ Le catalogue unifié « Documents » indexe maintenant en lecture seule trois so
 - les documents des employés depuis `employee_documents` ;
 - les documents des véhicules depuis `vehicle_documents`.
 
-Les modules sources restent propriétaires des fichiers et métadonnées. Les liens utilisent des ID Taxo stables plutôt que des rapprochements par nom. Les copies gérées des véhicules sont vérifiées par taille/SHA256, les pièces jointes de correspondance utilisent leur contrôle d’intégrité existant et « Mes dossiers » ne stocke qu’une appartenance logique. r5 n’active ni OCR/AI APPLY, ni fusion automatique des doublons, ni réorganisation physique des fichiers.
+Les modules sources restent propriétaires des fichiers et métadonnées. Les liens utilisent des ID Taxo stables plutôt que des rapprochements par nom. r6 ajoute une action séparée **« Aller à la source »** : la correspondance ouvre la lettre exacte, un document d’employé ouvre l’enregistrement exact (y compris archivé si nécessaire) et un document de véhicule ouvre le véhicule et l’enregistrement de document exacts. Les copies gérées des véhicules sont vérifiées par taille/SHA256, les pièces jointes de correspondance utilisent leur contrôle d’intégrité existant et « Mes dossiers » ne stocke qu’une appartenance logique. r6 n’active ni OCR/AI APPLY, ni fusion automatique des doublons, ni réorganisation physique des fichiers.
 
 Stable r4 conserve aussi le modèle TCC flexible : une personne peut être affectée à plusieurs véhicules ; un véhicule peut avoir 0, 1 ou plusieurs personnes TCC ; un véhicule sans personne reste dans le relevé et s’exporte avec le champ personne vide.
 

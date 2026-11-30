@@ -1,8 +1,8 @@
-# Звіти і друковані документи — Taxo Current Test 10.26-r5 / Stable 10.26-r4
+# Звіти і друковані документи — Taxo Current Test 10.26-r6 / Stable 10.26-r4
 
-**Актуальна Stable/Latest:** [10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4). **Current Test:** [v10.26-r5](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r5), prerelease=true, 8 canonical assets, exact target `61cf2e6f7cbf28fe8673d02825f204b5d388586e`; exact-main Windows/Win7/macOS + Defender/integrity PASS; publisher #46418443473 SUCCESS. **Stable/Latest лишається 10.26-r4.** Історичні назви версій нижче відзначають появу відповідних функцій.
+**Актуальна Stable/Latest:** [10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4). **Current Test:** [v10.26-r6](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r6), prerelease=true, 8 canonical assets, exact target `f1ff1428b350f4b6d6879f94c94cfe1375531f63`; final exact-source Windows/Win7/macOS + Defender/integrity PASS; publisher #46443441180 SUCCESS. **Stable/Latest лишається 10.26-r4.** Історичні назви версій нижче відзначають появу відповідних функцій.
 
-> **Примітка r5:** Зміна r5 не змінює формули звітів, plan/fact або правила ТЦК. Вона розширює read-only видимість документів у загальному каталозі.
+> **Примітка r6:** r6 не змінює формули звітів, plan/fact або правила ТЦК. Він додає точний перехід із read-only каталогу до вихідного запису документа.
 
 ## Загальні правила
 

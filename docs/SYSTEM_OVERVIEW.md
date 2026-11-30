@@ -1,20 +1,27 @@
-# Огляд системи Taxo — Current Test 10.26-r5 / Stable 10.26-r4
+# Огляд системи Taxo — Current Test 10.26-r6 / Stable 10.26-r4
 
-> **Актуально 30.11.2026:** Stable/Latest — **10.26-r4**, exact product source `956f7804a34218f7264561a3c1e07a7965965cf0`, 8 assets, prerelease=false, GitHub Latest. **Current Test:** [v10.26-r5](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r5), prerelease=true, 8 canonical assets, exact product/tag target `61cf2e6f7cbf28fe8673d02825f204b5d388586e`; exact-main Windows/Win7/macOS + Defender/integrity — PASS; publisher #46418443473 — SUCCESS. **Stable/Latest лишається 10.26-r4.** UI Taxo зараз український; Windows installer — UA/EN; перекладені README UA/EN/DE/ES/FR/KO/JA не означають локалізований UI.
+> **Актуально 30.11.2026:** Stable/Latest — **10.26-r4**, exact product source `956f7804a34218f7264561a3c1e07a7965965cf0`, 8 assets, prerelease=false, GitHub Latest. **Current Test:** [v10.26-r6](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r6), prerelease=true, 8 canonical assets, exact product/tag target `f1ff1428b350f4b6d6879f94c94cfe1375531f63`; final exact-source Windows/Win7/macOS + Defender/integrity — PASS; publisher #46443441180 — SUCCESS. **Stable/Latest лишається 10.26-r4.** UI Taxo зараз український; Windows installer — UA/EN; перекладені README UA/EN/DE/ES/FR/KO/JA не означають локалізований UI.
 
 Taxo — настільна інформаційна система для обліку роботи водіїв, планування змін, оформлення супровідних документів, контролю робочого часу та вибіркової роботи з аналоговими тахокартами.
 
 
 ## Поточний Stable
 
-Stable/Latest — **10.26-r4**, exact product source `956f7804a34218f7264561a3c1e07a7965965cf0`, 8 assets, prerelease=false, GitHub Latest. **Current Test:** [v10.26-r5](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r5), prerelease=true, 8 canonical assets, exact product/tag target `61cf2e6f7cbf28fe8673d02825f204b5d388586e`; exact-main Windows/Win7/macOS + Defender/integrity — PASS; publisher #46418443473 — SUCCESS. **Stable/Latest лишається 10.26-r4.**
+Stable/Latest — **10.26-r4**, exact product source `956f7804a34218f7264561a3c1e07a7965965cf0`, 8 assets, prerelease=false, GitHub Latest. **Current Test:** [v10.26-r6](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r6), prerelease=true, 8 canonical assets, exact product/tag target `f1ff1428b350f4b6d6879f94c94cfe1375531f63`; final exact-source Windows/Win7/macOS + Defender/integrity — PASS; publisher #46443441180 — SUCCESS. **Stable/Latest лишається 10.26-r4.**
 
 **Локалізація:** UI Taxo наразі український; Windows installer — UA/EN; перекладені README доступні UA/EN/DE/ES/FR/KO/JA і не є перекладом UI.
-## Current Test — 10.26-r5
+## Current Test — 10.26-r6
 
-Перший крок Issue #289 розширює загальний каталог «Документи»: він read-only показує кореспонденцію, документи працівників і документи ТЗ. Файли не мігрують у нове фізичне сховище; source-модулі лишаються джерелом істини. «Мої папки» зберігають лише логічні прив'язки, vehicle copies перевіряються за size/SHA256, correspondence attachments — через штатний integrity-контроль.
+Issue #289 продовжено без створення нової фізичної бази документів. Read-only каталог r5 і далі показує кореспонденцію, документи працівників і документи ТЗ, а r6 додає окремий точний перехід до вихідного запису за stable Taxo ID.
 
-OCR/AI APPLY, автоматичне злиття дублів і фізичне пересортування файлів у r5 не виконуються.
+- кореспонденція → конкретний лист;
+- документ працівника → конкретний запис, включно з архівним;
+- документ ТЗ → конкретний ТЗ і конкретний запис документа;
+- відкриття перевіреного файла і перехід до джерела — різні дії;
+- source-файли не копіюються/не переміщуються/не перейменовуються каталогом;
+- «Мої папки», size/SHA256, correspondence integrity і доменний backup/restore збережені.
+
+OCR/AI APPLY, автоматичне злиття дублів і фізичне пересортування файлів у r6 не виконуються.
 
 ## Призначення
 

@@ -1,6 +1,6 @@
 # Дані, зберігання та резервування — Taxo 10.x
 
-**Актуальний стан 30.11.2026:** **Current Test:** [v10.26-r5](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r5), prerelease=true, 8 canonical assets, exact product/tag target `61cf2e6f7cbf28fe8673d02825f204b5d388586e`; exact-main Windows/Win7/macOS + Defender/integrity — PASS; publisher #46418443473 — SUCCESS. **Stable/Latest лишається 10.26-r4.**
+**Актуальний стан 30.11.2026:** **Current Test:** [v10.26-r6](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r6), prerelease=true, 8 canonical assets, exact product/tag target `f1ff1428b350f4b6d6879f94c94cfe1375531f63`; final exact-source Windows/Win7/macOS + Defender/integrity — PASS; publisher #46443441180 — SUCCESS. **Stable/Latest лишається 10.26-r4.**
 
 ## Принцип
 
@@ -30,6 +30,18 @@
 - `vehicle_documents` і керовані копії з `Data/VehicleDocuments`.
 
 Каталог не переносить і не дублює source-файли. Логічні ключі `correspondence:<id>`, `employee_document:<id>`, `vehicle_document:<id>` використовуються для «Моїх папок». Backup/restore продовжує відновлювати доменні дані та файли їхніми штатними механізмами; після відновлення каталог повторно індексує ті самі джерела.
+
+### 10.26-r6 — навігація до джерела без зміни ownership
+
+r6 не додає нових bytes і не створює центральну фізичну копію. Для трьох source types з r5 каталог зберігає stable Taxo identifiers, достатні для точного переходу назад:
+
+- `correspondence` → `correspondence_id`;
+- `employee_document` → `employee_document.id`;
+- `vehicle_document` → `vehicle_id + vehicle_document.id`.
+
+UI має окрему дію **«Перейти до джерела»**. Вона не відкриває «схожий» запис за назвою/номером/датою, а передає stable ID вихідному домену. Для archived employee/vehicle records source-вікно може тимчасово показати архівні рядки, щоб знайти саме потрібний запис.
+
+Цей navigation layer не змінює backup/restore: усі дані та файли й надалі резервуються штатними доменними механізмами. Каталог лише відновлює індекс і переходи після restore.
 
 ## Історія та простежуваність
 
