@@ -76,6 +76,7 @@ FUNCTION_ROUTES = (
     FunctionRoute("documents.center", "Експлуатація → Документи", "Документи підприємства", "DOCUMENT_CENTER_GROUPS", runtime_smoke=True),
     FunctionRoute("documents.catalog_filters", "Документи → Каталог", "Скинути фільтри", "document_catalog_ui.clear_filters", runtime_smoke=True),
     FunctionRoute("documents.catalog_folders", "Документи → Мої папки", "Нова папка…", "document_catalog_ui.create_user_folder", runtime_smoke=True),
+    FunctionRoute("documents.catalog_source", "Документи → Каталог", "Перейти до джерела", "document_catalog_ui.open_source_record", runtime_smoke=True),
     FunctionRoute("documents.attestation_resize", "Документи → Бланки", "Більша історія / Більша форма", "build_attestation", runtime_smoke=True),
     FunctionRoute("documents.catalog_resize", "Документи → Каталог", "Регульоване дерево папок", "document_catalog_ui.open_document_catalog", runtime_smoke=True),
     FunctionRoute("documents.catalog_small_viewport", "Документи → Каталог", "Дерево / таблиця / нижні дії при 760×470", "document_catalog_ui.open_document_catalog", runtime_smoke=True),
