@@ -1,5 +1,21 @@
 ## 30.11.2026 — 10.26-r4 Current Test: гнучке ТЦК-закріплення
 
+- Власник уточнив правильну модель: водіїв може бути менше, ніж ТЗ; один водій може бути закріплений за кількома автобусами; ТЗ може лишатися без водія, наприклад якщо несправне.
+- Issue #710 оновлено: TCC relation many-to-many; 0/1/many workers per vehicle; zero workers is valid and does not exclude vehicle from statement/export.
+- Виявлено, що DB-рівень уже дозволяв employee на різних vehicle; дефект був у r3 hard blocker та validation semantics.
+- PR #719 прибрав hard blocker, прибрав missing-worker validation issue, додав «Без закріплення» в UI, зберіг explicit persisted worker source і operational separation.
+- Додано regression: same employee → two vehicles same period; own vehicle with zero worker remains in statement; XLSX/PDF export with blank worker; no silent operational substitution.
+- Candidate final head `d8c037af27ff3c70a17188b2296ab24f6cf993ca`: START 1795/1795 PASS; Windows/Win7/macOS SUCCESS; Defender/integrity PASS.
+- PR #719 merged; final exact product source `956f7804a34218f7264561a3c1e07a7965965cf0`.
+- Exact-source main: START #46379830771 — 1795/1795 PASS; Windows #46379830692, Win7 #46379830588, macOS #46379830600 — SUCCESS; Defender/integrity PASS.
+- Release-trigger PR #720 merged as `c6d918ca848913f8a7723f7421f44b01ac2375e6`; trigger checks all green.
+- Publisher #46381757326 — SUCCESS.
+- Published Test `v10.26-r4`: 8 canonical assets, prerelease=true, exact target `956f7804a34218f7264561a3c1e07a7965965cf0`.
+- Stable/Latest лишається v10.26-r2.
+- Issue #710 лишається OPEN до ручного owner acceptance. Unified document storage не стартує до recovery/acceptance checkpoint.
+
+## 30.11.2026 — 10.26-r4 Current Test: гнучке ТЦК-закріплення
+
 - Власник уточнив правильну модель: водіїв може бути менше ніж ТЗ; один водій може бути закріплений за кількома автобусами; власний/балансовий автобус може лишатися без водія, зокрема несправний.
 - r3 hard blocker «немає водія → не формувати відомість» визнано неправильним і прибрано в r4.
 - ТЗ без працівника лишається у відомості; поле працівника в PDF/XLSX може бути порожнім; це не validation issue.
