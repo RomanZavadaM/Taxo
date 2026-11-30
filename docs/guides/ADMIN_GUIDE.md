@@ -1,13 +1,13 @@
-# Адміністрування, робоче сховище і резервні копії — Taxo Current Test 10.26-r5 / Stable 10.26-r4
+# Адміністрування, робоче сховище і резервні копії — Taxo Current Test 10.26-r6 / Stable 10.26-r4
 
-> **Актуально 30.11.2026:** Stable/Latest — **10.26-r4**, exact product source `956f7804a34218f7264561a3c1e07a7965965cf0`, 8 assets, prerelease=false, GitHub Latest. **Current Test:** [v10.26-r5](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r5), prerelease=true, 8 canonical assets, exact product/tag target `61cf2e6f7cbf28fe8673d02825f204b5d388586e`; exact-main Windows/Win7/macOS + Defender/integrity — PASS; publisher #46418443473 — SUCCESS. **Stable/Latest лишається 10.26-r4.**
+> **Актуально 30.11.2026:** Stable/Latest — **10.26-r4**, exact product source `956f7804a34218f7264561a3c1e07a7965965cf0`, 8 assets, prerelease=false, GitHub Latest. **Current Test:** [v10.26-r6](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r6), prerelease=true, 8 canonical assets, exact product/tag target `f1ff1428b350f4b6d6879f94c94cfe1375531f63`; final exact-source Windows/Win7/macOS + Defender/integrity — PASS; publisher #46443441180 — SUCCESS. **Stable/Latest лишається 10.26-r4.**
 >
 > UI Taxo зараз український; Windows installer — українська + English; перекладені README UA/EN/DE/ES/FR/KO/JA не означають локалізований UI.
 
 
-### r5: каталог не створює другого сховища
+### r6: каталог не створює другого сховища
 
-У 10.26-r5 нові source-рядки каталогу для кореспонденції, документів працівників і ТЗ є read-only представленням. Не створюйте окрему «центральну» папку та не переносіть туди файли вручну. Резервування лишається відповідальністю штатного workspace backup, який зберігає доменні каталоги й БД.
+У 10.26-r6 кореспонденція, документи працівників і ТЗ лишаються read-only представленням своїх доменних сховищ. Не створюйте окрему «центральну» папку та не переносіть туди файли вручну. Кнопка **«Перейти до джерела»** відкриває конкретний вихідний запис за стабільним Taxo ID і не копіює файл. Резервування лишається відповідальністю штатного workspace backup, який зберігає доменні каталоги й БД.
 ## Робоче сховище
 
 Taxo відокремлює програму від робочих даних. Це дозволяє оновлювати програму без повторного введення водіїв, графіків і документів.
