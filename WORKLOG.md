@@ -1,3 +1,18 @@
+## 30.11.2026 — 10.26-r6 Current Test: точний перехід з єдиного каталогу до джерела
+
+- Issue #289 продовжено другим логічним етапом: read-only каталог r5 збережено, додано окрему дію «Перейти до джерела».
+- Переходи використовують stable Taxo ID: correspondence → exact letter; employee document → exact register row; vehicle document → exact vehicle + exact document row. Пошук за ПІБ/номером/датою не використовується.
+- «Відкрити вибране» лишається дією для перевіреного файла; source navigation не копіює, не переносить, не перейменовує і не видаляє source bytes.
+- Product candidate `b42c3049b354e82ed358c2de448e287e2c54ddd0`: START #46433311456 — 1808/1808 PASS; Windows #46433311809 SUCCESS; Win7 #46433311619 SUCCESS; macOS #46433311987 SUCCESS; Defender/integrity PASS.
+- Product PR #730 merged as `52c132801b37e8fb2ea0b2545e1ce985f9eeb55f`.
+- Release-notes checkpoint PR #732 merged as final immutable release source `f1ff1428b350f4b6d6879f94c94cfe1375531f63`.
+- Final exact-source verification: START #46437287366, Windows #46437287484, Win7 #46437287340, macOS Intel/ARM #46437287470 — SUCCESS; Windows/Win7 Defender/integrity PASS.
+- Guarded release-trigger PR #735 merged as `64ac63f56bf8e4986019d5265bf9600c6cc326cd`; publisher #46443441180 SUCCESS.
+- Published Current Test `v10.26-r6`: prerelease=true, 8 canonical assets, exact target `f1ff1428b350f4b6d6879f94c94cfe1375531f63`. Stable/Latest remains `v10.26-r4`; `.release/stable-current=r4`, `.release/full-current=r6`.
+- r6 does not change the accepted flexible TCC model, domain backup/restore, vehicle size/SHA256 checks or correspondence integrity. OCR/AI APPLY, automatic duplicate merge and physical file reorganization remain disabled.
+- Living UA docs and README translations EN/DE/ES/FR/KO/JA are being synchronized in the r6 docs/recovery closeout; historical release notes/audits remain historical.
+- Next: merge public docs/recovery closeout, synchronize private profile/log, create a new 10-document Drive checkpoint with read-back, then continue Issue #289 from the next free revision.
+
 ## 30.11.2026 — 10.26-r5 documentation/recovery fully closed
 
 - Public multilingual docs/recovery PR #727 merged as `6ae582d6a2b6b07494d535048baa6b4a7deb2311`.
