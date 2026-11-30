@@ -1,6 +1,6 @@
 # Збереження, класифікація та AI-сортування документів Taxo
 
-**Стан реалізації 30.11.2026:** **Current Test:** [v10.26-r5](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r5), prerelease=true, 8 canonical assets, exact product/tag target `61cf2e6f7cbf28fe8673d02825f204b5d388586e`; exact-main Windows/Win7/macOS + Defender/integrity — PASS; publisher #46418443473 — SUCCESS. **Stable/Latest лишається 10.26-r4.**
+**Стан реалізації 30.11.2026:** **Current Test:** [v10.26-r6](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r6), prerelease=true, 8 canonical assets, exact product/tag target `f1ff1428b350f4b6d6879f94c94cfe1375531f63`; final exact-source Windows/Win7/macOS + Defender/integrity — PASS; publisher #46443441180 — SUCCESS. **Stable/Latest лишається 10.26-r4.**
 
 **Нормативний документ.** Мета — зробити бібліотеку Taxo придатною не лише для ручної роботи, а й для безпечного розбору та впорядкування вже існуючої бази документів за допомогою ШІ.
 
@@ -41,6 +41,29 @@
 - AI/OCR, автоматичне APPLY, автоматичне злиття дублів і фізичне сортування файлів у цьому кроці **не виконуються**.
 
 Таким чином 10.26-r5 розширює видимість уже контрольованих документів, не змінюючи межі відповідальності доменів і не створюючи нове джерело істини.
+
+## 1.2. 10.26-r6: точний перехід до вихідного запису
+
+r6 додає навігацію поверх r5-індексу, а не новий storage layer.
+
+Для кожного підключеного доменного документа каталог зберігає callback + stable ID arguments вихідного домену. Користувач має дві різні дії:
+
+- **«Відкрити вибране»** — відкрити контрольований файл, якщо він існує і пройшов відповідну integrity-перевірку;
+- **«Перейти до джерела»** — відкрити вихідний реєстр/картку на **конкретному** записі.
+
+Правила r6:
+
+- не шукати source record за ПІБ, назвою, номером, датою або приблизним збігом;
+- correspondence відкривати за stable `correspondence_id`;
+- employee document — за stable `employee_document.id`;
+- vehicle document — за stable pair `vehicle_id + vehicle_document.id`;
+- архівний source record не приховувати від точного переходу: source-вікно може ввімкнути показ архіву для navigation;
+- navigation не створює/не змінює file bytes, metadata ownership, document identity, collection membership або backup policy;
+- якщо source record не знайдено, показати явну помилку; не підміняти його «найсхожішим» записом.
+
+### Наслідок для майбутнього AI
+
+AI/OCR може допомогти знайти **кандидата** для REVIEW, але stable source binding після підтвердження має бути ID-based. Навіть високий confidence не дає права автоматично переприв'язати каталог до іншого source record. Будь-який APPLY для старої бази лишається окремим підтвердженим етапом після ANALYZE → PROPOSE → REVIEW.
 
 ## 2. Головний принцип: файл і класифікація — не одне й те саме
 
