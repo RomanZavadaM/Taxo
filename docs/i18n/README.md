@@ -14,10 +14,10 @@
 ## Актуальний стан
 
 - **Stable/Latest:** [10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4), exact product source `956f7804a34218f7264561a3c1e07a7965965cf0`, 8 canonical assets, prerelease=false, GitHub Latest.
-- **Current Test:** [10.26-r7](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r7), prerelease=true, exact target `b411ba4e982a97fa2892e8b9dfcef7785959cb05`, 8 canonical assets.
-- **Publish proof:** final exact-source Windows/Win7/macOS + Defender/integrity PASS; guarded publisher #46474095549 SUCCESS.
+- **Current Test:** [10.26-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r8), prerelease=true, exact target `a4e135f5a620b131d981649090dd31f7da731103`, 8 canonical assets.
+- **Publish proof:** START 1823/1823; exact-source Windows/Win7/macOS + Defender/integrity PASS; guarded publisher #46495365505 SUCCESS.
 
-Усі мовні README описують однаковий стан: r7 додає тахографічні скани до read-only каталогу за stable `discs.id`, без переносу або дублювання bytes; exact source navigation не запускає автоматичне розпізнавання.
+Усі мовні README описують однаковий стан: r8 додає реальні документи факту ТО/ремонту до source-owned сховища СТОІР і read-only каталогу; generated/export `Output` не є окремим catalog source лише через факт створення файла.
 
 ## Важливо про локалізацію
 
