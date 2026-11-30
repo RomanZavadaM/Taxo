@@ -17,16 +17,33 @@
 - Windows, Windows 7, macOS Intel/ARM — SUCCESS;
 - Windows/Win7 Defender та post-scan integrity — PASS.
 
-### Current Test — 10.26-r6
+### Current Test — 10.26-r7
 
-**[Taxo 10.26-r6](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r6)** опубліковано як Current Test/prerelease — другий логічний етап Issue #289 «Єдине сховище документів».
+**[Taxo 10.26-r7](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r7)** опубліковано як Current Test/prerelease — третій логічний етап Issue #289 «Єдиний каталог документів».
 
-- exact immutable product/tag target: `f1ff1428b350f4b6d6879f94c94cfe1375531f63`;
-- release-trigger merge: `64ac63f56bf8e4986019d5265bf9600c6cc326cd`; publisher #46443441180 — SUCCESS;
-- final exact-source CI: START #46437287366 — SUCCESS; Windows #46437287484 — SUCCESS; Win7 #46437287340 — SUCCESS; macOS #46437287470 — SUCCESS; Defender/integrity PASS;
+- exact immutable product/tag target: `b411ba4e982a97fa2892e8b9dfcef7785959cb05`;
+- release-trigger merge: `a09916b021db42463a7ed03382cbf2db299533ef`; publisher #46474095549 — SUCCESS;
+- final exact-source CI: START #46471877930 — SUCCESS; Windows #46471878052 — SUCCESS; Win7 #46471878583 — SUCCESS; macOS #46471878116 — SUCCESS; Defender/integrity PASS;
 - prerelease=true; 8 canonical assets.
 
-Усі посилання на встановлення нижче навмисно ведуть на **Stable 10.26-r4**; Current Test r6 призначений для перевірки єдиного каталогу документів і точного переходу до вихідного запису.
+Усі посилання на встановлення нижче навмисно ведуть на **Stable 10.26-r4**; Current Test r7 призначений для перевірки єдиного каталогу документів, тахографічних сканів і точного переходу до їхнього вихідного запису.
+
+## Що додано у 10.26-r7
+
+### Тахографічні скани у єдиному каталозі
+
+r7 додає **сьоме джерело каталогу — тахографічні скани** без створення другої фізичної бази документів:
+
+- bytes лишаються у `Data/TachographScans`, metadata — у тахографічній БД; stable ID — `discs.id`;
+- каталог читає джерело read-only, перевіряє межу керованого каталогу та показує поточні size/SHA256 без запису назад;
+- **«Відкрити вибране»** відкриває наявний скан;
+- **«Перейти до джерела»** відкриває вкладку «Тахограф» і фокусує exact `discs.id`;
+- перехід з каталогу не запускає автоматичне розпізнавання і не змінює intervals/status;
+- логічні «Мої папки» використовують ключ `tachograph_scan:<id>` без дублювання bytes;
+- тахографічна БД резервується штатно; самі скани входять у повну копію за штатної опції `include_tacho_scans`, а restore зберігає workspace-relative шлях;
+- інструктажі/інструкції та prepared outputs не дублюються, бо вже проходять через PaperDocuments/DocumentVault; СТОІР не має власного file tree; шляхівки відкладені до окремого доказу exact file↔row ownership.
+
+OCR/AI лишається тільки за схемою **ANALYZE → PROPOSE → REVIEW → явний APPLY**. Автоматичного APPLY, автоматичного злиття дублів і фізичного пересортування source-файлів немає.
 
 ## Що додано у 10.26-r6
 

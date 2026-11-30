@@ -1,6 +1,8 @@
-# Робота з тахографом — Taxo Current Test 10.26-r6 / Stable 10.26-r4
+# Робота з тахографом — Taxo Current Test 10.26-r7 / Stable 10.26-r4
 
-**Актуальна Stable/Latest:** [10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4). **Current Test:** [v10.26-r6](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r6), prerelease=true, 8 canonical assets, exact target `f1ff1428b350f4b6d6879f94c94cfe1375531f63`; final exact-source Windows/Win7/macOS + Defender/integrity PASS; publisher #46443441180 SUCCESS. **Stable/Latest лишається 10.26-r4.** Історичні назви версій нижче відзначають появу відповідних функцій.
+**Актуальна Stable/Latest:** [10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4). **Current Test:** [v10.26-r7](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r7), prerelease=true, 8 canonical assets, exact target `b411ba4e982a97fa2892e8b9dfcef7785959cb05`; final exact-source Windows/Win7/macOS + Defender/integrity PASS; publisher #46474095549 SUCCESS. **Stable/Latest лишається 10.26-r4.** Історичні назви версій нижче відзначають появу відповідних функцій.
+
+> **10.26-r7:** тахографічні скани тепер також видно в єдиному каталозі «Документи». Каталог не копіює scan: він читає `Data/TachographScans` за stable `discs.id`. «Відкрити вибране» відкриває файл, а «Перейти до джерела» відкриває цей exact запис у вкладці «Тахограф» без запуску автоматичного розпізнавання. Для повної резервної копії scan bytes має бути ввімкнена штатна опція тахографічних сканів.
 
 Модуль ТАХО призначений для вибіркового контролю аналогових тахокарт і використання перевірених інтервалів як додаткового джерела даних.
 

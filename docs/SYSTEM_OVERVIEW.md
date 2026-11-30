@@ -1,27 +1,27 @@
 # Огляд системи Taxo — Current Test 10.26-r6 / Stable 10.26-r4
 
-> **Актуально 30.11.2026:** Stable/Latest — **10.26-r4**, exact product source `956f7804a34218f7264561a3c1e07a7965965cf0`, 8 assets, prerelease=false, GitHub Latest. **Current Test:** [v10.26-r6](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r6), prerelease=true, 8 canonical assets, exact product/tag target `f1ff1428b350f4b6d6879f94c94cfe1375531f63`; final exact-source Windows/Win7/macOS + Defender/integrity — PASS; publisher #46443441180 — SUCCESS. **Stable/Latest лишається 10.26-r4.** UI Taxo зараз український; Windows installer — UA/EN; перекладені README UA/EN/DE/ES/FR/KO/JA не означають локалізований UI.
+> **Актуально 30.11.2026:** Stable/Latest — **10.26-r4**, exact product source `956f7804a34218f7264561a3c1e07a7965965cf0`, 8 assets, prerelease=false, GitHub Latest. **Current Test:** [v10.26-r7](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r7), prerelease=true, 8 canonical assets, exact product/tag target `b411ba4e982a97fa2892e8b9dfcef7785959cb05`; final exact-source Windows/Win7/macOS + Defender/integrity — PASS; publisher #46474095549 — SUCCESS. **Stable/Latest лишається 10.26-r4.** UI Taxo зараз український; Windows installer — UA/EN; перекладені README UA/EN/DE/ES/FR/KO/JA не означають локалізований UI.
 
 Taxo — настільна інформаційна система для обліку роботи водіїв, планування змін, оформлення супровідних документів, контролю робочого часу та вибіркової роботи з аналоговими тахокартами.
 
 
 ## Поточний Stable
 
-Stable/Latest — **10.26-r4**, exact product source `956f7804a34218f7264561a3c1e07a7965965cf0`, 8 assets, prerelease=false, GitHub Latest. **Current Test:** [v10.26-r6](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r6), prerelease=true, 8 canonical assets, exact product/tag target `f1ff1428b350f4b6d6879f94c94cfe1375531f63`; final exact-source Windows/Win7/macOS + Defender/integrity — PASS; publisher #46443441180 — SUCCESS. **Stable/Latest лишається 10.26-r4.**
+Stable/Latest — **10.26-r4**, exact product source `956f7804a34218f7264561a3c1e07a7965965cf0`, 8 assets, prerelease=false, GitHub Latest. **Current Test:** [v10.26-r7](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r7), prerelease=true, 8 canonical assets, exact product/tag target `b411ba4e982a97fa2892e8b9dfcef7785959cb05`; final exact-source Windows/Win7/macOS + Defender/integrity — PASS; publisher #46474095549 — SUCCESS. **Stable/Latest лишається 10.26-r4.**
 
 **Локалізація:** UI Taxo наразі український; Windows installer — UA/EN; перекладені README доступні UA/EN/DE/ES/FR/KO/JA і не є перекладом UI.
-## Current Test — 10.26-r6
+## Current Test — 10.26-r7
 
-Issue #289 продовжено без створення нової фізичної бази документів. Read-only каталог r5 і далі показує кореспонденцію, документи працівників і документи ТЗ, а r6 додає окремий точний перехід до вихідного запису за stable Taxo ID.
+Issue #289 продовжено без створення нової фізичної бази документів. r7 зберігає r5/r6 read-only індексацію та exact source navigation і додає **тахографічні скани** як окреме доменне джерело.
 
-- кореспонденція → конкретний лист;
-- документ працівника → конкретний запис, включно з архівним;
-- документ ТЗ → конкретний ТЗ і конкретний запис документа;
-- відкриття перевіреного файла і перехід до джерела — різні дії;
-- source-файли не копіюються/не переміщуються/не перейменовуються каталогом;
-- «Мої папки», size/SHA256, correspondence integrity і доменний backup/restore збережені.
+- bytes: `Data/TachographScans`; metadata owner: тахографічна БД; stable ID: `discs.id`;
+- «Відкрити вибране» відкриває наявний scan, «Перейти до джерела» фокусує exact тахокарту;
+- navigation з каталогу не запускає automatic recognition і не змінює intervals/status;
+- логічний ключ «Моїх папок»: `tachograph_scan:<id>`, без копіювання bytes;
+- backup/restore лишається доменним і штатним; скани входять у full backup за відповідної опції;
+- інструктажі/інструкції/prepared outputs не дублюються; СТОІР не має окремих managed bytes; шляхівки чекають окремого доказу exact file↔row ownership.
 
-OCR/AI APPLY, автоматичне злиття дублів і фізичне пересортування файлів у r6 не виконуються.
+OCR/AI APPLY, автоматичне злиття дублів і фізичне пересортування файлів у r7 не виконуються.
 
 ## Призначення
 

@@ -1,6 +1,6 @@
-# Інструкція для персоналу — Taxo Current Test 10.26-r6 / Stable 10.26-r4
+# Інструкція для персоналу — Taxo Current Test 10.26-r7 / Stable 10.26-r4
 
-> **Актуально 30.11.2026:** Stable/Latest — **10.26-r4**, exact product source `956f7804a34218f7264561a3c1e07a7965965cf0`, 8 assets, prerelease=false, GitHub Latest. **Current Test:** [v10.26-r6](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r6), prerelease=true, 8 canonical assets, exact product/tag target `f1ff1428b350f4b6d6879f94c94cfe1375531f63`; final exact-source Windows/Win7/macOS + Defender/integrity — PASS; publisher #46443441180 — SUCCESS. **Stable/Latest лишається 10.26-r4.**
+> **Актуально 30.11.2026:** Stable/Latest — **10.26-r4**, exact product source `956f7804a34218f7264561a3c1e07a7965965cf0`, 8 assets, prerelease=false, GitHub Latest. **Current Test:** [v10.26-r7](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r7), prerelease=true, 8 canonical assets, exact product/tag target `b411ba4e982a97fa2892e8b9dfcef7785959cb05`; final exact-source Windows/Win7/macOS + Defender/integrity — PASS; publisher #46474095549 — SUCCESS. **Stable/Latest лишається 10.26-r4.**
 >
 > UI Taxo зараз український; Windows installer — українська + English; перекладені README UA/EN/DE/ES/FR/KO/JA не означають локалізований UI.
 
@@ -15,6 +15,10 @@
 - Taxo не забороняє виправляти чи видаляти накази через статус або позначку про підпис. Офіційним підтвердженням залишається паперовий примірник.
 - **Ділова кореспонденція.** Окремий пункт «Кореспонденція» відкриває журнали «Вхідні»/«Вихідні» з пошуком, датою/календарем, сортуванням, карткою листа, створенням нових записів, відповіддю, вкладеннями та відкриттям готового документа. Реєстрація або вкладення не означають автоматично фактичного відправлення/отримання.
 - Детальний порядок: [Експлуатація, СТОІР і накази](OPERATIONS_STOIR_GUIDE.md).
+
+## Документи й тахографічні скани у 10.26-r7
+
+У «Експлуатація → Документи» тахографічний scan тепер може бути знайдений поруч з іншими індексованими джерелами. Це **не друга копія файла**: scan лишається у своєму тахографічному сховищі. **«Відкрити вибране»** відкриває файл; **«Перейти до джерела»** відкриває exact тахокарту у вкладці «Тахограф». Сам перехід не запускає розпізнавання і не змінює результати контролю.
 
 ## Загальне правило роботи
 

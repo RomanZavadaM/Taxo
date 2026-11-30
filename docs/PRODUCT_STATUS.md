@@ -1,18 +1,30 @@
 # Taxo — стан продукту
 
-**Актуально 30.11.2026:** Stable/Latest = **10.26-r4**; у `main` інтегровано **10.26-r6**; Current Test `v10.26-r6` опублікований як prerelease з 8 canonical assets, exact target `f1ff1428b350f4b6d6879f94c94cfe1375531f63`; publisher #46443441180 SUCCESS.
+**Актуально 30.11.2026:** Stable/Latest = **10.26-r4**; у `main` інтегровано **10.26-r7**; Current Test `v10.26-r7` опублікований як prerelease з 8 canonical assets, exact target `b411ba4e982a97fa2892e8b9dfcef7785959cb05`; publisher #46474095549 SUCCESS.
 
 ## Версії
 
 - **Stable / Latest:** [10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4)
 - Stable exact product source: `956f7804a34218f7264561a3c1e07a7965965cf0`
 - Stable assets: 8 canonical assets; prerelease=false; GitHub Latest
-- **Current Test:** [v10.26-r6](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r6), exact product target `f1ff1428b350f4b6d6879f94c94cfe1375531f63`
-- **Publisher:** #46443441180 — SUCCESS; guarded trigger merge `64ac63f56bf8e4986019d5265bf9600c6cc326cd`
-- Published Current Test: **v10.26-r6**, prerelease=true, 8 canonical assets
+- **Current Test:** [v10.26-r7](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r7), exact product target `b411ba4e982a97fa2892e8b9dfcef7785959cb05`
+- **Publisher:** #46474095549 — SUCCESS; guarded trigger merge `a09916b021db42463a7ed03382cbf2db299533ef`
+- Published Current Test: **v10.26-r7**, prerelease=true, 8 canonical assets
 - Previous Stable / rollback: [10.26-r2](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r2)
 
 ## Поточний функціональний стан
+
+### Єдиний каталог документів — 10.26-r7
+- r5/r6 джерела `correspondence`, `employee_document`, `vehicle_document` і exact source navigation збережені;
+- додано read-only source `tachograph_scan` із stable `discs.id`;
+- scan bytes лишаються у `Data/TachographScans`, metadata — у тахографічній БД; каталог не створює другу копію;
+- «Відкрити вибране» відкриває наявний скан; «Перейти до джерела» фокусує exact тахокарту;
+- source navigation не запускає legacy auto-recognition і не змінює intervals/status;
+- `tachograph_scan:<id>` підтримується у логічних «Моїх папках» без копіювання bytes;
+- штатний backup/restore збережений: тахо-БД резервується як раніше, bytes сканів — за штатної опції `include_tacho_scans`;
+- інструктажі/інструкції/prepared outputs не дублюються, бо вже проходять через PaperDocuments/DocumentVault;
+- СТОІР не має власного file tree; шляхівки відкладені до доказу exact persistent file↔row ownership;
+- OCR/AI: ANALYZE → PROPOSE → REVIEW перед явним APPLY; automatic APPLY/merge/re-sort вимкнені.
 
 ### Єдиний каталог документів — 10.26-r6
 - r5 read-only індексація `correspondence`, `employee_document`, `vehicle_document` збережена;
@@ -72,11 +84,15 @@
 - Windows/Win7 Defender + integrity — PASS;
 - promotion publisher #46393378846 — SUCCESS.
 
-### r6 Test / exact-source verification
-- candidate START #46433311456 — **1808/1808 PASS**;
-- final exact-source START #46437287366 — SUCCESS;
-- Windows #46437287484 — SUCCESS; Win7 #46437287340 — SUCCESS; macOS #46437287470 — SUCCESS;
+### r7 Test / exact-source verification
+- product candidate `14a649d33f36f736707943447be67901d33a4672`: START #46465249536, Windows #46465249745, Win7 #46465249592, macOS #46465249965 — SUCCESS;
+- final immutable source `b411ba4e982a97fa2892e8b9dfcef7785959cb05`: START #46471877930, Windows #46471878052, Win7 #46471878583, macOS #46471878116 — SUCCESS;
 - Windows/Win7 Defender/integrity — PASS;
+- publisher #46474095549 — SUCCESS.
+
+### r6 Test / historical verification
+- exact release source `f1ff1428b350f4b6d6879f94c94cfe1375531f63`;
+- final exact-source START #46437287366, Windows #46437287484, Win7 #46437287340, macOS #46437287470 — SUCCESS;
 - publisher #46443441180 — SUCCESS.
 
 ## Локалізація
@@ -89,6 +105,6 @@
 GitHub — канонічне джерело коду/releases/checksums. Робочі дані підприємства не входять у release. Google Drive у процесі розробки використовується як незалежний резерв документації/recovery, а не коду.
 
 ## Далі
-Issue #289 продовжується після r6. Наступний slice має додавати наступні наявні доменні документи до єдиного простору без фізичного переносу/дублювання та зберігати AI-схему ANALYZE → PROPOSE → REVIEW без автоматичного APPLY.
+Issue #289 лишається відкритим після r7. Наступний slice обирається тільки після такого самого inventory: фізичний файл, власник metadata, stable ID, відсутність дублювання через Paper/Vault, exact source navigation і backup/restore. Шляхівки потребують окремого доказу persistent file↔row ownership.
 
-[Release index](releases/RELEASE_INDEX.md) · [Release notes r6](releases/RELEASE_NOTES_v10.26-r6.md) · [User manual](guides/USER_MANUAL.md) · [Stable audit r4](maintenance/STABLE_CLOSEOUT_10_26_R4_2026-11-30.md)
+[Release index](releases/RELEASE_INDEX.md) · [Release notes r7](releases/RELEASE_NOTES_v10.26-r7.md) · [Release notes r6](releases/RELEASE_NOTES_v10.26-r6.md) · [User manual](guides/USER_MANUAL.md) · [Stable audit r4](maintenance/STABLE_CLOSEOUT_10_26_R4_2026-11-30.md)

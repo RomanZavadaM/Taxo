@@ -1,54 +1,58 @@
 # CHECKPOINT_CURRENT — Taxo
 
-**30.11.2026 — Stable/Latest 10.26-r4; Current Test v10.26-r6 опублікований як prerelease=true, 8 canonical assets, exact target `f1ff1428b350f4b6d6879f94c94cfe1375531f63`; publisher #46443441180 — SUCCESS.**
+**30.11.2026 — Stable/Latest 10.26-r4; Current Test v10.26-r7 опублікований як prerelease=true, 8 canonical assets, exact target `b411ba4e982a97fa2892e8b9dfcef7785959cb05`; publisher #46474095549 — SUCCESS.**
 
 ## Stable / Latest
 - v10.26-r4
 - exact product source `956f7804a34218f7264561a3c1e07a7965965cf0`
 - 8 canonical assets
 - prerelease=false, GitHub Latest
-- publisher #46393378846 — SUCCESS
 
-## Current Test — r6
-- version: 10.26-r6
-- product/tag target: `f1ff1428b350f4b6d6879f94c94cfe1375531f63`
-- release: `v10.26-r6`, prerelease=true, 8 canonical assets
-- trigger PR #735 merge `64ac63f56bf8e4986019d5265bf9600c6cc326cd`; publisher #46443441180 SUCCESS
-- final exact-source START #46437287366 — SUCCESS
-- final exact-source Windows #46437287484 — SUCCESS
-- final exact-source Win7 #46437287340 — SUCCESS
-- final exact-source macOS Intel/ARM #46437287470 — SUCCESS
+## Current Test — r7
+- version: 10.26-r7
+- product/tag target: `b411ba4e982a97fa2892e8b9dfcef7785959cb05`
+- release: `v10.26-r7`, prerelease=true, 8 canonical assets
+- product PR #739 merge `4d7a40c84df103162c4a02bc4fc19c4188dd9fa0`
+- release-notes PR #740 merge `b411ba4e982a97fa2892e8b9dfcef7785959cb05`
+- trigger PR #741 merge `a09916b021db42463a7ed03382cbf2db299533ef`; publisher #46474095549 SUCCESS
+- final exact-source START #46471877930 — SUCCESS
+- final exact-source Windows #46471878052 — SUCCESS
+- final exact-source Win7 #46471878583 — SUCCESS
+- final exact-source macOS Intel/ARM #46471878116 — SUCCESS
 - Windows/Win7 Defender/integrity — PASS
-- release markers: stable-current=r4, full-current=r6
+- release markers: stable-current=r4, full-current=r7
 
-## r6 scope
-- r5 unified read-only catalog sources retained: correspondence, employee documents, vehicle documents;
-- separate **«Перейти до джерела»** action added;
-- exact correspondence/employee-document/vehicle-document rows are targeted by stable Taxo IDs;
-- archived employee/vehicle document rows can be revealed for source navigation;
-- no copying/moving/renaming/deleting source files;
-- no second physical document database;
-- vehicle copy size/SHA256 and correspondence attachment integrity retained;
-- no OCR/AI APPLY or automatic physical reorganization.
+## r7 scope
+- inventory of real file/document-bearing domains completed;
+- only tachograph scans selected as the r7 new source;
+- bytes remain in `Data/TachographScans`; metadata remains owned by tacho DB;
+- stable source ID = `discs.id`;
+- catalog adapter is read-only and does not duplicate bytes;
+- source path boundary + current size/SHA256 are checked;
+- separate open-file and exact source-navigation actions;
+- source navigation does not run auto-recognition;
+- `tachograph_scan:<id>` works in logical My Folders;
+- backup/restore regression covers exact record + scan;
+- no second document database and no automatic AI APPLY.
+
+## Inventory decisions
+- briefings/instructions/prepared outputs: already represented by PaperDocuments/DocumentVault;
+- STOIR: no own managed file tree;
+- tacho control protocols: DB history;
+- waybills: deferred pending exact persistent file↔row ownership proof.
 
 ## Stable r4 acceptance retained
-- flexible TCC many-to-many;
-- one employee → multiple vehicles;
-- vehicle with zero TCC employees remains valid and exportable;
-- operational driver assignment remains separate.
+Flexible TCC many-to-many remains unchanged; a vehicle may have zero TCC people and still remain/export in the statement; operational driver assignment remains separate.
 
 ## Localization
 UI — Ukrainian; installer — UA/EN; README translations — UA/EN/DE/ES/FR/KO/JA.
 
 ## Recovery closeout
-- Public multilingual docs/recovery PR #736 merged as `7adae5bf7ac96d70e807e4fa842bb1086a434aea`; head `715a0c0a0a46baa4fd0fa69ad8fdcf97dc94b697`: START 1808/1808, Windows/Win7/macOS SUCCESS, Defender/integrity PASS.
-- Private `profile/taxo` and development log synchronized; Drive-verification anchors: profile `6371cbbcd5b529beb39ebfb428752fefd0613a1b`, log `e87b4b054f5e7a890be41d98ba0bdc85235ba243`.
-- Google Drive checkpoint `29_CURRENT_DOCS_2026-11-30_10.26-r6_TEST`, folder `1gJP3zYcQ_xsXZbqJu0pROn6T3GyV6Cml`, exactly 10 recovery docs; README/HANDOFF/PROJECT_STATE/TAXO_PROFILE read-back PASS.
-- Previous r5 Drive checkpoint remains preserved.
-- Obsolete PR #733 closed without merge.
-- Final public recovery PR #737 merged as `ad6fcb25a4d6114fd94f3d06c268835dadcbf2c2`; docs-only validation #46447362458 SUCCESS.
-- HANDOFF_CURRENT / PROJECT_STATE / CHECKPOINT_CURRENT / WORKLOG were refreshed in the same r6 Drive checkpoint after #737 and read back successfully.
-- **Recovery closeout r6: COMPLETE.**
+- public r7 docs/recovery closeout: in progress;
+- private `profile/taxo`: pending current-session synchronization;
+- new Google Drive r7 checkpoint: pending;
+- GitHub remains canonical; Drive is docs/recovery backup only.
+- **Recovery closeout r7: NOT CLOSED YET.**
 
 ## Next
-In a new chat, reconcile live GitHub, verify the next free revision and continue Issue #289. Do not promote Stable without explicit owner instruction.
+Complete public docs → private profile → Drive checkpoint + read-back → final recovery refresh. Do not promote Stable without explicit owner instruction.

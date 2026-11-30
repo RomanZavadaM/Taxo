@@ -2,9 +2,9 @@
 
 **Stable / Latest:** [10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4), exact product source `956f7804a34218f7264561a3c1e07a7965965cf0`, 8 canonical assets, prerelease=false, GitHub Latest.
 
-**Current main:** 10.26-r6; immutable release source `f1ff1428b350f4b6d6879f94c94cfe1375531f63`; verified candidate `b42c3049b354e82ed358c2de448e287e2c54ddd0` — 1808/1808 PASS + Windows/Win7/macOS + Defender/integrity PASS.
+**Current main:** 10.26-r7; immutable release source `b411ba4e982a97fa2892e8b9dfcef7785959cb05`; verified product candidate `14a649d33f36f736707943447be67901d33a4672` and final exact-source Windows/Win7/macOS + Defender/integrity PASS.
 
-**Current Test release:** Current Test `v10.26-r6` опублікований як prerelease з 8 canonical assets; publisher #46443441180 SUCCESS.
+**Current Test release:** Current Test `v10.26-r7` опублікований як prerelease з 8 canonical assets; publisher #46474095549 SUCCESS.
 
 **Previous Stable / rollback:** [10.26-r2](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r2), exact source `5bf46477780f86de5e5ad42276a29bfdee70ed10`.
 
@@ -12,6 +12,7 @@
 
 **Older rollback:** [10.25-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r10).
 
+- [Примітки 10.26-r7](RELEASE_NOTES_v10.26-r7.md)
 - [Примітки 10.26-r6](RELEASE_NOTES_v10.26-r6.md)
 - [Примітки 10.26-r5](RELEASE_NOTES_v10.26-r5.md)
 - [Примітки 10.26-r4](RELEASE_NOTES_v10.26-r4.md)
