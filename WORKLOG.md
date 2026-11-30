@@ -1,3 +1,12 @@
+## 30.11.2026 — 10.26-r5 documentation/recovery fully closed
+
+- Public multilingual docs/recovery PR #727 merged as `6ae582d6a2b6b07494d535048baa6b4a7deb2311`.
+- Final #727 head `d1af48ac56ef28b67561cb493442848b3bc0cb1e`: START, Windows, Win7 and macOS Intel/ARM — SUCCESS; Defender/integrity PASS.
+- Google Drive checkpoint `28_CURRENT_DOCS_2026-11-30_10.26-r5_TEST`, folder `1205QC3cszZEViV6D9oAatnaQmCOubVWQ`, exactly 10 recovery documents.
+- Drive read-back of README/HANDOFF/PROJECT_STATE/TAXO_PROFILE confirmed r5, exact source `61cf2e6f7cbf28fe8673d02825f204b5d388586e`, publisher #46418443473 and no stale pending-status.
+- Private profile/log synchronized; Stable/Latest remains v10.26-r4; Current Test remains v10.26-r5.
+- Next product action: continue Issue #289 from the next live free revision.
+
 ## 30.11.2026 — 10.26-r5 integrated main + full documentation synchronization
 
 - Issue #289 first slice integrated through PR #725; main merge `61cf2e6f7cbf28fe8673d02825f204b5d388586e`; runtime/version identity = 10.26-r5.
