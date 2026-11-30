@@ -666,7 +666,25 @@ class TachographModule:
         self.apply_disc_sort()
         restore_tree_selection(self.tree,selected_ids)
 
-    def select(self):
+    def focus_disc(self, disc_id):
+        """Focus one existing tachograph record without triggering recognition."""
+        try:
+            target = int(disc_id)
+        except (TypeError, ValueError):
+            raise ValueError("Некоректний ID тахокарти.")
+        self.load()
+        iid = str(target)
+        if not self.tree.exists(iid):
+            raise ValueError("Тахокарту Taxo #%d не знайдено." % target)
+        if getattr(self, "catalog_collapsed", False):
+            self.toggle_catalog()
+        self.tree.selection_set(iid)
+        self.tree.focus(iid)
+        self.tree.see(iid)
+        self.select(allow_legacy_recognition=False)
+        return True
+
+    def select(self, allow_legacy_recognition=True):
         r=self._selected()
         if not r:return
         self.current_id=r["id"]; self.v_date.set(self.fdate(r["disc_date"] or "")); self.v_rot.set(str(r["rotation_deg"] or 0))
@@ -678,7 +696,7 @@ class TachographModule:
         self.load_intervals()
         # Старі тестові записи могли мати статус «Розпізнано», але не містити
         # рядків інтервалів. У такому разі одразу добудовуємо кандидати.
-        if r["radius"] and not self.itree.get_children():
+        if allow_legacy_recognition and r["radius"] and not self.itree.get_children():
             try:
                 items=_polar_signal(scan_path(r["source_path"]),r["cx"],r["cy"],r["radius"],float(r["rotation_deg"] or 0))
                 con=tdb(); con.execute("DELETE FROM intervals WHERE disc_id=?",(r["id"],))
