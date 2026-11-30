@@ -337,9 +337,18 @@ class R5UnifiedDocumentCatalogTests(unittest.TestCase):
             '"Документи працівників": "employee_document"',
             '"Документи ТЗ": "vehicle_document"',
             '"source_callback"',
-            '"open_correspondence_center"',
         ):
             self.assertIn(text, ui)
+        adapters = (
+            Path(__file__).resolve().parents[1]
+            / "src" / "taxo" / "document_catalog_sources.py"
+        ).read_text("utf-8")
+        for callback in (
+            '"open_correspondence_center"',
+            '"open_employee_document_register"',
+            '"vehicle_document_control"',
+        ):
+            self.assertIn(callback, adapters)
 
 
 if __name__ == "__main__":
