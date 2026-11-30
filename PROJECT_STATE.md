@@ -75,7 +75,10 @@ Final immutable release source `f1ff1428b350f4b6d6879f94c94cfe1375531f63`:
 - Google Drive checkpoint `29_CURRENT_DOCS_2026-11-30_10.26-r6_TEST`, folder `1gJP3zYcQ_xsXZbqJu0pROn6T3GyV6Cml`, contains exactly 10 recovery documents.
 - Read-back of README/HANDOFF/PROJECT_STATE/TAXO_PROFILE verified r6 exact source/publisher and Stable r4. One transient 429 was explicitly rejected as proof; successful retries are the accepted verification.
 - Obsolete parallel release-trigger PR #733 closed without merge.
+- Final recovery refresh PR #737 merged as `ad6fcb25a4d6114fd94f3d06c268835dadcbf2c2`; documentation-only validation #46447362458 SUCCESS.
+- After #737, the changed recovery documents were refreshed in Drive and read back successfully; no stale pending-recovery state remains in the refreshed current-state copies.
 - GitHub remains canonical; Drive remains documentation/recovery backup only.
+- **r6 recovery closeout = COMPLETE.**
 
 ## Next
-After this final recovery refresh and Drive mirror refresh, continue Issue #289 from the next actually free revision. Stable/Latest r4 must not change without explicit owner instruction.
+Start the next product slice in a new chat: fresh live GitHub reconciliation → verify next free revision → continue Issue #289. Stable/Latest r4 must not change without explicit owner instruction.
