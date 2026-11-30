@@ -118,13 +118,14 @@ def paths_for(root):
         "vehicle_documents":data/"VehicleDocuments",
         "employee_documents":data/"EmployeeDocuments",
         "prepared_documents":data/"PreparedDocuments",
+        "stoir_documents":data/"STOIRDocuments",
     }
 
 
 def ensure_workspace(root):
     root=normalize_root(root)
     p=paths_for(root)
-    for key in ("data","backups","output","logs","att_archive","att_replaced","att_deleted","waybills","tacho_scans","vehicle_documents","employee_documents"):
+    for key in ("data","backups","output","logs","att_archive","att_replaced","att_deleted","waybills","tacho_scans","vehicle_documents","employee_documents","stoir_documents"):
         p[key].mkdir(parents=True,exist_ok=True)
     marker=root/MARKER_NAME
     if not marker.exists():
@@ -172,7 +173,7 @@ def workspace_has_data(root):
     p=paths_for(root)
     if p["main_db"].exists() or p["tacho_db"].exists():
         return True
-    for key in ("tacho_scans","vehicle_documents","employee_documents","prepared_documents","output","backups"):
+    for key in ("tacho_scans","vehicle_documents","employee_documents","prepared_documents","stoir_documents","output","backups"):
         folder=p[key]
         try:
             if folder.exists() and any(folder.iterdir()):
@@ -720,6 +721,8 @@ def create_workspace_backup_archive(
     excluded to avoid recursive growth and low-value bulk.
     """
     source=normalize_root(source_root)
+    from stoir_documents import validate_all_documents as validate_stoir_documents
+    source_stoir_documents = validate_stoir_documents(source)
     archive=Path(archive_path).expanduser()
     if archive.suffix.lower()!=".zip":
         archive=archive.with_suffix(".zip")
@@ -742,6 +745,9 @@ def create_workspace_backup_archive(
         if srcp["tacho_db"].exists():
             _sqlite_backup(srcp["tacho_db"],dstp["tacho_db"])
             validate_sqlite(dstp["tacho_db"])
+        stage_stoir_documents = validate_stoir_documents(stage)
+        if stage_stoir_documents != source_stoir_documents:
+            raise ValueError("Резервна копія не містить повного набору документів СТОІР.")
         recovered_vehicle_documents = 0
         if include_vehicle_documents:
             recovered_vehicle_documents = materialize_vehicle_document_files_for_backup(
@@ -763,12 +769,14 @@ def create_workspace_backup_archive(
                 "template_library":(source / "TemplateLibrary").is_dir(),
                 "company_templates":(source / "CompanyTemplates").is_dir(),
                 "prepared_documents":srcp["prepared_documents"].is_dir(),
+                "stoir_documents":True,
                 "tachograph_scans":bool(include_tacho_scans),
                 "output":bool(include_output),
             },
             "excludes":["Backups","Logs",LOCK_NAME],
             "verified_vehicle_document_files":verified_vehicle_documents,
             "recovered_vehicle_document_files":recovered_vehicle_documents,
+            "verified_stoir_document_files":stage_stoir_documents,
         }
         (stage/FULL_BACKUP_MANIFEST).write_text(
             json.dumps(manifest,ensure_ascii=False,indent=2),"utf-8"
@@ -823,6 +831,11 @@ def validate_workspace_backup_archive(archive_path):
         validate_sqlite(p["tacho_db"])
         if bool((manifest.get("includes") or {}).get("vehicle_documents")):
             validate_vehicle_document_files(target)
+        from stoir_documents import validate_all_documents as validate_stoir_documents
+        verified_stoir = validate_stoir_documents(target)
+        expected_stoir = int(manifest.get("verified_stoir_document_files") or 0)
+        if verified_stoir != expected_stoir:
+            raise ValueError("Резервна копія документів СТОІР неповна.")
         if not p["main_db"].exists() and not p["tacho_db"].exists():
             raise ValueError("У резервній копії немає жодної бази Taxo.")
         return manifest
@@ -859,6 +872,8 @@ def restore_workspace_backup_archive(archive_path, target_root):
     ensure_workspace(target)
     result=paths_for(target)
     validate_sqlite(result["main_db"]); validate_sqlite(result["tacho_db"])
+    from stoir_documents import validate_all_documents as validate_stoir_documents
+    validate_stoir_documents(target)
     return result
 
 def clone_workspace(source_root,target_root):
@@ -896,6 +911,9 @@ def clone_workspace(source_root,target_root):
             _sqlite_backup(srcp["tacho_db"],stagep["tacho_db"])
         validate_sqlite(stagep["main_db"])
         validate_sqlite(stagep["tacho_db"])
+        from stoir_documents import validate_all_documents as validate_stoir_documents
+        validate_stoir_documents(source)
+        validate_stoir_documents(stage)
         # Після перевірки переносимо вміст staging до вибраної папки.
         for child in list(stage.iterdir()):
             dest=target/child.name
