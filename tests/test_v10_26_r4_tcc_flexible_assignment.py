@@ -151,7 +151,7 @@ class TccFlexibleAssignmentR4Test(unittest.TestCase):
         self.assertEqual((ROOT / "VERSION.txt").read_text("utf-8"), "Version: 10.26-r6\n")
         self.assertIn('APP_VERSION = "10.26-r6"', (ROOT / "main.py").read_text("utf-8"))
         self.assertIn("Taxo 10.26-r6", (ROOT / "START.bat").read_text("utf-8"))
-        self.assertEqual((ROOT / ".release" / "full-current").read_text("utf-8"), "10.26-r5\n")
+        self.assertEqual((ROOT / ".release" / "full-current").read_text("utf-8"), "10.26-r6\n")
         self.assertEqual((ROOT / ".release" / "stable-current").read_text("utf-8"), "10.26-r4\n")
 
 
