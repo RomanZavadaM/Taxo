@@ -30,18 +30,18 @@ class CorrespondenceAttachmentsR2Tests(unittest.TestCase):
         root = Path(__file__).resolve().parents[1]
         self.assertEqual(
             (root / "VERSION.txt").read_text("utf-8"),
-            "Version: 10.26-r7\n",
+            "Version: 10.26-r8\n",
         )
         self.assertIn(
-            'APP_VERSION = "10.26-r7"',
+            'APP_VERSION = "10.26-r8"',
             (root / "main.py").read_text("utf-8"),
         )
         start = (root / "START.bat").read_text("utf-8")
-        self.assertIn("Taxo 10.26-r7", start)
+        self.assertIn("Taxo 10.26-r8", start)
         self.assertIn("correspondence_attachments.py", start)
         self.assertEqual(
             (root / ".release" / "full-current").read_text("utf-8"),
-            "10.26-r7\n",
+            "10.26-r8\n",
         )
 
     def setUp(self):
