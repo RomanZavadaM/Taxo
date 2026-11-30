@@ -32,6 +32,7 @@ CATEGORY_UNCLASSIFIED = "Не визначено"
 SOURCE_CORRESPONDENCE = "correspondence"
 SOURCE_EMPLOYEE_DOCUMENT = "employee_document"
 SOURCE_VEHICLE_DOCUMENT = "vehicle_document"
+SOURCE_TACHOGRAPH_SCAN = "tachograph_scan"
 
 
 def _readonly_sqlite_uri(file_uri):
@@ -42,6 +43,20 @@ def _readonly_sqlite_uri(file_uri):
 
 def _open_main_db(root):
     db = Path(root) / "Data" / "driver_worktime.sqlite3"
+    if not db.is_file():
+        return None
+    con = sqlite3.connect(
+        _readonly_sqlite_uri(db.resolve().as_uri()),
+        uri=True,
+        timeout=5,
+    )
+    con.row_factory = sqlite3.Row
+    con.execute("PRAGMA query_only=ON")
+    return con
+
+
+def _open_tacho_db(root):
+    db = paths_for(root)["tacho_db"]
     if not db.is_file():
         return None
     con = sqlite3.connect(
@@ -195,6 +210,38 @@ def _vehicle_label(vehicle_id, row):
                 values.append(value)
     base = " · ".join(values) or "ТЗ Taxo #%d" % int(vehicle_id)
     return "%s · Taxo #%d" % (base, int(vehicle_id))
+
+
+def _driver_label(driver_id, row):
+    values = [
+        str(row[key] or "").strip()
+        for key in ("last_name", "first_name", "middle_name")
+        if key in row.keys() and str(row[key] or "").strip()
+    ]
+    name = " ".join(values) or "Водій Taxo #%d" % int(driver_id)
+    return "%s · водій #%d" % (name, int(driver_id))
+
+
+def _tachograph_reference_labels(root):
+    """Read display labels only; driver IDs are not treated as employee IDs."""
+    drivers, vehicles = {}, {}
+    try:
+        con = _open_main_db(root)
+        if con is None:
+            return drivers, vehicles
+        try:
+            tables = _tables(con)
+            if "drivers" in tables:
+                for row in con.execute("SELECT * FROM drivers").fetchall():
+                    drivers[int(row["id"])] = _driver_label(row["id"], row)
+            if "vehicles" in tables:
+                for row in con.execute("SELECT * FROM vehicles").fetchall():
+                    vehicles[int(row["id"])] = _vehicle_label(row["id"], row)
+        finally:
+            con.close()
+    except (sqlite3.Error, OSError, RuntimeError, ValueError, TypeError):
+        return {}, {}
+    return drivers, vehicles
 
 
 def read_correspondence_rows(root):
@@ -503,14 +550,84 @@ def read_vehicle_document_rows(root):
     return rows, status
 
 
+
+def read_tachograph_scan_rows(root):
+    """Index Taxo-owned tachograph scans without copying or changing source data."""
+    try:
+        con = _open_tacho_db(root)
+        if con is None:
+            return [], "Тахографічні скани: база ще не створена."
+        try:
+            if "discs" not in _tables(con):
+                return [], "Тахографічні скани: таблиці ще немає."
+            raw = con.execute("SELECT * FROM discs ORDER BY id").fetchall()
+        finally:
+            con.close()
+    except (sqlite3.Error, OSError, RuntimeError, ValueError) as exc:
+        return [], "Тахографічні скани: помилка читання — %s" % exc
+
+    drivers, vehicles = _tachograph_reference_labels(root)
+    managed_root = paths_for(root)["tacho_scans"]
+    rows = []
+    problems = 0
+    for item in raw:
+        keys = set(item.keys())
+        disc_id = int(item["id"])
+        raw_path = str(item["source_path"] or "") if "source_path" in keys else ""
+        file_info = _managed_file_state(root, raw_path, managed_root)
+        if file_info["file_path"] is None:
+            problems += 1
+
+        driver_id = int(item["driver_id"]) if "driver_id" in keys and item["driver_id"] is not None else None
+        vehicle_id = int(item["vehicle_id"]) if "vehicle_id" in keys and item["vehicle_id"] is not None else None
+        driver_label = drivers.get(driver_id, "Водій Taxo #%d" % driver_id) if driver_id else ""
+        vehicle_label = vehicles.get(vehicle_id, "ТЗ Taxo #%d" % vehicle_id) if vehicle_id else ""
+        scan_name = str(item["scan_name"] or "") if "scan_name" in keys else ""
+        disc_no = str(item["disc_no"] or "") if "disc_no" in keys else ""
+        title = scan_name or "Тахографічний скан #%d" % disc_id
+        if disc_no:
+            title += " — шайба №%s" % disc_no
+        entity_text = " · ".join(value for value in (driver_label, vehicle_label) if value)
+
+        rows.append({
+            "key": (SOURCE_TACHOGRAPH_SCAN, str(disc_id), 0),
+            "source": SOURCE_TACHOGRAPH_SCAN,
+            "sources": (SOURCE_TACHOGRAPH_SCAN,),
+            "source_label": "Тахограф",
+            "source_id": disc_id,
+            "date": _normalize_day(item["disc_date"] if "disc_date" in keys else ""),
+            "created_at": str(item["created_at"] or "") if "created_at" in keys else "",
+            "number": disc_no,
+            "kind": "Скан тахокарти",
+            "title": title,
+            "person": driver_label,
+            "employee_refs": (),
+            "vehicle_refs": ((("vehicle:%d" % vehicle_id), vehicle_label),) if vehicle_id else (),
+            "entity_text": entity_text,
+            "category": "Експлуатаційні",
+            "origin": "tachograph.discs",
+            "document_status": str(item["status"] or "") if "status" in keys else "",
+            "revision_label": "",
+            "source_callback": "open_tachograph_disc_by_id",
+            "source_callback_args": (disc_id,),
+            **file_info,
+        })
+    status = "Тахографічні скани: %d." % len(rows)
+    if problems:
+        status += " Проблемних файлів: %d." % problems
+    return rows, status
+
+
 def read_additional_catalog_sources(root):
     """Return all non-Paper/Vault/Order sources as one normalized snapshot part."""
     correspondence, correspondence_status = read_correspondence_rows(root)
     employees, employee_status = read_employee_document_rows(root)
     vehicles, vehicle_status = read_vehicle_document_rows(root)
+    tachograph, tachograph_status = read_tachograph_scan_rows(root)
     return {
-        "rows": correspondence + employees + vehicles,
+        "rows": correspondence + employees + vehicles + tachograph,
         "correspondence_status": correspondence_status,
         "employee_document_status": employee_status,
         "vehicle_document_status": vehicle_status,
+        "tachograph_scan_status": tachograph_status,
     }

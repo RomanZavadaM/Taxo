@@ -142,6 +142,7 @@ def open_document_catalog(
         "Кореспонденція": "correspondence",
         "Документи працівників": "employee_document",
         "Документи ТЗ": "vehicle_document",
+        "Тахографічні скани": "tachograph_scan",
     }
     selected_label = next(
         (
@@ -1164,6 +1165,7 @@ def open_document_catalog(
                 result.get("correspondence_status", ""),
                 result.get("employee_document_status", ""),
                 result.get("vehicle_document_status", ""),
+                result.get("tachograph_scan_status", ""),
                 result.get("paper_status", ""),
                 result.get("vault_status", ""),
                 result.get("paper_scan_status", ""),
@@ -1566,7 +1568,8 @@ def open_document_catalog(
                 copy_for_editing()
             return
         if row["source"] in (
-            "correspondence", "employee_document", "vehicle_document"
+            "correspondence", "employee_document", "vehicle_document",
+            "tachograph_scan",
         ):
             path = row.get("file_path")
             if path is not None:

@@ -96,7 +96,7 @@ import employee_registry_ui
 import driver_registry_ui
 from table_sorting import sort_treeview
 
-APP_VERSION = "10.26-r6"
+APP_VERSION = "10.26-r7"
 COPYRIGHT_OWNER = "Roman Zavada (Роман Завада)"
 COPYRIGHT_NOTICE = "© 2026 Roman Zavada. All rights reserved."
 LICENSE_LABEL = "Proprietary / All rights reserved"
@@ -14014,6 +14014,14 @@ class App(tk.Tk):
 
     def tacho_vehicles(self):
         con=db(); rows=con.execute("SELECT * FROM vehicles WHERE active=1 ORDER BY name").fetchall(); con.close(); return rows
+
+    def open_tachograph_disc_by_id(self, disc_id):
+        """Open the Tachograph tab and focus one existing disc by its stable ID."""
+        module = getattr(self, "tacho_module", None)
+        if module is None:
+            raise RuntimeError("Модуль тахографа не завантажено.")
+        self.show_tab(self.tab_tacho)
+        return module.focus_disc(disc_id)
 
     def tacho_to_worklog(self, driver_id, vehicle_id, work_date, intervals):
         """Застарілий канал імпорту відключено.
