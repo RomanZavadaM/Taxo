@@ -1,8 +1,8 @@
 # Релізи Taxo
 
-**Stable / Latest:** [10.26-r2](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r2) — 8 файлів, exact product source `5bf46477780f86de5e5ad42276a29bfdee70ed10`, prerelease=false, GitHub Latest.
+**Stable / Latest:** [10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4), exact product source `956f7804a34218f7264561a3c1e07a7965965cf0`, 8 canonical assets, prerelease=false, GitHub Latest.
 
-**Current Test:** [10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4) — 8 файлів, exact product source `956f7804a34218f7264561a3c1e07a7965965cf0`, prerelease=true.
+**Current Test:** новішого Test після Stable 10.26-r4 немає.
 
 **Previous Stable / rollback:** [10.26-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r1).
 
