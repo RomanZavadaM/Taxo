@@ -17,18 +17,16 @@
 - Windows, Windows 7, macOS Intel/ARM — SUCCESS;
 - Windows/Win7 Defender та post-scan integrity — PASS.
 
-### Current main — 10.26-r5
+### Current Test — 10.26-r5
 
-`main` уже містить **Taxo 10.26-r5** — перший крок Issue #289 «Єдине сховище документів».
+**[Taxo 10.26-r5](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r5)** опубліковано як Current Test/prerelease — перший крок Issue #289 «Єдине сховище документів».
 
-- інтеграційний commit: `61cf2e6f7cbf28fe8673d02825f204b5d388586e`;
-- перевірений product candidate: `6b35349c4593e648d6ae089c8aacbb0468b701fb`;
-- START #46413462984 — **1801/1801 PASS**;
-- Windows #46413462909 — SUCCESS, Defender/integrity PASS;
-- Windows 7 #46413462953 — SUCCESS, Python 3.8 regression + Defender/integrity PASS;
-- macOS Intel/ARM #46413463349 — SUCCESS.
+- exact immutable product/tag target: `61cf2e6f7cbf28fe8673d02825f204b5d388586e`;
+- release-trigger merge: `f98808499e7ffd7ff00477f19044ad3cedaecb3b`; publisher #46418443473 — SUCCESS;
+- exact-main CI: START #46415744015 — SUCCESS; Windows #46415744040 — SUCCESS; Win7 #46415744087 — SUCCESS; macOS #46415744133 — SUCCESS; Defender/integrity PASS;
+- prerelease=true; 8 canonical assets.
 
-**Окремий v10.26-r5 Test/prerelease ще не опублікований.** Тому всі посилання на завантаження нижче правильно ведуть на Stable 10.26-r4.
+**Current Test:** [v10.26-r5](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r5) — prerelease=true, 8 canonical assets, exact product target `61cf2e6f7cbf28fe8673d02825f204b5d388586e`; publisher #46418443473 — SUCCESS. Тому всі посилання на завантаження нижче правильно ведуть на Stable 10.26-r4.
 
 ## Що додано у 10.26-r5
 
@@ -80,6 +78,10 @@
 - **README / публічний короткий опис:** українська, English, Deutsch, Español, Français, 한국어, 日本語.
 
 Прапори й перекладені README означають переклад документації. **Перемикача мови інтерфейсу в Taxo зараз немає.**
+
+## Test 10.26-r5
+
+[Сторінка Test-релізу v10.26-r5](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r5) — для перевірки нової єдиної read-only індексації документів. Для щоденної Stable/Latest роботи лишається r4.
 
 ## Завантаження Stable 10.26-r4
 
