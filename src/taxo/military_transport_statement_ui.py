@@ -171,7 +171,9 @@ def _worker_assignment_dialog(core, parent, vehicle_id, vehicle_row, report_day,
     core.ttk.Label(
         body,
         text=(
-            "Основний сценарій — закріпити водія за цим автобусом/ТЗ для відомості ТЦК. "
+            "Основний сценарій — за потреби закріпити водія за цим автобусом/ТЗ для відомості ТЦК. "
+            "Той самий водій може бути закріплений за кількома ТЗ. Автобус/ТЗ також може "
+            "лишатися без ТЦК-закріплення — наприклад якщо він несправний, резервний або водія немає. "
             "За потреби можна окремо вибрати іншого працівника. "
             "Це окреме закріплення і воно НЕ змінює робочі пари водій–ТЗ. "
             "Стан і звіт перевіряються на дату %s." % _display_day(report_day)
@@ -565,8 +567,9 @@ def _worker_assignment_dialog(core, parent, vehicle_id, vehicle_row, report_day,
         body,
         text=(
             "У таблиці вище показано, кого саме закріплено за цим автобусом/ТЗ на дату відомості. "
+            "Відсутність закріпленого водія/працівника допустима і не виключає ТЗ з відомості. "
             "Дані для друку: ПІБ, рік народження, ВОС, військове звання і місце проживання. "
-            "Якщо якесь поле порожнє, Taxo покаже це перед формуванням PDF/XLSX."
+            "Якщо для наявного працівника бракує облікових даних, Taxo покаже це перед формуванням PDF/XLSX."
         ),
         style="Muted.TLabel", wraplength=1060, justify="left",
     ).pack(anchor="w", pady=(8, 0))
@@ -660,7 +663,9 @@ def install(core, base_app):
                 body,
                 text=(
                     statement.FORM_REFERENCE + ". До відомості потрапляють тільки ТЗ, для яких явно "
-                    "встановлено «Власний / балансовий парк». Наряд або статус «визначено» для цього не потрібні."
+                    "встановлено «Власний / балансовий парк». Водій/працівник для ТЦК може бути не закріплений; "
+                    "у такому разі ТЗ все одно лишається у відомості з порожнім полем працівника. "
+                    "Наряд або статус «визначено» для цього не потрібні."
                 ),
                 wraplength=1200, justify="left",
             ).pack(anchor="w", pady=(3, 8))
@@ -730,7 +735,7 @@ def install(core, base_app):
                         values=(
                             row["plate"] or "—", row["name"], row["scope_label"],
                             row["vehicle_type"] or "—", row["technical_condition"] or "—",
-                            row["residual_value"] or "—", row["worker_names"] or "—",
+                            row["residual_value"] or "—", row["worker_names"] or "Без закріплення",
                         ),
                         tags=(row["report_scope"],),
                     )
@@ -828,43 +833,12 @@ def install(core, base_app):
                     company = statement.company_details(con)
                 finally:
                     con.close()
-                missing_tcc_workers = [
-                    row for row in overview
-                    if row["report_scope"] == statement.SCOPE_OWN
-                    and int(row["worker_count"] or 0) == 0
-                ]
                 if not rows:
                     core.messagebox.showinfo(
                         "Відомість",
                         "Немає жодного ТЗ, явно позначеного як «Власний / балансовий парк».",
                         parent=win,
                     )
-                    return
-                if missing_tcc_workers:
-                    first = missing_tcc_workers[0]
-                    iid = str(first["vehicle_id"])
-                    if iid in tree.get_children():
-                        tree.selection_set(iid)
-                        tree.focus(iid)
-                        tree.see(iid)
-                    labels = [
-                        (row["plate"] or row["name"] or ("ТЗ #%s" % row["vehicle_id"]))
-                        for row in missing_tcc_workers
-                    ]
-                    preview = ", ".join(labels[:5])
-                    if len(labels) > 5:
-                        preview += " та ще %d" % (len(labels) - 5)
-                    if core.messagebox.askyesno(
-                        "Немає водія для ТЦК",
-                        (
-                            "Сформувати відомість без закріпленого водія / працівника "
-                            "для власного ТЗ не можна.\n\n"
-                            "Без закріплення: %s.\n\n"
-                            "Перейти до закріплення для першого ТЗ зараз?"
-                        ) % preview,
-                        parent=win,
-                    ):
-                        edit_tcc_workers()
                     return
                 if issues:
                     preview = "\n".join("• " + item for item in issues[:12])
