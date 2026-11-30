@@ -50,11 +50,21 @@ Final immutable source `f1ff1428b350f4b6d6879f94c94cfe1375531f63`:
 
 ## Документація і локалізація
 
-- живі README/довідки синхронізуються зі станом r4 Stable + published r6 Test;
+- живі README/довідки синхронізовано зі станом r4 Stable + published r6 Test;
 - public README translations: UA/EN/DE/ES/FR/KO/JA;
 - UI Taxo — український; runtime language switch відсутній;
 - Windows installer — українська + English.
 
+## Recovery / backup r6
+
+- Public multilingual docs/recovery PR #736 merged as `7adae5bf7ac96d70e807e4fa842bb1086a434aea`; head `715a0c0a0a46baa4fd0fa69ad8fdcf97dc94b697` — 1808/1808 PASS, Windows/Win7/macOS SUCCESS, Defender/integrity PASS.
+- Private `profile/taxo`: r6 state commit `4f3d5f16f89940df73278432122e3a78fd93731c`; Drive verification commit `6371cbbcd5b529beb39ebfb428752fefd0613a1b`.
+- Private development log: r6 release entry `b1b1416e0e810615c13be9d82cc49fd8765c2fa7`; Drive verification `e87b4b054f5e7a890be41d98ba0bdc85235ba243`.
+- Google Drive checkpoint `29_CURRENT_DOCS_2026-11-30_10.26-r6_TEST`, folder `1gJP3zYcQ_xsXZbqJu0pROn6T3GyV6Cml`, contains exactly 10 recovery documents.
+- Drive read-back of README/HANDOFF/PROJECT_STATE/TAXO_PROFILE confirms r6, exact source `f1ff1428b350f4b6d6879f94c94cfe1375531f63`, publisher #46443441180 and Stable/Latest r4. A transient first Google Docs 429 was retried and was not counted as PASS.
+- Obsolete parallel release-trigger PR #733 closed without merge; issued r6 release remains #735 / publisher #46443441180.
+- GitHub remains canonical; Drive is documentation/recovery backup only.
+
 ## Одна наступна дія
 
-**Завершити docs/private/Drive recovery closeout для r6, після цього продовжити Issue #289 з наступної фактично вільної ревізії. Stable/Latest r4 не змінювати без прямої команди власника.**
+**Після final recovery merge/Drive refresh продовжити Issue #289 з наступної фактично вільної ревізії. Спочатку знову звірити live GitHub; Stable/Latest r4 не змінювати без прямої команди власника.**
