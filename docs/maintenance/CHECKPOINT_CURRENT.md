@@ -1,6 +1,6 @@
 # CHECKPOINT_CURRENT — Taxo
 
-**30.11.2026 — Stable/Latest 10.26-r4; Current Test v10.26-r5 опублікований як prerelease=true, 8 canonical assets, exact target `61cf2e6f7cbf28fe8673d02825f204b5d388586e`; publisher #46418443473 — SUCCESS.**
+**30.11.2026 — Stable/Latest 10.26-r4; Current Test v10.26-r6 опублікований як prerelease=true, 8 canonical assets, exact target `f1ff1428b350f4b6d6879f94c94cfe1375531f63`; publisher #46443441180 — SUCCESS.**
 
 ## Stable / Latest
 - v10.26-r4
@@ -9,25 +9,26 @@
 - prerelease=false, GitHub Latest
 - publisher #46393378846 — SUCCESS
 
-## Current Test — r5
-- version: 10.26-r5
-- product/tag target: `61cf2e6f7cbf28fe8673d02825f204b5d388586e`
-- release: `v10.26-r5`, prerelease=true, 8 canonical assets
-- trigger merge `f98808499e7ffd7ff00477f19044ad3cedaecb3b`; publisher #46418443473 SUCCESS
-- START #46413462984 — **1801/1801 PASS**
-- Windows #46413462909 — SUCCESS
-- Win7 #46413462953 — SUCCESS
-- macOS Intel/ARM #46413463349 — SUCCESS
-- Defender/integrity — PASS
-- release markers: stable-current=r4, full-current=r5
+## Current Test — r6
+- version: 10.26-r6
+- product/tag target: `f1ff1428b350f4b6d6879f94c94cfe1375531f63`
+- release: `v10.26-r6`, prerelease=true, 8 canonical assets
+- trigger PR #735 merge `64ac63f56bf8e4986019d5265bf9600c6cc326cd`; publisher #46443441180 SUCCESS
+- final exact-source START #46437287366 — SUCCESS
+- final exact-source Windows #46437287484 — SUCCESS
+- final exact-source Win7 #46437287340 — SUCCESS
+- final exact-source macOS Intel/ARM #46437287470 — SUCCESS
+- Windows/Win7 Defender/integrity — PASS
+- release markers: stable-current=r4, full-current=r6
 
-## r5 scope
-- unified read-only catalog adds correspondence, employee documents and vehicle documents;
+## r6 scope
+- r5 unified read-only catalog sources retained: correspondence, employee documents, vehicle documents;
+- separate **«Перейти до джерела»** action added;
+- exact correspondence/employee-document/vehicle-document rows are targeted by stable Taxo IDs;
+- archived employee/vehicle document rows can be revealed for source navigation;
 - no copying/moving/renaming/deleting source files;
-- stable logical IDs and «Мої папки» membership only;
-- vehicle copy size/SHA256 verification;
-- correspondence attachment integrity verification;
-- backup/restore regression for all three new source families;
+- no second physical document database;
+- vehicle copy size/SHA256 and correspondence attachment integrity retained;
 - no OCR/AI APPLY or automatic physical reorganization.
 
 ## Stable r4 acceptance retained
@@ -40,9 +41,9 @@
 UI — Ukrainian; installer — UA/EN; README translations — UA/EN/DE/ES/FR/KO/JA.
 
 ## Recovery closeout
-- Public docs/recovery PR #727 merged as `6ae582d6a2b6b07494d535048baa6b4a7deb2311`.
-- Drive checkpoint `28_CURRENT_DOCS_2026-11-30_10.26-r5_TEST`, folder `1205QC3cszZEViV6D9oAatnaQmCOubVWQ`, exactly 10 recovery documents; read-back PASS.
-- Private profile/log synchronized.
+- Public r6 docs/recovery PR: in progress.
+- Private profile/log and Drive r6 checkpoint: pending factual completion after public merge.
+- Previous r5 Drive checkpoint remains preserved.
 
 ## Next
-Continue Issue #289 from the next free revision. Do not promote Stable without explicit owner instruction.
+Finish public/private/Drive r6 closeout, then continue Issue #289 from the next free revision. Do not promote Stable without explicit owner instruction.
