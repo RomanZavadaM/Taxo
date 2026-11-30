@@ -70,8 +70,12 @@ Final immutable release source `f1ff1428b350f4b6d6879f94c94cfe1375531f63`:
 - r5 recovery checkpoint `28_CURRENT_DOCS_2026-11-30_10.26-r5_TEST` лишається історичним Test checkpoint.
 
 ## r6 recovery closeout
-- Public docs/recovery closeout: in progress in the current r6 documentation PR.
-- Private `profile/taxo` and Drive checkpoint are completed only after public docs merge/read-back; do not mark them SUCCESS before factual verification.
+- Public multilingual docs/recovery PR #736 merged as `7adae5bf7ac96d70e807e4fa842bb1086a434aea`; head `715a0c0a0a46baa4fd0fa69ad8fdcf97dc94b697` passed 1808/1808 + Windows/Win7/macOS + Defender/integrity.
+- Private profile/log synchronized: `4f3d5f16f89940df73278432122e3a78fd93731c`, `6371cbbcd5b529beb39ebfb428752fefd0613a1b`, `b1b1416e0e810615c13be9d82cc49fd8765c2fa7`, `e87b4b054f5e7a890be41d98ba0bdc85235ba243`.
+- Google Drive checkpoint `29_CURRENT_DOCS_2026-11-30_10.26-r6_TEST`, folder `1gJP3zYcQ_xsXZbqJu0pROn6T3GyV6Cml`, contains exactly 10 recovery documents.
+- Read-back of README/HANDOFF/PROJECT_STATE/TAXO_PROFILE verified r6 exact source/publisher and Stable r4. One transient 429 was explicitly rejected as proof; successful retries are the accepted verification.
+- Obsolete parallel release-trigger PR #733 closed without merge.
+- GitHub remains canonical; Drive remains documentation/recovery backup only.
 
 ## Next
-Finish r6 docs/private/Drive recovery closeout, then continue Issue #289 from the next actually free revision. Stable/Latest r4 must not change without explicit owner instruction.
+After this final recovery refresh and Drive mirror refresh, continue Issue #289 from the next actually free revision. Stable/Latest r4 must not change without explicit owner instruction.
