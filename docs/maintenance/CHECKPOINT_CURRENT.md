@@ -41,9 +41,11 @@
 UI — Ukrainian; installer — UA/EN; README translations — UA/EN/DE/ES/FR/KO/JA.
 
 ## Recovery closeout
-- Public r6 docs/recovery PR: in progress.
-- Private profile/log and Drive r6 checkpoint: pending factual completion after public merge.
+- Public multilingual docs/recovery PR #736 merged as `7adae5bf7ac96d70e807e4fa842bb1086a434aea`; head `715a0c0a0a46baa4fd0fa69ad8fdcf97dc94b697`: START 1808/1808, Windows/Win7/macOS SUCCESS, Defender/integrity PASS.
+- Private `profile/taxo` and development log synchronized; Drive-verification anchors: profile `6371cbbcd5b529beb39ebfb428752fefd0613a1b`, log `e87b4b054f5e7a890be41d98ba0bdc85235ba243`.
+- Google Drive checkpoint `29_CURRENT_DOCS_2026-11-30_10.26-r6_TEST`, folder `1gJP3zYcQ_xsXZbqJu0pROn6T3GyV6Cml`, exactly 10 recovery docs; README/HANDOFF/PROJECT_STATE/TAXO_PROFILE read-back PASS.
 - Previous r5 Drive checkpoint remains preserved.
+- Obsolete PR #733 closed without merge.
 
 ## Next
-Finish public/private/Drive r6 closeout, then continue Issue #289 from the next free revision. Do not promote Stable without explicit owner instruction.
+Refresh the changed recovery documents in the same Drive checkpoint after this merge/read-back, then continue Issue #289 from the next free revision. Do not promote Stable without explicit owner instruction.
