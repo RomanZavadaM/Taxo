@@ -1,6 +1,6 @@
-# Експлуатація та СТОІР — Taxo Current Test 10.26-r7 / Stable 10.26-r4
+# Експлуатація та СТОІР — Taxo Current Test 10.26-r8 / Stable 10.26-r4
 
-> **Актуально 30.11.2026:** Stable/Latest — **10.26-r4**, exact product source `956f7804a34218f7264561a3c1e07a7965965cf0`, 8 assets, prerelease=false, GitHub Latest. **Current Test:** [v10.26-r7](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r7), prerelease=true, 8 canonical assets, exact product/tag target `b411ba4e982a97fa2892e8b9dfcef7785959cb05`; final exact-source Windows/Win7/macOS + Defender/integrity — PASS; publisher #46474095549 — SUCCESS. **Stable/Latest лишається 10.26-r4.**
+> **Актуально 30.11.2026:** Stable/Latest — **10.26-r4**, exact product source `956f7804a34218f7264561a3c1e07a7965965cf0`, 8 assets, prerelease=false, GitHub Latest. **Current Test:** [v10.26-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r8), prerelease=true, 8 canonical assets, exact product/tag target `a4e135f5a620b131d981649090dd31f7da731103`; exact-source START #46493101879 — 1823/1823 PASS; Windows #46493100956, Win7 #46493100866, macOS #46493101025 — SUCCESS; Defender/integrity PASS; publisher #46495365505 — SUCCESS. **Stable/Latest лишається 10.26-r4.**
 >
 > UI Taxo зараз український; Windows installer — українська + English; перекладені README UA/EN/DE/ES/FR/KO/JA не означають локалізований UI.
 
@@ -48,6 +48,21 @@
 - примітку.
 
 Це факт виконаної роботи. Прогноз сам по собі таким фактом не є.
+
+### Додати реальний документ до виконаного ТО/ремонту — r8
+
+Після збереження факту ТО або ремонту виберіть його рядок у **«ТО і ремонти»** та натисніть **«Документи події…»**. Можна додати PDF/DOCX або фото як:
+- акт ТО/ремонту;
+- протокол / висновок;
+- рахунок / накладну;
+- фото робіт / стану;
+- інший документ СТОІР.
+
+Поле **«Документ / наряд»** у самому записі події лишається текстовим реквізитом і **не замінює прикріплений файл**. Taxo копіює вибраний файл у `Data/STOIRDocuments`, не переносить і не видаляє оригінал. Подвійне зберігання через каталог не робиться: у загальному каталозі це той самий `stoir_document`.
+
+Для перевірки виберіть файл у «Документи події…» → **«Відкрити вибране»**. У загальному каталозі **«Перейти до джерела»** повертає до exact ТЗ та exact факту ТО/ремонту.
+
+Вкладення до **заявки на несправність** у r8 ще не реалізовані — не підміняйте їх документами іншої події. OTK-протокол і надалі зберігається як **документ ТЗ**, а не дублюється у СТОІР.
 
 ### Несправність / заявка на ремонт
 

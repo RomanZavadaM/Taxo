@@ -1,13 +1,22 @@
-# Короткий старт — Taxo Current Test 10.26-r7 / Stable 10.26-r4
+# Короткий старт — Taxo Current Test 10.26-r8 / Stable 10.26-r4
 
-> **Актуально 30.11.2026:** Stable/Latest — **10.26-r4**, exact product source `956f7804a34218f7264561a3c1e07a7965965cf0`, 8 assets, prerelease=false, GitHub Latest. **Current Test:** [v10.26-r7](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r7), prerelease=true, 8 canonical assets, exact product/tag target `b411ba4e982a97fa2892e8b9dfcef7785959cb05`; final exact-source Windows/Win7/macOS + Defender/integrity — PASS; publisher #46474095549 — SUCCESS. **Stable/Latest лишається 10.26-r4.**
+> **Актуально 30.11.2026:** Stable/Latest — **10.26-r4**, exact product source `956f7804a34218f7264561a3c1e07a7965965cf0`, 8 assets, prerelease=false, GitHub Latest. **Current Test:** [v10.26-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r8), prerelease=true, 8 canonical assets, exact product/tag target `a4e135f5a620b131d981649090dd31f7da731103`; exact-source START #46493101879 — 1823/1823 PASS; Windows #46493100956, Win7 #46493100866, macOS #46493101025 — SUCCESS; Defender/integrity PASS; publisher #46495365505 — SUCCESS. **Stable/Latest лишається 10.26-r4.**
 >
 > UI Taxo зараз український; Windows installer — українська + English; перекладені README UA/EN/DE/ES/FR/KO/JA не означають локалізований UI.
 
 ## Що зараз завантажувати / тестувати
 
-Опублікований **Current Test v10.26-r6** доступний на [сторінці релізу](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r6). Для щоденної Stable/Latest роботи використовуйте **Stable 10.26-r4**; r6 призначений для перевірки єдиного read-only каталогу та точного переходу до вихідного запису.
+Опублікований **Current Test v10.26-r8** доступний на [сторінці релізу](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r8). Для щоденної Stable/Latest роботи використовуйте **Stable 10.26-r4**; r8 призначений для перевірки реальних документів факту ТО/ремонту у СТОІР та їх read-only появи в єдиному каталозі.
 
+
+### Що перевірити у r8
+
+1. У СТОІР створіть або виберіть уже записаний факт ТО/ремонту.
+2. Виберіть рядок → **«Документи події…»** → додайте тестовий PDF/DOCX/фото.
+3. Відкрийте файл з цього вікна.
+4. У загальному каталозі «Документи» відфільтруйте **«Документи СТОІР»**, відкрийте той самий файл і натисніть **«Перейти до джерела»**.
+5. Переконайтеся, що відкрито exact ТЗ та exact факт робіт.
+6. Generated шляхівки/бланки/звіти з `Output` не повинні з'являтися як окремий source лише через факт формування.
 
 ## Варіанти запуску
 

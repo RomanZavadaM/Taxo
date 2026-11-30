@@ -1,8 +1,19 @@
 # Дані, зберігання та резервування — Taxo 10.x
 
-**Актуальний стан 30.11.2026:** **Current Test:** [v10.26-r7](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r7), prerelease=true, 8 canonical assets, exact product/tag target `b411ba4e982a97fa2892e8b9dfcef7785959cb05`; final exact-source Windows/Win7/macOS + Defender/integrity — PASS; publisher #46474095549 — SUCCESS. **Stable/Latest лишається 10.26-r4.**
+**Актуальний стан 30.11.2026:** Stable/Latest — **10.26-r4**, exact product source `956f7804a34218f7264561a3c1e07a7965965cf0`, 8 assets, prerelease=false, GitHub Latest. **Current Test:** [v10.26-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r8), prerelease=true, 8 canonical assets, exact product/tag target `a4e135f5a620b131d981649090dd31f7da731103`; exact-source START #46493101879 — 1823/1823 PASS; Windows #46493100956, Win7 #46493100866, macOS #46493101025 — SUCCESS; Defender/integrity PASS; publisher #46495365505 — SUCCESS. **Stable/Latest лишається 10.26-r4.**
 
-## Current Test 10.26-r7: сьоме джерело каталогу
+## Current Test 10.26-r8: STOІР як реальний file-bearing domain
+
+- реальні файли факту ТО/ремонту зберігаються у `Data/STOIRDocuments/event_<event_id>/...`;
+- metadata owner — **наявна основна БД** `Data/driver_worktime.sqlite3`, таблиця `vehicle_maintenance_documents`; другої БД документів не створено;
+- stable file identity — `vehicle_maintenance_documents.id`; business owner — exact `vehicle_maintenance_events.id` + `vehicle_id`;
+- Taxo копіює вибраний користувачем файл у кероване workspace-сховище, але не переносить і не видаляє оригінал;
+- size/SHA-256, тип вмісту та managed-path boundary перевіряються; пошкоджений/підмінений файл не маскується;
+- `stoir_document:<id>` — логічний ключ каталогу/«Моїх папок»; каталог не створює другої фізичної копії;
+- full workspace backup/restore включає STOIR files разом із metadata та перевіряє їх до/після копіювання;
+- `Output` не є document domain: generated шляхові листи, бланки підтвердження діяльності, звіти, відомості й графіки не індексуються лише за filename/date.
+
+## Current Test 10.26-r7: тахографічні скани як джерело каталогу
 
 - `tachograph_scan` індексує існуючі тахографічні скани read-only за stable `discs.id`;
 - bytes не переносяться з `Data/TachographScans` і не дублюються в PaperDocuments/DocumentVault;
@@ -37,9 +48,10 @@
 Загальний каталог є **індексом/представленням**, а не новим фізичним сховищем. У r5 він додатково читає:
 - кореспонденцію та її керовані вкладення;
 - `employee_documents` і файли з `Data/EmployeeDocuments`;
-- `vehicle_documents` і керовані копії з `Data/VehicleDocuments`.
+- `vehicle_documents` і керовані копії з `Data/VehicleDocuments`;
+- починаючи з r8 — `stoir_document` і керовані копії з `Data/STOIRDocuments`.
 
-Каталог не переносить і не дублює source-файли. Логічні ключі `correspondence:<id>`, `employee_document:<id>`, `vehicle_document:<id>` використовуються для «Моїх папок». Backup/restore продовжує відновлювати доменні дані та файли їхніми штатними механізмами; після відновлення каталог повторно індексує ті самі джерела.
+Каталог не переносить і не дублює source-файли. Логічні ключі `correspondence:<id>`, `employee_document:<id>`, `vehicle_document:<id>`, `tachograph_scan:<id>`, `stoir_document:<id>` використовуються для «Моїх папок». Backup/restore продовжує відновлювати доменні дані та файли їхніми штатними механізмами; після відновлення каталог повторно індексує ті самі джерела.
 
 ### 10.26-r6 — навігація до джерела без зміни ownership
 
