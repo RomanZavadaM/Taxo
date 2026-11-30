@@ -279,6 +279,7 @@ def read_correspondence_rows(root):
             "document_status": str(record.status or ""),
             "revision_label": "",
             "source_callback": "open_correspondence_center",
+            "source_callback_args": (record.correspondence_id,),
             "source_document_ref": str(record.document_ref or ""),
         })
     status = "Кореспонденція: %d." % len(rows)
@@ -380,6 +381,7 @@ def read_employee_document_rows(root):
             "document_status": "Чинний" if int(data["active"] or 0) else "Архівний",
             "revision_label": "",
             "source_callback": "open_employee_document_register",
+            "source_callback_args": (int(data["id"]),),
             "expiry_date": _normalize_day(data["expiry_date"]),
             "issuer": str(data["issuer"] or ""),
             **file_info,
@@ -487,7 +489,10 @@ def read_vehicle_document_rows(root):
             "origin": "vehicle_documents",
             "document_status": "Архівний" if int(data["archived"] or 0) else "Чинний",
             "revision_label": "",
-            "source_callback": "vehicle_document_control",
+            "source_callback": "open_vehicle_documents_by_id",
+            "source_callback_args": (
+                int(data["vehicle_id"]), int(data["id"])
+            ),
             "valid_until": _normalize_day(data["valid_until"]),
             "issuer": str(data["issuer"] or ""),
             **file_info,

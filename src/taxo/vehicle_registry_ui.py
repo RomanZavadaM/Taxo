@@ -165,14 +165,27 @@ def vehicle_documents(app, db_factory, data_root):
     open_vehicle_documents(app, db_factory, data_root, vehicle, on_change=app.load_vehicles)
 
 
-def open_vehicle_documents_by_id(app, db_factory, data_root, vehicle_id):
+def open_vehicle_documents_by_id(
+    app,
+    db_factory,
+    data_root,
+    vehicle_id,
+    document_id=None,
+):
     con = db_factory()
     try:
         vehicle = con.execute("SELECT * FROM vehicles WHERE id=?", (int(vehicle_id),)).fetchone()
     finally:
         con.close()
     if vehicle:
-        open_vehicle_documents(app, db_factory, data_root, vehicle, on_change=app.load_vehicles)
+        open_vehicle_documents(
+            app,
+            db_factory,
+            data_root,
+            vehicle,
+            on_change=app.load_vehicles,
+            focus_document_id=document_id,
+        )
 
 
 def vehicle_document_control(app, db_factory, data_root):

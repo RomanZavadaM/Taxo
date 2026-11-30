@@ -70,6 +70,7 @@ def open_operations_center(app, core):
             win,
             core,
             load_workspace_root(),
+            source_host=app,
         )
 
     core.ttk.Button(

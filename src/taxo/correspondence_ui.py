@@ -835,10 +835,13 @@ def open_correspondence_form(
     return dialog
 
 
-def open_correspondence_center(app, core, workspace_root):
-    """Open one resizable correspondence center for the selected workspace."""
+def open_correspondence_center(app, core, workspace_root, focus_id=None):
+    """Open one resizable correspondence center and optionally focus one record."""
     existing = getattr(app, "_correspondence_window", None)
     if _alive(existing):
+        focus = getattr(existing, "_taxo_focus_correspondence", None)
+        if focus_id is not None and callable(focus):
+            focus(focus_id)
         existing.lift()
         existing.focus_force()
         return existing
@@ -2363,9 +2366,49 @@ def open_correspondence_center(app, core, workspace_root):
     win._taxo_correspondence_search = search_var
     win._taxo_correspondence_date_filter = date_var
 
+    def focus_correspondence(correspondence_id):
+        identity = str(correspondence_id or "").strip()
+        if not identity:
+            return False
+
+        def locate():
+            for direction, records in state["records"].items():
+                if identity in records:
+                    return direction
+            return None
+
+        direction = locate()
+        if direction is None:
+            # A catalog jump must not be defeated by stale journal filters.
+            search_var.set("")
+            date_var.set("")
+            cancel_pending_refresh()
+            refresh_all()
+            direction = locate()
+        if direction is None:
+            core.messagebox.showinfo(
+                "Кореспонденція",
+                "Вихідний запис листа не знайдено.",
+                parent=win,
+            )
+            return False
+
+        tree = state["trees"][direction]
+        if tree.exists(identity):
+            tree.selection_set(identity)
+            tree.focus(identity)
+            tree.see(identity)
+        book.select(state["pages"][direction])
+        update_card(direction)
+        return True
+
+    win._taxo_focus_correspondence = focus_correspondence
     refresh_all()
-    try:
-        search_entry.focus_set()
-    except Exception:
-        pass
+    if focus_id is not None:
+        focus_correspondence(focus_id)
+    else:
+        try:
+            search_entry.focus_set()
+        except Exception:
+            pass
     return win

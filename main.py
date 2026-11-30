@@ -96,7 +96,7 @@ import employee_registry_ui
 import driver_registry_ui
 from table_sorting import sort_treeview
 
-APP_VERSION = "10.26-r5"
+APP_VERSION = "10.26-r6"
 COPYRIGHT_OWNER = "Roman Zavada (Роман Завада)"
 COPYRIGHT_NOTICE = "© 2026 Roman Zavada. All rights reserved."
 LICENSE_LABEL = "Proprietary / All rights reserved"
@@ -9557,8 +9557,10 @@ class App(tk.Tk):
     def vehicle_documents(self):
         vehicle_registry_ui.vehicle_documents(self, db, DATA_ROOT)
 
-    def open_vehicle_documents_by_id(self, vehicle_id):
-        vehicle_registry_ui.open_vehicle_documents_by_id(self, db, DATA_ROOT, vehicle_id)
+    def open_vehicle_documents_by_id(self, vehicle_id, document_id=None):
+        vehicle_registry_ui.open_vehicle_documents_by_id(
+            self, db, DATA_ROOT, vehicle_id, document_id=document_id
+        )
 
     def vehicle_document_control(self):
         vehicle_registry_ui.vehicle_document_control(self, db, DATA_ROOT)

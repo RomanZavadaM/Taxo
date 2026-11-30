@@ -78,7 +78,37 @@ def _reset_catalog_filters(values, state):
     state["library_filter"] = ("all",)
 
 
-def open_document_catalog(parent, core, workspace_root, initial_source="all"):
+def _invoke_source_callback(row, source_host):
+    """Call a catalog row's source owner with its stable Taxo identifiers."""
+    callback_name = str((row or {}).get("source_callback") or "")
+    callback = getattr(source_host, callback_name, None) if source_host is not None else None
+    if not callable(callback):
+        return False
+    args = (row or {}).get("source_callback_args")
+    if args is None:
+        source_id = (row or {}).get("source_id")
+        args = () if source_id is None else (source_id,)
+    callback(*tuple(args))
+    return True
+
+
+def _has_source_navigation(row):
+    return bool(
+        row
+        and (
+            row.get("source") == "order"
+            or row.get("source_callback")
+        )
+    )
+
+
+def open_document_catalog(
+    parent,
+    core,
+    workspace_root,
+    initial_source="all",
+    source_host=None,
+):
     win = core.tk.Toplevel(parent)
     win.title("Документи")
     try:
@@ -374,6 +404,9 @@ def open_document_catalog(parent, core, workspace_root, initial_source="all"):
     pdf_button = core.ttk.Button(
         actions, text="PDF / друк…", state="disabled"
     )
+    source_button = core.ttk.Button(
+        actions, text="Перейти до джерела", state="disabled"
+    )
     vault_store_button = core.ttk.Button(
         body,
         text="Зберегти вибрану редакцію у сховищі",
@@ -508,6 +541,9 @@ def open_document_catalog(parent, core, workspace_root, initial_source="all"):
                 if row and row.get("vault_id")
                 else "disabled"
             )
+        )
+        source_button.configure(
+            state="normal" if _has_source_navigation(row) else "disabled"
         )
         update_folder_actions()
 
@@ -1461,6 +1497,57 @@ def open_document_catalog(parent, core, workspace_root, initial_source="all"):
         )
         refresh()
 
+    def open_source_record(_event=None, row=None):
+        row = row or selected_row()
+        if row is None:
+            core.messagebox.showinfo(
+                "Документи", "Виберіть документ.", parent=win
+            )
+            return False
+
+        if row.get("source") == "order":
+            callback = getattr(
+                parent.winfo_toplevel(),
+                "_taxo_preview_catalog_order",
+                None,
+            )
+            if callable(callback):
+                try:
+                    callback(row["source_id"])
+                    return True
+                except Exception as exc:
+                    core.messagebox.showerror(
+                        "Наказ", str(exc), parent=win
+                    )
+                    return False
+            core.messagebox.showinfo(
+                "Наказ",
+                "Не вдалося перейти до вихідного запису наказу.",
+                parent=win,
+            )
+            return False
+
+        target = (
+            source_host
+            if source_host is not None
+            else parent.winfo_toplevel()
+        )
+        try:
+            if _invoke_source_callback(row, target):
+                return True
+        except Exception as exc:
+            core.messagebox.showerror(
+                "Джерело документа", str(exc), parent=win
+            )
+            return False
+
+        core.messagebox.showinfo(
+            "Джерело документа",
+            "Для цього документа немає переходу до окремого вихідного запису.",
+            parent=win,
+        )
+        return False
+
     def open_selected(_event=None):
         row = selected_row()
         if row is None:
@@ -1499,42 +1586,10 @@ def open_document_catalog(parent, core, workspace_root, initial_source="all"):
                         "Документ", str(exc), parent=win
                     )
                 return
-            callback_name = str(row.get("source_callback") or "")
-            callback = getattr(parent.winfo_toplevel(), callback_name, None)
-            if callable(callback):
-                try:
-                    callback()
-                except Exception as exc:
-                    core.messagebox.showerror(
-                        "Джерело документа", str(exc), parent=win
-                    )
-                return
-            core.messagebox.showinfo(
-                "Джерело документа",
-                "Файл для прямого відкриття відсутній. "
-                "Відкрийте запис у його вихідному реєстрі.",
-                parent=win,
-            )
+            open_source_record(row=row)
             return
         if row["source"] == "order":
-            callback = getattr(
-                parent.winfo_toplevel(),
-                "_taxo_preview_catalog_order",
-                None,
-            )
-            if callback is None:
-                core.messagebox.showinfo(
-                    "Наказ",
-                    "Відкрийте цей наказ у розділі «Накази».",
-                    parent=win,
-                )
-                return
-            try:
-                callback(row["source_id"])
-            except Exception as exc:
-                core.messagebox.showerror(
-                    "Наказ", str(exc), parent=win
-                )
+            open_source_record(row=row)
             return
         if row["source"] == "vault":
             try:
@@ -1798,7 +1853,8 @@ def open_document_catalog(parent, core, workspace_root, initial_source="all"):
     core.ttk.Button(
         actions, text="Наступна", command=lambda: change_page(1),
     ).grid(row=0,column=3,sticky="ew",padx=2,pady=2)
-    core.ttk.Label(actions,textvariable=page_text).grid(row=2,column=0,columnspan=4,sticky="w",padx=2)
+    core.ttk.Label(actions,textvariable=page_text).grid(row=2,column=0,columnspan=2,sticky="w",padx=2)
+    source_button.grid(row=2,column=2,columnspan=2,sticky="ew",padx=2,pady=2)
     edit_copy_button.grid(row=1,column=0,sticky="ew",padx=2,pady=2)
     import_revision_button.grid(row=1,column=1,sticky="ew",padx=2,pady=2)
     pdf_button.grid(row=1,column=2,sticky="ew",padx=2,pady=2)
@@ -1830,6 +1886,7 @@ def open_document_catalog(parent, core, workspace_root, initial_source="all"):
     edit_copy_button.configure(command=copy_for_editing)
     import_revision_button.configure(command=import_revision)
     pdf_button.configure(command=create_pdf_for_print)
+    source_button.configure(command=open_source_record)
     new_folder_button.configure(command=create_user_folder)
     rename_folder_button.configure(command=rename_user_folder)
     move_folder_button.configure(command=move_user_folder)
@@ -1945,6 +2002,8 @@ def open_document_catalog(parent, core, workspace_root, initial_source="all"):
     win._taxo_catalog_clear_filters = clear_filters
     win._taxo_catalog_clear_filters_button = clear_filters_button
     win._taxo_catalog_open = open_selected
+    win._taxo_catalog_open_source = open_source_record
+    win._taxo_catalog_source_button = source_button
     win._taxo_catalog_edit_copy = copy_for_editing
     win._taxo_catalog_import_revision = import_revision
     win._taxo_catalog_pdf_print = create_pdf_for_print

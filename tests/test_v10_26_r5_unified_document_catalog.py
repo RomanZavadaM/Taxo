@@ -189,6 +189,18 @@ class R5UnifiedDocumentCatalogTests(unittest.TestCase):
             letter.correspondence_id,
         )
         self.assertEqual(
+            by_source["correspondence"][0]["source_callback_args"],
+            (letter.correspondence_id,),
+        )
+        self.assertEqual(
+            by_source["employee_document"][0]["source_callback_args"],
+            (employee_id,),
+        )
+        self.assertEqual(
+            by_source["vehicle_document"][0]["source_callback_args"],
+            (11, vehicle_id),
+        )
+        self.assertEqual(
             by_source["employee_document"][0]["file_state"], "Копія у workspace"
         )
         self.assertEqual(
@@ -346,7 +358,7 @@ class R5UnifiedDocumentCatalogTests(unittest.TestCase):
         for callback in (
             '"open_correspondence_center"',
             '"open_employee_document_register"',
-            '"vehicle_document_control"',
+            '"open_vehicle_documents_by_id"',
         ):
             self.assertIn(callback, adapters)
 
