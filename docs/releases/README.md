@@ -4,7 +4,7 @@
 
 **Current main:** 10.26-r5, merge `61cf2e6f7cbf28fe8673d02825f204b5d388586e`; verified product candidate `6b35349c4593e648d6ae089c8aacbb0468b701fb` — 1801/1801 PASS + Windows/Win7/macOS + Defender/integrity PASS.
 
-**Current Test release:** окремий `v10.26-r5` prerelease ще не опублікований.
+**Current Test release:** Current Test `v10.26-r5` опублікований як prerelease.
 
 **Previous Stable / rollback:** [10.26-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r1).
 
