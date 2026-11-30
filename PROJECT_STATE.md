@@ -1,6 +1,6 @@
 # PROJECT_STATE — Taxo
 
-**Підтверджено 30.11.2026: Stable/Latest = 10.26-r4; current `main` = 10.26-r5; окремий `v10.26-r5` Test/prerelease ще не опублікований.**
+**Підтверджено 30.11.2026: Stable/Latest = 10.26-r4; Current Test = v10.26-r5, prerelease=true, 8 canonical assets, exact product target `61cf2e6f7cbf28fe8673d02825f204b5d388586e`.**
 
 ## Поточний Stable
 - **v10.26-r4**
@@ -10,11 +10,13 @@
 - GitHub Latest
 - previous Stable/rollback: `v10.26-r2`, source `5bf46477780f86de5e5ad42276a29bfdee70ed10`
 
-## Current main — 10.26-r5
+## Current Test — 10.26-r5
 - application/version identity: `10.26-r5`
-- integration merge: `61cf2e6f7cbf28fe8673d02825f204b5d388586e`
-- verified product candidate: `6b35349c4593e648d6ae089c8aacbb0468b701fb`
-- `.release/stable-current` і `.release/full-current` лишаються `10.26-r4`, бо r5 ще не опублікований як release.
+- release: [v10.26-r5](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r5)
+- exact immutable product/tag target: `61cf2e6f7cbf28fe8673d02825f204b5d388586e`
+- prerelease=true; 8 canonical assets
+- trigger merge `f98808499e7ffd7ff00477f19044ad3cedaecb3b`; publisher #46418443473 SUCCESS
+- `.release/stable-current = 10.26-r4`; `.release/full-current = 10.26-r5`.
 
 ### r5 — unified read-only document catalog
 - `correspondence`, `employee_document`, `vehicle_document` додані як окремі source types;
@@ -57,4 +59,4 @@
 - Stable r4 closeout checkpoint і Drive backup лишаються історичними доказами Stable r4.
 
 ## Next
-Завершити docs/recovery checkpoint для інтегрованого r5, потім оформити `v10.26-r5` як Test/prerelease за release-правилами. Stable/Latest r4 не змінювати без прямої команди власника.
+Завершити recovery/docs + Drive checkpoint для опублікованого Test r5, потім продовжити Issue #289 з наступної фактично вільної ревізії. Stable/Latest r4 не змінювати без прямої команди власника.
