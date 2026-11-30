@@ -8,17 +8,19 @@ Taxo est un système de bureau pour les entreprises de transport : personnel et 
 
 **Stable / Latest :** [Taxo 10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4), 8 fichiers canoniques, source produit exacte `956f7804a34218f7264561a3c1e07a7965965cf0`, prerelease=false, GitHub Latest.
 
-**Current Test :** [Taxo 10.26-r7](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r7), prerelease=true, 8 fichiers canoniques, cible immuable exacte produit/tag `b411ba4e982a97fa2892e8b9dfcef7785959cb05`. Les contrôles exact-source finaux START, Windows, Windows 7 et macOS Intel/ARM, ainsi que Defender/intégrité Windows/Win7, ont réussi ; le publisher #46474095549 a réussi.
+**Current Test :** [Taxo 10.26-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r8), prerelease=true, 8 fichiers canoniques, cible immuable exacte produit/tag `a4e135f5a620b131d981649090dd31f7da731103`. START exact-source a réussi 1823/1823 ; Windows, Windows 7 et macOS Intel/ARM, ainsi que Defender/intégrité Windows/Win7, ont réussi ; le publisher #46495365505 a réussi.
 
-**Stable / Latest reste v10.26-r4.** Utilisez r7 pour tester le catalogue unifié et la source des scans de tachygraphe ; les liens Stable restent volontairement sur r4.
+**Stable / Latest reste v10.26-r4.** Utilisez r8 pour tester les vrais documents STOIR liés aux événements de maintenance/réparation dans le catalogue unifié ; les liens Stable restent volontairement sur r4.
 
-## Nouveautés de r7
+## Nouveautés de r8
 
-r7 ajoute les **scans de tachygraphe** comme source en lecture seule du catalogue unifié. Les octets restent dans `Data/TachographScans`, les métadonnées restent la propriété de la base tachygraphe et l'identité stable est `discs.id`. « Ouvrir la sélection » ouvre le scan existant ; **« Aller à la source »** ouvre l'onglet Tachygraphe et sélectionne l'enregistrement exact sans lancer la reconnaissance automatique ni modifier les intervalles/l'état. « Mes dossiers » ne conserve que la clé logique `tachograph_scan:<id>`.
+r8 ajoute un vrai domaine de fichiers, appartenant à STOIR, pour les fichiers qu’un utilisateur joint à un événement de maintenance/réparation déjà enregistré : acte, protocole/conclusion, facture/bon de livraison, photo des travaux/de l’état ou autre document STOIR. Les octets sont copiés dans `Data/STOIRDocuments` ; les métadonnées et l’ID stable restent dans la table `vehicle_maintenance_documents` de la base principale existante. Le fichier original sélectionné n’est ni déplacé ni supprimé.
 
-Le modèle de sauvegarde ne change pas : la base tachygraphe est sauvegardée comme auparavant et les scans sont inclus lorsque l'option correspondante de la sauvegarde complète est activée. Les briefings/instructions et résultats préparés des modèles ne sont pas dupliqués car ils passent déjà par PaperDocuments/DocumentVault. STOIR n'a pas d'arborescence de fichiers propre ; les fichiers de feuilles de route sont différés jusqu'à preuve d'une relation persistante exacte fichier↔enregistrement.
+Le catalogue unifié ajoute une seule source en lecture seule, `stoir_document`. « Ouvrir la sélection » ouvre le fichier stocké après contrôle d’intégrité ; **« Aller à la source »** ouvre STOIR sur le véhicule et l’événement exacts. « Mes dossiers » ne conserve que `stoir_document:<id>`. La sauvegarde/restauration complète du workspace inclut ces fichiers et vérifie taille/SHA-256.
 
-OCR/IA reste ANALYZE → PROPOSE → REVIEW avant un APPLY explicite. Aucun APPLY automatique, fusion automatique des doublons ou réorganisation physique des fichiers.
+Les fichiers générés dans `Output` — feuilles de route, formulaires de confirmation d’activité, rapports, plannings et autres sorties PDF/DOCX — ne deviennent pas des sources du catalogue simplement parce que Taxo les génère. Les protocoles OTK restent des documents véhicule ; les scans papier retournés restent dans DocumentVault ; les pièces jointes aux demandes de réparation ne font pas partie de ce slice r8.
+
+OCR/IA reste ANALYZE → PROPOSE → REVIEW avant un APPLY explicite. Aucun APPLY automatique, fusion automatique des doublons ou réorganisation physique des fichiers source.
 
 ## État des langues
 

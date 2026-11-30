@@ -1,78 +1,62 @@
 # HANDOFF_CURRENT — Taxo
 
-**30.11.2026 — Stable/Latest = 10.26-r4; Current Test = v10.26-r7 (prerelease=true, 8 canonical assets, exact target `b411ba4e982a97fa2892e8b9dfcef7785959cb05`).**
+**30.11.2026 — Stable/Latest = 10.26-r4; Current Test = v10.26-r8 (prerelease=true, 8 canonical assets, exact target `a4e135f5a620b131d981649090dd31f7da731103`).**
 
 ## Підтверджена база
 
 - **Stable/Latest:** [v10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4), exact immutable product source `956f7804a34218f7264561a3c1e07a7965965cf0`, 8 canonical assets, prerelease=false, GitHub Latest.
-- **Current Test:** [v10.26-r7](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r7), exact product/tag target `b411ba4e982a97fa2892e8b9dfcef7785959cb05`, prerelease=true, 8 canonical assets.
-- **Publish proof:** guarded trigger PR #741 merge `a09916b021db42463a7ed03382cbf2db299533ef`; publisher #46474095549 — SUCCESS.
-- **Exact-source r7 checks:** START #46471877930; Windows #46471878052; Win7 #46471878583; macOS Intel/ARM #46471878116 — SUCCESS; Defender/integrity PASS.
-- **Release markers:** `.release/stable-current = 10.26-r4`; `.release/full-current = 10.26-r7`.
-- **Previous Stable / rollback:** [v10.26-r2](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r2), source `5bf46477780f86de5e5ad42276a29bfdee70ed10`.
+- **Current Test:** [v10.26-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r8), exact immutable product/tag target `a4e135f5a620b131d981649090dd31f7da731103`, prerelease=true, 8 canonical assets.
+- **Product PR #748:** merged as exact product source `a4e135f5a620b131d981649090dd31f7da731103`.
+- **Publish proof:** guarded trigger PR #749 merge `2d4014b699c16da8505736f9292b079cfb35d955`; publisher #46495365505 — SUCCESS.
+- **Exact-source r8 checks:** START #46493101879 — 1823/1823 PASS; Windows #46493100956; Win7 #46493100866; macOS Intel/ARM #46493101025 — SUCCESS; Defender/integrity PASS.
+- **Release markers:** `.release/stable-current = 10.26-r4`; `.release/full-current = 10.26-r8`.
 - Issue #289 remains OPEN.
 
-## Що завершено у 10.26-r7
+## Що завершено у 10.26-r8
 
-Перед кодом виконано inventory file/document-bearing доменів. В r7 підключено **тільки тахографічні скани** як один цілісний третій slice Issue #289:
+Fresh inventory перед кодом довів, що після r7 не лишалося вже існуючого непредставленого source-owned file-bearing домену. Тому generated/export `Output` не індексується, а вільний текст `document_ref` не видається за файл.
 
-- bytes живуть у `Data/TachographScans`;
-- metadata owner — тахографічна БД `Data/tachograph_test.sqlite3`, таблиця `discs`;
-- stable identity — `discs.id`; logical catalog key — `tachograph_scan:<id>`;
-- adapter читає source read-only, не копіює/не переносить/не перейменовує/не видаляє bytes;
-- каталог перевіряє, що `source_path` лишається у керованому дереві, і read-only показує поточні size/SHA256;
-- **«Відкрити вибране»** відкриває existing scan;
-- **«Перейти до джерела»** відкриває вкладку «Тахограф» і фокусує exact `discs.id`;
-- source navigation не запускає legacy auto-recognition і не змінює intervals/status;
-- «Мої папки» зберігають лише logical membership `tachograph_scan:<id>`;
-- backup/restore лишився штатним: тахо-БД резервується як раніше; scan bytes входять у full backup за `include_tacho_scans`.
+Обрано один slice: **реальні файли, які користувач додає до вже записаного факту ТО/ремонту у СТОІР**.
 
-## Inventory: що навмисно не додано
+- bytes: `Data/STOIRDocuments/event_<event_id>/...`;
+- metadata owner: наявна основна БД, таблиця `vehicle_maintenance_documents`;
+- stable document ID: `vehicle_maintenance_documents.id`;
+- exact business owner: `vehicle_maintenance_events.id` + `vehicle_id`;
+- типи: акт ТО/ремонту, протокол/висновок, рахунок/накладна, фото робіт/стану, інший документ СТОІР;
+- початковий файл користувача копіюється в Taxo-owned workspace storage, але не переноситься і не видаляється;
+- size/SHA-256, content type, managed-path і symlink boundary перевіряються fail-closed;
+- catalog source `stoir_document` є read-only;
+- «Відкрити вибране» відкриває перевірений existing file;
+- «Перейти до джерела» відкриває exact ТЗ + exact факт ТО/ремонту;
+- «Мої папки» зберігають logical key `stoir_document:<id>`;
+- full workspace backup/restore включає й перевіряє STOIR files + metadata.
 
-- Інструктажі/інструкції/стажування й prepared template outputs уже представлені через PaperDocuments/DocumentVault — окремий source дублював би документ.
-- STOIR має `document_ref`, але не власний managed file tree.
-- Tachograph control protocols — DB history, не standalone files.
-- Waybill outputs у `Output/Waybills` не підключені: exact persistent file↔row ownership потребує окремого доказу; filename/date guessing заборонене.
+## Що навмисно не включено
 
-## Доказ r7
-
-Product candidate `14a649d33f36f736707943447be67901d33a4672`:
-- START #46465249536 — SUCCESS;
-- Windows #46465249745 — SUCCESS; Defender/integrity PASS;
-- Win7 #46465249592 — SUCCESS; Python 3.8 + Defender/integrity PASS;
-- macOS Intel/ARM #46465249965 — SUCCESS.
-
-Product merge PR #739 → `4d7a40c84df103162c4a02bc4fc19c4188dd9fa0`:
-- exact-main START #46466571813; Windows #46466571943; Win7 #46466571912; macOS #46466571806 — SUCCESS.
-
-Final immutable release source `b411ba4e982a97fa2892e8b9dfcef7785959cb05` (release-notes PR #740):
-- START #46471877930 — SUCCESS;
-- Windows #46471878052 — SUCCESS; Defender/integrity PASS;
-- Win7 #46471878583 — SUCCESS; Defender/integrity PASS;
-- macOS Intel/ARM #46471878116 — SUCCESS;
-- publisher #46474095549 — SUCCESS;
-- tag target verified = `b411ba4e982a97fa2892e8b9dfcef7785959cb05`; prerelease=true; 8 canonical assets.
-- Stable/Latest verified = v10.26-r4.
+- заявки на несправність/repair requests ще не мають attachment workflow;
+- протокол ОТК уже належить `vehicle_document` і не дублюється;
+- returned/signed paper scans уже належать DocumentVault;
+- tachograph scans лишаються r7 source `tachograph_scan`;
+- шляхові листи, бланки підтвердження діяльності, звіти, відомості, графіки й інші generated `Output` PDF/DOCX не є окремим source лише через факт формування.
 
 ## Незмінні правила
 
 - Не створювати другу фізичну базу документів.
 - Не копіювати/переносити/перейменовувати/видаляти source-файли через catalog.
 - Зберігати stable Taxo ID, domain ownership, integrity, logical «Мої папки» та штатний backup/restore.
-- OCR/AI: **ANALYZE → PROPOSE → REVIEW** перед явним **APPLY**.
+- OCR/AI: **ANALYZE → PROPOSE → REVIEW → explicit APPLY**.
 - Automatic APPLY, automatic duplicate merge і physical re-sort не дозволені.
 - Stable/Latest не змінювати без прямої команди власника.
 
-## Документація і recovery
+## Recovery r8 — OPEN
 
-- Public multilingual docs/recovery PR #742 merged as `6bdc2a1d4154a4980deea9b9f39f988af4aeabf1`.
-- #742 regression caught a lost historical Taxo 10.3 rollback anchor; it was restored without weakening tests. Corrected head `d664be3718c7d11c148fef1c702523c597fb0007`: START #46476287398, Windows #46476287247, Win7 #46476287287, macOS #46476287297 — SUCCESS.
-- Private `profile/taxo` synchronized through commit `53c76192db52d2f1f9177f130ad57cf41af23cdf`.
-- Google Drive checkpoint `30_CURRENT_DOCS_2026-11-30_10.26-r7_TEST`, folder `1UL3WtNzRX087bAxGQ5TBz3v_O6E4HF25`, contains exactly 10 recovery documents.
-- Full Drive read-back of all 10 documents succeeded. Version-bearing documents confirm Current Test r7, exact source `b411ba4e982a97fa2892e8b9dfcef7785959cb05`, publisher #46474095549 and Stable/Latest r4; START_HERE is version-neutral by design and was read successfully.
-- GitHub remains canonical; Drive is documentation/recovery backup only.
-- **10.26-r7 recovery closeout = COMPLETE.**
+- Private `profile/taxo` synchronized through `d66379b965371a3911d07c8614fbcdb3f873ac0f`.
+- Drive folder створено: `30_CURRENT_DOCS_2026-11-30_10.26-r8_TEST`, ID `1jym0jnGW06M2MuEDIMdJnkJP59DAZxI1`.
+- Public multilingual README/help/storage/release docs підготовлені в recovery branch.
+- **Drive folder ще не вважати готовим:** 10 recovery docs та final read-back мають бути виконані після merge поточної docs/recovery хвилі.
+- GitHub лишається canonical; Drive — docs/recovery mirror only.
+- **Recovery r8 НЕ CLOSED. Stop-rule: не починати 10.26-r9.**
 
 ## Одна наступна дія
 
-**Новий product slice не починати в цій довгій сесії. У новому чаті виконати fresh live GitHub reconciliation, перевірити наступну вільну ревізію після r7 і продовжити Issue #289 лише після нового inventory. Stable/Latest r4 не змінювати без прямої команди власника.**
+**Завершити public docs/recovery merge → заповнити Drive checkpoint рівно 10 recovery-документами → зробити повний read-back → фінально позначити recovery r8 CLOSED/COMPLETE у public/private state.**

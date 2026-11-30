@@ -2152,3 +2152,22 @@
 - Private profile was corrected without product changes; private `profile/taxo` final anchor is `53c76192db52d2f1f9177f130ad57cf41af23cdf` after the final private Drive read-back record.
 - Public HANDOFF / PROJECT_STATE / CHECKPOINT were refreshed to that final private anchor. Product, release tag, assets and Stable marker are unchanged.
 - Drive checkpoint remains `30_CURRENT_DOCS_2026-11-30_10.26-r7_TEST` / `1UL3WtNzRX087bAxGQ5TBz3v_O6E4HF25`; after PR #744 merge, HANDOFF_CURRENT / PROJECT_STATE / CHECKPOINT_CURRENT / WORKLOG and corrected TAXO_PROFILE were refreshed in place. Folder count remained exactly 10; read-back confirmed r7 exact source, publisher, Stable r4, final private anchor and CLOSED / COMPLETE state. The historical phrase “not CLOSED yet” remains only inside this audit note describing the stale sentence that was fixed.
+
+
+## 30.11.2026 — 10.26-r8: STOIR event documents / Current Test
+
+- Recovery began from START_HERE, public current-state files, private profile/taxo, live GitHub and r7 Drive checkpoint. Initial anchors matched: public main `884df5fab29c78d9b6edb5cdddc881000d9bd2a4`, private `53c76192db52d2f1f9177f130ad57cf41af23cdf`, Stable r4, Current Test r7.
+- Verified 10.26-r8 was free before coding.
+- Fresh inventory excluded generated/export `Output` as a source by itself. Pre-r8 STOIR had only text `document_ref`; repair requests had no attachment model; OTK protocols already belonged to vehicle documents; returned paper scans already belonged to DocumentVault; tachograph control protocols are DB history.
+- Selected one slice: real files attached to an already recorded STOIR maintenance/repair event.
+- Added managed bytes `Data/STOIRDocuments` and metadata table `vehicle_maintenance_documents` in the existing main DB. Stable document ID, event/vehicle ownership, size/SHA-256, content/path validation and symlink boundary are enforced. Original user-selected file is copied, not moved/deleted.
+- Added one read-only catalog source `stoir_document`, logical `stoir_document:<id>` My Folders key and exact vehicle+maintenance-event navigation.
+- Full workspace backup/restore now includes and validates STOIR documents. Generated Output forms remain outside the source model.
+- Product candidate `e5e74d27140676b0bde78f01372a29e0559709c9`: START #46492039819 — 1823/1823 PASS; Windows #46492039697; Win7 #46492039838; macOS #46492039851 — SUCCESS; Defender/integrity PASS.
+- PR #748 merged as immutable product source `a4e135f5a620b131d981649090dd31f7da731103`.
+- Final exact-source: START #46493101879 — 1823/1823 PASS; Windows #46493100956; Win7 #46493100866; macOS #46493101025 — SUCCESS; Defender/integrity PASS.
+- Guarded publisher PR #749 merged as `2d4014b699c16da8505736f9292b079cfb35d955`; publisher #46495365505 — SUCCESS.
+- [v10.26-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r8) published prerelease=true with 8 canonical assets, exact tag target `a4e135f5a620b131d981649090dd31f7da731103`. Stable/Latest remains v10.26-r4.
+- Private profile/log synchronized through `d66379b965371a3911d07c8614fbcdb3f873ac0f`.
+- Drive folder `30_CURRENT_DOCS_2026-11-30_10.26-r8_TEST` / `1jym0jnGW06M2MuEDIMdJnkJP59DAZxI1` created under the same recovery parent.
+- Public multilingual docs/guides/storage/release index are being updated. Recovery r8 remains OPEN until the docs merge, exactly 10 Drive recovery docs are populated and all are read back.

@@ -1,18 +1,31 @@
 # Taxo — стан продукту
 
-**Актуально 30.11.2026:** Stable/Latest = **10.26-r4**; у `main` інтегровано **10.26-r7**; Current Test `v10.26-r7` опублікований як prerelease з 8 canonical assets, exact target `b411ba4e982a97fa2892e8b9dfcef7785959cb05`; publisher #46474095549 SUCCESS.
+**Актуально 30.11.2026:** Stable/Latest = **10.26-r4**; у `main` інтегровано **10.26-r8**; Current Test `v10.26-r8` опублікований як prerelease з 8 canonical assets, exact target `a4e135f5a620b131d981649090dd31f7da731103`; publisher #46495365505 SUCCESS.
 
 ## Версії
 
 - **Stable / Latest:** [10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4)
 - Stable exact product source: `956f7804a34218f7264561a3c1e07a7965965cf0`
 - Stable assets: 8 canonical assets; prerelease=false; GitHub Latest
-- **Current Test:** [v10.26-r7](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r7), exact product target `b411ba4e982a97fa2892e8b9dfcef7785959cb05`
-- **Publisher:** #46474095549 — SUCCESS; guarded trigger merge `a09916b021db42463a7ed03382cbf2db299533ef`
-- Published Current Test: **v10.26-r7**, prerelease=true, 8 canonical assets
+- **Current Test:** [v10.26-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r8), exact product target `a4e135f5a620b131d981649090dd31f7da731103`
+- **Publisher:** #46495365505 — SUCCESS; guarded trigger merge `2d4014b699c16da8505736f9292b079cfb35d955`
+- Published Current Test: **v10.26-r8**, prerelease=true, 8 canonical assets
 - Previous Stable / rollback: [10.26-r2](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r2)
 
 ## Поточний функціональний стан
+
+### Єдиний каталог документів — 10.26-r8
+- СТОІР отримав окремий source-owned файловий домен для документів уже записаного факту ТО/ремонту;
+- bytes: `Data/STOIRDocuments`; metadata: існуюча основна БД, таблиця `vehicle_maintenance_documents`; stable ID: `vehicle_maintenance_documents.id`;
+- підтримуються акт ТО/ремонту, протокол/висновок, рахунок/накладна, фото робіт/стану та інший документ СТОІР;
+- оригінал користувача не переноситься й не видаляється; Taxo зберігає керовану копію з size/SHA-256 та перевіркою межі сховища;
+- єдиний каталог додає лише read-only source `stoir_document`; «Відкрити вибране» відкриває перевірений файл, «Перейти до джерела» — exact ТЗ + exact факт ТО/ремонту;
+- `stoir_document:<id>` підтримується у «Моїх папках» без дублювання bytes;
+- full workspace backup/restore включає STOIR documents і перевіряє їхню цілісність;
+- generated `Output` — шляхові листи, бланки підтвердження діяльності, звіти, відомості, графіки та інші PDF/DOCX — не індексуються як окреме джерело лише через факт формування;
+- заявки на несправність/ремонтні заявки ще не мають attachment workflow і не змішані з цим slice;
+- OCR/AI: ANALYZE → PROPOSE → REVIEW → явний APPLY; automatic APPLY/merge/physical re-sort вимкнені.
+
 
 ### Єдиний каталог документів — 10.26-r7
 - r5/r6 джерела `correspondence`, `employee_document`, `vehicle_document` і exact source navigation збережені;
@@ -71,12 +84,19 @@
 Картки працівників, ролі з датами, документи й контроль строків, прості графіки, водійські графіки, план/факт, табелі, П-5, контроль праці/відпочинку та 60-денний реєстр.
 
 ### Транспорт / СТОІР
-Картки ТЗ, пробіг, документи, Taxo-owned copies з source/size/SHA-256, архівування без видалення bytes, ТО/ремонти, звіти стану документів.
+Картки ТЗ, пробіг, документи, Taxo-owned copies з source/size/SHA-256, архівування без видалення bytes, ТО/ремонти, звіти стану документів. Для записаного факту ТО/ремонту r8 дозволяє додати реальні акти, протоколи, рахунки й фото до керованого `Data/STOIRDocuments`; вони входять у backup/restore та read-only каталог.
 
 ### Тахограф
 Аналогові тахокарти, кандидати розпізнаних інтервалів, ручне підтвердження та протоколи. Автоматичне розпізнавання не підміняє перевірений факт.
 
 ## Перевірки
+
+### r8 Test / exact-source verification
+- immutable release source `a4e135f5a620b131d981649090dd31f7da731103`;
+- START #46493101879 — 1823/1823 PASS;
+- Windows #46493100956, Win7 #46493100866, macOS Intel/ARM #46493101025 — SUCCESS;
+- Windows/Win7 Defender/integrity — PASS;
+- publisher #46495365505 — SUCCESS; 8 canonical assets; prerelease=true.
 
 ### Stable r4
 - exact-source START — 1795/1795 PASS;
@@ -105,6 +125,6 @@
 GitHub — канонічне джерело коду/releases/checksums. Робочі дані підприємства не входять у release. Google Drive у процесі розробки використовується як незалежний резерв документації/recovery, а не коду.
 
 ## Далі
-Issue #289 лишається відкритим після r7. Наступний slice обирається тільки після такого самого inventory: фізичний файл, власник metadata, stable ID, відсутність дублювання через Paper/Vault, exact source navigation і backup/restore. Шляхівки потребують окремого доказу persistent file↔row ownership.
+Issue #289 лишається відкритим після r8. Наступний slice обирається тільки після нового inventory реальних file-bearing доменів: physical bytes, metadata owner, stable ID, відсутність дублювання через Paper/Vault, exact source navigation і backup/restore. Generated/export `Output` не є кандидатом сам по собі. До повного recovery-closeout r8 нову ревізію не починати.
 
-[Release index](releases/RELEASE_INDEX.md) · [Release notes r7](releases/RELEASE_NOTES_v10.26-r7.md) · [Release notes r6](releases/RELEASE_NOTES_v10.26-r6.md) · [User manual](guides/USER_MANUAL.md) · [Stable audit r4](maintenance/STABLE_CLOSEOUT_10_26_R4_2026-11-30.md)
+[Release index](releases/RELEASE_INDEX.md) · [Release notes r8](releases/RELEASE_NOTES_v10.26-r8.md) · [Release notes r7](releases/RELEASE_NOTES_v10.26-r7.md) · [Release notes r6](releases/RELEASE_NOTES_v10.26-r6.md) · [User manual](guides/USER_MANUAL.md) · [Stable audit r4](maintenance/STABLE_CLOSEOUT_10_26_R4_2026-11-30.md)

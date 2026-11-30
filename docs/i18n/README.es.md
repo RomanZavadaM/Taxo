@@ -8,17 +8,19 @@ Taxo es un sistema de escritorio para empresas de transporte: personal y vehícu
 
 **Stable / Latest:** [Taxo 10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4), 8 archivos canónicos, fuente exacta del producto `956f7804a34218f7264561a3c1e07a7965965cf0`, prerelease=false, GitHub Latest.
 
-**Current Test:** [Taxo 10.26-r7](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r7), prerelease=true, 8 archivos canónicos, destino inmutable exacto de producto/tag `b411ba4e982a97fa2892e8b9dfcef7785959cb05`. Las comprobaciones finales exact-source de START, Windows, Windows 7 y macOS Intel/ARM, además de Defender/integridad de Windows/Win7, pasaron; el publisher #46474095549 terminó con éxito.
+**Current Test:** [Taxo 10.26-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r8), prerelease=true, 8 archivos canónicos, destino inmutable exacto de producto/tag `a4e135f5a620b131d981649090dd31f7da731103`. START exact-source pasó 1823/1823; Windows, Windows 7 y macOS Intel/ARM, además de Defender/integridad de Windows/Win7, pasaron; publisher #46495365505 terminó con éxito.
 
-**Stable / Latest sigue siendo v10.26-r4.** Use r7 para probar el catálogo unificado y la nueva fuente de escaneos de tacógrafo; los enlaces Stable permanecen en r4.
+**Stable / Latest sigue siendo v10.26-r4.** Use r8 para probar documentos reales de eventos de mantenimiento/reparación STOIR dentro del catálogo unificado; los enlaces Stable permanecen en r4.
 
-## Novedades de r7
+## Novedades de r8
 
-r7 añade **escaneos de tacógrafo** como fuente de solo lectura del catálogo unificado. Los bytes siguen en `Data/TachographScans`, los metadatos siguen siendo propiedad de la base de tacógrafo y la identidad estable es `discs.id`. «Abrir seleccionado» abre el escaneo existente; **«Ir al origen»** abre la pestaña Tacógrafo y enfoca el registro exacto sin iniciar reconocimiento automático ni cambiar intervalos/estado. «Mis carpetas» guarda solo la clave lógica `tachograph_scan:<id>`.
+r8 añade un dominio de archivos real, propiedad de STOIR, para archivos que el usuario adjunta a un evento de mantenimiento/reparación ya registrado: acta, protocolo/conclusión, factura/albarán, foto del trabajo/estado u otro documento STOIR. Los bytes se copian a `Data/STOIRDocuments`; los metadatos y el ID estable viven en la tabla `vehicle_maintenance_documents` de la base principal existente. El archivo original seleccionado no se mueve ni se elimina.
 
-El modelo de backup no cambia: la base de tacógrafo se respalda como antes y los escaneos se incluyen cuando está activada la opción correspondiente del backup completo. Instrucciones/briefings y resultados preparados de plantillas no se duplican porque ya pasan por PaperDocuments/DocumentVault. STOIR no tiene un árbol de archivos propio; las hojas de ruta se aplazan hasta demostrar una relación persistente exacta archivo↔registro.
+El catálogo unificado añade una sola fuente de solo lectura, `stoir_document`. «Abrir seleccionado» abre el archivo almacenado tras comprobar su integridad; **«Ir al origen»** abre STOIR en el vehículo y evento exactos. «Mis carpetas» conserva solo `stoir_document:<id>`. El backup/restore completo del workspace incluye estos archivos y verifica tamaño/SHA-256.
 
-OCR/AI mantiene ANALYZE → PROPOSE → REVIEW antes de un APPLY explícito. No hay APPLY automático, fusión automática de duplicados ni reorganización física de archivos.
+Los archivos generados en `Output` — hojas de ruta, formularios de confirmación de actividad, informes, horarios y otras salidas PDF/DOCX — no son fuentes del catálogo solo porque Taxo los genere. Los protocolos OTK siguen siendo documentos del vehículo; los escaneos de papel devueltos siguen en DocumentVault; los adjuntos de solicitudes de reparación quedan fuera de este slice r8.
+
+OCR/AI mantiene ANALYZE → PROPOSE → REVIEW antes de un APPLY explícito. No hay APPLY automático, fusión automática de duplicados ni reorganización física de archivos fuente.
 
 ## Estado de idiomas
 

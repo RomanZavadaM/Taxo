@@ -1,6 +1,6 @@
-# Огляд системи Taxo — Current Test 10.26-r6 / Stable 10.26-r4
+# Огляд системи Taxo — Current Test 10.26-r8 / Stable 10.26-r4
 
-> **Актуально 30.11.2026:** Stable/Latest — **10.26-r4**, exact product source `956f7804a34218f7264561a3c1e07a7965965cf0`, 8 assets, prerelease=false, GitHub Latest. **Current Test:** [v10.26-r7](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r7), prerelease=true, 8 canonical assets, exact product/tag target `b411ba4e982a97fa2892e8b9dfcef7785959cb05`; final exact-source Windows/Win7/macOS + Defender/integrity — PASS; publisher #46474095549 — SUCCESS. **Stable/Latest лишається 10.26-r4.** UI Taxo зараз український; Windows installer — UA/EN; перекладені README UA/EN/DE/ES/FR/KO/JA не означають локалізований UI.
+> **Актуально 30.11.2026:** Stable/Latest — **10.26-r4**, exact product source `956f7804a34218f7264561a3c1e07a7965965cf0`, 8 assets, prerelease=false, GitHub Latest. **Current Test:** [v10.26-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r8), prerelease=true, 8 canonical assets, exact product/tag target `a4e135f5a620b131d981649090dd31f7da731103`; exact-source START/Windows/Win7/macOS + Defender/integrity — PASS; publisher #46495365505 — SUCCESS. **Stable/Latest лишається 10.26-r4.** UI Taxo зараз український; Windows installer — UA/EN; перекладені README UA/EN/DE/ES/FR/KO/JA не означають локалізований UI.
 
 Taxo — настільна інформаційна система для обліку роботи водіїв, планування змін, оформлення супровідних документів, контролю робочого часу та вибіркової роботи з аналоговими тахокартами.
 
@@ -10,18 +10,20 @@ Taxo — настільна інформаційна система для об�
 Stable/Latest — **10.26-r4**, exact product source `956f7804a34218f7264561a3c1e07a7965965cf0`, 8 assets, prerelease=false, GitHub Latest. **Current Test:** [v10.26-r7](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r7), prerelease=true, 8 canonical assets, exact product/tag target `b411ba4e982a97fa2892e8b9dfcef7785959cb05`; final exact-source Windows/Win7/macOS + Defender/integrity — PASS; publisher #46474095549 — SUCCESS. **Stable/Latest лишається 10.26-r4.**
 
 **Локалізація:** UI Taxo наразі український; Windows installer — UA/EN; перекладені README доступні UA/EN/DE/ES/FR/KO/JA і не є перекладом UI.
-## Current Test — 10.26-r7
+## Current Test — 10.26-r8
 
-Issue #289 продовжено без створення нової фізичної бази документів. r7 зберігає r5/r6 read-only індексацію та exact source navigation і додає **тахографічні скани** як окреме доменне джерело.
+Issue #289 продовжено одним source-owned доменом без створення другої фізичної бази документів. r8 додає **реальні документи факту ТО/ремонту у СТОІР** і read-only показує їх у спільному каталозі.
 
-- bytes: `Data/TachographScans`; metadata owner: тахографічна БД; stable ID: `discs.id`;
-- «Відкрити вибране» відкриває наявний scan, «Перейти до джерела» фокусує exact тахокарту;
-- navigation з каталогу не запускає automatic recognition і не змінює intervals/status;
-- логічний ключ «Моїх папок»: `tachograph_scan:<id>`, без копіювання bytes;
-- backup/restore лишається доменним і штатним; скани входять у full backup за відповідної опції;
-- інструктажі/інструкції/prepared outputs не дублюються; СТОІР не має окремих managed bytes; шляхівки чекають окремого доказу exact file↔row ownership.
+- bytes: `Data/STOIRDocuments`; metadata owner: основна БД / `vehicle_maintenance_documents`; stable ID: `vehicle_maintenance_documents.id`;
+- документ прив'язаний до exact `vehicle_maintenance_events.id` та ТЗ;
+- «Відкрити вибране» перевіряє integrity й відкриває збережений файл; «Перейти до джерела» фокусує exact подію СТОІР;
+- логічний ключ «Моїх папок»: `stoir_document:<id>`, без дублювання bytes;
+- full workspace backup/restore включає та перевіряє STOIR documents;
+- generated/export `Output` форми не стають catalog source лише через наявність PDF/DOCX;
+- протокол ОТК лишається `vehicle_document`, повернуті paper scans — DocumentVault, тахографічні скани — окремий r7 source;
+- repair-request attachments не входять у r8.
 
-OCR/AI APPLY, автоматичне злиття дублів і фізичне пересортування файлів у r7 не виконуються.
+OCR/AI APPLY, автоматичне злиття дублів і фізичне пересортування source-файлів у r8 не виконуються.
 
 ## Призначення
 

@@ -1,6 +1,6 @@
 # Збереження, класифікація та AI-сортування документів Taxo
 
-**Стан реалізації 30.11.2026:** **Current Test:** [v10.26-r7](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r7), prerelease=true, 8 canonical assets, exact product/tag target `b411ba4e982a97fa2892e8b9dfcef7785959cb05`; final exact-source Windows/Win7/macOS + Defender/integrity — PASS; publisher #46474095549 — SUCCESS. **Stable/Latest лишається 10.26-r4.**
+**Стан реалізації 30.11.2026:** Stable/Latest — **10.26-r4**, exact product source `956f7804a34218f7264561a3c1e07a7965965cf0`, 8 assets, prerelease=false, GitHub Latest. **Current Test:** [v10.26-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r8), prerelease=true, 8 canonical assets, exact product/tag target `a4e135f5a620b131d981649090dd31f7da731103`; exact-source START #46493101879 — 1823/1823 PASS; Windows #46493100956, Win7 #46493100866, macOS #46493101025 — SUCCESS; Defender/integrity PASS; publisher #46495365505 — SUCCESS. **Stable/Latest лишається 10.26-r4.**
 
 **Нормативний документ.** Мета — зробити бібліотеку Taxo придатною не лише для ручної роботи, а й для безпечного розбору та впорядкування вже існуючої бази документів за допомогою ШІ.
 
@@ -81,6 +81,24 @@ r7 додає до каталогу `tachograph_scan` тільки після in
 Inventory також зафіксував межі: інструктажі/інструкції та prepared outputs уже представлені через PaperDocuments/DocumentVault; STOIR має document_ref, але не власний file tree; control protocols є DB-history, а не standalone files; шляхівки не можна індексувати за filename/date без доведеного persistent file↔row ownership.
 
 Правило AI незмінне: **ANALYZE → PROPOSE → REVIEW → явний APPLY**. Високий confidence не дозволяє automatic APPLY, automatic duplicate merge або фізичне пересортування source-файлів.
+
+## 1.4. 10.26-r8: документи факту ТО/ремонту у СТОІР
+
+r8 спочатку повторив inventory і **не знайшов** ще одного вже існуючого непредставленого файлового домену. Тому каталог не індексує `Output` і не трактує текстове `vehicle_maintenance_events.document_ref` як файл. Натомість створено нормальний source-owned file domain для документів, які користувач реально додає до вже записаного факту ТО/ремонту.
+
+- physical bytes: `Data/STOIRDocuments/event_<event_id>/...`;
+- metadata owner: existing main DB / `vehicle_maintenance_documents`;
+- stable identity: `vehicle_maintenance_documents.id`; logical key: `stoir_document:<id>`;
+- source owner: exact `vehicle_maintenance_events.id` + vehicle ID;
+- види першого slice: акт ТО/ремонту, протокол/висновок, рахунок/накладна, фото робіт/стану, інший документ СТОІР;
+- source file користувача копіюється у Taxo-owned workspace storage; початковий файл не переноситься і не видаляється;
+- stored file має size/SHA-256 та content/path integrity; catalog read-only читає цей домен і не змінює source bytes;
+- «Перейти до джерела» передає exact vehicle/event ID, а не шукає запис за назвою, датою чи filename;
+- full workspace backup/restore включає STOIR bytes та metadata і fail-closed перевіряє їх.
+
+**Не є новими r8 sources:** OTK protocol уже є `vehicle_document`; повернуті/підписані paper scans уже належать DocumentVault; tachograph scans уже належать r7 source; repair-request attachments ще не реалізовані; generated/export `Output` не є source сам по собі.
+
+
 
 ## 2. Головний принцип: файл і класифікація — не одне й те саме
 
