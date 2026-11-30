@@ -1,16 +1,32 @@
 # Taxo — стан продукту
 
-**Актуально 30.11.2026: Stable/Latest = 10.26-r4; новішого Current Test немає.**
+**Актуально 30.11.2026:** Stable/Latest = **10.26-r4**; у `main` інтегровано **10.26-r5**; окремий `v10.26-r5` Test/prerelease ще не опублікований.
+
+## Версії
 
 - **Stable / Latest:** [10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4)
-- exact product source: `956f7804a34218f7264561a3c1e07a7965965cf0`
-- 8 canonical assets
-- prerelease=false, GitHub Latest
-- previous Stable / rollback: [10.26-r2](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r2)
+- Stable exact product source: `956f7804a34218f7264561a3c1e07a7965965cf0`
+- Stable assets: 8 canonical assets; prerelease=false; GitHub Latest
+- **Current main:** 10.26-r5, merge `61cf2e6f7cbf28fe8673d02825f204b5d388586e`
+- **r5 verified product candidate:** `6b35349c4593e648d6ae089c8aacbb0468b701fb`
+- Published Current Test r5: **ще немає**
+- Previous Stable / rollback: [10.26-r2](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r2)
 
-## Прийнятий функціональний стан
+## Поточний функціональний стан
 
-### ТЦК
+### Єдиний каталог документів — 10.26-r5
+- загальний каталог read-only індексує `correspondence`, `employee_document`, `vehicle_document`;
+- вихідні файли не переносяться й не дублюються;
+- stable logical keys: `correspondence:<id>`, `employee_document:<id>`, `vehicle_document:<id>`;
+- однакові ПІБ/назви/дати не є підставою для злиття записів;
+- працівники й ТЗ фільтруються за стабільними Taxo ID;
+- контрольовані vehicle copies перевіряються за size/SHA256;
+- correspondence attachments відкриваються через штатну integrity-перевірку;
+- «Мої папки» зберігають logical membership без копіювання bytes;
+- backup/restore використовує наявні доменні сховища без паралельної системи;
+- OCR/AI APPLY, автоматичне злиття дублів і фізичне сортування файлів у r5 не ввімкнені.
+
+### ТЦК — Stable 10.26-r4
 - many-to-many працівник↔ТЗ;
 - один працівник може бути на кількох ТЗ;
 - ТЗ може мати 0/1/кілька ТЦК-працівників;
@@ -46,13 +62,19 @@
 ### Тахограф
 Аналогові тахокарти, кандидати розпізнаних інтервалів, ручне підтвердження та протоколи. Автоматичне розпізнавання не підміняє перевірений факт.
 
-## Перевірки Stable
+## Перевірки
+
+### Stable r4
 - exact-source START — 1795/1795 PASS;
 - Windows, Win7, macOS Intel/ARM — SUCCESS;
 - Windows/Win7 Defender + integrity — PASS;
 - promotion publisher #46393378846 — SUCCESS.
 
-Порівняння r2→r4 не показало видалених product modules; feature-layer registry зберіг усі попередні runtime layers.
+### r5 candidate
+- START #46413462984 — **1801/1801 PASS**;
+- Windows #46413462909 — SUCCESS; Defender/integrity PASS;
+- Win7 #46413462953 — SUCCESS; Python 3.8 regression + Defender/integrity PASS;
+- macOS Intel/ARM #46413463349 — SUCCESS.
 
 ## Локалізація
 - UI Taxo — український;
@@ -63,7 +85,7 @@
 ## Дані й резерв
 GitHub — канонічне джерело коду/releases/checksums. Робочі дані підприємства не входять у release. Google Drive у процесі розробки використовується як незалежний резерв документації/recovery, а не коду.
 
-## Наступна продуктова лінія
-**Unified document storage — Issue #289.** Поточні document stores не переносити й не дублювати фізично; наступний етап має об'єднати їх у спільний індекс/каталог без втрати provenance.
+## Далі
+Issue #289 продовжується після r5. Наступні кроки не повинні фізично переносити або дублювати вже керовані документи без окремої міграційної задачі й явного приймання.
 
-[Release index](releases/RELEASE_INDEX.md) · [User manual](guides/USER_MANUAL.md) · [Stable audit](maintenance/STABLE_CLOSEOUT_10_26_R4_2026-11-30.md)
+[Release index](releases/RELEASE_INDEX.md) · [Release notes r5](releases/RELEASE_NOTES_v10.26-r5.md) · [User manual](guides/USER_MANUAL.md) · [Stable audit r4](maintenance/STABLE_CLOSEOUT_10_26_R4_2026-11-30.md)

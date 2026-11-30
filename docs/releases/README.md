@@ -2,12 +2,15 @@
 
 **Stable / Latest:** [10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4), exact product source `956f7804a34218f7264561a3c1e07a7965965cf0`, 8 canonical assets, prerelease=false, GitHub Latest.
 
-**Current Test:** новішого Test після Stable 10.26-r4 немає.
+**Current main:** 10.26-r5, merge `61cf2e6f7cbf28fe8673d02825f204b5d388586e`; verified product candidate `6b35349c4593e648d6ae089c8aacbb0468b701fb` — 1801/1801 PASS + Windows/Win7/macOS + Defender/integrity PASS.
+
+**Current Test release:** окремий `v10.26-r5` prerelease ще не опублікований.
 
 **Previous Stable / rollback:** [10.26-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r1).
 
 **Older rollback:** [10.25-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.25-r10).
 
+- [Примітки 10.26-r5](RELEASE_NOTES_v10.26-r5.md)
 - [Примітки 10.26-r4](RELEASE_NOTES_v10.26-r4.md)
 - [Примітки 10.26-r3](RELEASE_NOTES_v10.26-r3.md)
 - [Примітки 10.26-r2](RELEASE_NOTES_v10.26-r2.md)

@@ -1,6 +1,6 @@
 # PROJECT_STATE — Taxo
 
-**Підтверджено 30.11.2026: Stable/Latest = 10.26-r4; новішого Current Test немає.**
+**Підтверджено 30.11.2026: Stable/Latest = 10.26-r4; current `main` = 10.26-r5; окремий `v10.26-r5` Test/prerelease ще не опублікований.**
 
 ## Поточний Stable
 - **v10.26-r4**
@@ -10,7 +10,34 @@
 - GitHub Latest
 - previous Stable/rollback: `v10.26-r2`, source `5bf46477780f86de5e5ad42276a29bfdee70ed10`
 
-## Прийнята ТЦК-модель
+## Current main — 10.26-r5
+- application/version identity: `10.26-r5`
+- integration merge: `61cf2e6f7cbf28fe8673d02825f204b5d388586e`
+- verified product candidate: `6b35349c4593e648d6ae089c8aacbb0468b701fb`
+- `.release/stable-current` і `.release/full-current` лишаються `10.26-r4`, бо r5 ще не опублікований як release.
+
+### r5 — unified read-only document catalog
+- `correspondence`, `employee_document`, `vehicle_document` додані як окремі source types;
+- без фізичної міграції/дублювання source-файлів;
+- source domains лишаються власниками metadata/files;
+- stable logical IDs для «Моїх папок»;
+- employee/vehicle relations використовують stable Taxo ID;
+- vehicle managed copies перевіряються за size/SHA256;
+- correspondence attachments використовують штатну integrity-перевірку;
+- missing/hash-mismatch видно як проблему, а не приховується;
+- full backup→restore regression з документами працівників, ТЗ і correspondence attachments — PASS;
+- OCR/AI APPLY, automatic duplicate merge, physical resort/delete — не входять у r5.
+
+## Доказ r5
+На candidate `6b35349c4593e648d6ae089c8aacbb0468b701fb`:
+- START #46413462984 — **1801/1801 PASS**;
+- Windows #46413462909 — SUCCESS; Defender/integrity PASS;
+- Win7 #46413462953 — SUCCESS; Python 3.8 regression + Defender/integrity PASS;
+- macOS Intel/ARM #46413463349 — SUCCESS.
+
+Після цього product code не змінювався; `9001595...` додавав лише r5 documentation/release notes перед merge #725.
+
+## Прийнята ТЦК-модель — Stable r4
 - employee↔vehicle для ТЦК — many-to-many;
 - один працівник може бути на кількох ТЗ на ту саму дату/період;
 - одне ТЗ може мати 0/1/кілька ТЦК-працівників;
@@ -19,36 +46,15 @@
 - operational driver↔vehicle лишається окремим;
 - overlap guard діє для тієї самої пари employee + vehicle.
 
-## Доказ
-- exact-source START #46379830771 — 1795/1795 PASS;
-- Windows #46379830692, Win7 #46379830588, macOS #46379830600 — SUCCESS;
-- Windows/Win7 Defender + post-scan integrity PASS;
-- promotion PR #722 head `9e0523fcaea85bbc2adf389f72f158db7d00c534`: START 1795/1795; Windows/macOS SUCCESS; Win7 attempt 2 SUCCESS після зовнішнього Defender update timeout `0x80072ee2`;
-- promotion merge `0ac91fac569faafa41528295ac37495d5074ce8c`;
-- publisher #46393378846 SUCCESS;
-- release target лишився `956f7804a34218f7264561a3c1e07a7965965cf0`, 8 assets.
-
-## Аудит цілісності
-- r2→r4 не видалив product modules;
-- feature-layer registry зберіг усі попередні runtime layers;
-- зміни product code між r2 і r4 зосереджені на ТЦК-відомості/UI та додатковому TCC layer;
-- історичні release notes/WORKLOG не переписуються заднім числом.
-
-## Мови
+## Локалізація
 - UI Taxo: українська;
+- runtime UI language switch: відсутній;
 - installer: українська + English;
 - public README/docs summary: UA/EN/DE/ES/FR/KO/JA.
-Перекладені README не означають локалізований UI.
 
 ## Historical immutable rollback anchors
-- Taxo 10.3 / `v10.3` — immutable historical rollback source `7d2044d2cad00acdd7d6fccdad2ffc037dc2bf60`. This remains a regression/compatibility anchor and does not change current Stable/Latest 10.26-r4.
-
-## Stable closeout
-- Public docs/recovery PR #723 merged as `df3a97b6b4ed5bc6ee36875d15b420bf2de5b467`.
-- Issue #710 — CLOSED / completed.
-- Private `profile/taxo` + development log synchronized.
-- Google Drive Stable checkpoint `27_STABLE_DOCS_2026-11-30_10.26-r4`, folder `1FH1Aq8PUVplrnHW6foTosRoIteS_43Bi`, exactly 10 recovery documents, read-back PASS.
-- Historical immutable Taxo 10.3 rollback anchor preserved.
+- Taxo 10.3 / `v10.3` — immutable historical rollback source `7d2044d2cad00acdd7d6fccdad2ffc037dc2bf60`.
+- Stable r4 closeout checkpoint і Drive backup лишаються історичними доказами Stable r4.
 
 ## Next
-Stable 10.26-r4 closeout complete. Next product line: Issue #289 — unified document storage. Before code, repeat live recovery and verify the next free revision number.
+Завершити docs/recovery checkpoint для інтегрованого r5, потім оформити `v10.26-r5` як Test/prerelease за release-правилами. Stable/Latest r4 не змінювати без прямої команди власника.

@@ -1,47 +1,56 @@
 # HANDOFF_CURRENT — Taxo
 
-**30.11.2026 — Stable/Latest = 10.26-r4; новішого Current Test немає.**
+**30.11.2026 — Stable/Latest = 10.26-r4; у `main` інтегровано 10.26-r5; окремий `v10.26-r5` Test/prerelease ще не опублікований.**
 
-- **Stable/Latest:** [v10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4), exact product source `956f7804a34218f7264561a3c1e07a7965965cf0`, 8 canonical assets, prerelease=false, GitHub Latest.
-- **Previous Stable / rollback:** [v10.26-r2](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r2), exact source `5bf46477780f86de5e5ad42276a29bfdee70ed10`, 8 assets.
-- **Previous Test / rollback:** [v10.26-r3](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r3), exact source `9bc49065483b26a58064ce6f632bc82751018504`, 8 assets.
+## Підтверджена база
 
-## Що завершено у 10.26-r4
+- **Stable/Latest:** [v10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4), exact immutable product source `956f7804a34218f7264561a3c1e07a7965965cf0`, 8 canonical assets, prerelease=false, GitHub Latest.
+- **Current main:** Taxo `10.26-r5`, integration merge `61cf2e6f7cbf28fe8673d02825f204b5d388586e`.
+- **Verified r5 product candidate:** `6b35349c4593e648d6ae089c8aacbb0468b701fb`.
+- **Release markers:** `.release/stable-current = 10.26-r4`; `.release/full-current = 10.26-r4`. Вони навмисно не змінені на r5, бо r5 release ще не опублікований.
+- **Previous Stable / rollback:** [v10.26-r2](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r2), source `5bf46477780f86de5e5ad42276a29bfdee70ed10`.
 
-- Правильна ТЦК-модель many-to-many: один водій/працівник може бути закріплений за кількома ТЗ; одне ТЗ може мати 0, 1 або кілька ТЦК-працівників.
-- Власний/балансовий автобус без ТЦК-водія є допустимим станом, зокрема для несправного, резервного або фактично неукомплектованого ТЗ.
-- ТЗ без працівника лишається у відомості та PDF/XLSX; порожнє поле працівника не блокує експорт.
-- Для ТЗ із працівником використовується тільки явне збережене ТЦК-закріплення на дату відомості; робоча пара водій↔ТЗ не підставляється мовчки.
-- Перекриття строків блокується тільки для дубля тієї самої пари працівник + ТЗ.
+## Що завершено у 10.26-r5
 
-## Stable promotion
+Перший slice Issue #289 «Єдине сховище документів»:
 
-- Product PR #719 → exact product source `956f7804a34218f7264561a3c1e07a7965965cf0`.
-- Exact-source CI: START #46379830771 — **1795/1795 PASS**; Windows #46379830692, Win7 #46379830588, macOS #46379830600 — SUCCESS; Defender/integrity PASS.
-- Stable promotion PR #722 final head `9e0523fcaea85bbc2adf389f72f158db7d00c534`: START #46391783235 — **1795/1795 PASS**; Windows #46391783290 — SUCCESS; macOS #46391783287 — SUCCESS; Win7 #46391783220 attempt 1 failed only on Defender signature-update timeout `0x80072ee2`, attempt 2 — SUCCESS with Defender/integrity PASS.
-- PR #722 merged as `0ac91fac569faafa41528295ac37495d5074ce8c`.
-- Publisher #46393378846 — SUCCESS in stable mode: existing 8 assets reused; tag/target not moved; `v10.26-r4` became prerelease=false and GitHub Latest.
+- загальний каталог read-only індексує **кореспонденцію**, **документи працівників** і **документи ТЗ**;
+- source-файли не копіюються, не переносяться, не перейменовуються й не видаляються каталогом;
+- власником файла/метаданих лишається вихідний домен;
+- stable keys: `correspondence:<id>`, `employee_document:<id>`, `vehicle_document:<id>`;
+- працівники й ТЗ зв'язуються за стабільними Taxo ID, а не за ПІБ/назвою;
+- vehicle copies перевіряються за наявністю, size і SHA256;
+- correspondence attachments відкриваються через штатний integrity-контроль;
+- «Мої папки» додають лише logical membership без другої копії bytes;
+- backup→restore regression підтверджує повторне читання тих самих доменних даних/файлів після відновлення;
+- OCR/AI APPLY, автоматичне злиття дублів і фізичне сортування файлів у r5 не ввімкнені.
 
-## Аудит втрат і локалізацій
+## Доказ r5
 
-- r2→r4 не видалив жодного product module у `src/taxo`; feature-layer registry зберіг усі попередні шари й додав лише ТЦК-шар r3/r4.
-- Повний regression виріс до 1795 тестів і пройшов на Windows, Win7 та macOS Intel/ARM.
-- Інтерфейс застосунку Taxo наразі **український**; механізму перемикання мови UI немає.
-- Windows installer має українську й англійську мови.
-- README/публічний опис підтримується UA/EN/DE/ES/FR/KO/JA. Це локалізація документації, а не інтерфейсу застосунку.
+Candidate `6b35349c4593e648d6ae089c8aacbb0468b701fb`:
 
-## Stable closeout завершено
+- START #46413462984 — **1801/1801 PASS**;
+- Windows #46413462909 — SUCCESS; Defender/integrity PASS;
+- Windows 7 #46413462953 — SUCCESS; Python 3.8 regression + Defender/integrity PASS;
+- macOS Intel/ARM #46413463349 — SUCCESS;
+- live UI-gate «Документи → Каталог» 760×470 — PASS у regression.
 
-- Issue #710 — **CLOSED / completed** після ручного приймання власником.
-- Public stable docs/recovery PR #723 merged as `df3a97b6b4ed5bc6ee36875d15b420bf2de5b467`; final head `47bad5ac4f65854ca9d22b91788bb16e10f7b84c`: START #46394821572 — **1795/1795 PASS**; Windows #46394821378, Win7 #46394821508, macOS #46394821400 — SUCCESS; Defender/integrity PASS.
-- Під час closeout regression повернув immutable rollback-якір Taxo 10.3 / `v10.3`, exact source `7d2044d2cad00acdd7d6fccdad2ffc037dc2bf60`.
-- Private `profile/taxo` синхронізований зі Stable r4; development log також оновлений.
-- Google Drive Stable checkpoint: `27_STABLE_DOCS_2026-11-30_10.26-r4`, folder `1FH1Aq8PUVplrnHW6foTosRoIteS_43Bi`, рівно 10 recovery-документів; read-back PASS.
-- Попередній Test checkpoint r4 збережено окремо.
-- GitHub лишається канонічним для коду/history/tests/releases/checksums; Drive — лише незалежний резерв документації/recovery.
+Після candidate був лише docs commit `9001595f4cf05610ef38652f4e8c1260d44a83fd`; product code не змінювався. PR #725 інтегровано у `main` merge-комітом `61cf2e6f7cbf28fe8673d02825f204b5d388586e`.
 
-## Що далі
+## Що не завершено
 
-Лінія ТЦК 10.26-r1…r4 **закрита**.
+- окремий immutable tag/release `v10.26-r5` ще не створений;
+- r5 не є Stable/Latest;
+- користувачу не слід давати r5 download link, доки release/asset не існує;
+- Issue #289 не закритий: r5 — лише перший read-only catalog slice.
 
-Наступна продуктова лінія — **єдине сховище документів**, Issue #289. Перед створенням наступної кодової ревізії знову виконати START_HERE → HANDOFF_CURRENT → PROJECT_STATE → private profile/taxo → live GitHub і перевірити вільний номер ревізії.
+## Документація і локалізація
+
+- живі README/довідки синхронізовані зі станом r4 Stable + r5 current main;
+- public README translations: UA/EN/DE/ES/FR/KO/JA;
+- UI Taxo — український; runtime language switch відсутній;
+- Windows installer — українська + English.
+
+## Одна наступна дія
+
+**Завершити recovery/docs checkpoint, а потім оформити 10.26-r5 як Test/prerelease на перевіреному exact-source checkpoint згідно release-правил; Stable/Latest r4 не змінювати без прямої команди власника.**

@@ -1,10 +1,12 @@
 # Maintenance / контрольні матеріали Taxo
 
-**Stable/Latest:** [10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4), exact product source `956f7804a34218f7264561a3c1e07a7965965cf0`, 8 canonical assets, prerelease=false, GitHub Latest. Promotion PR #722 / publisher #46393378846 — SUCCESS.
+## Актуальний стан
 
-**Current Test:** новішого Test після Stable 10.26-r4 немає.
-
-**Previous Stable / rollback:** [10.26-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r1).
+- **Stable/Latest:** [10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4), exact product source `956f7804a34218f7264561a3c1e07a7965965cf0`, 8 canonical assets, prerelease=false, GitHub Latest.
+- **Current main:** 10.26-r5, merge `61cf2e6f7cbf28fe8673d02825f204b5d388586e`.
+- **Verified r5 candidate:** `6b35349c4593e648d6ae089c8aacbb0468b701fb`; START 1801/1801 PASS; Windows/Win7/macOS SUCCESS; Defender/integrity PASS.
+- **Current Test release:** окремий `v10.26-r5` prerelease ще не опублікований.
+- **Previous Stable / rollback:** [10.26-r2](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r2).
 
 - [Поточний стан](../../PROJECT_STATE.md)
 - [Поточна контрольна точка](CHECKPOINT_CURRENT.md)
@@ -13,8 +15,10 @@
 - [Захист функцій](FUNCTION_PRESERVATION_FULL_COVERAGE_2026-11-19.md)
 - [Правила розробки](DEVELOPMENT_RULES.md)
 
-r7 не змінює бізнес-правила наказів. Вона додає наскрізний live-control «Учасники / ТЗ»: add/edit/remove синхронізують відкритий preview, DOCX/PDF звіряються з frozen participant snapshot, history та full backup/restore зберігають identity/role/note/snapshot/sequence.
+## Поточна лінія — Issue #289
 
-Stable/Latest = 10.26-r4; новішого Current Test немає. r4 закриває гнучке ТЦК-закріплення: один працівник на кілька ТЗ; ТЗ може мати 0/1/кілька працівників; ТЗ без працівника лишається у відомості.
+r5 додає read-only індексацію кореспонденції, документів працівників і документів ТЗ до єдиного каталогу без переносу або дублювання source-файлів. «Мої папки» лишаються логічними; integrity контрольованих копій не послаблюється.
+
+Stable r4 продовжує визначати прийняту ТЦК-модель many-to-many. r5 не змінює plan/fact, ТЦК-правила, робочий час або формули звітів.
 
 Automatic e-mail/mailbox sync, external integrations, OCR/AI APPLY і physical attachment purge лишаються окремими рішеннями. Історичні аудити не переписувати заднім числом; актуальний стан — у CHECKPOINT_CURRENT/PROJECT_STATE.

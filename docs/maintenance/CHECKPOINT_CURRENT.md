@@ -1,41 +1,42 @@
 # CHECKPOINT_CURRENT — Taxo
 
-**30.11.2026 — Stable/Latest 10.26-r4; новішого Current Test немає.**
+**30.11.2026 — Stable/Latest 10.26-r4; current main 10.26-r5; окремий v10.26-r5 Test/prerelease ще не опублікований.**
 
 ## Stable / Latest
 - v10.26-r4
 - exact product source `956f7804a34218f7264561a3c1e07a7965965cf0`
 - 8 canonical assets
 - prerelease=false, GitHub Latest
-- promotion merge `0ac91fac569faafa41528295ac37495d5074ce8c`
 - publisher #46393378846 — SUCCESS
 
-## Verification
-- exact product START #46379830771 — **1795/1795 PASS**
-- Windows #46379830692 — SUCCESS
-- Win7 #46379830588 — SUCCESS
-- macOS #46379830600 — SUCCESS
+## Current main — r5
+- version: 10.26-r5
+- merge: `61cf2e6f7cbf28fe8673d02825f204b5d388586e`
+- verified product candidate: `6b35349c4593e648d6ae089c8aacbb0468b701fb`
+- START #46413462984 — **1801/1801 PASS**
+- Windows #46413462909 — SUCCESS
+- Win7 #46413462953 — SUCCESS
+- macOS Intel/ARM #46413463349 — SUCCESS
 - Defender/integrity — PASS
-- promotion PR #722: START #46391783235 — 1795/1795; Windows #46391783290, macOS #46391783287 — SUCCESS; Win7 #46391783220 attempt 2 — SUCCESS, Defender/integrity PASS
+- release markers remain r4 until r5 publication
 
-## Acceptance
-Власник 30.11.2026 підтвердив «вроді працює» і прямо наказав перевести r4 у Stable.
+## r5 scope
+- unified read-only catalog adds correspondence, employee documents and vehicle documents;
+- no copying/moving/renaming/deleting source files;
+- stable logical IDs and «Мої папки» membership only;
+- vehicle copy size/SHA256 verification;
+- correspondence attachment integrity verification;
+- backup/restore regression for all three new source families;
+- no OCR/AI APPLY or automatic physical reorganization.
 
-Прийнято:
-- один водій → кілька автобусів;
-- автобус без водія → допустимий і лишається у відомості/PDF/XLSX;
-- автобус із водієм → явне ТЦК-закріплення зберігається на дату відомості;
-- робоча пара водій↔ТЗ не підміняється.
+## Stable r4 acceptance retained
+- flexible TCC many-to-many;
+- one employee → multiple vehicles;
+- vehicle with zero TCC employees remains valid and exportable;
+- operational driver assignment remains separate.
 
 ## Localization
-UI застосунку — український; installer — UA/EN; перекладені README — UA/EN/DE/ES/FR/KO/JA.
-
-## Closeout
-- Issue #710 — CLOSED / completed.
-- Public docs/recovery #723 merged as `df3a97b6b4ed5bc6ee36875d15b420bf2de5b467`; final checks all green.
-- Private profile/log synchronized.
-- Stable Drive docs checkpoint: `27_STABLE_DOCS_2026-11-30_10.26-r4`, folder `1FH1Aq8PUVplrnHW6foTosRoIteS_43Bi`, 10 documents, read-back PASS.
-- Taxo 10.3 immutable rollback anchor preserved.
+UI — Ukrainian; installer — UA/EN; README translations — UA/EN/DE/ES/FR/KO/JA.
 
 ## Next
-Stable r4 closeout complete. Next product line — unified document storage (Issue #289), after fresh live recovery and revision-number check.
+Finish recovery/docs checkpoint and publish r5 as Test/prerelease according to exact-source release rules. Do not promote Stable without explicit owner instruction.

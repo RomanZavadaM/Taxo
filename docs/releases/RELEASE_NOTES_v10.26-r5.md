@@ -1,4 +1,4 @@
-# Taxo 10.26-r5 — Test
+# Taxo 10.26-r5 — integrated main / Test pending
 
 ## Єдиний каталог документів: більше джерел без дублювання файлів
 
@@ -43,4 +43,4 @@ Candidate head до release-checkpoint: `6b35349c4593e648d6ae089c8aacbb0468b701f
 
 ## Статус
 
-10.26-r5 публікується як **Test / prerelease**. Stable/Latest залишається **v10.26-r4** до окремого рішення власника.
+10.26-r5 **інтегровано у `main`** merge-комітом `61cf2e6f7cbf28fe8673d02825f204b5d388586e`. Окремий `v10.26-r5` Test/prerelease ще не опублікований. Stable/Latest залишається **v10.26-r4** до окремого рішення власника.
