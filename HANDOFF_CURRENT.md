@@ -1,13 +1,13 @@
 # HANDOFF_CURRENT — Taxo
 
-**30.11.2026 — Stable/Latest = 10.26-r4; у `main` інтегровано 10.26-r5; окремий `v10.26-r5` Test/prerelease ще не опублікований.**
+**30.11.2026 — Stable/Latest = 10.26-r4; Current Test = v10.26-r5 (prerelease=true, 8 canonical assets, exact target `61cf2e6f7cbf28fe8673d02825f204b5d388586e`).**
 
 ## Підтверджена база
 
 - **Stable/Latest:** [v10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4), exact immutable product source `956f7804a34218f7264561a3c1e07a7965965cf0`, 8 canonical assets, prerelease=false, GitHub Latest.
-- **Current main:** Taxo `10.26-r5`, integration merge `61cf2e6f7cbf28fe8673d02825f204b5d388586e`.
-- **Verified r5 product candidate:** `6b35349c4593e648d6ae089c8aacbb0468b701fb`.
-- **Release markers:** `.release/stable-current = 10.26-r4`; `.release/full-current = 10.26-r4`. Вони навмисно не змінені на r5, бо r5 release ще не опублікований.
+- **Current Test:** [v10.26-r5](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r5), exact product/tag target `61cf2e6f7cbf28fe8673d02825f204b5d388586e`, prerelease=true, 8 assets.
+- **Publish proof:** guarded trigger PR #726 merge `f98808499e7ffd7ff00477f19044ad3cedaecb3b`; publisher #46418443473 — SUCCESS.
+- **Release markers:** `.release/stable-current = 10.26-r4`; `.release/full-current = 10.26-r5`.
 - **Previous Stable / rollback:** [v10.26-r2](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r2), source `5bf46477780f86de5e5ad42276a29bfdee70ed10`.
 
 ## Що завершено у 10.26-r5
@@ -39,10 +39,9 @@ Candidate `6b35349c4593e648d6ae089c8aacbb0468b701fb`:
 
 ## Що не завершено
 
-- окремий immutable tag/release `v10.26-r5` ще не створений;
-- r5 не є Stable/Latest;
-- користувачу не слід давати r5 download link, доки release/asset не існує;
-- Issue #289 не закритий: r5 — лише перший read-only catalog slice.
+- Issue #289 не закритий: r5 — лише перший read-only catalog slice;
+- r5 не промотований у Stable/Latest; Stable лишається r4;
+- recovery/docs checkpoint r5 треба завершити й зарезервувати на Drive.
 
 ## Документація і локалізація
 
@@ -53,4 +52,4 @@ Candidate `6b35349c4593e648d6ae089c8aacbb0468b701fb`:
 
 ## Одна наступна дія
 
-**Завершити recovery/docs checkpoint, а потім оформити 10.26-r5 як Test/prerelease на перевіреному exact-source checkpoint згідно release-правил; Stable/Latest r4 не змінювати без прямої команди власника.**
+**Завершити recovery/docs checkpoint для вже опублікованого Test r5, зробити Drive read-back, потім продовжити Issue #289 з наступної фактично вільної ревізії. Stable/Latest r4 не змінювати без прямої команди власника.**
