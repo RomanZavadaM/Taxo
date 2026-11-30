@@ -1,6 +1,6 @@
 # Maintenance / контрольні матеріали Taxo
 
-**Stable/Latest:** [10.26-r2](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r2), exact product source `5bf46477780f86de5e5ad42276a29bfdee70ed10`, 8 canonical assets, prerelease=false, GitHub Latest. Promotion PR #706 / publisher #46307587812 — SUCCESS.
+**Stable/Latest:** [10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4), exact product source `956f7804a34218f7264561a3c1e07a7965965cf0`, 8 canonical assets, prerelease=false, GitHub Latest. Promotion PR #722 / publisher #46393378846 — SUCCESS.
 
 **Current Test:** новішого Test після Stable 10.26-r4 немає.
 
