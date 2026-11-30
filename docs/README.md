@@ -3,9 +3,9 @@
 ## Актуальний стан — 30.11.2026
 
 - **Stable / Latest:** [Taxo 10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4), exact product source `956f7804a34218f7264561a3c1e07a7965965cf0`, 8 canonical assets, prerelease=false, GitHub Latest.
-- **Current main:** Taxo **10.26-r5**, інтеграційний commit `61cf2e6f7cbf28fe8673d02825f204b5d388586e`.
-- **Перевірений r5 product candidate:** `6b35349c4593e648d6ae089c8aacbb0468b701fb` — START **1801/1801 PASS**, Windows/Win7/macOS SUCCESS, Defender/integrity PASS.
-- **Опублікований Current Test:** окремого `v10.26-r5` prerelease ще немає; завантажуваним перевіреним випуском лишається Stable r4.
+- **Current Test:** [Taxo 10.26-r5](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r5), prerelease=true, exact immutable product target `61cf2e6f7cbf28fe8673d02825f204b5d388586e`, 8 canonical assets; publisher #46418443473 — SUCCESS.
+- **Exact-main r5 CI:** START #46415744015, Windows #46415744040, Win7 #46415744087, macOS #46415744133 — SUCCESS; Defender/integrity PASS.
+- **Stable / Latest:** r4 не змінювався; r5 лишається Test/prerelease.
 
 r5 починає Issue #289: єдиний read-only каталог додатково індексує кореспонденцію, документи працівників і документи ТЗ без переносу або дублювання source-файлів.
 
