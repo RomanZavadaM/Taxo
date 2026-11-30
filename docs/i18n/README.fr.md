@@ -8,7 +8,7 @@ Taxo est un système de bureau pour les entreprises de transport : personnel et 
 
 **Stable / Latest : [Taxo 10.26-r2](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r2).** 8 fichiers, source produit exacte `5bf46477780f86de5e5ad42276a29bfdee70ed10`, prerelease=false, GitHub Latest.
 
-**Current Test : [Taxo 10.26-r3](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r3).** 8 fichiers, source produit exacte `9bc49065483b26a58064ce6f632bc82751018504`, prerelease=true. r3 exige une affectation TCC enregistrée et valide à la date du relevé et bloque l’export PDF/XLSX des véhicules propres/au bilan sans conducteur/employé TCC affecté. Issue #710 reste ouverte jusqu’à la validation manuelle. Stable précédent / rollback : [Taxo 10.26-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r1).
+**Current Test : [Taxo 10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4).** 8 fichiers, source produit exacte `956f7804a34218f7264561a3c1e07a7965965cf0`, prerelease=true. r4 rétablit le modèle TCC flexible : une personne peut être affectée à plusieurs véhicules ; un véhicule peut avoir 0, 1 ou plusieurs personnes ; un véhicule propre/au bilan sans affectation reste dans le relevé et s’exporte avec le champ personne vide. Issue #710 reste ouverte jusqu’à la validation manuelle.
 
 10.26-r2 conserve l’affectation TCC employé↔véhicule séparée de l’affectation opérationnelle du conducteur. La période de validité et la note d’une affectation TCC existante peuvent maintenant être modifiées via **« Modifier… »** ou un double-clic sans suppression puis nouvel ajout ; les périodes qui se chevauchent restent bloquées.
 
