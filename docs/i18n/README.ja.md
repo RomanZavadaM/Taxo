@@ -8,11 +8,11 @@ Taxo は運送事業者向けのデスクトップシステムです。従業員
 
 **Stable / Latest:** [Taxo 10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4)、8 個の canonical assets、正確な product source `956f7804a34218f7264561a3c1e07a7965965cf0`、prerelease=false、GitHub Latest。
 
-**Current Test:** [Taxo 10.26-r5](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r5)、prerelease=true、8 個の canonical assets、正確な immutable product/tag target `61cf2e6f7cbf28fe8673d02825f204b5d388586e`。Exact-main の Windows、Windows 7、macOS Intel/ARM、および Windows/Win7 Defender・integrity gate は成功し、publisher #46418443473 も成功しました。
+**Current Test:** [Taxo 10.26-r6](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r6)、prerelease=true、8 個の canonical assets、正確な immutable product/tag target `f1ff1428b350f4b6d6879f94c94cfe1375531f63`。最終 exact-source の Windows、Windows 7、macOS Intel/ARM、および Windows/Win7 Defender・integrity gate は成功し、publisher #46443441180 も成功しました。
 
-**Stable / Latest は v10.26-r4 のままです。** 新しい統合文書カタログの検証には r5 を使用し、Stable のダウンロード先は意図的に r4 のままにします。
+**Stable / Latest は v10.26-r4 のままです。** 統合文書カタログと正確な source record への移動機能の検証には r6 を使用し、Stable のダウンロード先は意図的に r4 のままにします。
 
-## r5 の変更点
+## r6 の変更点
 
 統合「Documents」カタログは、ファイルを移動・複製せずに次の 3 つの既存ソースを read-only で索引化します。
 
@@ -20,7 +20,7 @@ Taxo は運送事業者向けのデスクトップシステムです。従業員
 - `employee_documents` の従業員文書；
 - `vehicle_documents` の車両文書。
 
-ファイルとメタデータの所有者は元のモジュールのままです。名前の一致ではなく安定した Taxo ID を使います。車両の管理コピーは size/SHA256 で検証され、correspondence 添付は既存の integrity 検証を使い、「My folders」は論理的な所属だけを保存します。r5 では OCR/AI APPLY、自動重複統合、物理ファイルの再配置は有効化されません。
+ファイルとメタデータの所有者は元のモジュールのままです。名前の一致ではなく安定した Taxo ID を使います。r6 では独立した **「ソースへ移動」** 操作を追加し、correspondence は正確な書簡、従業員文書は正確なレジストリ行（必要ならアーカイブ済みも含む）、車両文書は正確な車両と文書行を開きます。車両の管理コピーは size/SHA256 で検証され、correspondence 添付は既存の integrity 検証を使い、「My folders」は論理的な所属だけを保存します。r6 では OCR/AI APPLY、自動重複統合、物理ファイルの再配置は有効化されません。
 
 Stable r4 には柔軟な TCC モデルも含まれます。1 人を複数車両に割り当てることができ、1 台には TCC 担当者が 0 人・1 人・複数人でもよく、担当者なしの車両も帳票に残り空欄で出力できます。
 
