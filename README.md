@@ -17,31 +17,40 @@
 - Windows, Windows 7, macOS Intel/ARM — SUCCESS;
 - Windows/Win7 Defender та post-scan integrity — PASS.
 
-### Current Test — 10.26-r7
+### Current Test — 10.26-r8
 
-**[Taxo 10.26-r7](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r7)** опубліковано як Current Test/prerelease — третій логічний етап Issue #289 «Єдиний каталог документів».
+**[Taxo 10.26-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r8)** опубліковано як Current Test/prerelease — наступний логічний етап Issue #289 «Єдиний каталог документів».
 
-- exact immutable product/tag target: `b411ba4e982a97fa2892e8b9dfcef7785959cb05`;
-- release-trigger merge: `a09916b021db42463a7ed03382cbf2db299533ef`; publisher #46474095549 — SUCCESS;
-- final exact-source CI: START #46471877930 — SUCCESS; Windows #46471878052 — SUCCESS; Win7 #46471878583 — SUCCESS; macOS #46471878116 — SUCCESS; Defender/integrity PASS;
+- exact immutable product/tag target: `a4e135f5a620b131d981649090dd31f7da731103`;
+- release-trigger merge: `2d4014b699c16da8505736f9292b079cfb35d955`; publisher #46495365505 — SUCCESS;
+- final exact-source CI: START #46493101879 — **1823/1823 PASS**; Windows #46493100956 — SUCCESS; Win7 #46493100866 — SUCCESS; macOS Intel/ARM #46493101025 — SUCCESS; Defender/integrity PASS;
 - prerelease=true; 8 canonical assets.
 
-Усі посилання на встановлення нижче навмисно ведуть на **Stable 10.26-r4**; Current Test r7 призначений для перевірки єдиного каталогу документів, тахографічних сканів і точного переходу до їхнього вихідного запису.
+Усі посилання на встановлення нижче навмисно ведуть на **Stable 10.26-r4**. Current Test r8 призначений для перевірки реальних документів факту ТО/ремонту у СТОІР та їх read-only появи в єдиному каталозі.
 
-## Що додано у 10.26-r7
+## Що додано у 10.26-r8
 
-### Тахографічні скани у єдиному каталозі
+### Реальні документи факту ТО/ремонту у СТОІР
 
-r7 додає **сьоме джерело каталогу — тахографічні скани** без створення другої фізичної бази документів:
+r8 не індексує папку `Output` і не перетворює текстове поле «Документ / наряд» на фальшивий файловий реєстр. Натомість додано окремий source-owned механізм для **файлів, які користувач реально прикріплює до вже записаного факту ТО/ремонту**:
 
-- bytes лишаються у `Data/TachographScans`, metadata — у тахографічній БД; stable ID — `discs.id`;
-- каталог читає джерело read-only, перевіряє межу керованого каталогу та показує поточні size/SHA256 без запису назад;
-- **«Відкрити вибране»** відкриває наявний скан;
-- **«Перейти до джерела»** відкриває вкладку «Тахограф» і фокусує exact `discs.id`;
-- перехід з каталогу не запускає автоматичне розпізнавання і не змінює intervals/status;
-- логічні «Мої папки» використовують ключ `tachograph_scan:<id>` без дублювання bytes;
-- тахографічна БД резервується штатно; самі скани входять у повну копію за штатної опції `include_tacho_scans`, а restore зберігає workspace-relative шлях;
-- інструктажі/інструкції та prepared outputs не дублюються, бо вже проходять через PaperDocuments/DocumentVault; СТОІР не має власного file tree; шляхівки відкладені до окремого доказу exact file↔row ownership.
+- акт ТО/ремонту;
+- протокол / висновок;
+- рахунок / накладна;
+- фото робіт / стану;
+- інший документ СТОІР.
+
+Файл копіюється у кероване сховище `Data/STOIRDocuments`; початковий файл користувача не переноситься і не видаляється. Metadata зберігається у **наявній основній SQLite-базі** в `vehicle_maintenance_documents`; друга фізична база документів не створюється. Stable ID — `vehicle_maintenance_documents.id`, а власник бізнес-запису — exact `vehicle_maintenance_events.id` + ТЗ.
+
+Для файла зберігаються size/SHA256, перевіряється тип вмісту, керована межа шляху і цілісність перед відкриттям. Єдиний каталог отримав **одне** нове read-only джерело `stoir_document`:
+
+- «Відкрити вибране» відкриває вже збережений перевірений файл;
+- «Перейти до джерела» відкриває СТОІР, потрібне ТЗ і exact факт ТО/ремонту;
+- «Мої папки» зберігають лише logical key `stoir_document:<id>`;
+- каталог не копіює, не переносить, не перейменовує і не видаляє source-файли;
+- штатний full backup/restore включає STOIR documents разом з metadata і перевіряє їхню цілісність.
+
+Fresh inventory перед r8 також підтвердив межі: протокол ОТК уже належить «Документам ТЗ»; повернуті/підписані скани вже належать DocumentVault; тахографічні скани додані в r7; заявки на несправність ще не мають attachment workflow; шляхові листи, бланки підтвердження діяльності, звіти, відомості, графіки та інші generated `Output` форми **не є окремим catalog source лише через наявність PDF/DOCX**.
 
 OCR/AI лишається тільки за схемою **ANALYZE → PROPOSE → REVIEW → явний APPLY**. Автоматичного APPLY, автоматичного злиття дублів і фізичного пересортування source-файлів немає.
 
@@ -93,9 +102,9 @@ r6 зберігає read-only модель r5 для **кореспонденц�
 
 Прапори й перекладені README означають переклад документації. **Перемикача мови інтерфейсу в Taxo зараз немає.**
 
-## Test 10.26-r6
+## Current Test 10.26-r8
 
-[Сторінка Test-релізу v10.26-r6](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r6) — для перевірки єдиного read-only каталогу та точного переходу до вихідних записів. Для щоденної Stable/Latest роботи лишається r4.
+[Сторінка Test-релізу v10.26-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r8) — для перевірки документів факту ТО/ремонту у СТОІР та їх появи в єдиному read-only каталозі. Для щоденної Stable/Latest роботи лишається r4.
 
 ## Завантаження Stable 10.26-r4
 

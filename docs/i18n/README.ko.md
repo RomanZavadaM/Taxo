@@ -6,19 +6,21 @@ Taxo는 운송 사업자를 위한 데스크톱 시스템입니다. 직원과 �
 
 ## 현재 상태
 
-**Stable / Latest:** [Taxo 10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4), 8개 canonical assets, 정확한 제품 소스 `956f7804a34218f7264561a3c1e07a7965965cf0`, prerelease=false, GitHub Latest.
+**Stable / Latest:** [Taxo 10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4), canonical asset 8개, 정확한 제품 소스 `956f7804a34218f7264561a3c1e07a7965965cf0`, prerelease=false, GitHub Latest.
 
-**Current Test:** [Taxo 10.26-r7](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r7), prerelease=true, canonical asset 8개, 정확한 immutable product/tag target `b411ba4e982a97fa2892e8b9dfcef7785959cb05`. 최종 exact-source START, Windows, Windows 7, macOS Intel/ARM 및 Windows/Win7 Defender·무결성 검사를 통과했고 publisher #46474095549도 성공했습니다.
+**Current Test:** [Taxo 10.26-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r8), prerelease=true, canonical asset 8개, 정확한 immutable product/tag target `a4e135f5a620b131d981649090dd31f7da731103`. exact-source START 1823/1823, Windows, Windows 7, macOS Intel/ARM 및 Windows/Win7 Defender·무결성 검사를 통과했고 publisher #46495365505도 성공했습니다.
 
-**Stable / Latest는 v10.26-r4를 유지합니다.** r7은 통합 문서 카탈로그와 타코그래프 스캔 소스를 시험하기 위한 버전이며 Stable 다운로드 링크는 계속 r4를 가리킵니다.
+**Stable / Latest는 v10.26-r4를 유지합니다.** r8은 통합 문서 카탈로그에서 STOIR 정비/수리 이벤트에 실제로 저장된 문서를 시험하기 위한 버전이며 Stable 다운로드 링크는 계속 r4를 가리킵니다.
 
-## r7의 변경 사항
+## r8의 변경 사항
 
-r7은 **타코그래프 스캔**을 통합 문서 카탈로그의 읽기 전용 소스로 추가합니다. 파일 bytes는 `Data/TachographScans`에 그대로 있고 metadata 소유권은 타코그래프 DB에 남으며 stable identity는 `discs.id`입니다. “선택 항목 열기”는 기존 스캔을 열고, **“원본으로 이동”**은 타코그래프 탭에서 정확한 레코드를 선택하되 자동 인식을 실행하거나 intervals/status를 변경하지 않습니다. “내 폴더”에는 `tachograph_scan:<id>` 논리 키만 저장됩니다.
+r8은 이미 기록된 STOIR 정비/수리 이벤트에 사용자가 실제로 첨부하는 파일을 위한 source-owned 파일 도메인을 추가합니다. 대상은 정비/수리 акт, 프로토콜/결론, 청구서/납품서, 작업/상태 사진, 기타 STOIR 문서입니다. bytes는 `Data/STOIRDocuments`에 복사되고 metadata와 stable document ID는 기존 메인 DB의 `vehicle_maintenance_documents` 테이블에 저장됩니다. 사용자가 선택한 원본 파일은 이동하거나 삭제하지 않습니다.
 
-백업 모델은 바뀌지 않습니다. 타코그래프 DB는 기존 방식으로 백업되고, 전체 백업에서 타코그래프 스캔 옵션을 켠 경우 스캔 bytes도 포함됩니다. 교육/지침 및 준비된 템플릿 결과는 이미 PaperDocuments/DocumentVault를 통해 들어오므로 중복 인덱싱하지 않습니다. STOIR에는 독립적인 관리 파일 트리가 없고, 운행일지 파일은 정확한 영구 file↔row 소유 관계를 증명한 뒤 별도 단계에서 다룹니다.
+통합 카탈로그에는 읽기 전용 source `stoir_document` 하나만 추가됩니다. “선택 항목 열기”는 무결성을 확인한 저장 파일을 열고, **“원본으로 이동”**은 STOIR에서 정확한 차량과 정비 이벤트를 엽니다. “내 폴더”에는 `stoir_document:<id>` 논리 키만 저장됩니다. 전체 workspace backup/restore는 이 파일들을 포함하고 size/SHA-256을 검증합니다.
 
-OCR/AI는 명시적 APPLY 전에 ANALYZE → PROPOSE → REVIEW를 유지합니다. 자동 APPLY, 자동 중복 병합, 물리적 파일 재정렬은 없습니다.
+`Output`에 생성되는 운행일지, 활동 확인 양식, 보고서, 일정표 및 기타 PDF/DOCX 결과물은 Taxo가 생성했다는 이유만으로 카탈로그 source가 되지 않습니다. OTK 프로토콜은 계속 차량 문서이며, 반환된 종이 스캔은 DocumentVault에 남고, 수리 요청 첨부 파일은 이번 r8 범위에 포함되지 않습니다.
+
+OCR/AI는 명시적 APPLY 전에 ANALYZE → PROPOSE → REVIEW를 유지합니다. 자동 APPLY, 자동 중복 병합, source 파일의 물리적 재배치는 없습니다.
 
 ## 언어 상태
 

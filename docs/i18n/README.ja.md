@@ -6,19 +6,21 @@ Taxo は運送事業者向けのデスクトップシステムです。従業員
 
 ## 現在の状態
 
-**Stable / Latest:** [Taxo 10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4)、8 個の canonical assets、正確な product source `956f7804a34218f7264561a3c1e07a7965965cf0`、prerelease=false、GitHub Latest。
+**Stable / Latest:** [Taxo 10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4)、canonical assets 8 個、正確な product source `956f7804a34218f7264561a3c1e07a7965965cf0`、prerelease=false、GitHub Latest。
 
-**Current Test:** [Taxo 10.26-r7](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r7)、prerelease=true、canonical assets 8 個、正確な immutable product/tag target `b411ba4e982a97fa2892e8b9dfcef7785959cb05`。最終 exact-source の START、Windows、Windows 7、macOS Intel/ARM、および Windows/Win7 Defender・integrity gate は成功し、publisher #46474095549 も成功しました。
+**Current Test:** [Taxo 10.26-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r8)、prerelease=true、canonical assets 8 個、正確な immutable product/tag target `a4e135f5a620b131d981649090dd31f7da731103`。exact-source START は 1823/1823、Windows、Windows 7、macOS Intel/ARM、および Windows/Win7 Defender・integrity gate は成功し、publisher #46495365505 も成功しました。
 
-**Stable / Latest は v10.26-r4 のままです。** r7 は統合ドキュメントカタログとタコグラフ・スキャン source の検証用で、Stable のダウンロードリンクは意図的に r4 のままです。
+**Stable / Latest は v10.26-r4 のままです。** r8 は統合ドキュメントカタログで、STOIR の整備/修理イベントに実際に保存された文書を検証する Test 版です。Stable のダウンロードリンクは意図的に r4 のままです。
 
-## r7 の追加内容
+## r8 の追加内容
 
-r7 は **タコグラフ・スキャン**を統合ドキュメントカタログの read-only source として追加します。bytes は `Data/TachographScans` に残り、metadata の所有者はタコグラフ DB のまま、stable identity は `discs.id` です。「選択を開く」は既存スキャンを開き、**「ソースへ移動」**はタコグラフ・タブで exact record を選択しますが、自動認識を開始せず intervals/status も変更しません。「マイフォルダ」は `tachograph_scan:<id>` の論理キーだけを保存します。
+r8 は、すでに記録された STOIR の整備/修理イベントにユーザーが実際に添付するファイルのための source-owned ドメインを追加します。対象は整備/修理の記録、プロトコル/所見、請求書/納品書、作業/状態写真、その他の STOIR 文書です。bytes は `Data/STOIRDocuments` にコピーされ、metadata と stable document ID は既存のメイン DB の `vehicle_maintenance_documents` テーブルに保存されます。選択した元ファイルは移動も削除もしません。
 
-backup モデルは変更しません。タコグラフ DB は従来どおりバックアップされ、full backup で tachograph scan オプションを有効にした場合に scan bytes が含まれます。講習/指示および prepared template outputs はすでに PaperDocuments/DocumentVault 経由なので重複させません。STOIR には独立した managed file tree がなく、waybill files は exact persistent file↔row ownership を証明してから別 slice で扱います。
+統合カタログには read-only source `stoir_document` を 1 つだけ追加します。「選択を開く」は整合性確認済みの保存ファイルを開き、**「ソースへ移動」**は STOIR で exact vehicle と exact maintenance event を開きます。「マイフォルダ」は `stoir_document:<id>` の論理キーだけを保存します。full workspace backup/restore はこれらのファイルを含め、size/SHA-256 を検証します。
 
-OCR/AI は明示的 APPLY の前に ANALYZE → PROPOSE → REVIEW を維持します。自動 APPLY、自動 duplicate merge、物理的なファイル再配置はありません。
+`Output` に生成される運行書類、活動確認フォーム、レポート、勤務表などの PDF/DOCX は、Taxo が生成したという理由だけではカタログ source になりません。OTK プロトコルは引き続き車両文書、返却された紙のスキャンは DocumentVault のまま、修理依頼の添付は今回の r8 slice の対象外です。
+
+OCR/AI は明示的 APPLY の前に ANALYZE → PROPOSE → REVIEW を維持します。自動 APPLY、自動 duplicate merge、source ファイルの物理的な再配置はありません。
 
 ## 言語の状態
 

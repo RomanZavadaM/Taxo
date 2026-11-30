@@ -8,19 +8,19 @@ Taxo is a desktop system for transport companies: staff and vehicles, schedules 
 
 **Stable / Latest:** [Taxo 10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4), 8 canonical assets, exact product source `956f7804a34218f7264561a3c1e07a7965965cf0`, prerelease=false, GitHub Latest.
 
-**Current Test:** [Taxo 10.26-r7](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r7), prerelease=true, 8 canonical assets, exact immutable product/tag target `b411ba4e982a97fa2892e8b9dfcef7785959cb05`. Final exact-source START, Windows, Windows 7 and macOS Intel/ARM checks passed, including Windows/Win7 Defender and integrity gates; publisher #46474095549 succeeded.
+**Current Test:** [Taxo 10.26-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r8), prerelease=true, 8 canonical assets, exact immutable product/tag target `a4e135f5a620b131d981649090dd31f7da731103`. Exact-source START passed 1823/1823; Windows, Windows 7 and macOS Intel/ARM passed, including Windows/Win7 Defender and integrity gates; publisher #46495365505 succeeded.
 
-**Stable / Latest remains v10.26-r4.** Use r7 when testing the unified document catalog and tachograph-scan source; the Stable download links below intentionally remain on r4.
+**Stable / Latest remains v10.26-r4.** Use r8 to test real STOIR maintenance/repair-event documents in the unified document catalog; Stable download links below intentionally remain on r4.
 
-## What r7 adds
+## What r8 adds
 
-r7 adds **tachograph scans** as a read-only source in the unified Documents catalog. Scan bytes remain in `Data/TachographScans`, metadata remains owned by the tachograph database, and the stable identity is `discs.id`. “Open selected” opens the existing scan, while **“Go to source”** opens the Tachograph tab and focuses the exact record without triggering automatic recognition or changing intervals/status. “My folders” stores only the logical key `tachograph_scan:<id>`.
+r8 adds a real source-owned file domain for documents that a user attaches to an already recorded STOIR maintenance/repair event: act, protocol/conclusion, invoice/delivery note, work/condition photo, or another STOIR document. Bytes are copied into managed `Data/STOIRDocuments`; metadata and the stable document ID live in the existing main database table `vehicle_maintenance_documents`. The original selected file is not moved or deleted.
 
-The normal backup model is unchanged: the tachograph database is backed up as before, and scan bytes are included when the full-backup tachograph-scan option is enabled. Briefings/instructions and prepared template outputs are not duplicated because they already flow through PaperDocuments/DocumentVault; STOIR has no separate managed file tree; waybill files are deferred until exact persistent file-to-row ownership is proven.
+The unified catalog adds one read-only source, `stoir_document`. “Open selected” opens the integrity-checked stored file, while **“Go to source”** opens STOIR at the exact vehicle and maintenance-event record. “My folders” stores only `stoir_document:<id>`. Full workspace backup/restore includes these files and validates size/SHA-256.
 
-OCR/AI remains ANALYZE → PROPOSE → REVIEW before explicit APPLY. r7 does not enable automatic APPLY, duplicate merging, or physical file reorganization.
+Generated/export files in `Output` (waybills, activity-attestation forms, reports, schedules and similar PDF/DOCX output) are not catalog sources merely because Taxo generated them. OTK protocols remain vehicle documents; returned paper scans remain DocumentVault data; repair-request attachments are outside this r8 slice.
 
-Stable r4 also retains the flexible TCC model: one person may be assigned to several vehicles; one vehicle may have 0, 1 or several TCC people; a vehicle with no assigned person remains in the statement and exports with a blank person field. Operational driver assignments are not silently substituted.
+OCR/AI remains ANALYZE → PROPOSE → REVIEW before explicit APPLY. No automatic APPLY, duplicate merging, or physical source-file reorganization is enabled.
 
 ## Language status
 
