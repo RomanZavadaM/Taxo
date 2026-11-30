@@ -1,6 +1,6 @@
-# Робота з персоналом — Taxo Current Test 10.26-r5 / Stable 10.26-r4
+# Робота з персоналом — Taxo Current Test 10.26-r6 / Stable 10.26-r4
 
-**Актуальна Stable/Latest:** [10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4). **Current Test:** [v10.26-r5](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r5), prerelease=true, 8 canonical assets, exact product/tag target `61cf2e6f7cbf28fe8673d02825f204b5d388586e`; exact-main Windows/Win7/macOS + Defender/integrity — PASS; publisher #46418443473 — SUCCESS. **Stable/Latest лишається 10.26-r4.** Історичні назви версій нижче відзначають появу відповідних функцій.
+**Актуальна Stable/Latest:** [10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4). **Current Test:** [v10.26-r6](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r6), prerelease=true, 8 canonical assets, exact product/tag target `f1ff1428b350f4b6d6879f94c94cfe1375531f63`; final exact-source Windows/Win7/macOS + Defender/integrity — PASS; publisher #46443441180 — SUCCESS. **Stable/Latest лишається 10.26-r4.** Історичні назви версій нижче відзначають появу відповідних функцій.
 
 ## Для чого цей розділ
 
@@ -250,6 +250,6 @@ PDF розбиває місяць на дві частини для читабе
 У реєстрах військового обліку працівників діє сортування за заголовками. Після оновлення зберігаються сортування та вибраний рядок там, де це підтримується. Позначення дії виконаною потребує підтвердження. Законодавчі строки та схема бази від цих змін інтерфейсу не змінюються.
 
 
-## Документи працівника в єдиному каталозі — r5
+## Документи працівника в єдиному каталозі — r6
 
-У Current Test 10.26-r5 записи `employee_documents` read-only відображаються у загальному каталозі «Документи». Ідентифікація працівника виконується за стабільним Taxo ID, тому однакові ПІБ не зливають різних людей. Каталог не змінює картку працівника, не переносить файл і не створює другу копію в іншому сховищі.
+У Current Test 10.26-r6 записи `employee_documents` read-only відображаються у загальному каталозі «Документи». Ідентифікація працівника виконується за стабільним Taxo ID, тому однакові ПІБ не зливають різних людей. **«Перейти до джерела»** відкриває саме вибраний запис документа працівника за його ID; за потреби реєстр показує й архівний запис. Каталог не змінює картку працівника, не переносить файл і не створює другу копію в іншому сховищі.
