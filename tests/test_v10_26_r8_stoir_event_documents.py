@@ -33,6 +33,15 @@ class R8StoirEventDocumentTests(unittest.TestCase):
         self.root = Path(self.temp.name) / "workspace"
         ensure_workspace(self.root)
         self.db = self.root / "Data" / "driver_worktime.sqlite3"
+        tacho_db = self.root / "Data" / "tachograph_test.sqlite3"
+        tacho_con = sqlite3.connect(str(tacho_db))
+        try:
+            tacho_con.execute(
+                "CREATE TABLE discs(id INTEGER PRIMARY KEY)"
+            )
+            tacho_con.commit()
+        finally:
+            tacho_con.close()
 
         con = sqlite3.connect(str(self.db))
         con.row_factory = sqlite3.Row
