@@ -8,11 +8,11 @@ Taxo ist ein Desktop-System für Transportunternehmen: Personal und Fahrzeuge, D
 
 **Stable / Latest:** [Taxo 10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4), 8 kanonische Dateien, exakte Produktquelle `956f7804a34218f7264561a3c1e07a7965965cf0`, prerelease=false, GitHub Latest.
 
-**Current Test:** [Taxo 10.26-r5](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r5), prerelease=true, 8 kanonische Dateien, exaktes unveränderliches Produkt-/Tag-Ziel `61cf2e6f7cbf28fe8673d02825f204b5d388586e`. Die Exact-main-Prüfungen für Windows, Windows 7 und macOS Intel/ARM sowie Defender/Integrität für Windows/Win7 waren erfolgreich; Publisher #46418443473 war erfolgreich.
+**Current Test:** [Taxo 10.26-r6](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r6), prerelease=true, 8 kanonische Dateien, exaktes unveränderliches Produkt-/Tag-Ziel `f1ff1428b350f4b6d6879f94c94cfe1375531f63`. Die finalen Exact-Source-Prüfungen für Windows, Windows 7 und macOS Intel/ARM sowie Defender/Integrität für Windows/Win7 waren erfolgreich; Publisher #46443441180 war erfolgreich.
 
-**Stable / Latest bleibt v10.26-r4.** r5 dient zur Prüfung des neuen gemeinsamen Dokumentenkatalogs; die Stable-Download-Links bleiben absichtlich bei r4.
+**Stable / Latest bleibt v10.26-r4.** r6 dient zur Prüfung des gemeinsamen Dokumentenkatalogs und der exakten Navigation zum Quelldatensatz; die Stable-Download-Links bleiben absichtlich bei r4.
 
-## Neu in r5
+## Neu in r6
 
 Der gemeinsame Dokumentenkatalog indiziert nun schreibgeschützt drei bestehende Quellen, ohne Dateien zu verschieben oder zu duplizieren:
 
@@ -20,7 +20,7 @@ Der gemeinsame Dokumentenkatalog indiziert nun schreibgeschützt drei bestehende
 - Mitarbeiterdokumente aus `employee_documents`;
 - Fahrzeugdokumente aus `vehicle_documents`.
 
-Die Quellmodule bleiben Eigentümer von Dateien und Metadaten. Verknüpfungen verwenden stabile Taxo-IDs statt Namensvergleiche. Verwaltete Fahrzeugkopien werden anhand von Größe/SHA256 geprüft, Korrespondenz-Anhänge verwenden ihre vorhandene Integritätsprüfung und „Meine Ordner“ speichern nur logische Zuordnungen. r5 aktiviert weder OCR/AI APPLY noch automatisches Zusammenführen von Duplikaten oder physisches Umsortieren von Dateien.
+Die Quellmodule bleiben Eigentümer von Dateien und Metadaten. Verknüpfungen verwenden stabile Taxo-IDs statt Namensvergleiche. r6 ergänzt die separate Aktion **„Zur Quelle“**: Korrespondenz öffnet den exakten Brief, ein Mitarbeiterdokument den exakten Registereintrag (bei Bedarf auch archiviert) und ein Fahrzeugdokument das exakte Fahrzeug samt Dokumenteintrag. Verwaltete Fahrzeugkopien werden anhand von Größe/SHA256 geprüft, Korrespondenz-Anhänge verwenden ihre vorhandene Integritätsprüfung und „Meine Ordner“ speichern nur logische Zuordnungen. r6 aktiviert weder OCR/AI APPLY noch automatisches Zusammenführen von Duplikaten oder physisches Umsortieren von Dateien.
 
 Stable r4 enthält weiterhin das flexible TCC-Modell: eine Person kann mehreren Fahrzeugen zugeordnet sein; ein Fahrzeug kann 0, 1 oder mehrere TCC-Personen haben; Fahrzeuge ohne Person bleiben in der Meldung und werden mit leerem Personenfeld exportiert.
 
