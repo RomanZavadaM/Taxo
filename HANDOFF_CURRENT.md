@@ -65,11 +65,14 @@ Final immutable release source `b411ba4e982a97fa2892e8b9dfcef7785959cb05` (relea
 
 ## Документація і recovery
 
-- Public README/довідки UA/EN/DE/ES/FR/KO/JA оновлюються до published r7 у поточному docs-closeout.
-- UI Taxo — український; runtime language switch відсутній; Windows installer — UA/EN.
-- GitHub — canonical для code/releases/docs history.
-- Новий Drive r7 docs/recovery checkpoint має бути створений після merge public closeout і перевірений read-back; до цього recovery r7 ще не вважати CLOSED.
+- Public multilingual docs/recovery PR #742 merged as `6bdc2a1d4154a4980deea9b9f39f988af4aeabf1`.
+- #742 regression caught a lost historical Taxo 10.3 rollback anchor; it was restored without weakening tests. Corrected head `d664be3718c7d11c148fef1c702523c597fb0007`: START #46476287398, Windows #46476287247, Win7 #46476287287, macOS #46476287297 — SUCCESS.
+- Private `profile/taxo` synchronized through commit `4ae2fcf43f529442374867fc16ce271772313764`.
+- Google Drive checkpoint `30_CURRENT_DOCS_2026-11-30_10.26-r7_TEST`, folder `1UL3WtNzRX087bAxGQ5TBz3v_O6E4HF25`, contains exactly 10 recovery documents.
+- Full Drive read-back of all 10 documents succeeded. Version-bearing documents confirm Current Test r7, exact source `b411ba4e982a97fa2892e8b9dfcef7785959cb05`, publisher #46474095549 and Stable/Latest r4; START_HERE is version-neutral by design and was read successfully.
+- GitHub remains canonical; Drive is documentation/recovery backup only.
+- **10.26-r7 recovery closeout = COMPLETE.**
 
 ## Одна наступна дія
 
-**Завершити public docs closeout → синхронізувати private `profile/taxo` → створити й read-back перевірити r7 Drive checkpoint → зробити фінальний recovery refresh. Після CLOSED наступний product slice Issue #289 починати лише з нового inventory; Stable r4 не змінювати.**
+**Новий product slice не починати в цій довгій сесії. У новому чаті виконати fresh live GitHub reconciliation, перевірити наступну вільну ревізію після r7 і продовжити Issue #289 лише після нового inventory. Stable/Latest r4 не змінювати без прямої команди власника.**
