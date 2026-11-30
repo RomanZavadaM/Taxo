@@ -25,13 +25,14 @@ def install(core, base_app):
             super().__init__(*args, **kwargs)
             self._install_correspondence_nav()
 
-        def open_correspondence_center(self):
+        def open_correspondence_center(self, correspondence_id=None):
             from workspace import load_workspace_root
 
             return correspondence_ui.open_correspondence_center(
                 self,
                 core,
                 load_workspace_root(),
+                focus_id=correspondence_id,
             )
 
         def _install_correspondence_nav(self):
