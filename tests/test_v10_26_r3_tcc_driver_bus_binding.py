@@ -196,9 +196,9 @@ class TccDriverBusBindingR3Test(unittest.TestCase):
         )
 
     def test_candidate_identity_is_r4_and_stable_is_r4(self):
-        self.assertEqual((ROOT / "VERSION.txt").read_text("utf-8"), "Version: 10.26-r4\n")
-        self.assertIn('APP_VERSION = "10.26-r4"', (ROOT / "main.py").read_text("utf-8"))
-        self.assertIn("Taxo 10.26-r4", (ROOT / "START.bat").read_text("utf-8"))
+        self.assertEqual((ROOT / "VERSION.txt").read_text("utf-8"), "Version: 10.26-r5\n")
+        self.assertIn('APP_VERSION = "10.26-r5"', (ROOT / "main.py").read_text("utf-8"))
+        self.assertIn("Taxo 10.26-r5", (ROOT / "START.bat").read_text("utf-8"))
         self.assertEqual((ROOT / ".release" / "full-current").read_text("utf-8"), "10.26-r4\n")
         self.assertEqual((ROOT / ".release" / "stable-current").read_text("utf-8"), "10.26-r4\n")
 

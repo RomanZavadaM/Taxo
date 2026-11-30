@@ -25,7 +25,10 @@ FORMAT = "taxo.document-library-collections.v1"
 MAX_BYTES = 4 * 1024 * 1024
 MAX_NAME = 120
 _COLLECTION_ID = re.compile(r"^dc-[a-f0-9]{32}$")
-_DOCUMENT_KEY = re.compile(r"^(?:vault|paper|order):[A-Za-z0-9._-]{1,200}$")
+_DOCUMENT_KEY = re.compile(
+    r"^(?:vault|paper|order|correspondence|employee_document|vehicle_document):"
+    r"[A-Za-z0-9._-]{1,200}$"
+)
 _TEMP_FILE = re.compile(r"^\.collections\.json\.[a-f0-9]{32}\.tmp$")
 _WRITE_LOCK = threading.RLock()
 
@@ -120,6 +123,8 @@ def catalog_document_key(row) -> str:
             return _document_ref("paper:" + source_document_id)
         vault_id = str(row.get("vault_id") or source_id).strip()
         return _document_ref("vault:" + vault_id)
+    if source in ("correspondence", "employee_document", "vehicle_document"):
+        return _document_ref(source + ":" + source_id)
     raise ValueError("Цей запис каталогу не має стабільного ключа для папок")
 
 

@@ -17,6 +17,7 @@ from pathlib import Path
 from document_vault_store import list_document_vault
 from document_vault_paper_scans import list_paper_scans
 from paper_original_confirmation import list_paper_original_states
+from document_catalog_sources import read_additional_catalog_sources
 
 
 CATEGORY_PERSONNEL = "Кадрові"
@@ -496,7 +497,8 @@ def read_sources(root):
     vault, vault_status = _read_vault(root)
     scan_counts, paper_scan_status = _read_paper_scan_counts(root, vault)
     orders, order_status = _read_orders(root)
-    rows = _merge_paper_and_vault(paper, vault) + orders
+    additional = read_additional_catalog_sources(root)
+    rows = _merge_paper_and_vault(paper, vault) + orders + additional["rows"]
     _attach_paper_scan_state(rows, scan_counts)
     try:
         paper_originals = list_paper_original_states(Path(root))
@@ -523,6 +525,9 @@ def read_sources(root):
         "paper_scan_status": paper_scan_status,
         "paper_original_status": original_status,
         "order_status": order_status,
+        "correspondence_status": additional.get("correspondence_status", ""),
+        "employee_document_status": additional.get("employee_document_status", ""),
+        "vehicle_document_status": additional.get("vehicle_document_status", ""),
     }
 
 
@@ -664,7 +669,10 @@ def paginate_sources(
                 continue
             filtered.append(row)
         all_rows = filtered
-    if source_filter in ("paper", "vault", "order"):
+    if source_filter in (
+        "paper", "vault", "order", "correspondence",
+        "employee_document", "vehicle_document",
+    ):
         all_rows = [
             row for row in all_rows
             if source_filter in row.get("sources", (row.get("source"),))
@@ -812,6 +820,9 @@ def paginate_sources(
         "paper_scan_status": snapshot.get("paper_scan_status", ""),
         "paper_original_status": snapshot.get("paper_original_status", ""),
         "order_status": snapshot["order_status"],
+        "correspondence_status": snapshot.get("correspondence_status", ""),
+        "employee_document_status": snapshot.get("employee_document_status", ""),
+        "vehicle_document_status": snapshot.get("vehicle_document_status", ""),
     }
 
 
