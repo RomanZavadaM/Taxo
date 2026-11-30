@@ -3,11 +3,11 @@
 - Issue #289 first slice integrated through PR #725; main merge `61cf2e6f7cbf28fe8673d02825f204b5d388586e`; runtime/version identity = 10.26-r5.
 - Verified r5 product candidate `6b35349c4593e648d6ae089c8aacbb0468b701fb`: START #46413462984 — 1801/1801 PASS; Windows #46413462909 SUCCESS; Win7 #46413462953 SUCCESS; macOS Intel/ARM #46413463349 SUCCESS; Defender/integrity PASS.
 - r5 adds read-only unified catalog sources for correspondence, employee documents and vehicle documents without moving/duplicating source files; stable Taxo IDs, vehicle size/SHA256 checks, correspondence integrity checks and logical «Мої папки» membership retained.
-- Stable/Latest remains v10.26-r4. No separate v10.26-r5 Test/prerelease is published yet; .release/stable-current and .release/full-current intentionally remain r4.
+- Current Test `v10.26-r5` published: prerelease=true, 8 canonical assets, immutable target `61cf2e6f7cbf28fe8673d02825f204b5d388586e`; guarded trigger #726 merged as `f98808499e7ffd7ff00477f19044ad3cedaecb3b`; publisher #46418443473 SUCCESS. Stable/Latest remains v10.26-r4; `.release/stable-current=r4`, `.release/full-current=r5`.
 - Living README/docs normalized to the actual split state: downloadable Stable r4 + integrated current main r5. UA/EN/DE/ES/FR/KO/JA public README translations now describe the same state and r5 scope.
 - Quick Start corrected stale r2 Windows asset names to the actual r4 asset names.
 - Historical release notes/audits remain immutable history; only current state/recovery/user documentation is updated.
-- Next: complete docs/recovery PR checkpoint, synchronize private profile/Drive docs backup, then publish r5 Test/prerelease according to exact-source release rules without changing Stable.
+- Next: complete docs/recovery PR checkpoint, synchronize private profile and Drive read-back for the already published r5 Test, then continue Issue #289 from the next free revision without changing Stable.
 
 ## 30.11.2026 — Stable 10.26-r4 final recovery checkpoint complete
 
