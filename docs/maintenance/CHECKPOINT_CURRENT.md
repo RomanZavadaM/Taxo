@@ -9,16 +9,17 @@
 - prerelease=false, GitHub Latest
 - publisher #46393378846 — SUCCESS
 
-## Current main — r5
+## Current Test — r5
 - version: 10.26-r5
-- merge: `61cf2e6f7cbf28fe8673d02825f204b5d388586e`
-- verified product candidate: `6b35349c4593e648d6ae089c8aacbb0468b701fb`
+- product/tag target: `61cf2e6f7cbf28fe8673d02825f204b5d388586e`
+- release: `v10.26-r5`, prerelease=true, 8 canonical assets
+- trigger merge `f98808499e7ffd7ff00477f19044ad3cedaecb3b`; publisher #46418443473 SUCCESS
 - START #46413462984 — **1801/1801 PASS**
 - Windows #46413462909 — SUCCESS
 - Win7 #46413462953 — SUCCESS
 - macOS Intel/ARM #46413463349 — SUCCESS
 - Defender/integrity — PASS
-- release markers remain r4 until r5 publication
+- release markers: stable-current=r4, full-current=r5
 
 ## r5 scope
 - unified read-only catalog adds correspondence, employee documents and vehicle documents;
@@ -39,4 +40,4 @@
 UI — Ukrainian; installer — UA/EN; README translations — UA/EN/DE/ES/FR/KO/JA.
 
 ## Next
-Finish recovery/docs checkpoint and publish r5 as Test/prerelease according to exact-source release rules. Do not promote Stable without explicit owner instruction.
+Finish recovery/docs + Drive read-back for published Test r5, then continue Issue #289 from the next free revision. Do not promote Stable without explicit owner instruction.
