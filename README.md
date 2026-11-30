@@ -2,11 +2,13 @@
 
 🇺🇦 [Українська](README.md) · 🇬🇧 [English](docs/i18n/README.en.md) · 🇩🇪 [Deutsch](docs/i18n/README.de.md) · 🇪🇸 [Español](docs/i18n/README.es.md) · 🇫🇷 [Français](docs/i18n/README.fr.md) · 🇰🇷 [한국어](docs/i18n/README.ko.md) · 🇯🇵 [日本語](docs/i18n/README.ja.md)
 
-**Taxo — настільна система для роботи автотранспортного підприємства:** працівники й транспорт, графіки та робочий час, шляхові листи, накази, документи, технічне обслуговування, звіти, ТЦК-відомість та резервування.
+**Taxo — настільна система для роботи автотранспортного підприємства:** працівники й транспорт, графіки та робочий час, шляхові листи, накази, документи, кореспонденція, інструктажі, технічне обслуговування, звіти, ТЦК-відомість та резервування.
 
-## Stable / Latest
+## Поточний стан
 
-**[Taxo 10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4)** — Stable/Latest від 30.11.2026.
+### Stable / Latest — 10.26-r4
+
+**[Taxo 10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4)** — актуальний опублікований Stable/Latest від 30.11.2026.
 
 - exact product source: `956f7804a34218f7264561a3c1e07a7965965cf0`;
 - 8 canonical assets;
@@ -15,9 +17,40 @@
 - Windows, Windows 7, macOS Intel/ARM — SUCCESS;
 - Windows/Win7 Defender та post-scan integrity — PASS.
 
-**Новішого Current Test зараз немає.** Попередній Stable / rollback: [Taxo 10.26-r2](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r2).
+### Current Test — 10.26-r5
 
-## Що входить у 10.26-r4
+**[Taxo 10.26-r5](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r5)** опубліковано як Current Test/prerelease — перший крок Issue #289 «Єдине сховище документів».
+
+- exact immutable product/tag target: `61cf2e6f7cbf28fe8673d02825f204b5d388586e`;
+- release-trigger merge: `f98808499e7ffd7ff00477f19044ad3cedaecb3b`; publisher #46418443473 — SUCCESS;
+- exact-main CI: START #46415744015 — SUCCESS; Windows #46415744040 — SUCCESS; Win7 #46415744087 — SUCCESS; macOS #46415744133 — SUCCESS; Defender/integrity PASS;
+- prerelease=true; 8 canonical assets.
+
+**Current Test:** [v10.26-r5](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r5) — prerelease=true, 8 canonical assets, exact product target `61cf2e6f7cbf28fe8673d02825f204b5d388586e`; publisher #46418443473 — SUCCESS. Тому всі посилання на завантаження нижче правильно ведуть на Stable 10.26-r4.
+
+## Що додано у 10.26-r5
+
+### Єдиний каталог документів без дублювання файлів
+
+Загальний каталог «Документи» тепер read-only показує ще три наявні джерела:
+
+- **Кореспонденція** — записи реєстру та контрольовані вкладення;
+- **Документи працівників** — записи `employee_documents`;
+- **Документи ТЗ** — записи `vehicle_documents`.
+
+Правила r5:
+
+- каталог **не копіює, не переносить, не перейменовує і не видаляє** вихідні файли;
+- власником файла і метаданих лишається вихідний модуль;
+- для працівників і ТЗ використовуються стабільні Taxo ID, а не збіг ПІБ/назв;
+- однакові ПІБ, номери або дати не зливають різні записи;
+- для контрольованих копій документів ТЗ перевіряються наявність, розмір і SHA256;
+- вкладення кореспонденції відкриваються через штатну integrity-перевірку;
+- «Мої папки» зберігають лише логічне членство документа, без другої копії bytes;
+- backup/restore продовжує використовувати штатні доменні сховища;
+- OCR/AI APPLY, автоматичне злиття дублів і фізичне сортування файлів у r5 не виконуються.
+
+## Що входить у Stable 10.26-r4
 
 ### ТЦК — водій / працівник ↔ транспорт
 - один водій або працівник може бути явно закріплений за **кількома автобусами / ТЗ**;
@@ -46,7 +79,11 @@
 
 Прапори й перекладені README означають переклад документації. **Перемикача мови інтерфейсу в Taxo зараз немає.**
 
-## Завантаження
+## Test 10.26-r5
+
+[Сторінка Test-релізу v10.26-r5](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r5) — для перевірки нової єдиної read-only індексації документів. Для щоденної Stable/Latest роботи лишається r4.
+
+## Завантаження Stable 10.26-r4
 
 **Windows 10/11 x64:** [інсталятор](https://github.com/RomanZavadaM/Taxo/releases/download/v10.26-r4/Taxo_v10_26_candidate_r4_Setup_Windows_x64.exe) · [portable](https://github.com/RomanZavadaM/Taxo/releases/download/v10.26-r4/Taxo_v10_26_candidate_r4_Windows_x64_Portable.zip)
 
@@ -64,7 +101,7 @@
 
 ## Документація
 
-[Огляд системи](docs/SYSTEM_OVERVIEW.md) · [Інструкція користувача](docs/guides/USER_MANUAL.md) · [Короткий старт](docs/guides/QUICK_START.md) · [Адміністрування і backup](docs/guides/ADMIN_GUIDE.md) · [Персонал](docs/guides/PERSONNEL_GUIDE.md) · [Звіти](docs/guides/REPORTS_GUIDE.md) · [Тахограф](docs/guides/TACHOGRAPH_GUIDE.md) · [Типові проблеми](docs/guides/TROUBLESHOOTING.md) · [Експлуатація та СТОІР](docs/guides/OPERATIONS_STOIR_GUIDE.md) · [Історія випусків](docs/releases/RELEASE_INDEX.md)
+[Огляд системи](docs/SYSTEM_OVERVIEW.md) · [Стан продукту](docs/PRODUCT_STATUS.md) · [Збереження документів](docs/DOCUMENT_STORAGE_AND_AI_CLASSIFICATION.md) · [Інструкція користувача](docs/guides/USER_MANUAL.md) · [Короткий старт](docs/guides/QUICK_START.md) · [Адміністрування і backup](docs/guides/ADMIN_GUIDE.md) · [Персонал](docs/guides/PERSONNEL_GUIDE.md) · [Звіти](docs/guides/REPORTS_GUIDE.md) · [Тахограф](docs/guides/TACHOGRAPH_GUIDE.md) · [Типові проблеми](docs/guides/TROUBLESHOOTING.md) · [Експлуатація та СТОІР](docs/guides/OPERATIONS_STOIR_GUIDE.md) · [Історія випусків](docs/releases/RELEASE_INDEX.md)
 
 Для відновлення розробки джерелом істини є [START_HERE.md](START_HERE.md), актуальні state/handoff-файли та live GitHub.
 

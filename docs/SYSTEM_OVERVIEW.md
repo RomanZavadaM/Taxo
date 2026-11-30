@@ -1,15 +1,21 @@
-# Огляд системи Taxo — Stable 10.26-r4
+# Огляд системи Taxo — Current Test 10.26-r5 / Stable 10.26-r4
 
-> **Актуально 30.11.2026:** Stable/Latest — **10.26-r4**, exact product source `956f7804a34218f7264561a3c1e07a7965965cf0`, 8 assets, prerelease=false, GitHub Latest. Новішого Current Test немає. UI Taxo зараз український; Windows installer — UA/EN; перекладені README UA/EN/DE/ES/FR/KO/JA не означають локалізований UI.
+> **Актуально 30.11.2026:** Stable/Latest — **10.26-r4**, exact product source `956f7804a34218f7264561a3c1e07a7965965cf0`, 8 assets, prerelease=false, GitHub Latest. **Current Test:** [v10.26-r5](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r5), prerelease=true, 8 canonical assets, exact product/tag target `61cf2e6f7cbf28fe8673d02825f204b5d388586e`; exact-main Windows/Win7/macOS + Defender/integrity — PASS; publisher #46418443473 — SUCCESS. **Stable/Latest лишається 10.26-r4.** UI Taxo зараз український; Windows installer — UA/EN; перекладені README UA/EN/DE/ES/FR/KO/JA не означають локалізований UI.
 
 Taxo — настільна інформаційна система для обліку роботи водіїв, планування змін, оформлення супровідних документів, контролю робочого часу та вибіркової роботи з аналоговими тахокартами.
 
 
 ## Поточний Stable
 
-Stable/Latest — **10.26-r4**, exact product source `956f7804a34218f7264561a3c1e07a7965965cf0`, 8 assets, prerelease=false, GitHub Latest. Новішого Current Test немає.
+Stable/Latest — **10.26-r4**, exact product source `956f7804a34218f7264561a3c1e07a7965965cf0`, 8 assets, prerelease=false, GitHub Latest. **Current Test:** [v10.26-r5](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r5), prerelease=true, 8 canonical assets, exact product/tag target `61cf2e6f7cbf28fe8673d02825f204b5d388586e`; exact-main Windows/Win7/macOS + Defender/integrity — PASS; publisher #46418443473 — SUCCESS. **Stable/Latest лишається 10.26-r4.**
 
 **Локалізація:** UI Taxo наразі український; Windows installer — UA/EN; перекладені README доступні UA/EN/DE/ES/FR/KO/JA і не є перекладом UI.
+## Current Test — 10.26-r5
+
+Перший крок Issue #289 розширює загальний каталог «Документи»: він read-only показує кореспонденцію, документи працівників і документи ТЗ. Файли не мігрують у нове фізичне сховище; source-модулі лишаються джерелом істини. «Мої папки» зберігають лише логічні прив'язки, vehicle copies перевіряються за size/SHA256, correspondence attachments — через штатний integrity-контроль.
+
+OCR/AI APPLY, автоматичне злиття дублів і фізичне пересортування файлів у r5 не виконуються.
+
 ## Призначення
 
 Система зводить в одному робочому середовищі дані про персонал, водіїв, маршрути, транспортні засоби, графіки, фактичні/планові години, шляхові листи, бланки підтвердження діяльності, тахокарти, звіти та резервні копії.

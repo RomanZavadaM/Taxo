@@ -1,21 +1,23 @@
-# Короткий старт — Taxo 10.26-r4
+# Короткий старт — Taxo Current Test 10.26-r5 / Stable 10.26-r4
 
-> **Актуально 30.11.2026:** Stable/Latest — **10.26-r4**, exact product source `956f7804a34218f7264561a3c1e07a7965965cf0`, 8 assets, prerelease=false, GitHub Latest. Новішого Current Test немає.
+> **Актуально 30.11.2026:** Stable/Latest — **10.26-r4**, exact product source `956f7804a34218f7264561a3c1e07a7965965cf0`, 8 assets, prerelease=false, GitHub Latest. **Current Test:** [v10.26-r5](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r5), prerelease=true, 8 canonical assets, exact product/tag target `61cf2e6f7cbf28fe8673d02825f204b5d388586e`; exact-main Windows/Win7/macOS + Defender/integrity — PASS; publisher #46418443473 — SUCCESS. **Stable/Latest лишається 10.26-r4.**
 >
 > UI Taxo зараз український; Windows installer — українська + English; перекладені README UA/EN/DE/ES/FR/KO/JA не означають локалізований UI.
 
-## Поточний Test для перевірки ТЦК
+## Що зараз завантажувати / тестувати
+
+Опублікований **Current Test v10.26-r5** доступний на [сторінці релізу](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r5). Для щоденної Stable/Latest роботи використовуйте **Stable 10.26-r4**; r5 призначений для перевірки нового unified document catalog.
 
 
 ## Варіанти запуску
 
 ### Windows — встановлена версія
-1. Завантажте **10.26-r4** з [GitHub Releases](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4): `Taxo_v10_26_candidate_r2_Setup_Windows_x64.exe`.
+1. Завантажте **10.26-r4** з [GitHub Releases](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4): `Taxo_v10_26_candidate_r4_Setup_Windows_x64.exe`.
 2. Встановіть програму.
 3. Запустіть Taxo з ярлика.
 
 ### Windows — portable
-1. Завантажте `Taxo_v10_26_candidate_r2_Windows_x64_Portable.zip`.
+1. Завантажте `Taxo_v10_26_candidate_r4_Windows_x64_Portable.zip`.
 2. Розпакуйте в окрему папку.
 3. Запустіть `Taxo.exe`.
 

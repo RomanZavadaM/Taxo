@@ -1,6 +1,6 @@
-# Робота з тахографом — Taxo 10.26-r4
+# Робота з тахографом — Taxo Current Test 10.26-r5 / Stable 10.26-r4
 
-**Актуальна Stable/Latest:** [10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4). Новішого Current Test немає. Історичні назви версій нижче відзначають появу відповідних функцій.
+**Актуальна Stable/Latest:** [10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4). **Current Test:** [v10.26-r5](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r5), prerelease=true, 8 canonical assets, exact target `61cf2e6f7cbf28fe8673d02825f204b5d388586e`; exact-main Windows/Win7/macOS + Defender/integrity PASS; publisher #46418443473 SUCCESS. **Stable/Latest лишається 10.26-r4.** Історичні назви версій нижче відзначають появу відповідних функцій.
 
 Модуль ТАХО призначений для вибіркового контролю аналогових тахокарт і використання перевірених інтервалів як додаткового джерела даних.
 

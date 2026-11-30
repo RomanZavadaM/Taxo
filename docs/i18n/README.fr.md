@@ -2,19 +2,33 @@
 
 🇺🇦 [Українська](../../README.md) · 🇬🇧 [English](README.en.md) · 🇩🇪 [Deutsch](README.de.md) · 🇪🇸 [Español](README.es.md) · 🇫🇷 [Français](README.fr.md) · 🇰🇷 [한국어](README.ko.md) · 🇯🇵 [日本語](README.ja.md)
 
-Taxo est un système de bureau pour les entreprises de transport : personnel et véhicules, horaires et temps de travail, feuilles de route, ordres, documents, maintenance, rapports, relevés TCC des véhicules et sauvegardes.
+Taxo est un système de bureau pour les entreprises de transport : personnel et véhicules, horaires et temps de travail, feuilles de route, ordres, documents, correspondance, maintenance, rapports, relevés TCC des véhicules et sauvegardes.
 
-## Stable / Latest
+## État actuel
 
-**[Taxo 10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4)** — Stable/Latest, 8 fichiers, source produit exacte `956f7804a34218f7264561a3c1e07a7965965cf0`, prerelease=false, GitHub Latest. Il n’existe pas de Current Test plus récent.
+**Stable / Latest :** [Taxo 10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4), 8 fichiers canoniques, source produit exacte `956f7804a34218f7264561a3c1e07a7965965cf0`, prerelease=false, GitHub Latest.
 
-r4 clôt le modèle TCC flexible : une personne peut être affectée à plusieurs véhicules ; un véhicule peut avoir 0, 1 ou plusieurs personnes TCC ; un véhicule propre/au bilan sans personne reste dans le relevé et s’exporte avec le champ personne vide. Le conducteur opérationnel n’est pas substitué automatiquement.
+**Current Test :** [Taxo 10.26-r5](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r5), prerelease=true, 8 fichiers canoniques, cible immuable exacte produit/tag `61cf2e6f7cbf28fe8673d02825f204b5d388586e`. Les contrôles exact-main Windows, Windows 7 et macOS Intel/ARM ainsi que Defender/intégrité Windows/Win7 ont réussi ; le publisher #46418443473 a réussi.
+
+**Stable / Latest reste v10.26-r4.** Utilisez r5 pour tester le nouveau catalogue unifié de documents ; les liens de téléchargement Stable restent volontairement sur r4.
+
+## Nouveautés de r5
+
+Le catalogue unifié « Documents » indexe maintenant en lecture seule trois sources existantes sans déplacer ni dupliquer les fichiers :
+
+- la correspondance et ses pièces jointes gérées vérifiées ;
+- les documents des employés depuis `employee_documents` ;
+- les documents des véhicules depuis `vehicle_documents`.
+
+Les modules sources restent propriétaires des fichiers et métadonnées. Les liens utilisent des ID Taxo stables plutôt que des rapprochements par nom. Les copies gérées des véhicules sont vérifiées par taille/SHA256, les pièces jointes de correspondance utilisent leur contrôle d’intégrité existant et « Mes dossiers » ne stocke qu’une appartenance logique. r5 n’active ni OCR/AI APPLY, ni fusion automatique des doublons, ni réorganisation physique des fichiers.
+
+Stable r4 conserve aussi le modèle TCC flexible : une personne peut être affectée à plusieurs véhicules ; un véhicule peut avoir 0, 1 ou plusieurs personnes TCC ; un véhicule sans personne reste dans le relevé et s’exporte avec le champ personne vide.
 
 ## État des langues
 
 L’**interface de Taxo est actuellement en ukrainien**. Il n’existe pas de sélecteur de langue de l’interface à l’exécution. L’installateur Windows prend en charge l’ukrainien et l’anglais. Cette page est une traduction française de la documentation/README, pas une interface française de l’application.
 
-## Téléchargement
+## Téléchargement — Stable 10.26-r4
 
 [START ZIP](https://github.com/RomanZavadaM/Taxo/releases/download/v10.26-r4/Taxo_v10_26_candidate_r4_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.26-r4/SHA256SUMS_v10_26_r4.txt) · [Release complet](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4)
 
