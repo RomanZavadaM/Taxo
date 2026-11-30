@@ -34,7 +34,15 @@ from vehicle_documents import (
 
 
 class VehicleDocumentsWindow:
-    def __init__(self, parent, db_factory, data_root, vehicle, on_change=None):
+    def __init__(
+        self,
+        parent,
+        db_factory,
+        data_root,
+        vehicle,
+        on_change=None,
+        focus_document_id=None,
+    ):
         self.parent = parent
         self.db_factory = db_factory
         self.data_root = data_root
@@ -50,6 +58,8 @@ class VehicleDocumentsWindow:
         self.summary_var = tk.StringVar(value="")
         self._build()
         self.load()
+        if focus_document_id is not None:
+            self.focus_document(focus_document_id)
 
     def _build(self):
         header = ttk.Frame(self.win)
@@ -161,6 +171,40 @@ class VehicleDocumentsWindow:
                     row["notes"] or "",
                 ),
             )
+
+    def focus_document(self, document_id):
+        try:
+            wanted = int(document_id)
+        except (TypeError, ValueError):
+            return False
+
+        def select_visible():
+            for iid in self.tree.get_children(""):
+                values = self.tree.item(iid, "values")
+                try:
+                    current = int(values[0])
+                except (IndexError, TypeError, ValueError):
+                    continue
+                if current == wanted:
+                    self.tree.selection_set(iid)
+                    self.tree.focus(iid)
+                    self.tree.see(iid)
+                    return True
+            return False
+
+        if select_visible():
+            return True
+        if not self.show_archived.get():
+            self.show_archived.set(True)
+            self.load()
+            if select_visible():
+                return True
+        messagebox.showinfo(
+            "Документи авто",
+            "Вихідний запис документа ТЗ не знайдено.",
+            parent=self.win,
+        )
+        return False
 
     def add_document(self):
         self._form()
@@ -423,8 +467,22 @@ class VehicleDocumentsWindow:
             messagebox.showerror("Копія документа", f"Не вдалося відкрити файл:\n{exc}", parent=self.win)
 
 
-def open_vehicle_documents(parent, db_factory, data_root, vehicle, on_change=None):
-    return VehicleDocumentsWindow(parent, db_factory, data_root, vehicle, on_change=on_change)
+def open_vehicle_documents(
+    parent,
+    db_factory,
+    data_root,
+    vehicle,
+    on_change=None,
+    focus_document_id=None,
+):
+    return VehicleDocumentsWindow(
+        parent,
+        db_factory,
+        data_root,
+        vehicle,
+        on_change=on_change,
+        focus_document_id=focus_document_id,
+    )
 
 
 def open_vehicle_document_control(parent, db_factory, data_root, on_open_vehicle=None):
