@@ -3,8 +3,10 @@
 Головний і нормативний опис продукту — [український README](../../README.md).
 
 - **Stable / Latest:** [10.26-r2](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r2), 8 файлів, exact product source `5bf46477780f86de5e5ad42276a29bfdee70ed10`, prerelease=false, GitHub Latest.
-- **Current Test:** [10.26-r3](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r3), 8 файлів, exact product source `9bc49065483b26a58064ce6f632bc82751018504`, prerelease=true.
+- **Current Test:** [10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4), 8 файлів, exact product source `956f7804a34218f7264561a3c1e07a7965965cf0`, prerelease=true.
 - **Попередня Stable / rollback:** [10.26-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r1).
+
+10.26-r4 коригує модель ТЦК: один працівник може бути закріплений за кількома ТЗ; одне ТЗ може мати 0/1/кілька працівників; ТЗ без працівника лишається у відомості й не блокує PDF/XLSX; Issue #710 OPEN до ручного приймання.
 
 10.26-r3 завершує driver-first ТЦК-сценарій: persisted закріплення повинно діяти на дату відомості, а own/balance export без працівника блокується; Issue #710 OPEN до ручного приймання.
 
