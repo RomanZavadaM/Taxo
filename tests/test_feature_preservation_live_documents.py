@@ -15,6 +15,7 @@ import tkinter as tk
 from tkinter import ttk
 
 import document_catalog_ui
+from correspondence_service import register_incoming
 from document_library_collections import read_collection_state
 from runtime_reachability import (
     runtime_routes, activate_widget, assert_widget_reachable, mark_activation
@@ -62,7 +63,7 @@ class NewDocumentLiveRouteTests(TestCase):
             time.sleep(0.02)
         self.fail("Catalog reader did not become idle")
 
-    def open_window(self, workspace):
+    def open_window(self, workspace, source_host=None):
         root = tk.Tk()
         root.geometry("1200x850")
         core = SimpleNamespace(
@@ -74,7 +75,9 @@ class NewDocumentLiveRouteTests(TestCase):
             ),
             simpledialog=SimpleNamespace(askstring=lambda *a, **k: "Тестова папка"),
         )
-        win = document_catalog_ui.open_document_catalog(root, core, workspace)
+        win = document_catalog_ui.open_document_catalog(
+            root, core, workspace, source_host=source_host
+        )
         root.update()
         return root, win
 
@@ -118,6 +121,52 @@ class NewDocumentLiveRouteTests(TestCase):
             "state", used,
             "Catalog reader captures Tk-bearing state: unsafe on Win7"
         )
+
+    @runtime_routes("documents.catalog_source")
+    def test_catalog_source_button_opens_exact_correspondence_record(self):
+        with TemporaryDirectory() as directory:
+            workspace = Path(directory)
+            record = register_incoming(
+                workspace,
+                registration_date="2026-11-30",
+                correspondent="ТОВ Джерело",
+                subject="Перехід до конкретного листа",
+            )
+            calls = []
+            source_host = SimpleNamespace(
+                open_correspondence_center=lambda correspondence_id: calls.append(
+                    correspondence_id
+                )
+            )
+            root, win = self.open_window(workspace, source_host=source_host)
+            try:
+                tree = win._taxo_catalog_tree
+                wanted = None
+                deadline = time.monotonic() + 10
+                while time.monotonic() < deadline:
+                    root.update()
+                    for iid in tree.get_children(""):
+                        if str(tree.set(iid, "source")) == "Кореспонденція":
+                            wanted = iid
+                            break
+                    if wanted is not None:
+                        break
+                    time.sleep(0.02)
+                self.assertIsNotNone(wanted, "Correspondence row did not reach catalog")
+                tree.selection_set(wanted)
+                tree.focus(wanted)
+                tree.event_generate("<<TreeviewSelect>>")
+                root.update()
+                source_button = button(win, "Перейти до джерела")
+                self.assertIsNotNone(source_button)
+                activate_widget(
+                    source_button,
+                    "documents.catalog_source",
+                    container=win,
+                )
+                self.assertEqual(calls, [record.correspondence_id])
+            finally:
+                self.close_window(root)
 
     @runtime_routes(
         "documents.catalog_filters",
@@ -195,7 +244,7 @@ class NewDocumentLiveRouteTests(TestCase):
                 self.assertNotEqual(split.sashpos(0),before)
                 self.assertEqual(tuple(tree.selection()),selection)
                 mark_activation("documents.catalog_resize")
-                for label in ("Скинути фільтри","Відкрити вибране","Копія для редагування…","Додати редакцію DOCX…","PDF / друк…","Скани…","Паперовий підпис…","Переглянути сховище документів"):
+                for label in ("Скинути фільтри","Відкрити вибране","Перейти до джерела","Копія для редагування…","Додати редакцію DOCX…","PDF / друк…","Скани…","Паперовий підпис…","Переглянути сховище документів"):
                     widget=button(win,label)
                     self.assertIsNotNone(widget,label)
                     self.assertTrue(widget.winfo_ismapped(),label)
@@ -225,7 +274,7 @@ class NewDocumentLiveRouteTests(TestCase):
                 for label in (
                     "Оновити","Скинути фільтри","Попередня","Наступна",
                     "Копія для редагування…","Додати редакцію DOCX…",
-                    "PDF / друк…","Відкрити вибране",
+                    "PDF / друк…","Відкрити вибране","Перейти до джерела",
                     "Переглянути сховище документів",
                     "Зберегти вибрану редакцію у сховищі",
                     "Паперовий підпис…","Скани…",
