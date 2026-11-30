@@ -8,7 +8,7 @@ Taxo is a desktop system for transport companies: staff and vehicles, schedules 
 
 **Stable / Latest: [Taxo 10.26-r2](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r2).** 8 canonical assets, exact product source `5bf46477780f86de5e5ad42276a29bfdee70ed10`, prerelease=false, GitHub Latest.
 
-**Current Test: [Taxo 10.26-r3](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r3).** 8 canonical assets, exact product source `9bc49065483b26a58064ce6f632bc82751018504`, prerelease=true. r3 requires the persisted TCC assignment to be active on the statement date and blocks own/balance PDF/XLSX export when no TCC driver/employee is assigned. Issue #710 remains open for manual acceptance. Previous Stable / rollback: [Taxo 10.26-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r1).
+**Current Test: [Taxo 10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4).** 8 canonical assets, exact product source `956f7804a34218f7264561a3c1e07a7965965cf0`, prerelease=true. r4 restores the flexible TCC model: one worker may be assigned to several vehicles; a vehicle may have 0, 1 or several workers; an unassigned own/balance vehicle remains in the statement and exports with a blank worker field. Issue #710 remains open for manual acceptance.
 
 10.26-r2 keeps the TCC employee↔vehicle assignment separate from the operational driver assignment and adds direct **Edit…** / double-click editing of validity dates and the relation note without remove + re-add. The note is visible in the table and overlapping periods remain blocked.
 
