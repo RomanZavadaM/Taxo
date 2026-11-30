@@ -2144,3 +2144,11 @@
 - Drive checkpoint `30_CURRENT_DOCS_2026-11-30_10.26-r7_TEST` (folder `1UL3WtNzRX087bAxGQ5TBz3v_O6E4HF25`) contains exactly 10 recovery documents.
 - Full read-back of all 10 documents succeeded. Current version-bearing recovery copies confirm r7 exact source `b411ba4e982a97fa2892e8b9dfcef7785959cb05`, publisher #46474095549 and Stable/Latest r4. START_HERE is version-neutral and was read successfully.
 - This final recovery refresh records all verified external anchors in public current-state files. After merge, the changed recovery docs are mirrored back to the same Drive checkpoint before starting any new product revision.
+
+
+## 30.11.2026 — 10.26-r7 final private/Drive recovery reconciliation
+
+- Final public recovery closeout was already marked COMPLETE, but a live cross-check found one stale sentence in private `TAXO_PROFILE.md` that still said r7 was “not CLOSED yet”.
+- Private profile was corrected without product changes; private `profile/taxo` final anchor is `0eda925a33381247eefcdd5fa71f7813fcee5f81` after the profile fix and DEVELOPMENT_LOG closeout entry.
+- Public HANDOFF / PROJECT_STATE / CHECKPOINT were refreshed to that final private anchor. Product, release tag, assets and Stable marker are unchanged.
+- Drive checkpoint remains `30_CURRENT_DOCS_2026-11-30_10.26-r7_TEST` / `1UL3WtNzRX087bAxGQ5TBz3v_O6E4HF25`; the changed recovery documents and TAXO_PROFILE are refreshed there after this docs-only merge and then read back.
