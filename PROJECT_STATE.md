@@ -40,5 +40,8 @@
 - public README/docs summary: UA/EN/DE/ES/FR/KO/JA.
 Перекладені README не означають локалізований UI.
 
+## Historical immutable rollback anchors
+- Taxo 10.3 / `v10.3` — immutable historical rollback source `7d2044d2cad00acdd7d6fccdad2ffc037dc2bf60`. This remains a regression/compatibility anchor and does not change current Stable/Latest 10.26-r4.
+
 ## Next
 Після завершення документаційного/private/Drive stable closeout — Issue #289, єдине сховище документів. Це окрема наступна кодова лінія.
