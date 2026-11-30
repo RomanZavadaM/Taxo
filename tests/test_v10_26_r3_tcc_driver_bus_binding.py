@@ -106,6 +106,97 @@ class TccDriverBusBindingR3Test(unittest.TestCase):
         june_rows = statement.collect_statement_rows(self.con, "2027-06-20")
         self.assertEqual([row["worker_name"] for row in june_rows], ["Водій Другий"])
 
+    def test_persisted_driver_survives_database_reopen_and_exports(self):
+        with tempfile.TemporaryDirectory(prefix="taxo_tcc_r3_reopen_") as td:
+            db_path = Path(td) / "taxo.db"
+
+            con = sqlite3.connect(db_path)
+            con.row_factory = sqlite3.Row
+            try:
+                con.executescript(
+                    """
+                    PRAGMA foreign_keys=ON;
+                    CREATE TABLE vehicles(
+                        id INTEGER PRIMARY KEY,
+                        name TEXT NOT NULL,
+                        plate TEXT DEFAULT '',
+                        make_model TEXT DEFAULT '',
+                        year INTEGER,
+                        active INTEGER DEFAULT 1,
+                        created_at TEXT NOT NULL
+                    );
+                    CREATE TABLE employees(
+                        id INTEGER PRIMARY KEY,
+                        last_name TEXT NOT NULL,
+                        first_name TEXT NOT NULL,
+                        middle_name TEXT DEFAULT '',
+                        active INTEGER DEFAULT 1
+                    );
+                    INSERT INTO vehicles(id,name,plate,make_model,year,active,created_at)
+                    VALUES(10,'Автобус БАЗ','BC0010AA','БАЗ А079',2015,1,'2026-11-29T00:00:00');
+                    """
+                )
+                statement.ensure_schema_on_connection(con)
+                statement.set_vehicle_statement_data(
+                    con,
+                    10,
+                    report_scope=statement.SCOPE_OWN,
+                    vehicle_type="Автобус",
+                    technical_condition="Справний",
+                    residual_book_value_thousand_uah="100",
+                )
+                add_employee(con, 1, "Водій", "Перший")
+                link_id = mt.add_worker_link(
+                    con, 10, employee_id=1,
+                    valid_from="2026-12-20", valid_until="2027-06-19",
+                    source="tcc_statement_driver_manual",
+                )
+                self.assertGreater(link_id, 0)
+                con.commit()
+            finally:
+                con.close()
+
+            reopened = sqlite3.connect(db_path)
+            reopened.row_factory = sqlite3.Row
+            try:
+                active = mt.workers_for_vehicle(reopened, 10, "2026-12-20")
+                self.assertEqual(len(active), 1)
+                self.assertEqual(active[0]["employee_id"], 1)
+
+                overview = statement.statement_overview(reopened, "2026-12-20")[0]
+                self.assertEqual(overview["worker_names"], "Водій Перший")
+
+                rows = statement.collect_statement_rows(reopened, "2026-12-20")
+                self.assertEqual([row["worker_name"] for row in rows], ["Водій Перший"])
+
+                xlsx_path = Path(td) / "statement-reopen.xlsx"
+                statement.export_statement_xlsx(
+                    xlsx_path,
+                    "2026-12-20",
+                    statement.company_details(reopened),
+                    rows,
+                )
+                wb = load_workbook(xlsx_path, read_only=True, data_only=True)
+                try:
+                    self.assertEqual(wb["Відомість"]["H6"].value, "Водій Перший")
+                finally:
+                    wb.close()
+
+                pdf_path = Path(td) / "statement-reopen.pdf"
+                statement.export_statement_pdf(
+                    pdf_path,
+                    "2026-12-20",
+                    statement.company_details(reopened),
+                    rows,
+                )
+                pdf_text = "\n".join(
+                    page.extract_text() or ""
+                    for page in PdfReader(str(pdf_path)).pages
+                )
+                self.assertIn("Водій Перший", pdf_text)
+            finally:
+                reopened.close()
+
     def test_persisted_driver_is_present_in_xlsx_and_pdf(self):
         mt.add_worker_link(
             self.con, 10, employee_id=1,
