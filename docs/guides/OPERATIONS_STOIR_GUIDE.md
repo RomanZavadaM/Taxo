@@ -1,6 +1,6 @@
-# Експлуатація та СТОІР — Taxo current main 10.26-r5 / Stable 10.26-r4
+# Експлуатація та СТОІР — Taxo Current Test 10.26-r5 / Stable 10.26-r4
 
-> **Актуально 30.11.2026:** Stable/Latest — **10.26-r4**, exact product source `956f7804a34218f7264561a3c1e07a7965965cf0`, 8 assets, prerelease=false, GitHub Latest. У `main` інтегровано **10.26-r5** (merge `61cf2e6f7cbf28fe8673d02825f204b5d388586e`); перевірений product candidate `6b35349c4593e648d6ae089c8aacbb0468b701fb` пройшов **1801/1801 PASS**, Windows/Win7/macOS та Defender/integrity. Окремий `v10.26-r5` Test/prerelease ще не опублікований; завантажуваним Stable/Latest лишається **10.26-r4**.
+> **Актуально 30.11.2026:** Stable/Latest — **10.26-r4**, exact product source `956f7804a34218f7264561a3c1e07a7965965cf0`, 8 assets, prerelease=false, GitHub Latest. **Current Test:** [v10.26-r5](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r5), prerelease=true, 8 canonical assets, exact product/tag target `61cf2e6f7cbf28fe8673d02825f204b5d388586e`; exact-main Windows/Win7/macOS + Defender/integrity — PASS; publisher #46418443473 — SUCCESS. **Stable/Latest лишається 10.26-r4.**
 >
 > UI Taxo зараз український; Windows installer — українська + English; перекладені README UA/EN/DE/ES/FR/KO/JA не означають локалізований UI.
 
@@ -130,4 +130,4 @@ Taxo не дає закрити заявку без результату.
 
 ## Документи ТЗ у єдиному каталозі — r5
 
-У `main` 10.26-r5 записи `vehicle_documents` read-only доступні через загальний каталог «Документи». Каталог не переносить керовані копії з `Data/VehicleDocuments`. Перед прямим відкриттям контрольованої копії перевіряються наявність, збережений розмір і SHA256; невідповідність показується як проблема, а не як справний документ.
+У Current Test 10.26-r5 записи `vehicle_documents` read-only доступні через загальний каталог «Документи». Каталог не переносить керовані копії з `Data/VehicleDocuments`. Перед прямим відкриттям контрольованої копії перевіряються наявність, збережений розмір і SHA256; невідповідність показується як проблема, а не як справний документ.
