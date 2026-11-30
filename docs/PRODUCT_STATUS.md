@@ -1,15 +1,15 @@
 # Taxo — стан продукту
 
-**Актуально 30.11.2026:** Stable/Latest = **10.26-r4**; у `main` інтегровано **10.26-r5**; окремий `v10.26-r5` Test/prerelease ще не опублікований.
+**Актуально 30.11.2026:** Stable/Latest = **10.26-r4**; у `main` інтегровано **10.26-r5**; Current Test `v10.26-r5` опублікований як prerelease з 8 canonical assets, exact target `61cf2e6f7cbf28fe8673d02825f204b5d388586e`; publisher #46418443473 SUCCESS.
 
 ## Версії
 
 - **Stable / Latest:** [10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4)
 - Stable exact product source: `956f7804a34218f7264561a3c1e07a7965965cf0`
 - Stable assets: 8 canonical assets; prerelease=false; GitHub Latest
-- **Current main:** 10.26-r5, merge `61cf2e6f7cbf28fe8673d02825f204b5d388586e`
-- **r5 verified product candidate:** `6b35349c4593e648d6ae089c8aacbb0468b701fb`
-- Published Current Test r5: **ще немає**
+- **Current Test:** [v10.26-r5](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r5), exact product target `61cf2e6f7cbf28fe8673d02825f204b5d388586e`
+- **Publisher:** #46418443473 — SUCCESS; guarded trigger merge `f98808499e7ffd7ff00477f19044ad3cedaecb3b`
+- Published Current Test: **v10.26-r5**, prerelease=true, 8 canonical assets, exact target `61cf2e6f7cbf28fe8673d02825f204b5d388586e`
 - Previous Stable / rollback: [10.26-r2](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r2)
 
 ## Поточний функціональний стан
@@ -70,11 +70,12 @@
 - Windows/Win7 Defender + integrity — PASS;
 - promotion publisher #46393378846 — SUCCESS.
 
-### r5 candidate
-- START #46413462984 — **1801/1801 PASS**;
-- Windows #46413462909 — SUCCESS; Defender/integrity PASS;
-- Win7 #46413462953 — SUCCESS; Python 3.8 regression + Defender/integrity PASS;
-- macOS Intel/ARM #46413463349 — SUCCESS.
+### r5 Test / exact-main verification
+- candidate START #46413462984 — **1801/1801 PASS**;
+- exact-main START #46415744015 — SUCCESS;
+- Windows #46415744040 — SUCCESS; Win7 #46415744087 — SUCCESS; macOS #46415744133 — SUCCESS;
+- Defender/integrity — PASS;
+- publisher #46418443473 — SUCCESS.
 
 ## Локалізація
 - UI Taxo — український;
