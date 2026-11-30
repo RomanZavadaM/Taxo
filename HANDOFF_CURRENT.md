@@ -30,8 +30,18 @@
 - Windows installer має українську й англійську мови.
 - README/публічний опис підтримується UA/EN/DE/ES/FR/KO/JA. Це локалізація документації, а не інтерфейсу застосунку.
 
+## Stable closeout завершено
+
+- Issue #710 — **CLOSED / completed** після ручного приймання власником.
+- Public stable docs/recovery PR #723 merged as `df3a97b6b4ed5bc6ee36875d15b420bf2de5b467`; final head `47bad5ac4f65854ca9d22b91788bb16e10f7b84c`: START #46394821572 — **1795/1795 PASS**; Windows #46394821378, Win7 #46394821508, macOS #46394821400 — SUCCESS; Defender/integrity PASS.
+- Під час closeout regression повернув immutable rollback-якір Taxo 10.3 / `v10.3`, exact source `7d2044d2cad00acdd7d6fccdad2ffc037dc2bf60`.
+- Private `profile/taxo` синхронізований зі Stable r4; development log також оновлений.
+- Google Drive Stable checkpoint: `27_STABLE_DOCS_2026-11-30_10.26-r4`, folder `1FH1Aq8PUVplrnHW6foTosRoIteS_43Bi`, рівно 10 recovery-документів; read-back PASS.
+- Попередній Test checkpoint r4 збережено окремо.
+- GitHub лишається канонічним для коду/history/tests/releases/checksums; Drive — лише незалежний резерв документації/recovery.
+
 ## Що далі
 
-Лінія ТЦК 10.26-r1…r4 закрита. Issue #710 закривається як прийнята власником.
+Лінія ТЦК 10.26-r1…r4 **закрита**.
 
-Наступна продуктова лінія — **єдине сховище документів** за preflight Issue #289. Нову кодову ревізію починати тільки після повного stable closeout: public docs → private profile/log → незалежний Google Drive docs backup → фінальна live GitHub звірка.
+Наступна продуктова лінія — **єдине сховище документів**, Issue #289. Перед створенням наступної кодової ревізії знову виконати START_HERE → HANDOFF_CURRENT → PROJECT_STATE → private profile/taxo → live GitHub і перевірити вільний номер ревізії.

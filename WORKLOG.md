@@ -1,3 +1,15 @@
+## 30.11.2026 — Stable 10.26-r4 final recovery checkpoint complete
+
+- Public docs/recovery PR #723 merged as `df3a97b6b4ed5bc6ee36875d15b420bf2de5b467`; final head `47bad5ac4f65854ca9d22b91788bb16e10f7b84c`.
+- #723 final matrix: START #46394821572 — 1795/1795 PASS; Windows #46394821378, Win7 #46394821508, macOS #46394821400 — SUCCESS; Defender/integrity PASS.
+- Regression caught and restored the immutable Taxo 10.3 rollback anchor in PROJECT_STATE instead of weakening the historical guard.
+- Issue #710 CLOSED / completed after owner acceptance.
+- Private profile stable closeout commits: `f8ddf84b0dcb51d91d675cad11e16e45b0985dee`, Drive verification `56477d71a491b809fd32836d24722a596fb91505`.
+- Private development log closeout: `2b9bd64780177e4904689476a1036fad08b1bc8c`, Drive verification `60569a575beeeef335806aeb7a86d6b3f2ef5b85`.
+- Google Drive Stable checkpoint `27_STABLE_DOCS_2026-11-30_10.26-r4`, folder `1FH1Aq8PUVplrnHW6foTosRoIteS_43Bi`, exactly 10 recovery docs; read-back PASS.
+- GitHub remains canonical; Drive mirrors docs/recovery only.
+- Stable r4 line is fully closed. Next planned product line: Issue #289 unified document storage, after fresh recovery and revision-number check.
+
 ## 30.11.2026 — 10.26-r4 promoted to Stable/Latest + closeout audit
 
 - Власник після ручної перевірки повідомив «вроді працює» і прямо наказав перевести r4 у Stable.

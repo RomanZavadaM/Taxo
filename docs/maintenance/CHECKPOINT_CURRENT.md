@@ -30,5 +30,12 @@
 ## Localization
 UI застосунку — український; installer — UA/EN; перекладені README — UA/EN/DE/ES/FR/KO/JA.
 
+## Closeout
+- Issue #710 — CLOSED / completed.
+- Public docs/recovery #723 merged as `df3a97b6b4ed5bc6ee36875d15b420bf2de5b467`; final checks all green.
+- Private profile/log synchronized.
+- Stable Drive docs checkpoint: `27_STABLE_DOCS_2026-11-30_10.26-r4`, folder `1FH1Aq8PUVplrnHW6foTosRoIteS_43Bi`, 10 documents, read-back PASS.
+- Taxo 10.3 immutable rollback anchor preserved.
+
 ## Next
-Після повного docs/private/Drive closeout — єдине сховище документів (Issue #289).
+Stable r4 closeout complete. Next product line — unified document storage (Issue #289), after fresh live recovery and revision-number check.
