@@ -528,6 +528,7 @@ def read_sources(root):
         "correspondence_status": additional.get("correspondence_status", ""),
         "employee_document_status": additional.get("employee_document_status", ""),
         "vehicle_document_status": additional.get("vehicle_document_status", ""),
+        "tachograph_scan_status": additional.get("tachograph_scan_status", ""),
     }
 
 
@@ -671,7 +672,7 @@ def paginate_sources(
         all_rows = filtered
     if source_filter in (
         "paper", "vault", "order", "correspondence",
-        "employee_document", "vehicle_document",
+        "employee_document", "vehicle_document", "tachograph_scan",
     ):
         all_rows = [
             row for row in all_rows
@@ -823,6 +824,7 @@ def paginate_sources(
         "correspondence_status": snapshot.get("correspondence_status", ""),
         "employee_document_status": snapshot.get("employee_document_status", ""),
         "vehicle_document_status": snapshot.get("vehicle_document_status", ""),
+        "tachograph_scan_status": snapshot.get("tachograph_scan_status", ""),
     }
 
 
