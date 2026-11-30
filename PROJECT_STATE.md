@@ -1,6 +1,6 @@
 # PROJECT_STATE — Taxo
 
-**Підтверджено 30.11.2026: Stable/Latest = 10.26-r4; Current Test = v10.26-r6, prerelease=true, 8 canonical assets, exact product target `f1ff1428b350f4b6d6879f94c94cfe1375531f63`.**
+**Підтверджено 30.11.2026: Stable/Latest = 10.26-r4; Current Test = v10.26-r7, prerelease=true, 8 canonical assets, exact product target `b411ba4e982a97fa2892e8b9dfcef7785959cb05`.**
 
 ## Поточний Stable
 - **v10.26-r4**
@@ -10,75 +10,90 @@
 - GitHub Latest
 - previous Stable/rollback: `v10.26-r2`, source `5bf46477780f86de5e5ad42276a29bfdee70ed10`
 
-## Current Test — 10.26-r6
-- application/version identity: `10.26-r6`
-- release: [v10.26-r6](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r6)
-- exact immutable product/tag target: `f1ff1428b350f4b6d6879f94c94cfe1375531f63`
+## Current Test — 10.26-r7
+- application/version identity: `10.26-r7`
+- release: [v10.26-r7](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r7)
+- exact immutable product/tag target: `b411ba4e982a97fa2892e8b9dfcef7785959cb05`
 - prerelease=true; 8 canonical assets
-- trigger merge `64ac63f56bf8e4986019d5265bf9600c6cc326cd`; publisher #46443441180 SUCCESS
-- `.release/stable-current = 10.26-r4`; `.release/full-current = 10.26-r6`.
+- guarded trigger PR #741 merge `a09916b021db42463a7ed03382cbf2db299533ef`; publisher #46474095549 SUCCESS
+- `.release/stable-current = 10.26-r4`; `.release/full-current = 10.26-r7`
+- Issue #289 OPEN
 
-### r5 foundation retained
-- `correspondence`, `employee_document`, `vehicle_document` are read-only catalog sources;
-- source domains remain owners of metadata/files;
-- stable logical IDs and «Мої папки» do not duplicate bytes;
-- vehicle managed copies use size/SHA256 verification;
-- correspondence attachments use their existing integrity verification;
-- backup/restore continues through the domain stores.
+## Unified document catalog
 
-### r6 — exact source navigation
-- catalog has separate **«Перейти до джерела»** action;
-- correspondence jump targets the exact letter by stable Taxo ID;
-- employee-document jump targets the exact register row and can expose archived rows;
-- vehicle-document jump targets the exact vehicle and exact document row;
-- file-open and source-navigation are separate actions;
-- no new physical document database, migration, rename, delete or second copy was introduced;
-- OCR/AI APPLY, automatic duplicate merge and physical resort remain disabled.
+### Sources retained from r5/r6
+- `paper`
+- `vault`
+- `order`
+- `correspondence`
+- `employee_document`
+- `vehicle_document`
 
-## Доказ r6
-Candidate `b42c3049b354e82ed358c2de448e287e2c54ddd0`:
-- START #46433311456 — **1808/1808 PASS**;
-- Windows #46433311809 — SUCCESS; Defender/integrity PASS;
-- Win7 #46433311619 — SUCCESS; Python 3.8 + Defender/integrity PASS;
-- macOS Intel/ARM #46433311987 — SUCCESS.
+r6 exact source navigation remains: correspondence → exact `correspondence_id`; employee document → exact document ID including archive; vehicle document → exact `vehicle_id + document_id`.
 
-Final immutable release source `f1ff1428b350f4b6d6879f94c94cfe1375531f63`:
-- START #46437287366 — SUCCESS;
-- Windows #46437287484 — SUCCESS; Defender/integrity PASS;
-- Win7 #46437287340 — SUCCESS; Defender/integrity PASS;
-- macOS Intel/ARM #46437287470 — SUCCESS;
-- publisher #46443441180 — SUCCESS.
+### r7 source
+- `tachograph_scan` → exact `discs.id`
+- source bytes: `Data/TachographScans`
+- metadata owner: `Data/tachograph_test.sqlite3` / `discs`
+- no second copy in PaperDocuments/DocumentVault
+- source path must resolve inside managed TachographScans tree
+- current size/SHA256 is computed read-only
+- open-file and source-navigation remain separate actions
+- exact source focus does not run legacy recognition or mutate intervals/status
+- logical folder key: `tachograph_scan:<id>`
+
+### Inventory boundaries
+- briefings/instructions/internship/prepared template outputs already flow through PaperDocuments/DocumentVault — do not duplicate;
+- STOIR has no separate managed file tree;
+- tachograph control protocols are DB history, not standalone files;
+- waybill output files require a separate exact persistent file↔row ownership proof before catalog indexing.
+
+## Backup / restore
+- main + tacho SQLite databases use existing SQLite backup;
+- TachographScans remains an explicit large-tree option in full backup;
+- r7 regression proves exact `discs.id` + scan survives backup/restore when scans are included;
+- catalog does not introduce parallel backup logic.
+
+## AI / OCR boundary
+- INVENTORY/ANALYZE may be read-only;
+- PROPOSE must remain a proposal;
+- REVIEW is mandatory before explicit APPLY;
+- no automatic APPLY, duplicate merge or physical file resort.
+
+## Доказ r7
+Product candidate `14a649d33f36f736707943447be67901d33a4672`: START #46465249536, Windows #46465249745, Win7 #46465249592, macOS #46465249965 — SUCCESS; Defender/integrity PASS.
+
+Product PR #739 merged as `4d7a40c84df103162c4a02bc4fc19c4188dd9fa0`; exact-main matrix #46466571813/#46466571943/#46466571912/#46466571806 — SUCCESS.
+
+Final immutable release source `b411ba4e982a97fa2892e8b9dfcef7785959cb05`:
+- START #46471877930 — SUCCESS;
+- Windows #46471878052 — SUCCESS;
+- Win7 #46471878583 — SUCCESS;
+- macOS #46471878116 — SUCCESS;
+- Windows/Win7 Defender/integrity — PASS;
+- publisher #46474095549 — SUCCESS;
+- tag target exact; 8 canonical assets; prerelease=true.
 
 ## Прийнята ТЦК-модель — Stable r4
 - employee↔vehicle для ТЦК — many-to-many;
-- один працівник може бути на кількох ТЗ на ту саму дату/період;
-- одне ТЗ може мати 0/1/кілька ТЦК-працівників;
-- ТЗ без працівника лишається у відомості та експортується з порожнім полем;
-- відсутність працівника не є validation error;
-- operational driver↔vehicle лишається окремим;
-- overlap guard діє для тієї самої пари employee + vehicle.
+- один працівник може бути на кількох ТЗ;
+- ТЗ може мати 0/1/кілька ТЦК-працівників;
+- ТЗ без працівника лишається у відомості та експортується;
+- operational driver↔vehicle не підставляється автоматично.
 
 ## Локалізація
 - UI Taxo: українська;
 - runtime UI language switch: відсутній;
-- installer: українська + English;
-- public README/docs summary: UA/EN/DE/ES/FR/KO/JA.
+- installer: UA/EN;
+- public README: UA/EN/DE/ES/FR/KO/JA.
 
-## Historical immutable rollback anchors
-- Taxo 10.3 / `v10.3` — immutable historical rollback source `7d2044d2cad00acdd7d6fccdad2ffc037dc2bf60`.
-- Stable r4 closeout checkpoint і Drive backup лишаються історичними доказами Stable r4.
-- r5 recovery checkpoint `28_CURRENT_DOCS_2026-11-30_10.26-r5_TEST` лишається історичним Test checkpoint.
+## Historical anchors
+- Stable r4 exact source `956f7804a34218f7264561a3c1e07a7965965cf0`.
+- r6 exact release source `f1ff1428b350f4b6d6879f94c94cfe1375531f63` and Drive checkpoint 29 remain historical evidence.
+- older rollback tags are immutable.
 
-## r6 recovery closeout
-- Public multilingual docs/recovery PR #736 merged as `7adae5bf7ac96d70e807e4fa842bb1086a434aea`; head `715a0c0a0a46baa4fd0fa69ad8fdcf97dc94b697` passed 1808/1808 + Windows/Win7/macOS + Defender/integrity.
-- Private profile/log synchronized: `4f3d5f16f89940df73278432122e3a78fd93731c`, `6371cbbcd5b529beb39ebfb428752fefd0613a1b`, `b1b1416e0e810615c13be9d82cc49fd8765c2fa7`, `e87b4b054f5e7a890be41d98ba0bdc85235ba243`.
-- Google Drive checkpoint `29_CURRENT_DOCS_2026-11-30_10.26-r6_TEST`, folder `1gJP3zYcQ_xsXZbqJu0pROn6T3GyV6Cml`, contains exactly 10 recovery documents.
-- Read-back of README/HANDOFF/PROJECT_STATE/TAXO_PROFILE verified r6 exact source/publisher and Stable r4. One transient 429 was explicitly rejected as proof; successful retries are the accepted verification.
-- Obsolete parallel release-trigger PR #733 closed without merge.
-- Final recovery refresh PR #737 merged as `ad6fcb25a4d6114fd94f3d06c268835dadcbf2c2`; documentation-only validation #46447362458 SUCCESS.
-- After #737, the changed recovery documents were refreshed in Drive and read back successfully; no stale pending-recovery state remains in the refreshed current-state copies.
-- GitHub remains canonical; Drive remains documentation/recovery backup only.
-- **r6 recovery closeout = COMPLETE.**
+## Recovery r7
+Public documentation closeout is in progress. Private profile and new Drive checkpoint are still pending in this session; r7 recovery is **not CLOSED** until both are synchronized and read back.
 
 ## Next
-Start the next product slice in a new chat: fresh live GitHub reconciliation → verify next free revision → continue Issue #289. Stable/Latest r4 must not change without explicit owner instruction.
+Finish r7 recovery closeout. Only then start the next Issue #289 slice from a fresh inventory. Stable/Latest r4 must not change without explicit owner instruction.

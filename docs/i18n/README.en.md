@@ -8,21 +8,19 @@ Taxo is a desktop system for transport companies: staff and vehicles, schedules 
 
 **Stable / Latest:** [Taxo 10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4), 8 canonical assets, exact product source `956f7804a34218f7264561a3c1e07a7965965cf0`, prerelease=false, GitHub Latest.
 
-**Current Test:** [Taxo 10.26-r6](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r6), prerelease=true, 8 canonical assets, exact immutable product/tag target `f1ff1428b350f4b6d6879f94c94cfe1375531f63`. Final exact-source Windows, Windows 7 and macOS Intel/ARM checks passed, including Windows/Win7 Defender and integrity gates; publisher #46443441180 succeeded.
+**Current Test:** [Taxo 10.26-r7](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r7), prerelease=true, 8 canonical assets, exact immutable product/tag target `b411ba4e982a97fa2892e8b9dfcef7785959cb05`. Final exact-source START, Windows, Windows 7 and macOS Intel/ARM checks passed, including Windows/Win7 Defender and integrity gates; publisher #46474095549 succeeded.
 
-**Stable / Latest remains v10.26-r4.** Use r6 when testing the unified document catalog and exact source-record navigation; the Stable download links below intentionally remain on r4.
+**Stable / Latest remains v10.26-r4.** Use r7 when testing the unified document catalog and tachograph-scan source; the Stable download links below intentionally remain on r4.
 
-## What r6 adds
+## What r7 adds
 
-The unified Documents catalog now read-only indexes three existing domain sources without moving or duplicating files:
+r7 adds **tachograph scans** as a read-only source in the unified Documents catalog. Scan bytes remain in `Data/TachographScans`, metadata remains owned by the tachograph database, and the stable identity is `discs.id`. “Open selected” opens the existing scan, while **“Go to source”** opens the Tachograph tab and focuses the exact record without triggering automatic recognition or changing intervals/status. “My folders” stores only the logical key `tachograph_scan:<id>`.
 
-- correspondence records and verified managed attachments;
-- employee documents from `employee_documents`;
-- vehicle documents from `vehicle_documents`.
+The normal backup model is unchanged: the tachograph database is backed up as before, and scan bytes are included when the full-backup tachograph-scan option is enabled. Briefings/instructions and prepared template outputs are not duplicated because they already flow through PaperDocuments/DocumentVault; STOIR has no separate managed file tree; waybill files are deferred until exact persistent file-to-row ownership is proven.
 
-Source modules remain the owners of files and metadata. Stable Taxo IDs are used instead of guessing by names. r6 adds a separate **“Go to source”** action: correspondence opens the exact letter, an employee document opens the exact register row (including archived records when needed), and a vehicle document opens the exact vehicle and document row. Vehicle managed copies are checked against stored size/SHA256, correspondence attachments use their existing integrity checks, and “My folders” store logical membership only. r6 does not enable OCR/AI APPLY, automatic duplicate merging, or physical file reorganization.
+OCR/AI remains ANALYZE → PROPOSE → REVIEW before explicit APPLY. r7 does not enable automatic APPLY, duplicate merging, or physical file reorganization.
 
-Stable r4 also includes the flexible TCC model: one person may be assigned to several vehicles; one vehicle may have 0, 1 or several TCC people; a vehicle with no assigned person remains in the statement and exports with a blank person field. Operational driver assignments are not silently substituted.
+Stable r4 also retains the flexible TCC model: one person may be assigned to several vehicles; one vehicle may have 0, 1 or several TCC people; a vehicle with no assigned person remains in the statement and exports with a blank person field. Operational driver assignments are not silently substituted.
 
 ## Language status
 

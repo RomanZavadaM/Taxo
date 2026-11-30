@@ -2116,3 +2116,19 @@
 - GitHub release v10.26-r1 now has 8 canonical assets, prerelease=false, draft=false, GitHub Latest, tag target still `38bee1cfe3ff18172a634bb972384cc89cc1c24e`.
 - Previous Stable / rollback is v10.25-r10.
 - Known TCC in-place edit UX gap remains tracked in Issue #237.
+
+
+## 30.11.2026 — 10.26-r7: Issue #289 third slice — tachograph scans
+
+- Recovery started strictly from START_HERE/HANDOFF/PROJECT_STATE/CHECKPOINT/private profile/live GitHub. Confirmed main `554c79252c81c0ad9e99343a87e198ada6844b33`, Stable/Latest r4 and Current Test r6; no pre-existing r7 release/tag at start.
+- Inventory recorded in `docs/maintenance/INVENTORY_DOCUMENT_SOURCES_v10.26-r7.md`. Briefings/instructions/prepared outputs already map through PaperDocuments/DocumentVault; STOIR has no own managed file tree; tacho protocols are DB history; waybill outputs were deferred until exact persistent file↔row ownership can be proven.
+- Selected one logical r7 slice: existing tachograph scan bytes in `Data/TachographScans`, metadata owner `tachograph_test.sqlite3/discs`, stable identity `discs.id`.
+- Added read-only catalog adapter `tachograph_scan`: managed-path boundary, current size/SHA256, stable logical key, no byte copy/move/rename/delete.
+- Added exact source navigation: catalog → Tachograph tab → exact `discs.id`; navigation explicitly disables legacy auto-recognition so it does not mutate intervals/status.
+- Added My Folders support for `tachograph_scan:<id>` and regression for no-copy/no-write, path boundary, exact navigation, logical folder membership and full backup/restore.
+- Product PR #739 merged as `4d7a40c84df103162c4a02bc4fc19c4188dd9fa0`. Product candidate `14a649d33f36f736707943447be67901d33a4672`: START #46465249536, Windows #46465249745, Win7 #46465249592, macOS #46465249965 — SUCCESS; Defender/integrity PASS.
+- Exact-main merge checks: START #46466571813, Windows #46466571943, Win7 #46466571912, macOS #46466571806 — SUCCESS.
+- Release-notes PR #740 merged as final immutable release source `b411ba4e982a97fa2892e8b9dfcef7785959cb05`. Final exact-source: START #46471877930, Windows #46471878052, Win7 #46471878583, macOS #46471878116 — SUCCESS; Defender/integrity PASS.
+- Guarded publisher trigger PR #741 merged as `a09916b021db42463a7ed03382cbf2db299533ef`; publisher #46474095549 SUCCESS.
+- `v10.26-r7` verified prerelease=true, exact tag target `b411ba4e982a97fa2892e8b9dfcef7785959cb05`, exactly 8 canonical assets. GitHub Latest remains Stable `v10.26-r4`.
+- Started post-release multilingual public docs/recovery closeout. r7 recovery remains OPEN until private profile and new Drive checkpoint are synchronized/read back.

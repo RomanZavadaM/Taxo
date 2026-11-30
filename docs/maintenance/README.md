@@ -3,8 +3,8 @@
 ## Актуальний стан
 
 - **Stable/Latest:** [10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4), exact product source `956f7804a34218f7264561a3c1e07a7965965cf0`, 8 canonical assets, prerelease=false, GitHub Latest.
-- **Current Test:** [v10.26-r6](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r6), prerelease=true, exact target `f1ff1428b350f4b6d6879f94c94cfe1375531f63`, 8 assets; publisher #46443441180 SUCCESS.
-- **r5 publish proof:** exact-main START #46415744015; Windows #46415744040; Win7 #46415744087; macOS #46415744133 — SUCCESS; Defender/integrity PASS; publisher #46418443473 — SUCCESS.
+- **Current Test:** [v10.26-r7](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r7), prerelease=true, exact target `b411ba4e982a97fa2892e8b9dfcef7785959cb05`, 8 assets; publisher #46474095549 SUCCESS.
+- **r7 final proof:** START #46471877930; Windows #46471878052; Win7 #46471878583; macOS #46471878116 — SUCCESS; Defender/integrity PASS; publisher #46474095549 — SUCCESS.
 
 - **Previous Stable / rollback:** [10.26-r2](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r2).
 
@@ -17,8 +17,8 @@
 
 ## Поточна лінія — Issue #289
 
-r5 додає read-only індексацію кореспонденції, документів працівників і документів ТЗ до єдиного каталогу без переносу або дублювання source-файлів. «Мої папки» лишаються логічними; integrity контрольованих копій не послаблюється.
+r7 продовжує Issue #289: read-only каталог додатково індексує тахографічні скани за stable `discs.id`, не переносить bytes з `Data/TachographScans` і має exact source navigation без запуску auto-recognition. r5/r6 джерела correspondence / employee / vehicle лишаються без змін.
 
-Stable r4 продовжує визначати прийняту ТЦК-модель many-to-many. r5 не змінює plan/fact, ТЦК-правила, робочий час або формули звітів.
+Stable r4 продовжує визначати прийняту ТЦК-модель many-to-many. r7 не змінює plan/fact, ТЦК-правила, робочий час або формули звітів.
 
 Automatic e-mail/mailbox sync, external integrations, OCR/AI APPLY і physical attachment purge лишаються окремими рішеннями. Історичні аудити не переписувати заднім числом; актуальний стан — у CHECKPOINT_CURRENT/PROJECT_STATE.

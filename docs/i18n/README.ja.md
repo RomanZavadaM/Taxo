@@ -8,21 +8,17 @@ Taxo は運送事業者向けのデスクトップシステムです。従業員
 
 **Stable / Latest:** [Taxo 10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4)、8 個の canonical assets、正確な product source `956f7804a34218f7264561a3c1e07a7965965cf0`、prerelease=false、GitHub Latest。
 
-**Current Test:** [Taxo 10.26-r6](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r6)、prerelease=true、8 個の canonical assets、正確な immutable product/tag target `f1ff1428b350f4b6d6879f94c94cfe1375531f63`。最終 exact-source の Windows、Windows 7、macOS Intel/ARM、および Windows/Win7 Defender・integrity gate は成功し、publisher #46443441180 も成功しました。
+**Current Test:** [Taxo 10.26-r7](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r7)、prerelease=true、canonical assets 8 個、正確な immutable product/tag target `b411ba4e982a97fa2892e8b9dfcef7785959cb05`。最終 exact-source の START、Windows、Windows 7、macOS Intel/ARM、および Windows/Win7 Defender・integrity gate は成功し、publisher #46474095549 も成功しました。
 
-**Stable / Latest は v10.26-r4 のままです。** 統合文書カタログと正確な source record への移動機能の検証には r6 を使用し、Stable のダウンロード先は意図的に r4 のままにします。
+**Stable / Latest は v10.26-r4 のままです。** r7 は統合ドキュメントカタログとタコグラフ・スキャン source の検証用で、Stable のダウンロードリンクは意図的に r4 のままです。
 
-## r6 の変更点
+## r7 の追加内容
 
-統合「Documents」カタログは、ファイルを移動・複製せずに次の 3 つの既存ソースを read-only で索引化します。
+r7 は **タコグラフ・スキャン**を統合ドキュメントカタログの read-only source として追加します。bytes は `Data/TachographScans` に残り、metadata の所有者はタコグラフ DB のまま、stable identity は `discs.id` です。「選択を開く」は既存スキャンを開き、**「ソースへ移動」**はタコグラフ・タブで exact record を選択しますが、自動認識を開始せず intervals/status も変更しません。「マイフォルダ」は `tachograph_scan:<id>` の論理キーだけを保存します。
 
-- correspondence レジストリと検証済み管理添付ファイル；
-- `employee_documents` の従業員文書；
-- `vehicle_documents` の車両文書。
+backup モデルは変更しません。タコグラフ DB は従来どおりバックアップされ、full backup で tachograph scan オプションを有効にした場合に scan bytes が含まれます。講習/指示および prepared template outputs はすでに PaperDocuments/DocumentVault 経由なので重複させません。STOIR には独立した managed file tree がなく、waybill files は exact persistent file↔row ownership を証明してから別 slice で扱います。
 
-ファイルとメタデータの所有者は元のモジュールのままです。名前の一致ではなく安定した Taxo ID を使います。r6 では独立した **「ソースへ移動」** 操作を追加し、correspondence は正確な書簡、従業員文書は正確なレジストリ行（必要ならアーカイブ済みも含む）、車両文書は正確な車両と文書行を開きます。車両の管理コピーは size/SHA256 で検証され、correspondence 添付は既存の integrity 検証を使い、「My folders」は論理的な所属だけを保存します。r6 では OCR/AI APPLY、自動重複統合、物理ファイルの再配置は有効化されません。
-
-Stable r4 には柔軟な TCC モデルも含まれます。1 人を複数車両に割り当てることができ、1 台には TCC 担当者が 0 人・1 人・複数人でもよく、担当者なしの車両も帳票に残り空欄で出力できます。
+OCR/AI は明示的 APPLY の前に ANALYZE → PROPOSE → REVIEW を維持します。自動 APPLY、自動 duplicate merge、物理的なファイル再配置はありません。
 
 ## 言語の状態
 

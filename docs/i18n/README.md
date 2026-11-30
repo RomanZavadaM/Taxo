@@ -14,11 +14,10 @@
 ## Актуальний стан
 
 - **Stable/Latest:** [10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4), exact product source `956f7804a34218f7264561a3c1e07a7965965cf0`, 8 canonical assets, prerelease=false, GitHub Latest.
-- **Current Test:** [10.26-r6](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r6), prerelease=true, exact target `f1ff1428b350f4b6d6879f94c94cfe1375531f63`, 8 canonical assets.
-- **Publish proof:** final exact-source Windows/Win7/macOS + Defender/integrity PASS; guarded publisher #46443441180 SUCCESS.
+- **Current Test:** [10.26-r7](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r7), prerelease=true, exact target `b411ba4e982a97fa2892e8b9dfcef7785959cb05`, 8 canonical assets.
+- **Publish proof:** final exact-source Windows/Win7/macOS + Defender/integrity PASS; guarded publisher #46474095549 SUCCESS.
 
-
-Усі мовні README описують однаковий стан: r6 зберігає read-only індексацію кореспонденції, документів працівників і документів ТЗ без переносу або дублювання source-файлів та додає точний перехід до вихідного запису за stable Taxo ID.
+Усі мовні README описують однаковий стан: r7 додає тахографічні скани до read-only каталогу за stable `discs.id`, без переносу або дублювання bytes; exact source navigation не запускає автоматичне розпізнавання.
 
 ## Важливо про локалізацію
 

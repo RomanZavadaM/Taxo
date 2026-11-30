@@ -1,6 +1,16 @@
 # Дані, зберігання та резервування — Taxo 10.x
 
-**Актуальний стан 30.11.2026:** **Current Test:** [v10.26-r6](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r6), prerelease=true, 8 canonical assets, exact product/tag target `f1ff1428b350f4b6d6879f94c94cfe1375531f63`; final exact-source Windows/Win7/macOS + Defender/integrity — PASS; publisher #46443441180 — SUCCESS. **Stable/Latest лишається 10.26-r4.**
+**Актуальний стан 30.11.2026:** **Current Test:** [v10.26-r7](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r7), prerelease=true, 8 canonical assets, exact product/tag target `b411ba4e982a97fa2892e8b9dfcef7785959cb05`; final exact-source Windows/Win7/macOS + Defender/integrity — PASS; publisher #46474095549 — SUCCESS. **Stable/Latest лишається 10.26-r4.**
+
+## Current Test 10.26-r7: сьоме джерело каталогу
+
+- `tachograph_scan` індексує існуючі тахографічні скани read-only за stable `discs.id`;
+- bytes не переносяться з `Data/TachographScans` і не дублюються в PaperDocuments/DocumentVault;
+- metadata лишається у тахографічній БД;
+- каталог обчислює поточні size/SHA256 для перевірки, але не записує їх назад у source;
+- exact source navigation фокусує `discs.id` і навмисно не запускає auto-recognition;
+- тахографічна БД входить у штатний backup; scan bytes — у повну копію за `include_tacho_scans`;
+- restore повертає workspace-relative source path, після чого каталог повторно індексує джерело.
 
 ## Принцип
 

@@ -8,21 +8,17 @@ Taxo ist ein Desktop-System für Transportunternehmen: Personal und Fahrzeuge, D
 
 **Stable / Latest:** [Taxo 10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4), 8 kanonische Dateien, exakte Produktquelle `956f7804a34218f7264561a3c1e07a7965965cf0`, prerelease=false, GitHub Latest.
 
-**Current Test:** [Taxo 10.26-r6](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r6), prerelease=true, 8 kanonische Dateien, exaktes unveränderliches Produkt-/Tag-Ziel `f1ff1428b350f4b6d6879f94c94cfe1375531f63`. Die finalen Exact-Source-Prüfungen für Windows, Windows 7 und macOS Intel/ARM sowie Defender/Integrität für Windows/Win7 waren erfolgreich; Publisher #46443441180 war erfolgreich.
+**Current Test:** [Taxo 10.26-r7](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r7), prerelease=true, 8 kanonische Dateien, exaktes unveränderliches Produkt-/Tag-Ziel `b411ba4e982a97fa2892e8b9dfcef7785959cb05`. Die finalen Exact-Source-Prüfungen für START, Windows, Windows 7 und macOS Intel/ARM sowie Defender/Integrität für Windows/Win7 waren erfolgreich; Publisher #46474095549 war erfolgreich.
 
-**Stable / Latest bleibt v10.26-r4.** r6 dient zur Prüfung des gemeinsamen Dokumentenkatalogs und der exakten Navigation zum Quelldatensatz; die Stable-Download-Links bleiben absichtlich bei r4.
+**Stable / Latest bleibt v10.26-r4.** r7 dient zur Prüfung des gemeinsamen Dokumentenkatalogs einschließlich der Tachograph-Scans; die Stable-Download-Links bleiben absichtlich bei r4.
 
-## Neu in r6
+## Neu in r7
 
-Der gemeinsame Dokumentenkatalog indiziert nun schreibgeschützt drei bestehende Quellen, ohne Dateien zu verschieben oder zu duplizieren:
+r7 ergänzt **Tachograph-Scans** als schreibgeschützte Quelle im gemeinsamen Dokumentenkatalog. Die Bytes bleiben in `Data/TachographScans`, die Metadaten gehören weiterhin der Tachograph-Datenbank, stabile Identität ist `discs.id`. „Auswahl öffnen“ öffnet den vorhandenen Scan; **„Zur Quelle“** öffnet den Tachograph-Bereich und fokussiert den exakten Datensatz, ohne automatische Erkennung zu starten oder Intervalle/Status zu verändern. „Meine Ordner“ speichert nur den logischen Schlüssel `tachograph_scan:<id>`.
 
-- Korrespondenz und geprüfte verwaltete Anhänge;
-- Mitarbeiterdokumente aus `employee_documents`;
-- Fahrzeugdokumente aus `vehicle_documents`.
+Das Sicherungsmodell bleibt unverändert: die Tachograph-Datenbank wird wie bisher gesichert; Scan-Dateien werden bei aktivierter Tachograph-Scan-Option der vollständigen Sicherung aufgenommen. Unterweisungen/Anweisungen und vorbereitete Template-Ergebnisse werden nicht dupliziert, da sie bereits über PaperDocuments/DocumentVault laufen. STOIR besitzt keinen eigenen verwalteten Dateibaum; Fahrtenblatt-Dateien werden erst nach Nachweis einer exakten dauerhaften Datei↔Datensatz-Zuordnung aufgenommen.
 
-Die Quellmodule bleiben Eigentümer von Dateien und Metadaten. Verknüpfungen verwenden stabile Taxo-IDs statt Namensvergleiche. r6 ergänzt die separate Aktion **„Zur Quelle“**: Korrespondenz öffnet den exakten Brief, ein Mitarbeiterdokument den exakten Registereintrag (bei Bedarf auch archiviert) und ein Fahrzeugdokument das exakte Fahrzeug samt Dokumenteintrag. Verwaltete Fahrzeugkopien werden anhand von Größe/SHA256 geprüft, Korrespondenz-Anhänge verwenden ihre vorhandene Integritätsprüfung und „Meine Ordner“ speichern nur logische Zuordnungen. r6 aktiviert weder OCR/AI APPLY noch automatisches Zusammenführen von Duplikaten oder physisches Umsortieren von Dateien.
-
-Stable r4 enthält weiterhin das flexible TCC-Modell: eine Person kann mehreren Fahrzeugen zugeordnet sein; ein Fahrzeug kann 0, 1 oder mehrere TCC-Personen haben; Fahrzeuge ohne Person bleiben in der Meldung und werden mit leerem Personenfeld exportiert.
+OCR/AI bleibt bei ANALYZE → PROPOSE → REVIEW vor einem ausdrücklichen APPLY. Kein automatisches APPLY, keine automatische Dubletten-Zusammenführung und keine physische Umsortierung von Dateien.
 
 ## Sprachstatus
 

@@ -1,6 +1,6 @@
 # Збереження, класифікація та AI-сортування документів Taxo
 
-**Стан реалізації 30.11.2026:** **Current Test:** [v10.26-r6](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r6), prerelease=true, 8 canonical assets, exact product/tag target `f1ff1428b350f4b6d6879f94c94cfe1375531f63`; final exact-source Windows/Win7/macOS + Defender/integrity — PASS; publisher #46443441180 — SUCCESS. **Stable/Latest лишається 10.26-r4.**
+**Стан реалізації 30.11.2026:** **Current Test:** [v10.26-r7](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r7), prerelease=true, 8 canonical assets, exact product/tag target `b411ba4e982a97fa2892e8b9dfcef7785959cb05`; final exact-source Windows/Win7/macOS + Defender/integrity — PASS; publisher #46474095549 — SUCCESS. **Stable/Latest лишається 10.26-r4.**
 
 **Нормативний документ.** Мета — зробити бібліотеку Taxo придатною не лише для ручної роботи, а й для безпечного розбору та впорядкування вже існуючої бази документів за допомогою ШІ.
 
@@ -64,6 +64,23 @@ r6 додає навігацію поверх r5-індексу, а не нов�
 ### Наслідок для майбутнього AI
 
 AI/OCR може допомогти знайти **кандидата** для REVIEW, але stable source binding після підтвердження має бути ID-based. Навіть високий confidence не дає права автоматично переприв'язати каталог до іншого source record. Будь-який APPLY для старої бази лишається окремим підтвердженим етапом після ANALYZE → PROPOSE → REVIEW.
+
+## 1.3. 10.26-r7: тахографічні скани як окреме read-only джерело
+
+r7 додає до каталогу `tachograph_scan` тільки після inventory file/document-bearing доменів.
+
+- фізичні bytes: `Data/TachographScans`;
+- metadata owner: `Data/tachograph_test.sqlite3`, таблиця `discs`;
+- stable identity: `discs.id`; logical key: `tachograph_scan:<id>`;
+- `source_path` приймається каталогом тільки всередині керованого дерева `Data/TachographScans`;
+- size/SHA256 обчислюються read-only для поточного файла та не перетворюються на нову копію;
+- «Відкрити вибране» і «Перейти до джерела» лишаються різними діями;
+- exact navigation не запускає auto-recognition та не змінює intervals/status;
+- full backup/restore зберігає тахо-БД і, коли ввімкнено штатну опцію, самі scan bytes.
+
+Inventory також зафіксував межі: інструктажі/інструкції та prepared outputs уже представлені через PaperDocuments/DocumentVault; STOIR має document_ref, але не власний file tree; control protocols є DB-history, а не standalone files; шляхівки не можна індексувати за filename/date без доведеного persistent file↔row ownership.
+
+Правило AI незмінне: **ANALYZE → PROPOSE → REVIEW → явний APPLY**. Високий confidence не дозволяє automatic APPLY, automatic duplicate merge або фізичне пересортування source-файлів.
 
 ## 2. Головний принцип: файл і класифікація — не одне й те саме
 
