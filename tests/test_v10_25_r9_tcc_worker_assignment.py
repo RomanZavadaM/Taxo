@@ -97,18 +97,18 @@ class TccWorkerAssignmentR9Test(unittest.TestCase):
 
     def test_candidate_identity_is_r9(self):
         version = (ROOT / "VERSION.txt").read_text("utf-8")
-        self.assertIn("Version: 10.26-r3", version)
+        self.assertIn("Version: 10.26-r4", version)
         main = (ROOT / "main.py").read_text("utf-8")
-        self.assertIn('APP_VERSION = "10.26-r3"', main)
+        self.assertIn('APP_VERSION = "10.26-r4"', main)
         start = (ROOT / "START.bat").read_text("utf-8")
-        self.assertIn("10.26-r3", start)
+        self.assertIn("10.26-r4", start)
 
     def test_statement_keeps_required_person_fields_and_clear_missing_message(self):
         self.assertIn("Номер військово-облікової спеціальності", statement.HEADERS)
         self.assertIn("Військове звання", statement.HEADERS)
         self.assertIn("Місце проживання", statement.HEADERS)
         source = inspect.getsource(statement.statement_issues)
-        self.assertIn("працівника для відомості ТЦК", source)
+        self.assertNotIn("працівника для відомості ТЦК", source)
         self.assertIn("не вказано ВОС", source)
         self.assertIn("не вказано військове звання", source)
 
