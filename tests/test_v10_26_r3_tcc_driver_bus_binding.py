@@ -156,14 +156,14 @@ class TccDriverBusBindingR3Test(unittest.TestCase):
         self.assertIn("mt.workers_for_vehicle(con2, vehicle_id, report_day)", source)
         self.assertIn("Збереження скасовано", source)
 
-    def test_export_blocks_own_vehicle_without_persisted_tcc_driver(self):
+    def test_export_no_longer_blocks_own_vehicle_without_tcc_driver(self):
         source = inspect.getsource(statement_ui.install)
-        self.assertIn("missing_tcc_workers", source)
-        self.assertIn(
+        self.assertNotIn("missing_tcc_workers", source)
+        self.assertNotIn(
             "Сформувати відомість без закріпленого водія / працівника",
             source,
         )
-        self.assertIn("edit_tcc_workers()", source)
+        self.assertIn('row["worker_names"] or "Без закріплення"', source)
 
     def test_ui_is_driver_first_but_keeps_explicit_other_employee_option(self):
         source = inspect.getsource(statement_ui._worker_assignment_dialog)
@@ -176,7 +176,7 @@ class TccDriverBusBindingR3Test(unittest.TestCase):
     def test_statement_table_displays_names_not_only_count(self):
         source = inspect.getsource(statement_ui.install)
         self.assertIn('"Працівників для ТЦК — водій / інший працівник"', source)
-        self.assertIn('row["worker_names"] or "—"', source)
+        self.assertIn('row["worker_names"] or "Без закріплення"', source)
         self.assertNotIn('row["residual_value"] or "—", row["worker_count"]', source)
 
     def test_vehicle_card_uses_next_tcc_reporting_deadline(self):
@@ -195,11 +195,11 @@ class TccDriverBusBindingR3Test(unittest.TestCase):
             ids.index("v1026-r3-tcc-driver-bus-binding"),
         )
 
-    def test_candidate_identity_is_r3_and_stable_stays_r2(self):
-        self.assertEqual((ROOT / "VERSION.txt").read_text("utf-8"), "Version: 10.26-r3\n")
-        self.assertIn('APP_VERSION = "10.26-r3"', (ROOT / "main.py").read_text("utf-8"))
-        self.assertIn("Taxo 10.26-r3", (ROOT / "START.bat").read_text("utf-8"))
-        self.assertEqual((ROOT / ".release" / "full-current").read_text("utf-8"), "10.26-r3\n")
+    def test_candidate_identity_is_r4_and_stable_stays_r2(self):
+        self.assertEqual((ROOT / "VERSION.txt").read_text("utf-8"), "Version: 10.26-r4\n")
+        self.assertIn('APP_VERSION = "10.26-r4"', (ROOT / "main.py").read_text("utf-8"))
+        self.assertIn("Taxo 10.26-r4", (ROOT / "START.bat").read_text("utf-8"))
+        self.assertEqual((ROOT / ".release" / "full-current").read_text("utf-8"), "10.26-r4\n")
         self.assertEqual((ROOT / ".release" / "stable-current").read_text("utf-8"), "10.26-r2\n")
 
 
