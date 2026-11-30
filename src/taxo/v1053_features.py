@@ -73,7 +73,7 @@ def install(core, base_app):
             ).pack(side="right", padx=(8, 0))
             self._employee_document_register_installed = True
 
-        def open_employee_document_register(self):
+        def open_employee_document_register(self, focus_document_id=None):
             win = core.tk.Toplevel(self)
             _configure_window(core, win, "Реєстр документів працівників", 1360, 800)
             body = core.ttk.Frame(win, padding=12)
@@ -305,8 +305,30 @@ def install(core, base_app):
             archived_var.trace_add("write", lambda *_args: refresh())
             tree.bind("<Double-1>", lambda _event: edit_document())
 
+            def focus_document(document_id):
+                try:
+                    iid = str(int(document_id))
+                except (TypeError, ValueError):
+                    return False
+                if iid not in tree.get_children("") and not archived_var.get():
+                    archived_var.set(True)
+                if iid not in tree.get_children(""):
+                    core.messagebox.showinfo(
+                        "Реєстр документів",
+                        "Вихідний запис документа працівника не знайдено.",
+                        parent=win,
+                    )
+                    return False
+                tree.selection_set(iid)
+                tree.focus(iid)
+                tree.see(iid)
+                return True
+
+            win._taxo_focus_employee_document = focus_document
             load_types()
             refresh()
+            if focus_document_id is not None:
+                focus_document(focus_document_id)
             win.transient(self)
 
     Taxo1053App.__name__ = "App"
