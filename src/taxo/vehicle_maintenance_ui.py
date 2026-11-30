@@ -5,8 +5,10 @@ from __future__ import annotations
 from datetime import date, datetime
 
 import vehicle_maintenance as maint
+import stoir_documents as stoir_docs
 from vehicle_documents import best_current_document, document_status, display_date
 from table_sorting import configure_sortable_tree, restore_tree_selection
+from workspace import load_workspace_root
 
 MAINTENANCE_STATUS_LABELS = {
     "unknown": "немає базового ТО",
@@ -110,10 +112,15 @@ def _tree_with_scrollbars(core, parent, columns, specs, *, height=15):
     return tree
 
 
-def open_maintenance_center(app, core):
+def open_maintenance_center(
+    app, core, focus_vehicle_id=None, focus_event_id=None,
+):
     existing = getattr(app, "_maintenance_center_window", None)
     try:
         if existing is not None and existing.winfo_exists():
+            focus = getattr(existing, "_taxo_focus_stoir_event", None)
+            if callable(focus) and (focus_vehicle_id is not None or focus_event_id is not None):
+                focus(focus_vehicle_id, focus_event_id)
             existing.lift(); existing.focus_force(); return existing
     except Exception:
         pass
@@ -466,6 +473,172 @@ def open_maintenance_center(app, core):
                         ("Сезонне ТО", maint.MAINTENANCE_SEASONAL), ("Ремонт", maint.MAINTENANCE_REPAIR)):
         core.ttk.Button(service_top, text=text, command=lambda e=event: add_event(e)).pack(side="left", padx=(0, 6))
 
+    def selected_event_id(show_message=True):
+        selected = service_tree.selection()
+        if not selected:
+            if show_message:
+                core.messagebox.showinfo(
+                    "Документи СТОІР",
+                    "Виберіть запис ТО або ремонту у таблиці.",
+                    parent=win,
+                )
+            return None
+        try:
+            return int(selected[0])
+        except (TypeError, ValueError):
+            return None
+
+    def manage_event_documents():
+        event_id = selected_event_id()
+        if event_id is None:
+            return
+        workspace_root = load_workspace_root()
+        dialog = core.tk.Toplevel(win)
+        dialog.title("Документи факту ТО / ремонту")
+        try:
+            core.fit_window_to_screen(dialog, 900, 540, 700, 420)
+        except Exception:
+            dialog.geometry("900x540")
+
+        body2 = core.ttk.Frame(dialog, padding=12)
+        body2.pack(fill="both", expand=True)
+        core.ttk.Label(
+            body2,
+            text="Файли зберігаються у робочому сховищі Taxo і прив'язані до цього факту ТО/ремонту.",
+            style="Muted.TLabel",
+            wraplength=820,
+            justify="left",
+        ).pack(anchor="w", pady=(0, 8))
+        frame2 = core.ttk.Frame(body2)
+        frame2.pack(fill="both", expand=True)
+        docs_tree = _tree_with_scrollbars(
+            core, frame2,
+            ("kind", "title", "file", "created"),
+            (
+                ("kind", "Вид", 170),
+                ("title", "Назва", 220),
+                ("file", "Файл", 300),
+                ("created", "Додано", 150),
+            ),
+        )
+
+        def reload_documents():
+            for iid in docs_tree.get_children():
+                docs_tree.delete(iid)
+            try:
+                records = stoir_docs.list_event_documents(workspace_root, event_id)
+            except Exception as exc:
+                core.messagebox.showerror("Документи СТОІР", str(exc), parent=dialog)
+                return
+            for item in records:
+                docs_tree.insert(
+                    "", "end", iid=str(item.document_id),
+                    values=(
+                        stoir_docs.DOCUMENT_KINDS.get(item.document_kind, item.document_kind),
+                        item.title,
+                        item.original_name,
+                        _display_timestamp(item.created_at),
+                    ),
+                )
+
+        def add_document():
+            chooser = core.tk.Toplevel(dialog)
+            chooser.title("Додати документ СТОІР")
+            frm2 = core.ttk.Frame(chooser, padding=12)
+            frm2.pack(fill="both", expand=True)
+            frm2.columnconfigure(1, weight=1)
+            path_var = core.tk.StringVar()
+            kind_labels = list(stoir_docs.DOCUMENT_KINDS.values())
+            kind_by_label = {label: key for key, label in stoir_docs.DOCUMENT_KINDS.items()}
+            kind_var = core.tk.StringVar(value=stoir_docs.DOCUMENT_KINDS["other"])
+            title_var = core.tk.StringVar()
+
+            core.ttk.Label(frm2, text="Файл").grid(row=0, column=0, sticky="w", padx=(0, 8), pady=5)
+            core.ttk.Entry(frm2, textvariable=path_var, state="readonly").grid(row=0, column=1, sticky="ew", pady=5)
+
+            def choose_file():
+                selected = core.filedialog.askopenfilename(
+                    parent=chooser,
+                    title="Виберіть документ або фото",
+                    filetypes=(
+                        ("Документи / фото", "*.pdf *.docx *.jpg *.jpeg *.png *.tif *.tiff"),
+                        ("Усі файли", "*.*"),
+                    ),
+                )
+                if selected:
+                    path_var.set(selected)
+
+            core.ttk.Button(frm2, text="Вибрати…", command=choose_file).grid(
+                row=0, column=2, padx=(8, 0), pady=5
+            )
+            core.ttk.Label(frm2, text="Вид").grid(row=1, column=0, sticky="w", padx=(0, 8), pady=5)
+            core.ttk.Combobox(
+                frm2, textvariable=kind_var, values=kind_labels, state="readonly"
+            ).grid(row=1, column=1, columnspan=2, sticky="ew", pady=5)
+            core.ttk.Label(frm2, text="Назва / примітка").grid(
+                row=2, column=0, sticky="w", padx=(0, 8), pady=5
+            )
+            core.ttk.Entry(frm2, textvariable=title_var).grid(
+                row=2, column=1, columnspan=2, sticky="ew", pady=5
+            )
+
+            def save_document():
+                source = path_var.get().strip()
+                if not source:
+                    core.messagebox.showinfo(
+                        "Документи СТОІР", "Спочатку виберіть файл.", parent=chooser
+                    )
+                    return
+                try:
+                    stoir_docs.add_event_document(
+                        workspace_root,
+                        event_id,
+                        source,
+                        document_kind=kind_by_label.get(kind_var.get(), "other"),
+                        title=title_var.get().strip(),
+                    )
+                except Exception as exc:
+                    core.messagebox.showerror("Документи СТОІР", str(exc), parent=chooser)
+                    return
+                chooser.destroy()
+                reload_documents()
+
+            buttons2 = core.ttk.Frame(frm2)
+            buttons2.grid(row=3, column=0, columnspan=3, sticky="e", pady=(10, 0))
+            core.ttk.Button(buttons2, text="Скасувати", command=chooser.destroy).pack(side="left")
+            core.ttk.Button(
+                buttons2, text="Додати файл", style="Accent.TButton", command=save_document
+            ).pack(side="left", padx=(8, 0))
+
+        def open_document():
+            selected = docs_tree.selection()
+            if not selected:
+                core.messagebox.showinfo(
+                    "Документи СТОІР", "Виберіть файл у списку.", parent=dialog
+                )
+                return
+            try:
+                loaded = stoir_docs.load_event_document(
+                    workspace_root, int(selected[0])
+                )
+                core.open_external(loaded.path)
+            except Exception as exc:
+                core.messagebox.showerror("Документи СТОІР", str(exc), parent=dialog)
+
+        actions2 = core.ttk.Frame(body2)
+        actions2.pack(fill="x", pady=(8, 0))
+        core.ttk.Button(actions2, text="Додати файл…", command=add_document).pack(side="left")
+        core.ttk.Button(actions2, text="Відкрити вибране", command=open_document).pack(
+            side="left", padx=(8, 0)
+        )
+        core.ttk.Button(actions2, text="Закрити", command=dialog.destroy).pack(side="right")
+        docs_tree.bind("<Double-1>", open_document)
+        reload_documents()
+
+    core.ttk.Button(
+        service_top, text="Документи події…", command=manage_event_documents
+    ).pack(side="right")
+
     def add_request():
         vehicle_id = selected_vehicle_id()
         if not vehicle_id:
@@ -757,7 +930,26 @@ def open_maintenance_center(app, core):
         inspection_box, text="Відкрити документи ТЗ…", command=open_vehicle_documents
     ).pack(anchor="w", pady=(12, 0))
 
+    def focus_stoir_event(vehicle_id=None, event_id=None):
+        if vehicle_id is not None:
+            label = vehicle_label_by_id.get(int(vehicle_id))
+            if label:
+                vehicle_var.set(label)
+        book.select(service)
+        refresh()
+        if event_id is not None:
+            iid = str(int(event_id))
+            if service_tree.exists(iid):
+                service_tree.selection_set(iid)
+                service_tree.focus(iid)
+                service_tree.see(iid)
+        return True
+
+    win._taxo_focus_stoir_event = focus_stoir_event
     box.bind("<<ComboboxSelected>>", lambda _e: refresh())
     core.ttk.Button(selector, text="Оновити", command=refresh).pack(side="left")
-    refresh()
+    if focus_vehicle_id is not None or focus_event_id is not None:
+        focus_stoir_event(focus_vehicle_id, focus_event_id)
+    else:
+        refresh()
     return win

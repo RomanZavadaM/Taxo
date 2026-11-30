@@ -3,7 +3,7 @@ setlocal
 cd /d "%~dp0"
 
 echo ==============================================
-echo   Taxo 10.26-r7 - START
+echo   Taxo 10.26-r8 - START
 echo ==============================================
 echo.
 
@@ -33,7 +33,7 @@ if not exist "src\taxo\driver_registry_ui.py" goto :package_incomplete
 if not exist "src\taxo\driver_form_ui.py" goto :package_incomplete
 if not exist "src\taxo\vehicle_maintenance.py" goto :package_incomplete
 if not exist "src\taxo\vehicle_maintenance_ui.py" goto :package_incomplete
-if not exist "src\taxo\operations_orders_ui.py" goto :package_incomplete
+if not exist "src\\taxo\\stoir_documents.py" goto :package_incomplete\r\nif not exist "src\\taxo\\v1026_r8_stoir_documents.py" goto :package_incomplete\r\nif not exist "src\taxo\operations_orders_ui.py" goto :package_incomplete
 if not exist "src\taxo\operations_settings_ui.py" goto :package_incomplete
 if not exist "src\taxo\order_register_ui.py" goto :package_incomplete
 if not exist "src\taxo\order_editor_persistence.py" goto :package_incomplete

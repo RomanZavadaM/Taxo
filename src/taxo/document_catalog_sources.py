@@ -33,6 +33,15 @@ SOURCE_CORRESPONDENCE = "correspondence"
 SOURCE_EMPLOYEE_DOCUMENT = "employee_document"
 SOURCE_VEHICLE_DOCUMENT = "vehicle_document"
 SOURCE_TACHOGRAPH_SCAN = "tachograph_scan"
+SOURCE_STOIR_DOCUMENT = "stoir_document"
+
+STOIR_DOCUMENT_LABELS = {
+    "act": "Акт ТО / ремонту",
+    "protocol": "Протокол / висновок",
+    "invoice": "Рахунок / накладна",
+    "photo": "Фото робіт / стану",
+    "other": "Інший документ СТОІР",
+}
 
 
 def _readonly_sqlite_uri(file_uri):
@@ -618,16 +627,114 @@ def read_tachograph_scan_rows(root):
     return rows, status
 
 
+def read_stoir_document_rows(root):
+    """Read STOIR-owned event documents without changing their source records."""
+    try:
+        con = _open_main_db(root)
+        if con is None:
+            return [], "Документи СТОІР: база ще не створена."
+        try:
+            tables = _tables(con)
+            if "vehicle_maintenance_documents" not in tables:
+                return [], "Документи СТОІР: таблиці ще немає."
+            if "vehicle_maintenance_events" not in tables:
+                return [], "Документи СТОІР: немає реєстру подій."
+            raw = con.execute(
+                """
+                SELECT d.*, e.event_date, e.event_type, e.description
+                FROM vehicle_maintenance_documents d
+                LEFT JOIN vehicle_maintenance_events e ON e.id=d.event_id
+                ORDER BY d.id
+                """
+            ).fetchall()
+            vehicle_labels = {}
+            if "vehicles" in tables:
+                for vehicle in con.execute("SELECT * FROM vehicles").fetchall():
+                    vehicle_labels[int(vehicle["id"])] = _vehicle_label(
+                        vehicle["id"], vehicle
+                    )
+        finally:
+            con.close()
+    except (sqlite3.Error, OSError, RuntimeError, ValueError, TypeError) as exc:
+        return [], "Документи СТОІР: помилка читання — %s" % exc
+
+    managed_root = Path(root) / "Data" / "STOIRDocuments"
+    rows = []
+    problems = 0
+    for item in raw:
+        file_info = _managed_file_state(
+            root,
+            item["stored_path"],
+            managed_root,
+            expected_size=int(item["size_bytes"] or 0),
+            expected_sha256=str(item["sha256"] or ""),
+        )
+        if file_info["file_path"] is None:
+            problems += 1
+        vehicle_id = int(item["vehicle_id"])
+        event_id = int(item["event_id"])
+        document_id = int(item["id"])
+        vehicle_label = vehicle_labels.get(
+            vehicle_id, "ТЗ Taxo #%d" % vehicle_id
+        )
+        kind_key = str(item["document_kind"] or "other")
+        kind_label = STOIR_DOCUMENT_LABELS.get(
+            kind_key, STOIR_DOCUMENT_LABELS["other"]
+        )
+        event_type = str(item["event_type"] or "").strip()
+        event_description = str(item["description"] or "").strip()
+        title = str(item["title"] or "").strip() or str(item["original_name"] or "")
+        if event_description:
+            entity_text = "%s %s %s" % (
+                vehicle_label, event_type, event_description
+            )
+        else:
+            entity_text = "%s %s" % (vehicle_label, event_type)
+        rows.append({
+            "key": (SOURCE_STOIR_DOCUMENT, str(document_id), 0),
+            "source": SOURCE_STOIR_DOCUMENT,
+            "sources": (SOURCE_STOIR_DOCUMENT,),
+            "source_label": "Документ СТОІР",
+            "source_id": document_id,
+            "date": _normalize_day(item["event_date"]),
+            "created_at": str(item["created_at"] or item["event_date"] or ""),
+            "number": "",
+            "kind": kind_label,
+            "title": title,
+            "person": vehicle_label,
+            "employee_refs": (),
+            "vehicle_refs": (("vehicle:%d" % vehicle_id, vehicle_label),),
+            "entity_text": entity_text,
+            "category": CATEGORY_OPERATIONAL,
+            "origin": "vehicle_maintenance_documents",
+            "document_status": (
+                "Архівний" if int(item["archived"] or 0) else "Збережений"
+            ),
+            "revision_label": "",
+            "source_callback": "open_vehicle_maintenance",
+            "source_callback_args": (vehicle_id, event_id),
+            "stoir_event_id": event_id,
+            "original_name": str(item["original_name"] or ""),
+            **file_info,
+        })
+    status = "Документи СТОІР: %d." % len(rows)
+    if problems:
+        status += " Проблемних файлів: %d." % problems
+    return rows, status
+
+
 def read_additional_catalog_sources(root):
     """Return all non-Paper/Vault/Order sources as one normalized snapshot part."""
     correspondence, correspondence_status = read_correspondence_rows(root)
     employees, employee_status = read_employee_document_rows(root)
     vehicles, vehicle_status = read_vehicle_document_rows(root)
     tachograph, tachograph_status = read_tachograph_scan_rows(root)
+    stoir, stoir_status = read_stoir_document_rows(root)
     return {
-        "rows": correspondence + employees + vehicles + tachograph,
+        "rows": correspondence + employees + vehicles + tachograph + stoir,
         "correspondence_status": correspondence_status,
         "employee_document_status": employee_status,
         "vehicle_document_status": vehicle_status,
         "tachograph_scan_status": tachograph_status,
+        "stoir_document_status": stoir_status,
     }
