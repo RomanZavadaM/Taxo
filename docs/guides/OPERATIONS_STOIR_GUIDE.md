@@ -1,8 +1,10 @@
-# Експлуатація та СТОІР — Taxo Current Test 10.26-r9 / Stable 10.26-r4
+# Експлуатація та СТОІР — Taxo Current Test 10.26-r10 / Stable 10.26-r4
 
-> **Актуально 01.12.2026:** Stable/Latest — **10.26-r4**, exact product source `956f7804a34218f7264561a3c1e07a7965965cf0`, 8 assets, prerelease=false, GitHub Latest. **Current Test:** [v10.26-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r9), prerelease=true, 8 canonical assets, exact product/tag target `c2e3b26c0c7a172ce697886930f8a5135eebe722`; exact-source START #46608734785 — 1831/1831 PASS; Windows #46608734640, Win7 #46608734649, macOS #46608734653 — SUCCESS; Defender/integrity PASS; publisher #46610755341 — SUCCESS. **Stable/Latest лишається 10.26-r4.**
+> **Актуально 01.12.2026:** Stable/Latest — **10.26-r4**, exact product source `956f7804a34218f7264561a3c1e07a7965965cf0`, 8 assets, prerelease=false, GitHub Latest. **Current Test:** [v10.26-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r10), prerelease=true, 8 canonical assets, exact product/tag target `8fd14f9a1fea053176e7d71422e79eb95cea7b90`; exact-source START #46638430057 — 1835/1835 PASS; Windows #46638429997, Win7 #46638429939, macOS #46638429926 — SUCCESS; Defender/integrity PASS; publisher #46639423269 — SUCCESS. **Stable/Latest лишається 10.26-r4.**
 >
 > UI Taxo зараз український; Windows installer — українська + English; перекладені README UA/EN/DE/ES/FR/KO/JA не означають локалізований UI.
+
+> **10.26-r10 — architecture-only:** користувацька логіка цього розділу не змінювалася. r10 лише виносить одометр/пробіг шляхівки з `main.py` у окремий модуль; функції Stable r4 та документні можливості r5–r9 збережені.
 
 Це короткий робочий порядок для щоденної експлуатації транспорту. Він описує, **з чого починати**, а не внутрішню будову Taxo.
 
