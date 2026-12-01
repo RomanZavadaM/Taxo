@@ -34,4 +34,5 @@
 - Promotion-branch CI: START #46680971367; Windows #46680971292; Win7 #46680971386; macOS #46680971237 — SUCCESS; Defender/integrity PASS.
 - Public multilingual README/docs synchronized.
 - New Stable Drive checkpoint: `32_CURRENT_DOCS_2026-12-01_10.27-r1_STABLE` / `1z0BTgch6kFWJyEJRxiltEgLV1MtVCMZs`.
-- Closeout **OPEN** pending private final anchor + Drive 10/10 population/read-back.
+- Closeout **CLOSED / COMPLETE**: private anchor `1fa72d8b952b1f6b7b2276fe048704b4e3092bd9`; Drive folder `1z0BTgch6kFWJyEJRxiltEgLV1MtVCMZs` contains exactly 10 standard documents; first full 10/10 read-back PASS.
+- After this final public marker merges, refresh changed recovery copies + TAXO_PROFILE in the same folder and repeat 10/10 as mirror verification.
