@@ -103,4 +103,14 @@ After final Drive refresh/read-back, next free code revision is **10.27-r2**. St
 - Promotion-branch checks: START #46680971367, Windows #46680971292, Win7 #46680971386, macOS #46680971237 — SUCCESS; Windows/Win7 Defender/integrity PASS.
 - Public README and UA/EN/DE/ES/FR/KO/JA README translations plus current guides/state/release docs synchronized for Stable r1.
 - Stable recovery folder created: `32_CURRENT_DOCS_2026-12-01_10.27-r1_STABLE` / `1z0BTgch6kFWJyEJRxiltEgLV1MtVCMZs`.
-- Stable closeout remains **OPEN** until private profile/history and Drive exactly-10 document read-back are complete.
+- Stable closeout first-pass recovery is **CLOSED / COMPLETE**: private anchor `1fa72d8b952b1f6b7b2276fe048704b4e3092bd9`; Drive `32_CURRENT_DOCS_2026-12-01_10.27-r1_STABLE` / `1z0BTgch6kFWJyEJRxiltEgLV1MtVCMZs`; exactly 10 documents; first full 10/10 read-back PASS.
+- Final same-folder refresh/read-back after this status-marker merge is mirror verification only.
+
+
+## Stable recovery closeout — CLOSED / COMPLETE
+- Public closeout foundation PR #766 merged as `b6d49f13ed69355397c3f2a4d24851d101606dfc`.
+- Private final Stable anchor: `1fa72d8b952b1f6b7b2276fe048704b4e3092bd9`.
+- Drive checkpoint: `32_CURRENT_DOCS_2026-12-01_10.27-r1_STABLE` / `1z0BTgch6kFWJyEJRxiltEgLV1MtVCMZs`.
+- Folder contains exactly 10 standard recovery documents; first complete read-back 10/10 PASS.
+- Version-bearing copies confirm Stable/Latest r1 exact source; START_HERE is version-neutral by design.
+- No 10.27-r2 work was started during closeout.

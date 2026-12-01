@@ -2283,3 +2283,13 @@
 - Created Drive folder `32_CURRENT_DOCS_2026-12-01_10.27-r1_STABLE` / `1z0BTgch6kFWJyEJRxiltEgLV1MtVCMZs`.
 - Stable closeout remains OPEN until private profile/history and exactly 10 Drive recovery documents are populated/read back.
 - No 10.27-r2 product work started.
+
+
+## 01.12.2026 — v10.27-r1 Stable recovery first-pass CLOSED / COMPLETE
+
+- Public closeout foundation PR #766 merged as `b6d49f13ed69355397c3f2a4d24851d101606dfc`.
+- Private profile/history final Stable anchor: `1fa72d8b952b1f6b7b2276fe048704b4e3092bd9`.
+- Drive checkpoint `32_CURRENT_DOCS_2026-12-01_10.27-r1_STABLE` / `1z0BTgch6kFWJyEJRxiltEgLV1MtVCMZs` contains exactly 10 standard recovery documents.
+- First full 10/10 read-back PASS: every document readable; all version-bearing copies confirm Stable/Latest r1 and exact product source `2aed24532792c5c94a6a235ab69961891f1e30da`; START_HERE is version-neutral.
+- Stable recovery marked CLOSED / COMPLETE. After this final public status-marker merge, refresh the changed public recovery docs and TAXO_PROFILE in the same folder and repeat 10/10 read-back as final mirror verification.
+- No 10.27-r2 product work started.
