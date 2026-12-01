@@ -35,6 +35,7 @@ _ROWS = [
     ("Тахограф — шайби", "Tachograph — charts", "Tachograph — Schaublätter", "Tacógrafo — discos", "Tachygraphe — disques", "운행기록계 — 차트", "タコグラフ — チャート", "行车记录仪 — 纸盘"),
     ("Табель робочого часу", "Working-time sheet", "Arbeitszeittabelle", "Hoja de tiempo de trabajo", "Feuille du temps de travail", "근로시간표", "労働時間表", "工时表"),
     ("Табель обліку", "Timekeeping", "Zeiterfassung", "Control horario", "Suivi du temps", "근태 관리", "勤務時間管理", "考勤"),
+    ("Графіки", "Schedules", "Pläne", "Horarios", "Plannings", "일정", "スケジュール", "排班"),
     ("Графік водіїв", "Driver schedule", "Fahrerplan", "Horario de conductores", "Planning des conducteurs", "운전자 일정", "運転者スケジュール", "驾驶员排班"),
     ("Робоче сховище", "Workspace", "Arbeitsdatenspeicher", "Espacio de trabajo", "Espace de travail", "작업 저장소", "作業ストレージ", "工作存储"),
     ("Резервна копія", "Backup", "Sicherung", "Copia de seguridad", "Sauvegarde", "백업", "バックアップ", "备份"),
