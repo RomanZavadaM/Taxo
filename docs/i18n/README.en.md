@@ -8,15 +8,15 @@ Taxo is a desktop system for transport companies: staff and vehicles, schedules 
 
 **Stable / Latest:** [Taxo 10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4), 8 canonical assets, exact product source `956f7804a34218f7264561a3c1e07a7965965cf0`, prerelease=false, GitHub Latest.
 
-**Current Test:** [Taxo 10.26-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r10), prerelease=true, 8 canonical assets, exact immutable product/tag target `8fd14f9a1fea053176e7d71422e79eb95cea7b90`. Exact-source START passed 1835/1835; Windows, Windows 7 and macOS Intel/ARM passed, including Windows/Win7 Defender and integrity gates; publisher #46639423269 succeeded.
+**Current Test:** [Taxo 10.27-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r1), prerelease=true, 8 canonical assets, exact immutable product/tag target `2aed24532792c5c94a6a235ab69961891f1e30da`. Exact-source START passed 1839/1839; Windows, Windows 7 and macOS Intel/ARM passed, including Windows/Win7 Defender and integrity gates; publisher #46648148140 succeeded.
 
-**Stable / Latest remains v10.26-r4.** r10 is an architecture-only Test release. The Stable download links below intentionally remain on r4.
+**Stable / Latest remains v10.26-r4.** r1 is the second architecture-only Test slice in Issue #290. The Stable download links below intentionally remain on r4.
 
-## What r10 changes
+## What r1 changes
 
-r10 starts Issue #290 with one behavior-preserving extraction: waybill odometer/mileage parsing, forecast/display, consistency warnings and persistence were moved from `main.py` to `src/taxo/waybill_odometer.py`. `main.py` was reduced from 15,738 to 15,617 lines. Existing `main.<function>` names remain available through import/re-export, so the public behavior is unchanged.
+r1 performs one behavior-preserving extraction: `waybill_date_range_label` and `waybill_time_label` moved from `main.py` to `src/taxo/waybill_datetime.py`. `main.py` was reduced from 15,617 to 15,597 lines. Existing `main.<function>` names remain available through import/re-export, so callers keep the same API.
 
-There is no database-schema, plan/fact, storage or user-data change in r10. The unified document catalog and source-owned document features from r5–r9 remain unchanged. Issue #289 is completed after a fresh inventory found no additional honest file-bearing source domain. Generated/export files in `Output` are still not catalog sources merely because Taxo generated them.
+There is no database-schema, plan/fact, storage or user-data change in r1. The previous r10 odometer/mileage extraction remains owned by `src/taxo/waybill_odometer.py`; the unified document catalog and source-owned document features remain unchanged.
 
 ## Language status
 

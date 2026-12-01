@@ -8,15 +8,15 @@ Taxo는 운송 사업자를 위한 데스크톱 시스템입니다. 직원과 �
 
 **Stable / Latest:** [Taxo 10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4), canonical asset 8개, 정확한 제품 소스 `956f7804a34218f7264561a3c1e07a7965965cf0`, prerelease=false, GitHub Latest.
 
-**Current Test:** [Taxo 10.26-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r10), prerelease=true, canonical asset 8개, 정확한 immutable product/tag target `8fd14f9a1fea053176e7d71422e79eb95cea7b90`. exact-source START 1835/1835, Windows, Windows 7, macOS Intel/ARM 및 Windows/Win7 Defender·무결성 검사를 통과했고 publisher #46639423269도 성공했습니다.
+**Current Test:** [Taxo 10.27-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r1), prerelease=true, canonical asset 8개, 정확한 immutable product/tag target `2aed24532792c5c94a6a235ab69961891f1e30da`. exact-source START 1839/1839, Windows, Windows 7, macOS Intel/ARM 및 Windows/Win7 Defender·무결성 검사를 통과했고 publisher #46648148140도 성공했습니다.
 
-**Stable / Latest는 v10.26-r4를 유지합니다.** r10은 아키텍처 전용 Test 릴리스이며 Stable 다운로드 링크는 r4를 유지합니다.
+**Stable / Latest는 v10.26-r4를 유지합니다.** r1은 Issue #290의 두 번째 아키텍처 전용 Test 단계이며 Stable 다운로드 링크는 r4를 유지합니다.
 
-## r10의 변경 사항
+## r1의 변경 사항
 
-r10은 Issue #290의 첫 번째 동작 보존형 분리 작업입니다. 운행 문서의 주행거리계/주행거리 검증, 예측/표시, 일관성 경고 및 저장 로직을 `main.py`에서 `src/taxo/waybill_odometer.py`로 옮겼습니다. `main.py`는 15,738줄에서 15,617줄로 줄었습니다. 기존 `main.<function>` 이름은 import/re-export로 계속 사용할 수 있습니다.
+r1은 동작을 바꾸지 않는 분리 작업입니다. `waybill_date_range_label`과 `waybill_time_label`을 `main.py`에서 `src/taxo/waybill_datetime.py`로 옮겼습니다. `main.py`는 15,617줄에서 15,597줄로 줄었습니다. 기존 `main.<function>` 이름은 import/re-export로 계속 사용할 수 있습니다.
 
-r10은 DB 스키마, plan/fact, 저장 구조 또는 사용자 데이터를 변경하지 않습니다. r5–r9의 통합 문서 카탈로그와 source-owned 문서 기능은 그대로 유지됩니다. 새 inventory에서 추가할 정직한 file-bearing source domain이 없어서 Issue #289는 완료되었습니다. `Output` 생성 파일은 존재한다는 이유만으로 카탈로그 source가 되지 않습니다.
+r1은 DB 스키마, plan/fact, 저장 구조 또는 사용자 데이터를 변경하지 않습니다. 이전 r10의 주행거리계/주행거리 분리는 `src/taxo/waybill_odometer.py`에 그대로 있으며 문서 카탈로그와 source-owned 문서 기능도 변경되지 않습니다.
 
 ## 언어 상태
 
