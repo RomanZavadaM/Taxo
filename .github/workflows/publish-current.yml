@@ -1,6 +1,6 @@
 name: Publish current Taxo release
-# Test publish trigger: Taxo 10.27-r1 exact source 2aed24532792c5c94a6a235ab69961891f1e30da; full package.
-# Stable promotion: Taxo 10.26-r4 exact product source 956f7804a34218f7264561a3c1e07a7965965cf0; reuse existing 8 verified assets.
+# Test publish trigger: Taxo 10.27-r2 exact source 689813d2faa67a8e46a6f1c25e696841d9fa2a4a; full package.
+# Stable promotion: Taxo 10.27-r1 exact product source 2aed24532792c5c94a6a235ab69961891f1e30da; reuse existing 8 verified assets.
 
 on:
   workflow_dispatch:
