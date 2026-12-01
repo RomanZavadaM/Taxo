@@ -3,7 +3,7 @@
 ## Актуальний стан
 
 - **Stable/Latest:** [10.27-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r1), exact source `2aed24532792c5c94a6a235ab69961891f1e30da`, 8 canonical assets, prerelease=false, GitHub Latest.
-- **Current Test:** окремого новішого Test немає; наступна вільна ревізія — 10.27-r2.
+- **Current Test:** [10.27-r2](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r2), exact source `689813d2faa67a8e46a6f1c25e696841d9fa2a4a`, 8 assets, prerelease=true; START 1843/1843 + Windows/Win7/macOS + Defender/integrity PASS.
 - **r1 exact proof:** START #46646174114 — 1839/1839 PASS; Windows #46646174016; Win7 #46646173968; macOS #46646173956 — SUCCESS; Defender/integrity PASS.
 - **Previous Stable / rollback:** [10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4).
 

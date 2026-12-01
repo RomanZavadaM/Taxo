@@ -1,6 +1,6 @@
 # Дані, зберігання та резервування — Taxo 10.x
 
-**Актуально 01.12.2026:** Stable/Latest — **10.27-r1**, exact product source `2aed24532792c5c94a6a235ab69961891f1e30da`, 8 assets, prerelease=false, GitHub Latest; exact-source START 1839/1839 + Windows/Win7/macOS + Defender/integrity PASS. Окремого новішого Current Test немає; наступна вільна ревізія — 10.27-r2.
+**Актуально 01.12.2026:** Stable/Latest — **10.27-r1**, exact product source `2aed24532792c5c94a6a235ab69961891f1e30da`, 8 assets, prerelease=false, GitHub Latest; exact-source START 1839/1839 + Windows/Win7/macOS + Defender/integrity PASS. Current Test — **10.27-r2**, exact source `689813d2faa67a8e46a6f1c25e696841d9fa2a4a`; наступна вільна ревізія після recovery — **10.27-r3**.
 
 ## Stable 10.27-r1: storage contract unchanged
 
