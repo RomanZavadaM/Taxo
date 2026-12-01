@@ -1,9 +1,15 @@
-# Адміністрування, робоче сховище і резервні копії — Taxo Current Test 10.26-r8 / Stable 10.26-r4
+# Адміністрування, робоче сховище і резервні копії — Taxo Current Test 10.26-r9 / Stable 10.26-r4
 
-> **Актуально 30.11.2026:** Stable/Latest — **10.26-r4**, exact product source `956f7804a34218f7264561a3c1e07a7965965cf0`, 8 assets, prerelease=false, GitHub Latest. **Current Test:** [v10.26-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r8), prerelease=true, 8 canonical assets, exact product/tag target `a4e135f5a620b131d981649090dd31f7da731103`; exact-source START #46493101879 — 1823/1823 PASS; Windows #46493100956, Win7 #46493100866, macOS #46493101025 — SUCCESS; Defender/integrity PASS; publisher #46495365505 — SUCCESS. **Stable/Latest лишається 10.26-r4.**
+> **Актуально 01.12.2026:** Stable/Latest — **10.26-r4**, exact product source `956f7804a34218f7264561a3c1e07a7965965cf0`, 8 assets, prerelease=false, GitHub Latest. **Current Test:** [v10.26-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r9), prerelease=true, 8 canonical assets, exact product/tag target `c2e3b26c0c7a172ce697886930f8a5135eebe722`; exact-source START #46608734785 — 1831/1831 PASS; Windows #46608734640, Win7 #46608734649, macOS #46608734653 — SUCCESS; Defender/integrity PASS; publisher #46610755341 — SUCCESS. **Stable/Latest лишається 10.26-r4.**
 >
 > UI Taxo зараз український; Windows installer — українська + English; перекладені README UA/EN/DE/ES/FR/KO/JA не означають локалізований UI.
 
+
+### r9: документи заявки також не створюють другого сховища
+
+Фото/документи exact заявки на несправність/ремонт зберігаються у `Data/STOIRDocuments/request_<request_id>`, metadata — у наявній основній БД. Каталог лише read-only індексує `stoir_request_document`. Не переносіть source-файли вручну і не створюйте паралельну папку документів.
+
+Штатний workspace backup включає та перевіряє як документи виконаних подій r8, так і request documents r9.
 
 ### r8: каталог не створює другого сховища
 
@@ -23,7 +29,7 @@ Taxo відокремлює програму від робочих даних. �
 - резервні копії;
 - сформовані документи;
 - копії документів транспортних засобів у `Data/VehicleDocuments`;
-- документи фактів ТО/ремонту у `Data/STOIRDocuments`;
+- документи фактів ТО/ремонту та заявок на несправність/ремонт у `Data/STOIRDocuments`;
 - архіви ревізій;
 - журнали помилок/службові файли.
 
@@ -40,7 +46,7 @@ Taxo відокремлює програму від робочих даних. �
 
 ## Перенесення сховища
 
-Для нового комп’ютера або другого екземпляра використовуйте **«Повна копія / перенесення…»**. Вона переносить обидві SQLite-бази, документи працівників і ТЗ, документи фактів ТО/ремонту СТОІР, тахографічні скани та вибрані дані Output відповідно до штатних правил. Історія старих резервних копій і технічні логи не дублюються.
+Для нового комп’ютера або другого екземпляра використовуйте **«Повна копія / перенесення…»**. Вона переносить обидві SQLite-бази, документи працівників і ТЗ, документи фактів ТО/ремонту і заявок СТОІР, тахографічні скани та вибрані дані Output відповідно до штатних правил. Історія старих резервних копій і технічні логи не дублюються.
 
 Перенесення виконуйте штатною функцією Taxo. Після перенесення:
 1. перевірте, що нове сховище відкривається;

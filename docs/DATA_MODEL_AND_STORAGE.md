@@ -1,6 +1,20 @@
 # Дані, зберігання та резервування — Taxo 10.x
 
-**Актуальний стан 30.11.2026:** Stable/Latest — **10.26-r4**, exact product source `956f7804a34218f7264561a3c1e07a7965965cf0`, 8 assets, prerelease=false, GitHub Latest. **Current Test:** [v10.26-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r8), prerelease=true, 8 canonical assets, exact product/tag target `a4e135f5a620b131d981649090dd31f7da731103`; exact-source START #46493101879 — 1823/1823 PASS; Windows #46493100956, Win7 #46493100866, macOS #46493101025 — SUCCESS; Defender/integrity PASS; publisher #46495365505 — SUCCESS. **Stable/Latest лишається 10.26-r4.**
+**Актуальний стан 01.12.2026:** Stable/Latest — **10.26-r4**, exact product source `956f7804a34218f7264561a3c1e07a7965965cf0`, 8 assets, prerelease=false, GitHub Latest. **Current Test:** [v10.26-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r9), prerelease=true, 8 canonical assets, exact product/tag target `c2e3b26c0c7a172ce697886930f8a5135eebe722`; exact-source START #46608734785 — 1831/1831 PASS; Windows #46608734640, Win7 #46608734649, macOS #46608734653 — SUCCESS; Defender/integrity PASS; publisher #46610755341 — SUCCESS. **Stable/Latest лишається 10.26-r4.**
+
+## Current Test 10.26-r9: документи exact заявки СТОІР
+
+- real request files: `Data/STOIRDocuments/request_<request_id>/...`;
+- metadata owner: existing main DB / `vehicle_repair_request_documents`;
+- stable file identity: `vehicle_repair_request_documents.id`; business owner: exact `vehicle_repair_requests.id + vehicle_id`;
+- supported first slice: defect/damage photo, defect act/list, diagnostic/conclusion, estimate/invoice, other request document;
+- original selected file is copied into managed workspace and is not moved/deleted;
+- content, managed-path, size and SHA-256 integrity are validated;
+- catalog key `stoir_request_document:<id>` is logical/read-only; catalog does not create another byte copy;
+- workspace backup/restore includes and validates request documents;
+- generated `Output` remains output, not a document source merely because files exist.
+
+r9 also keeps new code modular: request persistence and STOIR file dialogs live outside monolithic `main.py`.
 
 ## Current Test 10.26-r8: STOІР як реальний file-bearing domain
 

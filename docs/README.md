@@ -1,13 +1,13 @@
 # Документація Taxo
 
-## Актуальний стан — 30.11.2026
+## Актуальний стан — 01.12.2026
 
 - **Stable / Latest:** [Taxo 10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4), exact product source `956f7804a34218f7264561a3c1e07a7965965cf0`, 8 canonical assets, prerelease=false, GitHub Latest.
-- **Current Test:** [Taxo 10.26-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r8), prerelease=true, exact immutable product target `a4e135f5a620b131d981649090dd31f7da731103`, 8 canonical assets; publisher #46495365505 — SUCCESS.
-- **Final exact-source r8 CI:** START #46493101879 — 1823/1823 PASS; Windows #46493100956 — SUCCESS; Win7 #46493100866 — SUCCESS; macOS #46493101025 — SUCCESS; Defender/integrity PASS.
+- **Current Test:** [Taxo 10.26-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r9), prerelease=true, exact immutable product target `c2e3b26c0c7a172ce697886930f8a5135eebe722`, 8 canonical assets; publisher #46610755341 — SUCCESS.
+- **Final exact-source r8 CI:** START #46608734785 — 1831/1831 PASS; Windows #46608734640 — SUCCESS; Win7 #46608734649 — SUCCESS; macOS #46608734653 — SUCCESS; Defender/integrity PASS.
 - **Stable / Latest:** r4 не змінювався; r8 лишається Test/prerelease.
 
-r8 продовжує Issue #289: СТОІР отримав власне кероване зберігання реальних файлів факту ТО/ремонту, а єдиний каталог — read-only source `stoir_document` з exact переходом до події. Generated/export файли з `Output` не стають джерелом каталогу лише через факт їх створення.
+r9 продовжує Issue #289: exact заявки на несправність/ремонт отримали source-owned фото/документи, а каталог — read-only source `stoir_request_document` з точним переходом до заявки. r9 також виносить файлове зберігання та діалоги СТОІР у тематичні модулі; `main.py` не роздувається. Generated/export файли з `Output` не стають джерелом каталогу лише через факт їх створення.
 
 Головна мова застосунку й повної документації — **українська**. Публічний короткий README додатково перекладений [англійською, німецькою, іспанською, французькою, корейською та японською](i18n/README.md). Ці переклади не означають локалізований UI: інтерфейс Taxo зараз український; Windows installer підтримує українську та English.
 
@@ -32,6 +32,7 @@ r8 продовжує Issue #289: СТОІР отримав власне кер�
 - [HANDOFF_CURRENT](../HANDOFF_CURRENT.md)
 - [PROJECT_STATE](../PROJECT_STATE.md)
 - [Release index](releases/RELEASE_INDEX.md)
+- [Release notes 10.26-r9](releases/RELEASE_NOTES_v10.26-r9.md)
 - [Release notes 10.26-r8](releases/RELEASE_NOTES_v10.26-r8.md)
 - [Release notes 10.26-r7](releases/RELEASE_NOTES_v10.26-r7.md)
 - [Release notes 10.26-r6](releases/RELEASE_NOTES_v10.26-r6.md)
