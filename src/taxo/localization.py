@@ -21,7 +21,7 @@ from localization_catalogs import CATALOGS, LANGUAGE_NAMES, SUPPORTED_LOCALES
 DEFAULT_LOCALE = "uk"
 _LOCALE = DEFAULT_LOCALE
 _INSTALLED = False
-_VAR_CHOICE_MAPS = weakref.WeakKeyDictionary()
+_VAR_CHOICE_MAPS = {}
 _COMBO_CHOICE_MAPS = weakref.WeakKeyDictionary()
 _UK_RE = re.compile(r"[А-Яа-яІіЇїЄєҐґ]")
 
@@ -185,17 +185,37 @@ def _choice_mapping(values):
     }
 
 
-def _register_choice_variable(variable, mapping):
-    if variable is None or mapping is None or not isinstance(variable, tk.StringVar):
+def _variable_key(variable, tk_owner=None):
+    """Return a stable key without relying on tkinter.Variable hashability."""
+    if isinstance(variable, tk.StringVar):
+        return (id(variable._tk), str(variable))
+    name = str(variable or "").strip()
+    if not name or tk_owner is None:
+        return None
+    return (id(tk_owner), name)
+
+
+def _register_choice_variable(variable, mapping, tk_owner=None):
+    if variable is None or mapping is None:
         return
-    _VAR_CHOICE_MAPS[variable] = mapping
-    try:
-        raw = _ORIGINAL_STRINGVAR_GET(variable)
-        display = mapping["canonical_to_display"].get(raw, raw)
-        if display != raw:
-            _ORIGINAL_STRINGVAR_SET(variable, display)
-    except tk.TclError:
-        pass
+    key = _variable_key(variable, tk_owner)
+    if key is None:
+        return
+    _VAR_CHOICE_MAPS[key] = mapping
+    if isinstance(variable, tk.StringVar):
+        try:
+            raw = _ORIGINAL_STRINGVAR_GET(variable)
+            display = mapping["canonical_to_display"].get(raw, raw)
+            if display != raw:
+                _ORIGINAL_STRINGVAR_SET(variable, display)
+        except tk.TclError:
+            pass
+
+
+def _unregister_choice_variable(variable, tk_owner=None):
+    key = _variable_key(variable, tk_owner)
+    if key is not None:
+        _VAR_CHOICE_MAPS.pop(key, None)
 
 
 _ORIGINAL_STRINGVAR_GET = tk.StringVar.get
@@ -210,14 +230,14 @@ _ORIGINAL_COMBO_SETITEM = ttk.Combobox.__setitem__
 
 def _localized_stringvar_get(self):
     raw = _ORIGINAL_STRINGVAR_GET(self)
-    mapping = _VAR_CHOICE_MAPS.get(self)
+    mapping = _VAR_CHOICE_MAPS.get(_variable_key(self))
     if mapping is None:
         return raw
     return mapping["display_to_canonical"].get(raw, raw)
 
 
 def _localized_stringvar_set(self, value):
-    mapping = _VAR_CHOICE_MAPS.get(self)
+    mapping = _VAR_CHOICE_MAPS.get(_variable_key(self))
     if mapping is not None:
         value = mapping["canonical_to_display"].get(value, value)
     return _ORIGINAL_STRINGVAR_SET(self, value)
@@ -233,7 +253,7 @@ def _localized_combo_init(self, master=None, **kwargs):
     _ORIGINAL_COMBO_INIT(self, master, **kwargs)
     if mapping is not None:
         _COMBO_CHOICE_MAPS[self] = mapping
-        _register_choice_variable(variable, mapping)
+        _register_choice_variable(variable, mapping, self.tk)
 
 
 def _localized_combo_get(self):
@@ -254,20 +274,30 @@ def _localized_combo_set(self, value):
 def _localized_combo_configure(self, cnf=None, **kwargs):
     variable = kwargs.get("textvariable")
     values = kwargs.get("values")
-    mapping = _choice_mapping(values) if values is not None else None
+    values_changed = values is not None
+    mapping = _choice_mapping(values) if values_changed else None
     if mapping is not None:
         kwargs = dict(kwargs)
         kwargs["values"] = mapping["displayed"]
     result = _ORIGINAL_COMBO_CONFIGURE(self, cnf, **kwargs)
+    if variable is None:
+        try:
+            variable = str(_ORIGINAL_COMBO_GETITEM(self, "textvariable") or "")
+        except Exception:
+            variable = None
     if mapping is not None:
         _COMBO_CHOICE_MAPS[self] = mapping
-        if variable is None:
-            try:
-                variable_name = str(_ORIGINAL_COMBO_GETITEM(self, "textvariable") or "")
-                variable = self.getvar(variable_name) if variable_name else None
-            except Exception:
-                variable = None
-        _register_choice_variable(variable, mapping)
+        _register_choice_variable(variable, mapping, self.tk)
+        try:
+            raw = _ORIGINAL_COMBO_GET(self)
+            display = mapping["canonical_to_display"].get(raw, raw)
+            if display != raw:
+                _ORIGINAL_COMBO_SET(self, display)
+        except tk.TclError:
+            pass
+    elif values_changed:
+        _COMBO_CHOICE_MAPS.pop(self, None)
+        _unregister_choice_variable(variable, self.tk)
     return result
 
 
@@ -282,9 +312,24 @@ def _localized_combo_getitem(self, key):
 def _localized_combo_setitem(self, key, value):
     if key == "values":
         mapping = _choice_mapping(value)
+        try:
+            variable = str(_ORIGINAL_COMBO_GETITEM(self, "textvariable") or "")
+        except Exception:
+            variable = None
         if mapping is not None:
             _COMBO_CHOICE_MAPS[self] = mapping
-            return _ORIGINAL_COMBO_SETITEM(self, key, mapping["displayed"])
+            _register_choice_variable(variable, mapping, self.tk)
+            result = _ORIGINAL_COMBO_SETITEM(self, key, mapping["displayed"])
+            try:
+                raw = _ORIGINAL_COMBO_GET(self)
+                display = mapping["canonical_to_display"].get(raw, raw)
+                if display != raw:
+                    _ORIGINAL_COMBO_SET(self, display)
+            except tk.TclError:
+                pass
+            return result
+        _COMBO_CHOICE_MAPS.pop(self, None)
+        _unregister_choice_variable(variable, self.tk)
     return _ORIGINAL_COMBO_SETITEM(self, key, value)
 
 
