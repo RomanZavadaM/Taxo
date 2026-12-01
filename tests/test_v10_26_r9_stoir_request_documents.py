@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""10.26-r9 — real files attached to exact STOIR repair requests."""
+"""10.26-r10 — real files attached to exact STOIR repair requests."""
 from __future__ import annotations
 
 import hashlib
@@ -85,10 +85,10 @@ class R9StoirRequestDocumentTests(unittest.TestCase):
         )
 
     def test_candidate_identity_keeps_stable_r4(self):
-        self.assertEqual(main.APP_VERSION, "10.26-r9")
+        self.assertEqual(main.APP_VERSION, "10.26-r10")
         self.assertEqual(
             (ROOT / "VERSION.txt").read_text("utf-8"),
-            "Version: 10.26-r9\n",
+            "Version: 10.26-r10\n",
         )
         self.assertEqual(
             (ROOT / ".release" / "stable-current").read_text("utf-8"),
@@ -157,7 +157,7 @@ class R9StoirRequestDocumentTests(unittest.TestCase):
         create_workspace_backup_archive(
             self.root,
             archive,
-            app_version="10.26-r9",
+            app_version="10.26-r10",
         )
         target = Path(self.temp.name) / "restored"
         restore_workspace_backup_archive(archive, target)
