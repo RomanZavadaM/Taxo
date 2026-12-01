@@ -200,7 +200,7 @@ class TccDriverBusBindingR3Test(unittest.TestCase):
         self.assertIn('APP_VERSION = "10.27-r2"', (ROOT / "main.py").read_text("utf-8"))
         self.assertIn("Taxo 10.27-r2", (ROOT / "START.bat").read_text("utf-8"))
         self.assertEqual((ROOT / ".release" / "full-current").read_text("utf-8"), "10.27-r2\n")
-        self.assertEqual((ROOT / ".release" / "stable-current").read_text("utf-8"), "10.27-r2\n")
+        self.assertEqual((ROOT / ".release" / "stable-current").read_text("utf-8"), "10.27-r1\n")
 
 
 if __name__ == "__main__":
