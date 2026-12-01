@@ -31,19 +31,19 @@ class CorrespondenceRegistryR1Tests(unittest.TestCase):
         root = Path(__file__).resolve().parents[1]
         self.assertEqual(
             (root / "VERSION.txt").read_text("utf-8"),
-            "Version: 10.26-r8\n",
+            "Version: 10.26-r9\n",
         )
         self.assertIn(
-            'APP_VERSION = "10.26-r8"',
+            'APP_VERSION = "10.26-r9"',
             (root / "main.py").read_text("utf-8"),
         )
         start = (root / "START.bat").read_text("utf-8")
-        self.assertIn("Taxo 10.26-r8", start)
+        self.assertIn("Taxo 10.26-r9", start)
         self.assertIn("correspondence_registry.py", start)
         self.assertIn("correspondence_service.py", start)
         self.assertEqual(
             (root / ".release" / "full-current").read_text("utf-8"),
-            "10.26-r8\n",
+            "10.26-r9\n",
         )
 
     def setUp(self):
