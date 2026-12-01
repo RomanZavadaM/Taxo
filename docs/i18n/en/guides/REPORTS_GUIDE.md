@@ -1,0 +1,19 @@
+# Reports and printing
+
+Taxo produces PDF and/or Excel for timesheets, schedules, personnel, driver work/rest control, the 60-day activity register, waybills, activity-attestation forms, vehicle-document status and other operational records.
+
+## Rules
+- Reports use stored/confirmed data; missing facts are not silently invented.
+- PDF is the print-oriented format; Excel is intended for controlled editing/analysis where offered.
+- Preview the report before official use.
+- Paper signature status and a stored scan are separate facts.
+- Generated Output does not automatically become a source-owned document in the unified catalog.
+
+## Personnel schedules
+Choose the employees explicitly before producing employee-facing schedule PDF/Excel. Internal staffing warnings for other roles must not leak into that personal output.
+
+## Vehicle document report
+The report is date-sensitive and can use historical document revisions. Local document control is independent of state-registry reconciliation.
+
+## Printing
+Taxo can internally view supported PDF/image files. DOCX opens through the installed external application when appropriate. If a generated file is missing, regenerate it from the owning record rather than creating an unrelated copy.
