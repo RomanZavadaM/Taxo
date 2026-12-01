@@ -28,5 +28,10 @@ No big-bang rewrite, no business feature mixed in, compatibility re-export prese
 ## Document/storage boundary
 Issue #289 CLOSED. Existing source families, backup/restore and OCR/AI ANALYZE → PROPOSE → REVIEW → explicit APPLY boundaries are unchanged. Generated `Output` is not a source family merely because a file exists.
 
+## Historical rollback invariants
+- Taxo 10.3 / `v10.3` remains an immutable historical rollback checkpoint.
+- Exact immutable source: `7d2044d2cad00acdd7d6fccdad2ffc037dc2bf60`.
+- Historical release metadata is not rewritten by current Stable/Test changes.
+
 ## Recovery r1 — OPEN
 Product and release are complete. Public docs → private profile → new Drive 10-document checkpoint/read-back → final closeout. No 10.27-r2 before CLOSED / COMPLETE.
