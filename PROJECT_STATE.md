@@ -125,3 +125,13 @@ After final Drive refresh/read-back, next free code revision is **10.27-r2**. St
 - Route parser was deliberately left in main because it still shares `time_to_minutes`.
 - Exact product source: `689813d2faa67a8e46a6f1c25e696841d9fa2a4a`; START #46703479214 — 1843/1843 PASS; Windows #46703478995; Win7 #46703478956; macOS #46703479192 — SUCCESS; Windows/Win7 Defender + integrity PASS; publisher #46706005312 SUCCESS.
 - Next free revision after recovery is **10.27-r3**, reserved for Issue #769 localization.
+
+
+## Recovery 10.27-r2 — CLOSED / COMPLETE
+- Public recovery/docs base before final marker: `275d290e1e881481957d98dfe0943b5833c15caa`.
+- Private profile/history anchor: `68568c6ea4f5a2d19d5be25a14ab6103c56f3278`.
+- Drive checkpoint: `33_CURRENT_DOCS_2026-12-01_10.27-r2_TEST` / `1j9NQhAzW5K26_qXbtMD8n32YpO1BrCz9`.
+- Exactly 10 standard recovery documents; first full 10/10 read-back PASS.
+- Version-bearing copies confirm Current Test `v10.27-r2`, exact source `689813d2faa67a8e46a6f1c25e696841d9fa2a4a`, publisher #46706005312 and Stable/Latest `v10.27-r1`; START_HERE is version-neutral.
+- Final same-folder refresh/read-back after this marker merge is mirror verification only.
+- No 10.27-r3 code has started.

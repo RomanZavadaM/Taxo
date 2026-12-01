@@ -13,8 +13,12 @@
 - No business/schema/plan-fact/storage/user-data behavior change.
 - Issue #290 OPEN. Localization Issue #769 OPEN: next product priority after r2 recovery.
 
-## Recovery r2 — OPEN
-Public docs are being synchronized. Private `profile/taxo` and Drive checkpoint `33_CURRENT_DOCS_2026-12-01_10.27-r2_TEST` must be created/verified before r2 is CLOSED / COMPLETE.
+## Recovery r2 — CLOSED / COMPLETE
+- Public recovery/docs merge: `275d290e1e881481957d98dfe0943b5833c15caa`.
+- Private final first-pass anchor: `68568c6ea4f5a2d19d5be25a14ab6103c56f3278`.
+- Drive checkpoint: `33_CURRENT_DOCS_2026-12-01_10.27-r2_TEST` / `1j9NQhAzW5K26_qXbtMD8n32YpO1BrCz9`.
+- Exactly 10 standard documents; first full 10/10 read-back PASS.
+- After this final public marker merges, refresh HANDOFF / PROJECT_STATE / CHECKPOINT_CURRENT / WORKLOG plus TAXO_PROFILE in the same Drive folder and repeat 10/10. This mirror verification does not alter product/tag/assets/Stable.
 
 ## Next
 Finish r2 recovery completely. Only after CLOSED / COMPLETE start `10.27-r3` as the localization slice from Issue #769: runtime UI + installer + current documentation for uk/en/de/es/fr/ko/ja/zh-CN. Stable r1 must not move without owner command.
