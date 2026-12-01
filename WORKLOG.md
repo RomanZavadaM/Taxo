@@ -2211,3 +2211,16 @@
 - First full 10/10 read-back PASS: version-bearing copies confirm r9 exact source, publisher and Stable r4; START_HERE is version-neutral by design.
 - This recovery-only change marks HANDOFF_CURRENT / PROJECT_STATE / CHECKPOINT_CURRENT / WORKLOG CLOSED / COMPLETE. After merge those changed public copies plus TAXO_PROFILE are refreshed in the same Drive checkpoint and read back again.
 - Issue #289 remains OPEN. No 10.26-r10 product work was started.
+
+## 01.12.2026 — 10.26-r10 architecture extraction published
+
+- Fresh post-r9 inventory closed Issue #289 as completed: no additional honest source-owned file domain remained; generated `Output` stays excluded.
+- Issue #290 selected for the next line. First slice is behavior-preserving only: waybill odometer/mileage helpers and persistence moved from monolithic `main.py` to `src/taxo/waybill_odometer.py`.
+- `main.py` reduced from 15 738 to 15 617 lines. Old `main.<function>` names remain available through import/re-export; new module has no Tk or `main` dependency.
+- Added regression ownership/no-growth guard. Current-version assertions were synchronized without weakening business tests.
+- Product PR #756 exact head `8d7f4db459a4ee90a0114a32ee5ced5334856987`: START #46637419029 — 1835/1835 PASS; Windows #46637419044, Win7 #46637418941, macOS #46637418969 — SUCCESS; Defender/integrity PASS.
+- PR #756 merged as immutable product source `8fd14f9a1fea053176e7d71422e79eb95cea7b90`.
+- Guarded release trigger PR #757 merged as `9e1180218a9f28bbacf4fdff0fdfa82fa5a10e5a`; publisher #46639423269 SUCCESS.
+- Published `v10.26-r10`: prerelease=true, exactly 8 canonical assets, exact tag target `8fd14f9a1fea053176e7d71422e79eb95cea7b90`.
+- Stable/Latest remains `v10.26-r4`, exact source `956f7804a34218f7264561a3c1e07a7965965cf0`.
+- Recovery r10 now enters docs/private/Drive closeout. Do not start 10.27-r1 before recovery is CLOSED / COMPLETE.
