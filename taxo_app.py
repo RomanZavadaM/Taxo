@@ -11,7 +11,7 @@ import main as core
 CANONICAL_APP_VERSION = core.APP_VERSION
 from application_context import build_application_services
 from feature_layers import install_feature_layers
-from version_identity import pin_application_version
+from version_identity import pin_application_version\nfrom localization import install_tk_localization
 
 
 # Historical source-contract manifest.
@@ -176,6 +176,7 @@ def run():
         return
     try:
         migrated, old_db = core.init_db()
+        install_tk_localization(core.get_setting("ui_language", "uk"))
         app = App()
         app.after(120, lambda: _bring_main_window_to_front(app))
         if migrated and old_db:
