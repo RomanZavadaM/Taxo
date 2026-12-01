@@ -1,6 +1,6 @@
 # Типові проблеми — Taxo
 
-**Stable/Latest: [10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4).** **Current Test:** [v10.26-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r8), prerelease=true, 8 canonical assets, exact target `a4e135f5a620b131d981649090dd31f7da731103`; exact-source START 1823/1823 + Windows/Win7/macOS + Defender/integrity PASS; publisher #46495365505 SUCCESS. **Stable/Latest лишається 10.26-r4.**
+**Stable/Latest: [10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4).** **Current Test:** [v10.26-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r9), prerelease=true, 8 canonical assets, exact target `c2e3b26c0c7a172ce697886930f8a5135eebe722`; exact-source START 1831/1831 + Windows/Win7/macOS + Defender/integrity PASS; publisher #46610755341 SUCCESS. **Stable/Latest лишається 10.26-r4.**
 
 
 > **r7 / тахографічні скани:** якщо запис є в каталозі, але файл після restore відсутній, перевірте, чи повна копія створювалась із увімкненим включенням тахографічних сканів. Каталог не створює запасну копію scan bytes у DocumentVault.
@@ -62,6 +62,12 @@
 - чи використовується локальне, мережеве або хмарне сховище.
 
 Не публікуйте у відкритому GitHub issue базу даних, скани тахокарт або документи з персональними даними.
+
+## Документ заявки СТОІР не відкривається
+
+Якщо фото/документ exact заявки на несправність/ремонт не відкривається, не підміняйте його випадковим файлом. Taxo перевіряє, що файл лишився всередині `Data/STOIRDocuments/request_<request_id>`, а size/SHA-256 збігаються з metadata. Відсутність або зміна файла має показуватися як проблема.
+
+Якщо **«Перейти до джерела»** не знаходить заявку, зафіксуйте stable document ID і request ID. Не створюйте нову заявку або дублікат документа лише для обходу проблеми.
 
 ## Документ СТОІР не відкривається
 

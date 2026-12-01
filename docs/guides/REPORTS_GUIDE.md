@@ -1,8 +1,10 @@
-# Звіти і друковані документи — Taxo Current Test 10.26-r8 / Stable 10.26-r4
+# Звіти і друковані документи — Taxo Current Test 10.26-r9 / Stable 10.26-r4
 
-**Актуальна Stable/Latest:** [10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4). **Current Test:** [v10.26-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r8), prerelease=true, 8 canonical assets, exact target `a4e135f5a620b131d981649090dd31f7da731103`; exact-source START 1823/1823 + Windows/Win7/macOS + Defender/integrity PASS; publisher #46495365505 SUCCESS. **Stable/Latest лишається 10.26-r4.** Історичні назви версій нижче відзначають появу відповідних функцій.
+**Актуальна Stable/Latest:** [10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4). **Current Test:** [v10.26-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r9), prerelease=true, 8 canonical assets, exact target `c2e3b26c0c7a172ce697886930f8a5135eebe722`; exact-source START 1831/1831 + Windows/Win7/macOS + Defender/integrity PASS; publisher #46610755341 SUCCESS. **Stable/Latest лишається 10.26-r4.** Історичні назви версій нижче відзначають появу відповідних функцій.
 
 > **Примітка r8:** r8 не змінює формули звітів, plan/fact або правила ТЦК. Він додає реальні документи факту ТО/ремонту до СТОІР та read-only каталогу. Шляхові листи, бланки підтвердження діяльності, звіти, відомості, графіки й інші generated `Output` форми лишаються результатом формування/друку і не стають окремим catalog source лише через наявність файла.
+
+> **Примітка r9:** r9 не змінює формули звітів або generated forms. Він додає реальні фото/документи exact заявки СТОІР до source-owned сховища й каталогу. Шляхові листи, бланки підтвердження діяльності, звіти та графіки з `Output` лишаються результатом формування/друку, а не окремим catalog source.
 
 ## Загальні правила
 
