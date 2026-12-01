@@ -18,5 +18,14 @@
 - no new business logic; no schema/plan-fact/storage/user-data change.
 - route schedule parser deferred because of shared `time_to_minutes` dependency.
 
-## Recovery r1 — OPEN
-Public docs synchronization is this closeout stage. Next: private `profile/taxo` → new Drive checkpoint with exactly 10 standard recovery documents → 10/10 read-back → final public/private closeout. Do not start 10.27-r2 before CLOSED / COMPLETE.
+## Recovery r1 — CLOSED / COMPLETE
+
+- Public multilingual docs/recovery PR #763 merged as `363b9a8aecd79494715f095e65d74f4ac845b5f5`.
+- Private profile/history anchor: `8099b7bf5743486425122e584a6315672bf93cf9`.
+- Drive checkpoint: `31_CURRENT_DOCS_2026-12-01_10.27-r1_TEST` / `1FdndgPnBIw_iVXYxJo723HLEWT1RWLmb`.
+- Folder contains exactly **10** standard recovery documents.
+- First full 10/10 read-back: **PASS**; all files readable, version-bearing copies confirm Current Test r1 exact source `2aed24532792c5c94a6a235ab69961891f1e30da`, publisher #46648148140 and Stable/Latest r4; `START_HERE.md` is version-neutral by design.
+- This final public status-marker does not alter product/tag/assets or Stable.
+- After merge, the changed recovery docs are refreshed in the same Drive folder and a second 10/10 read-back closes the mirror verification.
+- No 10.27-r2 product work started during closeout.
+
