@@ -1,13 +1,13 @@
 # Огляд системи Taxo — Stable 10.27-r1
 
-> **Актуально 01.12.2026:** Stable/Latest — **10.27-r1**, exact product source `2aed24532792c5c94a6a235ab69961891f1e30da`, 8 assets, prerelease=false, GitHub Latest; START 1839/1839 + Windows/Win7/macOS + Defender/integrity PASS. Попередній Stable `10.26-r4` збережено як rollback. Окремого новішого Current Test немає.
+> **Актуально 01.12.2026:** Stable/Latest — **10.27-r1**, exact product source `2aed24532792c5c94a6a235ab69961891f1e30da`, 8 assets, prerelease=false, GitHub Latest; START 1839/1839 + Windows/Win7/macOS + Defender/integrity PASS. Попередній Stable `10.26-r4` збережено як rollback. Current Test — **10.27-r2**.
 
 Taxo — настільна інформаційна система для обліку роботи водіїв, планування змін, оформлення супровідних документів, контролю робочого часу та вибіркової роботи з аналоговими тахокартами.
 
 
 ## Поточний Stable
 
-Stable/Latest — **10.27-r1**, exact product source `2aed24532792c5c94a6a235ab69961891f1e30da`, 8 assets, prerelease=false, GitHub Latest. Попередній Stable `10.26-r4` — rollback checkpoint. Окремого новішого Current Test немає; наступна вільна ревізія — `10.27-r2`.
+Stable/Latest — **10.27-r1**, exact product source `2aed24532792c5c94a6a235ab69961891f1e30da`, 8 assets, prerelease=false, GitHub Latest. Попередній Stable `10.26-r4` — rollback checkpoint. Current Test — **10.27-r2**; наступна вільна ревізія — `10.27-r2`.
 
 **Локалізація:** UI Taxo наразі український; Windows installer — UA/EN; перекладені README доступні UA/EN/DE/ES/FR/KO/JA і не є перекладом UI.
 ## Stable 10.27-r1 — архітектурний крок
@@ -233,3 +233,6 @@ r5 додає третє представлення кореспонденції
 
 Case membership не копіює файли/скани/attachments, не змінює номер листа і не створює sent/received/status. Архівована справа read-only до відновлення. Full backup/restore включає case-store.
 
+
+
+> **Current Test 10.27-r2:** exact source `689813d2faa67a8e46a6f1c25e696841d9fa2a4a`, 8 assets, prerelease=true; START 1843/1843, Windows/Win7/macOS and Defender/integrity PASS. Stable/Latest remains 10.27-r1.

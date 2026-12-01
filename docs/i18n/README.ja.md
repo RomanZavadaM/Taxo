@@ -8,9 +8,13 @@ Taxo は運送事業者向けのデスクトップシステムです。従業員
 
 **Stable / Latest:** [Taxo 10.27-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r1)、canonical assets 8 個、正確な product source `2aed24532792c5c94a6a235ab69961891f1e30da`、prerelease=false、GitHub Latest。exact-source START は 1839/1839、Windows、Windows 7、macOS Intel/ARM、Windows/Win7 Defender・integrity gate は成功しました。
 
-**Current Test:** Stable 昇格後、これより新しい別の Test リリースはありません。次の開発可能リビジョンは 10.27-r2 で、まだリリースされていません。
+**Current Test:** [Taxo 10.27-r2](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r2)、canonical assets 8 個、正確な source `689813d2faa67a8e46a6f1c25e696841d9fa2a4a`、prerelease=true。START 1843/1843、Windows、Windows 7、macOS Intel/ARM、Defender・integrity gate は成功しました。Stable/Latest は v10.27-r1 のままです。
 
 **Stable / Latest は現在 v10.27-r1 です。** 以前の Stable v10.26-r4 は不変のロールバック・チェックポイントとして保持されます。
+
+## r2 の変更内容
+
+r2 は動作を変更しません。`parse_attestation_period` と `format_attestation_period` を `main.py` から `src/taxo/attestation_period.py` に移しました。`main.py` は 15,597 行から 15,579 行へ減少しました。ルート parser は移動せず、共有 `time_to_minutes` ロジックも複製していません。
 
 ## r1 の変更内容
 

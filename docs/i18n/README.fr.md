@@ -8,9 +8,13 @@ Taxo est un système de bureau pour les entreprises de transport : personnel et 
 
 **Stable / Latest :** [Taxo 10.27-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r1), 8 fichiers canoniques, source produit exacte `2aed24532792c5c94a6a235ab69961891f1e30da`, prerelease=false, GitHub Latest. START exact-source a réussi 1839/1839 ; Windows, Windows 7 et macOS Intel/ARM, ainsi que Defender/intégrité Windows/Win7, ont réussi.
 
-**Current Test :** il n’existe pas de version de test distincte plus récente après la promotion en Stable. La prochaine révision de développement libre est 10.27-r2 et n’a pas encore été publiée.
+**Current Test :** [Taxo 10.27-r2](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r2), 8 fichiers canoniques, source exacte `689813d2faa67a8e46a6f1c25e696841d9fa2a4a`, prerelease=true. START 1843/1843, Windows, Windows 7, macOS Intel/ARM et Defender/intégrité ont réussi. Stable/Latest reste v10.27-r1.
 
 **Stable / Latest est maintenant v10.27-r1.** L’ancienne Stable v10.26-r4 reste un point de retour immuable.
+
+## Changements de r2
+
+r2 conserve le comportement : `parse_attestation_period` et `format_attestation_period` ont été déplacés de `main.py` vers `src/taxo/attestation_period.py`. `main.py` passe de 15 597 à 15 579 lignes. Le parser d’itinéraire n’a pas été déplacé et la logique partagée `time_to_minutes` n’a pas été dupliquée.
 
 ## Changements de r1
 

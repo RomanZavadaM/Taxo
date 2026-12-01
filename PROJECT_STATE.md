@@ -1,6 +1,6 @@
 # PROJECT_STATE — Taxo
 
-**Підтверджено 01.12.2026: Stable/Latest = v10.27-r1, 8 canonical assets, exact product source `2aed24532792c5c94a6a235ab69961891f1e30da`; окремого новішого Current Test немає.**
+**Підтверджено 01.12.2026: Stable/Latest = v10.27-r1; Current Test = v10.27-r2, exact product source `689813d2faa67a8e46a6f1c25e696841d9fa2a4a`, 8 canonical assets.**
 
 ## Поточний Stable
 - `v10.27-r1`
@@ -9,10 +9,10 @@
 - prerelease=false; GitHub Latest після прямого рішення власника 01.12.2026
 - exact-source: START #46646174114 — 1839/1839 PASS; Windows #46646174016; Win7 #46646173968; macOS #46646173956 — SUCCESS; Defender/integrity PASS
 - previous Stable / rollback: `v10.26-r4`, source `956f7804a34218f7264561a3c1e07a7965965cf0`
-- `.release/stable-current = 10.27-r1`; `.release/full-current = 10.27-r1`
+- `.release/stable-current = 10.27-r1`; `.release/full-current = 10.27-r2`
 
 ## Current Test
-Окремого новішого Test після promotion r1 немає. Наступна вільна кодова ревізія — **10.27-r2**; її ще не починали і не випускали.
+Current Test: **v10.27-r2**, exact source `689813d2faa67a8e46a6f1c25e696841d9fa2a4a`, prerelease=true, 8 canonical assets. START #46703479214 — 1843/1843 PASS; Windows #46703478995; Win7 #46703478956; macOS #46703479192 — SUCCESS; Windows/Win7 Defender + integrity PASS. Publisher #46706005312 SUCCESS. Stable/Latest remains v10.27-r1.
 
 ## Unified document catalog — current source families
 - `paper`
@@ -114,3 +114,14 @@ After final Drive refresh/read-back, next free code revision is **10.27-r2**. St
 - Folder contains exactly 10 standard recovery documents; first complete read-back 10/10 PASS.
 - Version-bearing copies confirm Stable/Latest r1 exact source; START_HERE is version-neutral by design.
 - No 10.27-r2 work was started during closeout.
+
+
+## 10.27-r2 — architecture / Current Test
+- Fresh inventory started from final Stable main `46c7e0c51a4fd5186c88ef14fcb6acb032b0f65c`.
+- `parse_attestation_period` + `format_attestation_period` moved to `src/taxo/attestation_period.py`.
+- Compatibility `main.<function>` re-export preserved.
+- `main.py`: 15 597 → **15 579** lines.
+- No Tk/main dependency in the new module; no DB/schema/plan-fact/storage/user-data change.
+- Route parser was deliberately left in main because it still shares `time_to_minutes`.
+- Exact product source: `689813d2faa67a8e46a6f1c25e696841d9fa2a4a`; START #46703479214 — 1843/1843 PASS; Windows #46703478995; Win7 #46703478956; macOS #46703479192 — SUCCESS; Windows/Win7 Defender + integrity PASS; publisher #46706005312 SUCCESS.
+- Next free revision after recovery is **10.27-r3**, reserved for Issue #769 localization.

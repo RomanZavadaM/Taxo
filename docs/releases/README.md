@@ -37,3 +37,6 @@
 - [Повний індекс випусків](RELEASE_INDEX.md)
 
 Stable змінюється тільки за прямим рішенням власника. Тег виданого релізу не пересувається і номер ревізії не використовується повторно.
+
+
+> **Current Test 10.27-r2:** exact source `689813d2faa67a8e46a6f1c25e696841d9fa2a4a`, 8 assets, prerelease=true; START 1843/1843, Windows/Win7/macOS and Defender/integrity PASS. Stable/Latest remains 10.27-r1.

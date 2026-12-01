@@ -14,10 +14,10 @@
 ## Актуальний стан
 
 - **Stable/Latest:** [10.27-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r1), exact product source `2aed24532792c5c94a6a235ab69961891f1e30da`, 8 canonical assets, prerelease=false, GitHub Latest.
-- **Current Test:** окремої новішої тестової версії після переведення r1 у Stable немає; наступна вільна ревізія — 10.27-r2.
-- **Перевірка:** START 1839/1839; exact-source Windows/Win7/macOS + Defender/integrity PASS.
+- **Current Test:** [10.27-r2](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r2), exact source `689813d2faa67a8e46a6f1c25e696841d9fa2a4a`, 8 assets, prerelease=true.
+- **Перевірка r2:** START 1843/1843; exact-source Windows/Win7/macOS + Defender/integrity PASS.
 
-Усі мовні README описують однаковий стан: r1 став Stable за рішенням власника 01.12.2026. Це architecture-only slice Issue #290 без зміни бізнес-поведінки; документні можливості r5–r9 лишаються чинними.
+Усі мовні README описують однаковий стан: Stable r1 збережений, Current Test r2 опублікований. r2 — architecture-only slice Issue #290 без зміни бізнес-поведінки.
 
 ## Важливо про локалізацію
 

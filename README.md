@@ -20,9 +20,13 @@
 
 ### Current Test
 
-Окремої новішої тестової версії після переведення `10.27-r1` у Stable немає. Наступна вільна кодова ревізія — **10.27-r2**, вона ще не випущена.
+**[Taxo 10.27-r2](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r2)** — Current Test / prerelease. Exact source: `689813d2faa67a8e46a6f1c25e696841d9fa2a4a`; 8 canonical assets; START **1843/1843 PASS**; Windows, Windows 7, macOS Intel/ARM — SUCCESS; Windows/Win7 Defender та integrity — PASS. Stable/Latest лишається **10.27-r1**.
 
-Усі посилання на встановлення нижче ведуть на **Stable 10.27-r1**.
+Основні посилання нижче ведуть на **Stable 10.27-r1**; Current Test r2 доступний на окремій сторінці релізу.
+
+## Що змінилось у 10.27-r2
+
+r2 не змінює бізнес-правила. `parse_attestation_period` і `format_attestation_period` винесено з `main.py` у `src/taxo/attestation_period.py`. Старі `main.<function>` збережені через import/re-export. `main.py` зменшився **15 597 → 15 579** рядків. Маршрутний parser не переносився; спільний `time_to_minutes` не дублювався.
 
 ## Що змінилось у 10.27-r1
 
