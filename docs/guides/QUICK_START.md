@@ -1,24 +1,23 @@
-# Короткий старт — Taxo Current Test 10.26-r9 / Stable 10.26-r4
+# Короткий старт — Taxo Current Test 10.26-r10 / Stable 10.26-r4
 
-> **Актуально 01.12.2026:** Stable/Latest — **10.26-r4**, exact product source `956f7804a34218f7264561a3c1e07a7965965cf0`, 8 assets, prerelease=false, GitHub Latest. **Current Test:** [v10.26-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r9), prerelease=true, 8 canonical assets, exact product/tag target `c2e3b26c0c7a172ce697886930f8a5135eebe722`; exact-source START #46608734785 — 1831/1831 PASS; Windows #46608734640, Win7 #46608734649, macOS #46608734653 — SUCCESS; Defender/integrity PASS; publisher #46610755341 — SUCCESS. **Stable/Latest лишається 10.26-r4.**
+> **Актуально 01.12.2026:** Stable/Latest — **10.26-r4**, exact product source `956f7804a34218f7264561a3c1e07a7965965cf0`, 8 assets, prerelease=false, GitHub Latest. **Current Test:** [v10.26-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r10), prerelease=true, 8 canonical assets, exact product/tag target `8fd14f9a1fea053176e7d71422e79eb95cea7b90`; exact-source START #46638430057 — 1835/1835 PASS; Windows #46638429997, Win7 #46638429939, macOS #46638429926 — SUCCESS; Defender/integrity PASS; publisher #46639423269 — SUCCESS. **Stable/Latest лишається 10.26-r4.**
 >
 > UI Taxo зараз український; Windows installer — українська + English; перекладені README UA/EN/DE/ES/FR/KO/JA не означають локалізований UI.
 
 ## Що зараз завантажувати / тестувати
 
-Опублікований **Current Test v10.26-r8** доступний на [сторінці релізу](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r8). Для щоденної Stable/Latest роботи використовуйте **Stable 10.26-r4**; r8 призначений для перевірки реальних документів факту ТО/ремонту у СТОІР та їх read-only появи в єдиному каталозі.
+Опублікований **Current Test v10.26-r10** доступний на [сторінці релізу](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r10). Для щоденної Stable/Latest роботи використовуйте **Stable 10.26-r4**.
 
+### Що перевірити у r10
 
-### Що перевірити у r9
+r10 не додає нових користувацьких дій. Це architecture-only перевірка Issue #290:
 
-- СТОІР → заявки на несправність/ремонт: вибрати exact заявку і відкрити **«Фото / документи…»**.
-- Додати тестове фото/акт/діагностику/кошторис, закрити й повторно відкрити.
-- У «Документи» знайти source **«Документи заявок СТОІР»**, відкрити файл і виконати **«Перейти до джерела»**.
-- Перевірити backup/restore у тестове сховище.
-- Переконатися, що generated шляхівка/звіт у `Output` не з’явився як штучний source.
+- запуск START/portable/installer має поводитися так само, як до structural extraction;
+- у шляхівках перевірте введення початкового/кінцевого одометра, планового пробігу та попереджень про неузгоджені значення;
+- збережіть/повторно відкрийте шляхівку й переконайтесь, що показники не змінилися;
+- функціонал документів r5–r9, включно з фото/документами заявки СТОІР, має лишитися без змін;
 - Stable для робочого використання лишається v10.26-r4.
 
-## Варіанти запуску
 ## Варіанти запуску
 
 ### Windows — встановлена версія

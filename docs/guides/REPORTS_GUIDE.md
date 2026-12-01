@@ -1,6 +1,8 @@
-# Звіти і друковані документи — Taxo Current Test 10.26-r9 / Stable 10.26-r4
+# Звіти і друковані документи — Taxo Current Test 10.26-r10 / Stable 10.26-r4
 
-**Актуальна Stable/Latest:** [10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4). **Current Test:** [v10.26-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r9), prerelease=true, 8 canonical assets, exact target `c2e3b26c0c7a172ce697886930f8a5135eebe722`; exact-source START 1831/1831 + Windows/Win7/macOS + Defender/integrity PASS; publisher #46610755341 SUCCESS. **Stable/Latest лишається 10.26-r4.** Історичні назви версій нижче відзначають появу відповідних функцій.
+**Актуальна Stable/Latest:** [10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4). **Current Test:** [v10.26-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r10), prerelease=true, 8 canonical assets, exact target `8fd14f9a1fea053176e7d71422e79eb95cea7b90`; exact-source START 1835/1835 + Windows/Win7/macOS + Defender/integrity PASS; publisher #46639423269 SUCCESS. **Stable/Latest лишається 10.26-r4.** Історичні назви версій нижче відзначають появу відповідних функцій.
+
+> **10.26-r10:** користувацька логіка цього розділу не змінювалася. r10 — architecture-only slice: одометр/пробіг шляхівки винесено з `main.py` у `waybill_odometer.py`; Stable r4 та функції r5–r9 збережені.
 
 > **Примітка r8:** r8 не змінює формули звітів, plan/fact або правила ТЦК. Він додає реальні документи факту ТО/ремонту до СТОІР та read-only каталогу. Шляхові листи, бланки підтвердження діяльності, звіти, відомості, графіки й інші generated `Output` форми лишаються результатом формування/друку і не стають окремим catalog source лише через наявність файла.
 
