@@ -2229,3 +2229,13 @@
 - Stable/Latest remains [v10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4), exact source `956f7804a34218f7264561a3c1e07a7965965cf0`.
 - Public documentation/recovery closeout begins. Recovery r10 remains OPEN until public docs, private `profile/taxo` and a new 10-document Drive checkpoint are synchronized/read back.
 - Issue #290 remains OPEN for later incremental extractions. By version rule the next code revision is 10.27-r1, but it must not start before r10 recovery CLOSED / COMPLETE.
+
+## 01.12.2026 — 10.26-r10 recovery fully closed
+
+- Public multilingual docs/recovery PR #758 merged as `0a3c2d1d7371b0e38a36257f2ca34ce54c94fed6`.
+- Private `profile/taxo` recovery/history anchor: `ee18b00f7912a665763b02b55dd6f3ef644998e5`.
+- Drive checkpoint `31_CURRENT_DOCS_2026-12-01_10.26-r10_TEST` / `1KUB1DSjLaEl2c-69XPXl8HyUNuoKVz3B` contains exactly 10 standard recovery documents.
+- First validation was not accepted because stale WORKLOG and TAXO_PROFILE copies were detected; stale CHECKPOINT/RELEASE_INDEX/DOCUMENT_STORAGE copies were also reconciled.
+- Repeated full 10/10 read-back PASS: all documents readable; version-bearing copies confirm r10 exact source `8fd14f9a1fea053176e7d71422e79eb95cea7b90`, publisher #46639423269 and Stable/Latest r4; START_HERE is version-neutral.
+- Recovery r10 is CLOSED / COMPLETE. Stable/Latest remains v10.26-r4. No 10.27-r1 code was started.
+- Next: new chat, fresh live reconciliation, Issue #290, 10.27-r1, one small behavior-preserving architecture extraction.

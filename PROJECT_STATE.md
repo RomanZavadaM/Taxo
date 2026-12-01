@@ -78,12 +78,13 @@ r6 exact navigation remains for correspondence/employee/vehicle documents. r7 ta
 - Windows installer: UA/EN;
 - public README: UA/EN/DE/ES/FR/KO/JA.
 
-## Recovery r10 — OPEN
-- Product/release r10 checkpoint is complete.
-- Public docs sync is in progress.
-- Private `profile/taxo` and a new Drive 10-document checkpoint/read-back are still pending.
-- GitHub remains canonical; Drive is documentation/recovery backup only.
-- After r10 is issued, the next code revision by version rule is **10.27-r1**, but it must not start before recovery r10 is CLOSED / COMPLETE.
+## Recovery r10 — CLOSED / COMPLETE
+- Public docs/recovery PR #758: `0a3c2d1d7371b0e38a36257f2ca34ce54c94fed6`.
+- Private profile/history anchor: `ee18b00f7912a665763b02b55dd6f3ef644998e5`.
+- Drive checkpoint: `31_CURRENT_DOCS_2026-12-01_10.26-r10_TEST` / `1KUB1DSjLaEl2c-69XPXl8HyUNuoKVz3B`.
+- Exactly 10 recovery documents; repeated full 10/10 read-back PASS after stale copies were corrected.
+- Stable/Latest remains r4; Current Test remains r10; product source/tag is immutable.
+- No 10.27-r1 product work has started.
 
 ## Next
-Finish public docs → private profile → Drive checkpoint/read-back → final CLOSED/COMPLETE marker. No 10.27-r1 before that.
+Next code revision is **10.27-r1**. Start in a fresh chat after START_HERE/HANDOFF/private-profile/live-GitHub reconciliation; continue Issue #290 with a fresh architecture inventory and one small behavior-preserving extraction.

@@ -38,12 +38,15 @@
 ## Stable r4 acceptance retained
 Flexible TCC many-to-many remains unchanged; vehicle may have zero TCC people and still remain/export in the statement; operational driver assignment remains separate.
 
-## Recovery r10 — OPEN
-- public docs/recovery synchronization is in progress;
-- private `profile/taxo` update is pending;
-- new Drive checkpoint with exactly 10 standard recovery documents and full read-back is pending;
+## Recovery r10 — CLOSED / COMPLETE
+- public docs/recovery PR #758 merged as `0a3c2d1d7371b0e38a36257f2ca34ce54c94fed6`;
+- private `profile/taxo` anchor: `ee18b00f7912a665763b02b55dd6f3ef644998e5`;
+- Drive checkpoint: `31_CURRENT_DOCS_2026-12-01_10.26-r10_TEST` / `1KUB1DSjLaEl2c-69XPXl8HyUNuoKVz3B`;
+- folder count: exactly 10 standard recovery documents;
+- full repeated read-back: 10/10 PASS after stale copies found by the first check were corrected;
+- version-bearing copies confirm Current Test r10 exact source `8fd14f9a1fea053176e7d71422e79eb95cea7b90`, publisher #46639423269 and Stable r4;
 - GitHub remains canonical; Drive is docs/recovery backup only;
-- no 10.27-r1 before CLOSED / COMPLETE.
+- no 10.27-r1 code has started.
 
 ## Next
-Finish public docs → private profile → Drive checkpoint/read-back → final CLOSED/COMPLETE marker.
+Fresh chat → live reconciliation → Issue #290 → next free revision **10.27-r1** → one small behavior-preserving extraction.
