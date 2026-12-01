@@ -1,29 +1,34 @@
 # Taxo — стан продукту
 
-**Актуально 01.12.2026:** Stable/Latest = **10.26-r4**; у `main` інтегровано **10.26-r9**; Current Test `v10.26-r9` опублікований як prerelease з 8 canonical assets, exact target `c2e3b26c0c7a172ce697886930f8a5135eebe722`; publisher #46610755341 SUCCESS.
+**Актуально 01.12.2026:** Stable/Latest = **10.26-r4**; у `main` інтегровано **10.26-r10**; Current Test `v10.26-r10` опублікований як prerelease з 8 canonical assets, exact target `8fd14f9a1fea053176e7d71422e79eb95cea7b90`; publisher #46639423269 SUCCESS.
 
 ## Версії
 
 - **Stable / Latest:** [10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4)
 - Stable exact product source: `956f7804a34218f7264561a3c1e07a7965965cf0`
 - Stable assets: 8 canonical assets; prerelease=false; GitHub Latest
-- **Current Test:** [v10.26-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r9), exact product target `c2e3b26c0c7a172ce697886930f8a5135eebe722`
-- **Publisher:** #46610755341 — SUCCESS; guarded trigger merge `90c62e29f1adbe30a6d9ebcab0c07c66110e2c5c`
-- Published Current Test: **v10.26-r9**, prerelease=true, 8 canonical assets
+- **Current Test:** [v10.26-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r10), exact product target `8fd14f9a1fea053176e7d71422e79eb95cea7b90`
+- **Publisher:** #46639423269 — SUCCESS; guarded trigger merge `9e1180218a9f28bbacf4fdff0fdfa82fa5a10e5a`
+- Published Current Test: **v10.26-r10**, prerelease=true, 8 canonical assets
 - Previous Stable / rollback: [10.26-r2](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r2)
 
 ## Поточний функціональний стан
 
-### Єдиний каталог документів — 10.26-r9
-- СТОІР отримав окремий source-owned файловий домен для документів уже записаного факту ТО/ремонту;
-- bytes: `Data/STOIRDocuments`; metadata: існуюча основна БД, таблиця `vehicle_maintenance_documents`; stable ID: `vehicle_maintenance_documents.id`;
-- підтримуються акт ТО/ремонту, протокол/висновок, рахунок/накладна, фото робіт/стану та інший документ СТОІР;
-- оригінал користувача не переноситься й не видаляється; Taxo зберігає керовану копію з size/SHA-256 та перевіркою межі сховища;
-- єдиний каталог додає лише read-only source `stoir_document`; «Відкрити вибране» відкриває перевірений файл, «Перейти до джерела» — exact ТЗ + exact факт ТО/ремонту;
-- `stoir_document:<id>` підтримується у «Моїх папках» без дублювання bytes;
-- full workspace backup/restore включає STOIR documents і перевіряє їхню цілісність;
-- generated `Output` — шляхові листи, бланки підтвердження діяльності, звіти, відомості, графіки та інші PDF/DOCX — не індексуються як окреме джерело лише через факт формування;
-- заявки на несправність/ремонтні заявки ще не мають attachment workflow і не змішані з цим slice;
+### Архітектура — 10.26-r10
+- Issue #290 відкритий як окрема лінія поступового розділення великих Python-файлів;
+- `main.py` зменшено 15 738 → 15 617 рядків;
+- одометр/пробіг шляхівки винесено в `src/taxo/waybill_odometer.py`;
+- старі `main.<function>` збережені через import/re-export;
+- новий модуль не залежить від Tk або `main`;
+- schema, plan/fact, user data, storage та зовнішня поведінка r10 не змінені;
+- regression фіксує ownership і no-growth budget `main.py`.
+
+### Єдиний каталог документів — стан після 10.26-r9
+- Issue #289 **CLOSED / completed** після fresh post-r9 inventory;
+- активні source families: `paper`, `vault`, `order`, `correspondence`, `employee_document`, `vehicle_document`, `tachograph_scan`, `stoir_document`, `stoir_request_document`;
+- r9 exact repair-request documents лишаються у `Data/STOIRDocuments/request_<request_id>/...` з metadata `vehicle_repair_request_documents`, exact request navigation і backup/restore;
+- r8 event documents, r7 tachograph scans та r5/r6 source navigation лишаються без змін;
+- generated `Output` — шляхівки, бланки підтвердження діяльності, звіти, відомості, графіки й інші PDF/DOCX — не індексуються як source family лише через факт формування;
 - OCR/AI: ANALYZE → PROPOSE → REVIEW → явний APPLY; automatic APPLY/merge/physical re-sort вимкнені.
 
 
@@ -91,6 +96,14 @@
 
 ## Перевірки
 
+### r10 Test / exact-source verification
+- immutable release source `8fd14f9a1fea053176e7d71422e79eb95cea7b90`;
+- START #46638430057 — 1835/1835 PASS;
+- Windows #46638429997, Win7 #46638429939, macOS Intel/ARM #46638429926 — SUCCESS;
+- Windows/Win7 Defender/integrity — PASS;
+- publisher #46639423269 — SUCCESS; 8 canonical assets; prerelease=true.
+
+
 ### r8 Test / exact-source verification
 - immutable release source `a4e135f5a620b131d981649090dd31f7da731103`;
 - START #46493101879 — 1823/1823 PASS;
@@ -125,6 +138,6 @@
 GitHub — канонічне джерело коду/releases/checksums. Робочі дані підприємства не входять у release. Google Drive у процесі розробки використовується як незалежний резерв документації/recovery, а не коду.
 
 ## Далі
-Issue #289 лишається відкритим після r8. Наступний slice обирається тільки після нового inventory реальних file-bearing доменів: physical bytes, metadata owner, stable ID, відсутність дублювання через Paper/Vault, exact source navigation і backup/restore. Generated/export `Output` не є кандидатом сам по собі. До повного recovery-closeout r8 нову ревізію не починати.
+Issue #290 лишається відкритим для малих behavior-preserving extraction із regression-захистом. Issue #289 завершений. Наступна code revision за правилом версій — 10.27-r1, але її не починати до Recovery r10 CLOSED / COMPLETE.
 
-[Release index](releases/RELEASE_INDEX.md) · [Release notes r8](releases/RELEASE_NOTES_v10.26-r8.md) · [Release notes r7](releases/RELEASE_NOTES_v10.26-r7.md) · [Release notes r6](releases/RELEASE_NOTES_v10.26-r6.md) · [User manual](guides/USER_MANUAL.md) · [Stable audit r4](maintenance/STABLE_CLOSEOUT_10_26_R4_2026-11-30.md)
+[Release index](releases/RELEASE_INDEX.md) · [Release notes r10](releases/RELEASE_NOTES_v10.26-r10.md) · [Release notes r9](releases/RELEASE_NOTES_v10.26-r9.md) · [Release notes r8](releases/RELEASE_NOTES_v10.26-r8.md) · [Release notes r7](releases/RELEASE_NOTES_v10.26-r7.md) · [Release notes r6](releases/RELEASE_NOTES_v10.26-r6.md) · [User manual](guides/USER_MANUAL.md) · [Stable audit r4](maintenance/STABLE_CLOSEOUT_10_26_R4_2026-11-30.md)
