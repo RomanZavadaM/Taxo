@@ -40,8 +40,14 @@
 ## Stable r4 acceptance retained
 Flexible TCC many-to-many remains unchanged; vehicle may have zero TCC people and still remain/export in the statement; operational driver assignment remains separate.
 
-## Recovery closeout — OPEN
-Public docs are being synchronized. Private profile and new Drive 10-document checkpoint/read-back are pending. GitHub remains canonical; Drive is docs/recovery backup only.
+## Recovery closeout — CLOSED / COMPLETE
+- public multilingual docs/recovery PR #754 merged as `3994cd67ee0873795f2a09b3f126fde0c66517dd`;
+- private `profile/taxo` recovery anchor: `1a7fadf2dd9f1122df63a9f13f50d45573b12d36`;
+- Drive checkpoint: `31_CURRENT_DOCS_2026-12-01_10.26-r9_TEST` / `1rwnov_ZiQ0j-1eE-EHmHMZKgKdAVC4Ej`;
+- folder count: exactly 10 standard recovery documents;
+- first full read-back: PASS for all 10; version-bearing copies confirm r9 exact source, publisher #46610755341 and Stable r4; START_HERE is version-neutral by design;
+- GitHub remains canonical; Drive is docs/recovery backup only;
+- no r10 product work has been started.
 
 ## Next
 Finish public docs → private profile → Drive checkpoint/read-back → final CLOSED/COMPLETE marker. No r10 before that.
