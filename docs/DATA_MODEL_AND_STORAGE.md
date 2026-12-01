@@ -1,8 +1,12 @@
 # Дані, зберігання та резервування — Taxo 10.x
 
-**Актуальний стан 01.12.2026:** Stable/Latest — **10.26-r4**, exact product source `956f7804a34218f7264561a3c1e07a7965965cf0`, 8 assets, prerelease=false, GitHub Latest. **Current Test:** [v10.26-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r9), prerelease=true, 8 canonical assets, exact product/tag target `c2e3b26c0c7a172ce697886930f8a5135eebe722`; exact-source START #46608734785 — 1831/1831 PASS; Windows #46608734640, Win7 #46608734649, macOS #46608734653 — SUCCESS; Defender/integrity PASS; publisher #46610755341 — SUCCESS. **Stable/Latest лишається 10.26-r4.**
+**Актуальний стан 01.12.2026:** Stable/Latest — **10.26-r4**, exact product source `956f7804a34218f7264561a3c1e07a7965965cf0`, 8 assets, prerelease=false, GitHub Latest. **Current Test:** [v10.26-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r10), prerelease=true, 8 canonical assets, exact product/tag target `8fd14f9a1fea053176e7d71422e79eb95cea7b90`; exact-source START #46638430057 — 1835/1835 PASS; Windows #46638429997, Win7 #46638429939, macOS #46638429926 — SUCCESS; Defender/integrity PASS; publisher #46639423269 — SUCCESS. **Stable/Latest лишається 10.26-r4.**
 
-## Current Test 10.26-r9: документи exact заявки СТОІР
+## Current Test 10.26-r10: storage contract unchanged
+
+r10 — architecture-only крок: одометр/пробіг шляхівки винесено з `main.py` у `src/taxo/waybill_odometer.py`. Схема БД, каталоги workspace, backup/restore, ownership документів і правила цілісності **не змінюються**. Issue #289 завершений після fresh inventory; source families r5–r9 лишаються чинними.
+
+## Previous Test 10.26-r9: документи exact заявки СТОІР
 
 - real request files: `Data/STOIRDocuments/request_<request_id>/...`;
 - metadata owner: existing main DB / `vehicle_repair_request_documents`;
@@ -65,7 +69,7 @@ r9 also keeps new code modular: request persistence and STOIR file dialogs live 
 - `vehicle_documents` і керовані копії з `Data/VehicleDocuments`;
 - починаючи з r8 — `stoir_document` і керовані копії з `Data/STOIRDocuments`.
 
-Каталог не переносить і не дублює source-файли. Логічні ключі `correspondence:<id>`, `employee_document:<id>`, `vehicle_document:<id>`, `tachograph_scan:<id>`, `stoir_document:<id>` використовуються для «Моїх папок». Backup/restore продовжує відновлювати доменні дані та файли їхніми штатними механізмами; після відновлення каталог повторно індексує ті самі джерела.
+Каталог не переносить і не дублює source-файли. Логічні ключі `correspondence:<id>`, `employee_document:<id>`, `vehicle_document:<id>`, `tachograph_scan:<id>`, `stoir_document:<id>`, `stoir_request_document:<id>` використовуються для «Моїх папок». Backup/restore продовжує відновлювати доменні дані та файли їхніми штатними механізмами; після відновлення каталог повторно індексує ті самі джерела.
 
 ### 10.26-r6 — навігація до джерела без зміни ownership
 

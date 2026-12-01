@@ -17,16 +17,32 @@
 - Windows, Windows 7, macOS Intel/ARM — SUCCESS;
 - Windows/Win7 Defender та post-scan integrity — PASS.
 
-### Current Test — 10.26-r9
+### Current Test — 10.26-r10
 
-**[Taxo 10.26-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r9)** опубліковано як Current Test/prerelease — наступний етап Issue #289 «Єдиний каталог документів».
+**[Taxo 10.26-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r10)** опубліковано як Current Test/prerelease — перший architecture-only крок Issue #290.
 
-- exact immutable product/tag target: `c2e3b26c0c7a172ce697886930f8a5135eebe722`;
-- release-trigger merge: `90c62e29f1adbe30a6d9ebcab0c07c66110e2c5c`; publisher #46610755341 — SUCCESS;
-- final exact-source CI: START #46608734785 — **1831/1831 PASS**; Windows #46608734640 — SUCCESS; Win7 #46608734649 — SUCCESS; macOS Intel/ARM #46608734653 — SUCCESS; Defender/integrity PASS;
+- exact immutable product/tag target: `8fd14f9a1fea053176e7d71422e79eb95cea7b90`;
+- release-trigger merge: `9e1180218a9f28bbacf4fdff0fdfa82fa5a10e5a`; publisher #46639423269 — SUCCESS;
+- final exact-source CI: START #46638430057 — **1835/1835 PASS**; Windows #46638429997 — SUCCESS; Win7 #46638429939 — SUCCESS; macOS Intel/ARM #46638429926 — SUCCESS; Defender/integrity PASS;
 - prerelease=true; 8 canonical assets.
 
-Усі посилання на встановлення нижче навмисно ведуть на **Stable 10.26-r4**. Current Test r9 призначений для перевірки фото/документів exact заявки на несправність/ремонт у СТОІР та їх read-only появи в єдиному каталозі.
+Усі посилання на встановлення нижче навмисно ведуть на **Stable 10.26-r4**. Current Test r10 призначений для перевірки структурного винесення коду без зміни бізнес-поведінки. Функціонал документів, доданий у r5–r9, у r10 не змінювався.
+
+## Що змінилось у 10.26-r10
+
+### Перший крок розділення великого `main.py`
+
+r10 не додає нових кнопок, полів або правил обліку. Блок одометра / пробігу шляхівки винесено в окремий `src/taxo/waybill_odometer.py`:
+
+- перевірка необов'язкових показників одометра;
+- плановий пробіг і прогноз кінцевого показника;
+- відображення фактичного та планового пробігу;
+- неблокувальні попередження про неузгоджені показники;
+- збереження та читання показників шляхівки.
+
+`main.py` зменшився з **15 738 до 15 617 рядків**. Старі `main.<function>` залишені доступними через import/re-export, тому чинні виклики не змінені. Новий модуль не імпортує Tk і не залежить від `main`; regression фіксує post-extraction no-growth budget.
+
+Issue #289 «Єдиний каталог документів» після fresh post-r9 inventory закритий як completed: нового реального file-bearing домену не знайдено. Generated `Output` — шляхівки, бланки підтвердження діяльності, звіти, графіки та експорти — не оголошуються source family лише через існування файла.
 
 ## Що додано у 10.26-r9
 
@@ -51,7 +67,6 @@ Generated `Output` — шляхові листи, бланки підтверд�
 
 OCR/AI лишається: **ANALYZE → PROPOSE → REVIEW → явний APPLY**. Автоматичного APPLY, злиття дублів або фізичного пересортування source-файлів немає.
 
-## Що додано у 10.26-r8
 ## Що додано у 10.26-r8
 
 ### Реальні документи факту ТО/ремонту у СТОІР
@@ -126,7 +141,7 @@ r6 зберігає read-only модель r5 для **кореспонденц�
 
 Прапори й перекладені README означають переклад документації. **Перемикача мови інтерфейсу в Taxo зараз немає.**
 
-## Current Test 10.26-r8
+## Попередній Test 10.26-r8
 
 [Сторінка Test-релізу v10.26-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r8) — для перевірки документів факту ТО/ремонту у СТОІР та їх появи в єдиному read-only каталозі. Для щоденної Stable/Latest роботи лишається r4.
 

@@ -8,19 +8,15 @@ Taxo는 운송 사업자를 위한 데스크톱 시스템입니다. 직원과 �
 
 **Stable / Latest:** [Taxo 10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4), canonical asset 8개, 정확한 제품 소스 `956f7804a34218f7264561a3c1e07a7965965cf0`, prerelease=false, GitHub Latest.
 
-**Current Test:** [Taxo 10.26-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r9), prerelease=true, canonical asset 8개, 정확한 immutable product/tag target `c2e3b26c0c7a172ce697886930f8a5135eebe722`. exact-source START 1831/1831, Windows, Windows 7, macOS Intel/ARM 및 Windows/Win7 Defender·무결성 검사를 통과했고 publisher #46610755341도 성공했습니다.
+**Current Test:** [Taxo 10.26-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r10), prerelease=true, canonical asset 8개, 정확한 immutable product/tag target `8fd14f9a1fea053176e7d71422e79eb95cea7b90`. exact-source START 1835/1835, Windows, Windows 7, macOS Intel/ARM 및 Windows/Win7 Defender·무결성 검사를 통과했고 publisher #46639423269도 성공했습니다.
 
-**Stable / Latest는 v10.26-r4를 유지합니다.** r9은 정확한 STOIR 고장/수리 요청에 연결된 실제 사진/문서를 시험하기 위한 Test 버전입니다.
+**Stable / Latest는 v10.26-r4를 유지합니다.** r10은 아키텍처 전용 Test 릴리스이며 Stable 다운로드 링크는 r4를 유지합니다.
 
-## r9의 변경 사항
+## r10의 변경 사항
 
-r9은 정확한 수리 요청용 source-owned 파일 도메인을 추가합니다. 고장/손상 사진, 결함 акт/목록, 진단/결론, 견적/청구서, 기타 요청 문서를 저장할 수 있습니다. bytes는 `Data/STOIRDocuments/request_<request_id>`에 있고 metadata와 stable ID는 기존 `vehicle_repair_request_documents` 테이블에 있습니다. 원본은 복사되며 이동하거나 삭제하지 않습니다.
+r10은 Issue #290의 첫 번째 동작 보존형 분리 작업입니다. 운행 문서의 주행거리계/주행거리 검증, 예측/표시, 일관성 경고 및 저장 로직을 `main.py`에서 `src/taxo/waybill_odometer.py`로 옮겼습니다. `main.py`는 15,738줄에서 15,617줄로 줄었습니다. 기존 `main.<function>` 이름은 import/re-export로 계속 사용할 수 있습니다.
 
-통합 카탈로그에는 read-only source `stoir_request_document`가 추가됩니다. “선택 항목 열기”는 검증된 파일을 열고 **“원본으로 이동”**은 정확한 차량과 요청을 엽니다. “내 폴더”에는 `stoir_request_document:<id>`만 저장됩니다. backup/restore는 파일을 포함하고 검증합니다.
-
-r9은 모듈화도 계속합니다. 저장 로직은 `stoir_request_documents.py`, STOIR 문서 대화상자는 `stoir_documents_ui.py`, 기능 연결은 별도 모듈에 있습니다. `main.py`는 버전만 바뀌었고 큰 정비 UI는 더 작아졌습니다.
-
-`Output`의 생성 파일은 존재한다는 이유만으로 카탈로그 source가 되지 않습니다. OCR/AI는 명시적 APPLY 전에 ANALYZE → PROPOSE → REVIEW를 유지합니다.
+r10은 DB 스키마, plan/fact, 저장 구조 또는 사용자 데이터를 변경하지 않습니다. r5–r9의 통합 문서 카탈로그와 source-owned 문서 기능은 그대로 유지됩니다. 새 inventory에서 추가할 정직한 file-bearing source domain이 없어서 Issue #289는 완료되었습니다. `Output` 생성 파일은 존재한다는 이유만으로 카탈로그 source가 되지 않습니다.
 
 ## 언어 상태
 

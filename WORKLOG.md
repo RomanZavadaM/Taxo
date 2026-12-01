@@ -2211,3 +2211,21 @@
 - First full 10/10 read-back PASS: version-bearing copies confirm r9 exact source, publisher and Stable r4; START_HERE is version-neutral by design.
 - This recovery-only change marks HANDOFF_CURRENT / PROJECT_STATE / CHECKPOINT_CURRENT / WORKLOG CLOSED / COMPLETE. After merge those changed public copies plus TAXO_PROFILE are refreshed in the same Drive checkpoint and read back again.
 - Issue #289 remains OPEN. No 10.26-r10 product work was started.
+
+
+## 01.12.2026 — 10.26-r10: first architecture extraction / Current Test
+
+- Recovery started from fully closed r9: public main `2e707641908d6638d2c2400b1255a35c891212ca`, private `1a7fadf2dd9f1122df63a9f13f50d45573b12d36`, Stable r4, Current Test r9, Drive r9 checkpoint 10/10 PASS.
+- Fresh post-r9 document inventory found no additional honest file-bearing source domain. Issue #289 was closed completed; generated `Output` remains excluded from source discovery.
+- Selected Issue #290 as the next line because new business code must not keep growing monolithic `main.py`.
+- r10 is architecture-only: waybill odometer/mileage parsing, forecast/display, consistency warnings and persistence were extracted to `src/taxo/waybill_odometer.py`.
+- Historical `main.<function>` names remain available by import/re-export; schema, plan/fact, user data and storage contracts are unchanged.
+- `main.py` reduced from 15,738 to 15,617 lines. New regression locks ownership, no Tk/`main` dependency and the post-extraction no-growth budget.
+- Candidate PR #756 head `8d7f4db459a4ee90a0114a32ee5ced5334856987`: START #46637419029 — 1835/1835 PASS; Windows #46637419044; Win7 #46637418941; macOS #46637418969 — SUCCESS; Defender/integrity PASS.
+- PR #756 merged as immutable product source `8fd14f9a1fea053176e7d71422e79eb95cea7b90`.
+- Exact-source checks: START #46638430057 — 1835/1835 PASS; Windows #46638429997; Win7 #46638429939; macOS #46638429926 — SUCCESS; Defender/integrity PASS.
+- Guarded release trigger PR #757 merged as `9e1180218a9f28bbacf4fdff0fdfa82fa5a10e5a`; publisher #46639423269 — SUCCESS.
+- [v10.26-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r10) published prerelease=true with exactly 8 canonical assets, exact tag target `8fd14f9a1fea053176e7d71422e79eb95cea7b90`.
+- Stable/Latest remains [v10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4), exact source `956f7804a34218f7264561a3c1e07a7965965cf0`.
+- Public documentation/recovery closeout begins. Recovery r10 remains OPEN until public docs, private `profile/taxo` and a new 10-document Drive checkpoint are synchronized/read back.
+- Issue #290 remains OPEN for later incremental extractions. By version rule the next code revision is 10.27-r1, but it must not start before r10 recovery CLOSED / COMPLETE.
