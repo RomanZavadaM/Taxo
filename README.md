@@ -17,16 +17,21 @@
 - Windows, Windows 7, macOS Intel/ARM — SUCCESS;
 - Windows/Win7 Defender та post-scan integrity — PASS.
 
-### Current Test — 10.26-r10
+### Current Test — 10.27-r1
 
-**[Taxo 10.26-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r10)** опубліковано як Current Test/prerelease — перший architecture-only крок Issue #290.
+**[Taxo 10.27-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r1)** опубліковано як Current Test/prerelease — другий малий behavior-preserving architecture slice Issue #290.
 
-- exact immutable product/tag target: `8fd14f9a1fea053176e7d71422e79eb95cea7b90`;
-- release-trigger merge: `9e1180218a9f28bbacf4fdff0fdfa82fa5a10e5a`; publisher #46639423269 — SUCCESS;
-- final exact-source CI: START #46638430057 — **1835/1835 PASS**; Windows #46638429997 — SUCCESS; Win7 #46638429939 — SUCCESS; macOS Intel/ARM #46638429926 — SUCCESS; Defender/integrity PASS;
+- exact immutable product/tag target: `2aed24532792c5c94a6a235ab69961891f1e30da`;
+- product PR #761;
+- release-trigger PR #762 merged as `76a201062279bdb482a89131d122304981fca2e7`; publisher #46648148140 — SUCCESS;
+- final exact-source CI: START #46646174114 — **1839/1839 PASS**; Windows #46646174016 — SUCCESS; Win7 #46646173968 — SUCCESS; macOS Intel/ARM #46646173956 — SUCCESS; Defender/integrity PASS;
 - prerelease=true; 8 canonical assets.
 
-Усі посилання на встановлення нижче навмисно ведуть на **Stable 10.26-r4**. Current Test r10 призначений для перевірки структурного винесення коду без зміни бізнес-поведінки. Функціонал документів, доданий у r5–r9, у r10 не змінювався.
+Усі посилання на встановлення нижче навмисно ведуть на **Stable 10.26-r4**.
+
+## Що змінилось у 10.27-r1
+
+r1 не додає нових кнопок, полів або правил обліку. `waybill_date_range_label` і `waybill_time_label` винесено в `src/taxo/waybill_datetime.py`. Старі `main.<function>` залишені через import/re-export. `main.py` зменшився **15 617 → 15 597** рядків. Новий модуль не імпортує Tk і не залежить від `main`; schema, plan/fact, storage та user data не змінювались.
 
 ## Що змінилось у 10.26-r10
 

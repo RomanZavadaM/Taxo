@@ -1,20 +1,20 @@
-# Огляд системи Taxo — Current Test 10.26-r10 / Stable 10.26-r4
+# Огляд системи Taxo — Current Test 10.27-r1 / Stable 10.26-r4
 
-> **Актуально 01.12.2026:** Stable/Latest — **10.26-r4**, exact product source `956f7804a34218f7264561a3c1e07a7965965cf0`, 8 assets, prerelease=false, GitHub Latest. **Current Test:** [v10.26-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r10), prerelease=true, 8 canonical assets, exact target `8fd14f9a1fea053176e7d71422e79eb95cea7b90`; START 1835/1835 + Windows/Win7/macOS + Defender/integrity PASS; publisher #46639423269 SUCCESS. **Stable/Latest лишається 10.26-r4.**
+> **Актуально 01.12.2026:** Stable/Latest — **10.26-r4**, exact product source `956f7804a34218f7264561a3c1e07a7965965cf0`, 8 assets, prerelease=false, GitHub Latest. **Current Test:** [v10.27-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r1), prerelease=true, 8 canonical assets, exact target `2aed24532792c5c94a6a235ab69961891f1e30da`; START 1839/1839 + Windows/Win7/macOS + Defender/integrity PASS; publisher #46648148140 SUCCESS. **Stable/Latest лишається 10.26-r4.**
 
 Taxo — настільна інформаційна система для обліку роботи водіїв, планування змін, оформлення супровідних документів, контролю робочого часу та вибіркової роботи з аналоговими тахокартами.
 
 
 ## Поточний Stable
 
-Stable/Latest — **10.26-r4**, exact product source `956f7804a34218f7264561a3c1e07a7965965cf0`, 8 assets, prerelease=false, GitHub Latest. **Current Test:** [v10.26-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r10), prerelease=true, 8 canonical assets, exact target `8fd14f9a1fea053176e7d71422e79eb95cea7b90`; START 1835/1835 + Windows/Win7/macOS + Defender/integrity PASS; publisher #46639423269 SUCCESS. **Stable/Latest лишається 10.26-r4.**
+Stable/Latest — **10.26-r4**, exact product source `956f7804a34218f7264561a3c1e07a7965965cf0`, 8 assets, prerelease=false, GitHub Latest. **Current Test:** [v10.27-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r1), prerelease=true, 8 canonical assets, exact target `2aed24532792c5c94a6a235ab69961891f1e30da`; START 1839/1839 + Windows/Win7/macOS + Defender/integrity PASS; publisher #46648148140 SUCCESS. **Stable/Latest лишається 10.26-r4.**
 
 **Локалізація:** UI Taxo наразі український; Windows installer — UA/EN; перекладені README доступні UA/EN/DE/ES/FR/KO/JA і не є перекладом UI.
-## Current Test — 10.26-r10
+## Current Test — 10.27-r1
 
-r10 — architecture-only slice Issue #290. Блок одометра/пробігу шляхівки винесено в `src/taxo/waybill_odometer.py`; `main.py` зменшився 15 738 → 15 617 рядків. Старий API збережений через import/re-export; schema, plan/fact, storage і користувацька поведінка не змінені.
+r1 — другий architecture-only slice Issue #290. `waybill_date_range_label` та `waybill_time_label` винесено в `src/taxo/waybill_datetime.py`; `main.py` зменшився 15 617 → 15 597 рядків. Старий API збережений через import/re-export; schema, plan/fact, storage і користувацька поведінка не змінені.
 
-Issue #289 після fresh post-r9 inventory закритий як completed. Каталог і source-owned файли r5–r9 продовжують працювати без нового synthetic source; generated `Output` не стає source family лише через існування файла.
+Попередній r10 slice одометра/пробігу лишається окремим owner `src/taxo/waybill_odometer.py`. Issue #289 завершений; generated `Output` не стає source family лише через існування файла.
 
 ## Previous Test — 10.26-r9
 
