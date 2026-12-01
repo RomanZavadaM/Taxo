@@ -1,0 +1,24 @@
+# Vue d’ensemble de Taxo
+
+Taxo est un système de bureau pour une entreprise de transport. Il regroupe personnel, véhicules, plannings, temps de travail, feuilles de route, ordres, correspondance, briefings, documents, maintenance, tachygraphe, rapports et sauvegardes dans un espace de travail.
+
+## Modules principaux
+1. **Personnel** — fiches, rôles datés, documents, contrôle des échéances, planning, feuilles de temps et rapports.
+2. **Conducteurs et temps** — plan/réel, services fractionnés, conduite/travail/repos, registre 60 jours et attestations d’activités.
+3. **Véhicules** — fiches, odomètre, documents, copies gérées, contrôle local et affectations TCC.
+4. **Exploitation** — itinéraires, feuilles de route, paires conducteur–véhicule explicites, ordres et participants.
+5. **Documents** — modèles, DOCX/PDF préparés, révisions, signature papier, scans optionnels, dossiers logiques et catalogue unifié read-only.
+6. **Correspondance** — entrants/sortants, numérotation, pièces jointes, faits d’envoi/réception, délais, dossiers et chaînes.
+7. **Briefings et stages** — programmes, planning, listes, documents et preuve de réalisation séparée.
+8. **STOIR** — maintenance/réparation, demandes et fichiers gérés.
+9. **Tachygraphe** — disques analogiques, candidats reconnus, vérification manuelle et rapports.
+10. **Sauvegarde** — sauvegarde légère et migration/restauration complète.
+
+## Stockage
+Programme et données sont séparés. Le workspace contient SQLite, copies gérées, scans, Output, sauvegardes, archives et logs.
+
+## Localisation
+10.27-r3 ajoute une interface display-only pour uk/en/de/es/fr/ko/ja/zh-CN. L’ukrainien reste canonique pour les valeurs persistées. Les formulaires officiels ukrainiens ne sont pas traduits silencieusement.
+
+## Limite de sécurité
+Les suggestions automatiques et la reconnaissance nécessitent une vérification humaine. Données de registre, données opérationnelles locales et copies stockées conservent des propriétaires distincts.
