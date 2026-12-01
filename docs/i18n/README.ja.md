@@ -6,11 +6,11 @@ Taxo は運送事業者向けのデスクトップシステムです。従業員
 
 ## 現在の状態
 
-**Stable / Latest:** [Taxo 10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4)、canonical assets 8 個、正確な product source `956f7804a34218f7264561a3c1e07a7965965cf0`、prerelease=false、GitHub Latest。
+**Stable / Latest:** [Taxo 10.27-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r1)、canonical assets 8 個、正確な product source `2aed24532792c5c94a6a235ab69961891f1e30da`、prerelease=false、GitHub Latest。exact-source START は 1839/1839、Windows、Windows 7、macOS Intel/ARM、Windows/Win7 Defender・integrity gate は成功しました。
 
-**Current Test:** [Taxo 10.27-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r1)、prerelease=true、canonical assets 8 個、正確な immutable product/tag target `2aed24532792c5c94a6a235ab69961891f1e30da`。exact-source START は 1839/1839、Windows、Windows 7、macOS Intel/ARM、Windows/Win7 Defender・integrity gate は成功し、publisher #46648148140 も成功しました。
+**Current Test:** Stable 昇格後、これより新しい別の Test リリースはありません。次の開発可能リビジョンは 10.27-r2 で、まだリリースされていません。
 
-**Stable / Latest は v10.26-r4 のままです。** r1 は Issue #290 の 2 番目のアーキテクチャ専用 Test スライスで、Stable のダウンロード先は r4 のままです。
+**Stable / Latest は現在 v10.27-r1 です。** 以前の Stable v10.26-r4 は不変のロールバック・チェックポイントとして保持されます。
 
 ## r1 の変更内容
 
@@ -22,9 +22,9 @@ r1 では DB schema、plan/fact、storage、ユーザーデータは変更され
 
 **Taxo アプリケーションの UI は現在ウクライナ語です。** 実行時の UI 言語切替/i18n 機構はありません。Windows インストーラーはウクライナ語と英語をサポートします。このページは日本語の文書/README 翻訳であり、日本語のアプリケーション UI を意味しません。
 
-## ダウンロード — Stable 10.26-r4
+## ダウンロード — Stable 10.27-r1
 
-[START ZIP](https://github.com/RomanZavadaM/Taxo/releases/download/v10.26-r4/Taxo_v10_26_candidate_r4_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.26-r4/SHA256SUMS_v10_26_r4.txt) · [完全なリリース](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4)
+[START ZIP](https://github.com/RomanZavadaM/Taxo/releases/download/v10.27-r1/Taxo_v10_27_candidate_r1_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.27-r1/SHA256SUMS_v10_27_r1.txt) · [完全なリリース](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r1)
 
 ## データと文書
 

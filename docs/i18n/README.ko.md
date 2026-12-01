@@ -6,11 +6,11 @@ Taxo는 운송 사업자를 위한 데스크톱 시스템입니다. 직원과 �
 
 ## 현재 상태
 
-**Stable / Latest:** [Taxo 10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4), canonical asset 8개, 정확한 제품 소스 `956f7804a34218f7264561a3c1e07a7965965cf0`, prerelease=false, GitHub Latest.
+**Stable / Latest:** [Taxo 10.27-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r1), canonical asset 8개, 정확한 제품 소스 `2aed24532792c5c94a6a235ab69961891f1e30da`, prerelease=false, GitHub Latest. exact-source START 1839/1839, Windows, Windows 7, macOS Intel/ARM 및 Windows/Win7 Defender·무결성 검사를 통과했습니다.
 
-**Current Test:** [Taxo 10.27-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r1), prerelease=true, canonical asset 8개, 정확한 immutable product/tag target `2aed24532792c5c94a6a235ab69961891f1e30da`. exact-source START 1839/1839, Windows, Windows 7, macOS Intel/ARM 및 Windows/Win7 Defender·무결성 검사를 통과했고 publisher #46648148140도 성공했습니다.
+**Current Test:** Stable 승격 이후 별도의 더 최신 Test 릴리스는 없습니다. 다음 개발 가능 리비전은 10.27-r2이며 아직 릴리스되지 않았습니다.
 
-**Stable / Latest는 v10.26-r4를 유지합니다.** r1은 Issue #290의 두 번째 아키텍처 전용 Test 단계이며 Stable 다운로드 링크는 r4를 유지합니다.
+**Stable / Latest는 이제 v10.27-r1입니다.** 이전 Stable v10.26-r4는 변경 불가능한 롤백 체크포인트로 유지됩니다.
 
 ## r1의 변경 사항
 
@@ -22,9 +22,9 @@ r1은 DB 스키마, plan/fact, 저장 구조 또는 사용자 데이터를 변�
 
 **Taxo 애플리케이션 UI는 현재 우크라이나어입니다.** 실행 중 UI 언어 전환/i18n 기능은 없습니다. Windows 설치 프로그램은 우크라이나어와 영어를 지원합니다. 이 페이지는 한국어 문서/README 번역이며, 한국어 애플리케이션 UI를 의미하지 않습니다.
 
-## 다운로드 — Stable 10.26-r4
+## 다운로드 — Stable 10.27-r1
 
-[START ZIP](https://github.com/RomanZavadaM/Taxo/releases/download/v10.26-r4/Taxo_v10_26_candidate_r4_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.26-r4/SHA256SUMS_v10_26_r4.txt) · [전체 릴리스](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4)
+[START ZIP](https://github.com/RomanZavadaM/Taxo/releases/download/v10.27-r1/Taxo_v10_27_candidate_r1_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.27-r1/SHA256SUMS_v10_27_r1.txt) · [전체 릴리스](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r1)
 
 ## 데이터와 문서
 
