@@ -4,13 +4,13 @@
 
 ## Версії
 
-- **Stable / Latest:** [10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4)
+- **Stable / Latest:** [10.27-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r1)
 - Stable exact product source: `2aed24532792c5c94a6a235ab69961891f1e30da`
 - Stable assets: 8 canonical assets; prerelease=false; GitHub Latest
-- **Current Test:** [v10.27-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r1), exact product target `2aed24532792c5c94a6a235ab69961891f1e30da`
-- **Publisher:** #46648148140 — SUCCESS; guarded trigger merge `76a201062279bdb482a89131d122304981fca2e7`
-- Published Current Test: **v10.27-r1**, prerelease=true, 8 canonical assets
-- Previous Stable / rollback: [10.26-r2](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r2)
+- **Current Test:** [v10.27-r2](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r2), exact source `689813d2faa67a8e46a6f1c25e696841d9fa2a4a`, 8 assets, prerelease=true
+- r2 verification: START 1843/1843; Windows/Win7/macOS + Defender/integrity PASS; publisher #46706005312 SUCCESS
+- **Candidate in development:** 10.27-r3 — localization Issue #769
+- Previous Stable / rollback: [10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4)
 
 ## Поточний функціональний стан
 
@@ -127,17 +127,20 @@
 - final exact-source START #46437287366, Windows #46437287484, Win7 #46437287340, macOS #46437287470 — SUCCESS;
 - publisher #46443441180 — SUCCESS.
 
-## Локалізація
-- UI Taxo — український;
-- runtime language switch/i18n — відсутній;
-- Windows installer — українська + English;
-- public README — UA/EN/DE/ES/FR/KO/JA.
+## Локалізація — 10.27-r3 candidate
+- runtime UI: **uk/en/de/es/fr/ko/ja/zh-CN**;
+- видимий language selector у меню; вибір зберігається й застосовується після restart;
+- українська — канонічна мова persisted business values;
+- display↔canonical mapping не дозволяє перекладу потрапити в SQLite/settings замість канонічного значення;
+- Windows/Windows 7 installer: ті самі 8 мов;
+- актуальна користувацька й адміністративна документація перекладається всіма мовами проєкту;
+- офіційні українські вихідні форми не перекладаються мовчки.
 
 ## Дані й резерв
 GitHub — канонічне джерело коду/releases/checksums. Робочі дані підприємства не входять у release. Google Drive у процесі розробки використовується як незалежний резерв документації/recovery, а не коду.
 
 ## Далі
-Issue #290 лишається відкритим для малих behavior-preserving extraction із regression-захистом. Issue #289 завершений. Наступна code revision за правилом версій — 10.27-r1, але її не починати до Recovery r10 CLOSED / COMPLETE.
+Поточний пріоритет — завершити 10.27-r3 localization Issue #769: повний UI/installer/docs, Unicode smoke, regression і immutable Test release. Після повного r3 recovery можна повернутися до наступного малого architecture slice Issue #290. Issue #289 завершений.
 
 [Release index](releases/RELEASE_INDEX.md) · [Release notes r10](releases/RELEASE_NOTES_v10.26-r10.md) · [Release notes r9](releases/RELEASE_NOTES_v10.26-r9.md) · [Release notes r8](releases/RELEASE_NOTES_v10.26-r8.md) · [Release notes r7](releases/RELEASE_NOTES_v10.26-r7.md) · [Release notes r6](releases/RELEASE_NOTES_v10.26-r6.md) · [User manual](guides/USER_MANUAL.md) · [Stable audit r4](maintenance/STABLE_CLOSEOUT_10_26_R4_2026-11-30.md)
 
