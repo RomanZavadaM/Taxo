@@ -100,6 +100,50 @@ class LocalizationR3Tests(unittest.TestCase):
         self.assertIn("{cm:AdditionalIcons}", iss)
         self.assertIn("{cm:LaunchProgram,{#MyAppName}}", iss)
 
+    def test_current_documentation_tree_exists_for_every_non_uk_locale(self):
+        relative = (
+            "README.md",
+            "SYSTEM_OVERVIEW.md",
+            "PRODUCT_STATUS.md",
+            "DATA_MODEL_AND_STORAGE.md",
+            "DOCUMENT_STORAGE_AND_AI_CLASSIFICATION.md",
+            "LEGAL_AND_COPYRIGHT.md",
+            "guides/QUICK_START.md",
+            "guides/USER_MANUAL.md",
+            "guides/ADMIN_GUIDE.md",
+            "guides/PERSONNEL_GUIDE.md",
+            "guides/REPORTS_GUIDE.md",
+            "guides/OPERATIONS_STOIR_GUIDE.md",
+            "guides/TACHOGRAPH_GUIDE.md",
+            "guides/TROUBLESHOOTING.md",
+        )
+        for locale in EXPECTED[1:]:
+            root = ROOT / "docs" / "i18n" / locale
+            for item in relative:
+                path = root / item
+                self.assertTrue(path.is_file(), (locale, item))
+                content = path.read_text("utf-8")
+                self.assertGreater(len(content.strip()), 300, (locale, item))
+        root_readme = (ROOT / "README.md").read_text("utf-8")
+        self.assertIn("docs/i18n/README.zh-CN.md", root_readme)
+        index = (ROOT / "docs" / "i18n" / "README.md").read_text("utf-8")
+        self.assertIn("README.zh-CN.md", index)
+
+    def test_cjk_documentation_and_catalog_are_utf8_visible(self):
+        samples = {
+            "ko": "한국어",
+            "ja": "日本語",
+            "zh-CN": "简体中文",
+        }
+        for locale, marker in samples.items():
+            readme = (ROOT / "docs" / "i18n" / locale / "README.md").read_text("utf-8")
+            self.assertIn(marker if locale != "zh-CN" else "简体中文", readme)
+            self.assertEqual(localization.tr("Налаштування", locale), {
+                "ko": "설정",
+                "ja": "設定",
+                "zh-CN": "设置",
+            }[locale])
+
     def test_runtime_is_initialized_before_app_construction(self):
         source = (ROOT / "taxo_app.py").read_text("utf-8")
         init_pos = source.index('install_tk_localization(core.get_setting("ui_language", "uk"))')
