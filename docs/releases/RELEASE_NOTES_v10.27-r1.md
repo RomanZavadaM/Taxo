@@ -1,6 +1,6 @@
-# Taxo v10.27-r1 — candidate
+# Taxo v10.27-r1 — Stable
 
-> Architecture-only slice for Issue #290. Stable/Latest remains **v10.26-r4**.
+> Стабільний випуск за рішенням власника від 01.12.2026. Точний код `2aed24532792c5c94a6a235ab69961891f1e30da`, 8 незмінних файлів релізу. Попередня стабільна версія — v10.26-r4.
 
 ## Що змінюється
 
@@ -22,4 +22,4 @@
 - без змін БД, plan/fact, файлів користувача та UI-поведінки;
 - без нових залежностей;
 - без змін release/build/security механізмів;
-- Stable/Latest `v10.26-r4` не рухається.
+- START 1839/1839 PASS; Windows, Windows 7, macOS Intel/ARM — SUCCESS; Defender/integrity PASS.
