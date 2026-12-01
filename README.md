@@ -17,37 +17,31 @@
 - Windows, Windows 7, macOS Intel/ARM — SUCCESS;
 - Windows/Win7 Defender та post-scan integrity — PASS.
 
-### Current Test — 10.26-r9
+### Current Test — 10.26-r10
 
-**[Taxo 10.26-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r9)** опубліковано як Current Test/prerelease — наступний етап Issue #289 «Єдиний каталог документів».
+**[Taxo 10.26-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r10)** опубліковано як Current Test/prerelease — перший behavior-preserving architecture slice Issue #290.
 
-- exact immutable product/tag target: `c2e3b26c0c7a172ce697886930f8a5135eebe722`;
-- release-trigger merge: `90c62e29f1adbe30a6d9ebcab0c07c66110e2c5c`; publisher #46610755341 — SUCCESS;
-- final exact-source CI: START #46608734785 — **1831/1831 PASS**; Windows #46608734640 — SUCCESS; Win7 #46608734649 — SUCCESS; macOS Intel/ARM #46608734653 — SUCCESS; Defender/integrity PASS;
+- exact immutable product/tag target: `8fd14f9a1fea053176e7d71422e79eb95cea7b90`;
+- release-trigger merge: `9e1180218a9f28bbacf4fdff0fdfa82fa5a10e5a`; publisher #46639423269 — SUCCESS;
+- final exact-source CI: START #46637419029 — **1835/1835 PASS**; Windows #46637419044 — SUCCESS; Win7 #46637418941 — SUCCESS; macOS Intel/ARM #46637418969 — SUCCESS; Defender/integrity PASS;
 - prerelease=true; 8 canonical assets.
 
-Усі посилання на встановлення нижче навмисно ведуть на **Stable 10.26-r4**. Current Test r9 призначений для перевірки фото/документів exact заявки на несправність/ремонт у СТОІР та їх read-only появи в єдиному каталозі.
+Усі посилання на встановлення нижче навмисно ведуть на **Stable 10.26-r4**. Current Test r10 призначений для перевірки першого структурного винесення коду без зміни бізнес-поведінки.
 
-## Що додано у 10.26-r9
+## Що додано у 10.26-r10
 
-### Фото та документи заявки на несправність / ремонт
+### Перший контрольований крок розділення `main.py`
 
-r9 додає source-owned файли саме до `vehicle_repair_requests.id`: фото несправності/пошкодження, акт або дефектну відомість, діагностику/висновок, кошторис/рахунок та інший документ заявки.
+r10 не додає нової бізнес-функції. Він переносить один зв'язний блок одометра/пробігу шляхівки з монолітного `main.py` у окремий `src/taxo/waybill_odometer.py`.
 
-- bytes: `Data/STOIRDocuments/request_<request_id>/...`;
-- metadata: existing main DB / `vehicle_repair_request_documents`;
-- stable ID: `vehicle_repair_request_documents.id`;
-- exact owner: `vehicle_repair_requests.id + vehicle_id`;
-- original user file is copied, not moved/deleted;
-- size/SHA-256, content and managed-path integrity are checked;
-- catalog source `stoir_request_document` is read-only;
-- «Перейти до джерела» opens exact vehicle + exact request;
-- «Мої папки» store only `stoir_request_document:<id>`;
-- workspace backup/restore includes and verifies these files.
+- `main.py`: **15 738 → 15 617** рядків;
+- окремий модуль відповідає за парсинг показників одометра, плановий пробіг, прогноз/відображення, consistency warnings та save/read показників шляхівки;
+- старі `main.<function>` залишені як сумісні import/re-export точки;
+- новий модуль не імпортує Tk і не залежить від `main`;
+- regression guard фіксує ownership і post-extraction no-growth budget для `main.py`;
+- schema, plan/fact, файли користувача, резервування й Stable не змінювались.
 
-r9 також продовжує розділення коду по модулях: нове file storage живе у `stoir_request_documents.py`, document dialogs — у `stoir_documents_ui.py`, feature hookup — в окремому r9 layer. У монолітному `main.py` змінено лише номер версії; великий `vehicle_maintenance_ui.py` став коротшим після винесення файлових діалогів.
-
-Generated `Output` — шляхові листи, бланки підтвердження діяльності, звіти, графіки та інші сформовані PDF/DOCX — **не стають catalog source лише через існування файла**.
+Issue #289 «Єдиний каталог документів» після fresh post-r9 inventory закритий як completed. Generated `Output` — шляхові листи, бланки підтвердження діяльності, звіти, графіки та інші сформовані PDF/DOCX — як і раніше **не стають catalog source лише через існування файла**.
 
 OCR/AI лишається: **ANALYZE → PROPOSE → REVIEW → явний APPLY**. Автоматичного APPLY, злиття дублів або фізичного пересортування source-файлів немає.
 

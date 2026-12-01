@@ -1,18 +1,29 @@
 # Taxo — стан продукту
 
-**Актуально 01.12.2026:** Stable/Latest = **10.26-r4**; у `main` інтегровано **10.26-r9**; Current Test `v10.26-r9` опублікований як prerelease з 8 canonical assets, exact target `c2e3b26c0c7a172ce697886930f8a5135eebe722`; publisher #46610755341 SUCCESS.
+**Актуально 01.12.2026:** Stable/Latest = **10.26-r4**; у `main` інтегровано **10.26-r10**; Current Test `v10.26-r10` опублікований як prerelease з 8 canonical assets, exact target `8fd14f9a1fea053176e7d71422e79eb95cea7b90`; publisher #46639423269 SUCCESS.
 
 ## Версії
 
 - **Stable / Latest:** [10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4)
 - Stable exact product source: `956f7804a34218f7264561a3c1e07a7965965cf0`
 - Stable assets: 8 canonical assets; prerelease=false; GitHub Latest
-- **Current Test:** [v10.26-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r9), exact product target `c2e3b26c0c7a172ce697886930f8a5135eebe722`
-- **Publisher:** #46610755341 — SUCCESS; guarded trigger merge `90c62e29f1adbe30a6d9ebcab0c07c66110e2c5c`
-- Published Current Test: **v10.26-r9**, prerelease=true, 8 canonical assets
+- **Current Test:** [v10.26-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r10), exact product target `8fd14f9a1fea053176e7d71422e79eb95cea7b90`
+- **Publisher:** #46639423269 — SUCCESS; guarded trigger merge `9e1180218a9f28bbacf4fdff0fdfa82fa5a10e5a`
+- Published Current Test: **v10.26-r10**, prerelease=true, 8 canonical assets
 - Previous Stable / rollback: [10.26-r2](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r2)
 
 ## Поточний функціональний стан
+
+### Архітектура — 10.26-r10
+- Issue #290: перший behavior-preserving extraction;
+- `main.py`: 15 738 → 15 617 рядків;
+- `src/taxo/waybill_odometer.py` тепер володіє odometer/route-distance parsing, forecast/display, warnings та save/read показників шляхівки;
+- старі `main.<function>` лишаються доступні через import/re-export;
+- новий модуль не залежить від Tk або `main`;
+- regression guard фіксує post-extraction no-growth budget;
+- schema, plan/fact, user files, backup semantics і Stable не змінено;
+- Issue #289 закритий completed після fresh post-r9 inventory.
+
 
 ### Єдиний каталог документів — 10.26-r9
 - СТОІР отримав окремий source-owned файловий домен для документів уже записаного факту ТО/ремонту;

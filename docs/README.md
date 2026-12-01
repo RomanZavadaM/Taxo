@@ -3,11 +3,11 @@
 ## Актуальний стан — 01.12.2026
 
 - **Stable / Latest:** [Taxo 10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4), exact product source `956f7804a34218f7264561a3c1e07a7965965cf0`, 8 canonical assets, prerelease=false, GitHub Latest.
-- **Current Test:** [Taxo 10.26-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r9), prerelease=true, exact immutable product target `c2e3b26c0c7a172ce697886930f8a5135eebe722`, 8 canonical assets; publisher #46610755341 — SUCCESS.
-- **Final exact-source r8 CI:** START #46608734785 — 1831/1831 PASS; Windows #46608734640 — SUCCESS; Win7 #46608734649 — SUCCESS; macOS #46608734653 — SUCCESS; Defender/integrity PASS.
-- **Stable / Latest:** r4 не змінювався; r8 лишається Test/prerelease.
+- **Current Test:** [Taxo 10.26-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r10), prerelease=true, exact immutable product target `8fd14f9a1fea053176e7d71422e79eb95cea7b90`, 8 canonical assets; publisher #46639423269 — SUCCESS.
+- **Final exact-source r10 CI:** START #46637419029 — 1835/1835 PASS; Windows #46637419044 — SUCCESS; Win7 #46637418941 — SUCCESS; macOS #46637418969 — SUCCESS; Defender/integrity PASS.
+- **Stable / Latest:** r4 не змінювався; r10 лишається Test/prerelease.
 
-r9 продовжує Issue #289: exact заявки на несправність/ремонт отримали source-owned фото/документи, а каталог — read-only source `stoir_request_document` з точним переходом до заявки. r9 також виносить файлове зберігання та діалоги СТОІР у тематичні модулі; `main.py` не роздувається. Generated/export файли з `Output` не стають джерелом каталогу лише через факт їх створення.
+r10 — перший behavior-preserving architecture slice Issue #290: `main.py` зменшено 15 738 → 15 617 рядків, а одометр/пробіг шляхівки винесено в `waybill_odometer.py` без зміни schema, plan/fact або зовнішнього API. Issue #289 закритий completed після fresh inventory; generated/export `Output` не стає джерелом каталогу лише через факт створення файла.
 
 Головна мова застосунку й повної документації — **українська**. Публічний короткий README додатково перекладений [англійською, німецькою, іспанською, французькою, корейською та японською](i18n/README.md). Ці переклади не означають локалізований UI: інтерфейс Taxo зараз український; Windows installer підтримує українську та English.
 
@@ -32,6 +32,7 @@ r9 продовжує Issue #289: exact заявки на несправніст
 - [HANDOFF_CURRENT](../HANDOFF_CURRENT.md)
 - [PROJECT_STATE](../PROJECT_STATE.md)
 - [Release index](releases/RELEASE_INDEX.md)
+- [Release notes 10.26-r10](releases/RELEASE_NOTES_v10.26-r10.md)
 - [Release notes 10.26-r9](releases/RELEASE_NOTES_v10.26-r9.md)
 - [Release notes 10.26-r8](releases/RELEASE_NOTES_v10.26-r8.md)
 - [Release notes 10.26-r7](releases/RELEASE_NOTES_v10.26-r7.md)
