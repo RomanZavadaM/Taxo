@@ -52,6 +52,12 @@ STOIR_REQUEST_DOCUMENT_LABELS = {
     "other": "Інший документ заявки",
 }
 
+STOIR_REQUEST_STATUS_LABELS = {
+    "open": "Відкрита",
+    "in_progress": "У роботі",
+    "closed": "Закрита",
+}
+
 
 def _readonly_sqlite_uri(file_uri):
     if file_uri.startswith("file://") and not file_uri.startswith("file:///"):
@@ -810,7 +816,10 @@ def read_stoir_request_document_rows(root):
             "origin": "vehicle_repair_request_documents",
             "document_status": (
                 "Архівний" if int(item["archived"] or 0)
-                else str(item["status"] or "Збережений")
+                else STOIR_REQUEST_STATUS_LABELS.get(
+                    str(item["status"] or ""),
+                    str(item["status"] or "Збережений"),
+                )
             ),
             "revision_label": "",
             "source_callback": "open_vehicle_maintenance",
