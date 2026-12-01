@@ -33,15 +33,18 @@ r10 — перший окремий architecture-only slice #290. Нової б�
 - OCR/AI: **ANALYZE → PROPOSE → REVIEW → explicit APPLY**;
 - Stable/Latest не змінюється без прямої команди власника.
 
-## Recovery r10 — OPEN
+## Recovery r10 — CLOSED / COMPLETE
 
-- Product/release checkpoint уже завершений і перевірений.
-- Public docs/recovery sync виконується зараз.
-- Private `profile/taxo` ще треба синхронізувати.
-- Новий Drive checkpoint із рівно 10 standard recovery documents ще треба створити й повністю прочитати назад.
-- GitHub лишається canonical; Drive — лише docs/recovery mirror.
-- **Не починати 10.27-r1 до Recovery r10 CLOSED / COMPLETE.**
+- Product/release: `v10.26-r10`, exact source `8fd14f9a1fea053176e7d71422e79eb95cea7b90`, 8 canonical assets, publisher #46639423269 SUCCESS.
+- Public multilingual docs/recovery PR #758 merged as `0a3c2d1d7371b0e38a36257f2ca34ce54c94fed6`.
+- Private `profile/taxo` recovery anchor: `ee18b00f7912a665763b02b55dd6f3ef644998e5`.
+- Drive checkpoint: `31_CURRENT_DOCS_2026-12-01_10.26-r10_TEST` / `1KUB1DSjLaEl2c-69XPXl8HyUNuoKVz3B`.
+- Drive contains exactly **10** standard recovery documents.
+- Full repeated 10/10 read-back: **PASS**; version-bearing copies confirm r10 exact source, publisher #46639423269 and Stable/Latest r4; `START_HERE.md` is version-neutral.
+- An earlier read-back was deliberately not counted because stale WORKLOG/TAXO_PROFILE copies were detected and repaired.
+- GitHub remains canonical; Drive is docs/recovery mirror only.
+- No `10.27-r1` code has started.
 
 ## Одна наступна дія
 
-Завершити public docs → private profile → новий Drive checkpoint 10/10 → full read-back → фінальний public/private recovery closeout.
+Почати новий чат. Після fresh reconciliation за `START_HERE.md` продовжити Issue #290 з **10.27-r1**: зробити новий architecture inventory і вибрати один наступний малий behavior-preserving extraction без нової бізнес-логіки.
