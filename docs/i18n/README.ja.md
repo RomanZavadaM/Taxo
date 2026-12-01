@@ -40,4 +40,6 @@ Taxo 10.27-r3 はアプリケーション UI を **ウクライナ語、英語�
 
 開発/recovery は [START_HERE.md](../../START_HERE.md) から開始します。ウクライナ語 README と実際の GitHub 状態が正本です。
 
+[日本語ドキュメント](ja/README.md)
+
 Copyright © 2026 Roman Zavada (Роман Завада). All rights reserved. [LICENSE](../../LICENSE.md).

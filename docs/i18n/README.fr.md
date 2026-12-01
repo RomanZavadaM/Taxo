@@ -40,4 +40,6 @@ Conservez les bases et documents dans un espace de travail séparé et sauvegard
 
 Le développement/recovery commence par [START_HERE.md](../../START_HERE.md). Le README ukrainien et l’état GitHub réel font autorité.
 
+[Documentation française](fr/README.md)
+
 Copyright © 2026 Roman Zavada (Роман Завада). Tous droits réservés. [LICENSE](../../LICENSE.md).

@@ -36,4 +36,6 @@ Keep databases and documents in a separate workspace and back it up before updat
 
 Development/recovery starts with [START_HERE.md](../../START_HERE.md). The Ukrainian README and live GitHub state are authoritative.
 
+[English documentation](en/README.md)
+
 Copyright © 2026 Roman Zavada (Роман Завада). All rights reserved. [LICENSE](../../LICENSE.md).

@@ -36,4 +36,6 @@ Guarde las bases de datos y documentos en un espacio de trabajo separado y haga 
 
 El desarrollo/recovery comienza con [START_HERE.md](../../START_HERE.md). El README ucraniano y el estado real de GitHub son la referencia principal.
 
+[Documentación en español](es/README.md)
+
 Copyright © 2026 Roman Zavada (Роман Завада). Todos los derechos reservados. [LICENSE](../../LICENSE.md).

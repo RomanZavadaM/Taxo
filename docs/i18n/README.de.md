@@ -40,4 +40,6 @@ Datenbanken und Dokumente in einem getrennten Arbeitsbereich speichern und vor U
 
 Entwicklung/Recovery beginnt mit [START_HERE.md](../../START_HERE.md). Maßgeblich sind der ukrainische README und der aktuelle GitHub-Stand.
 
+[Deutsche Dokumentation](de/README.md)
+
 Copyright © 2026 Roman Zavada (Роман Завада). Alle Rechte vorbehalten. [LICENSE](../../LICENSE.md).
