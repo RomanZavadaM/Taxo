@@ -38,6 +38,24 @@ APPROVED_LABEL_REPLACEMENTS = {
         "Зберегти DOCX у Taxo",
 }
 
+# Explicit architectural moves approved by the owner-facing modularization rule.
+# The old file may lose the literal action only while the same kind/label remains
+# present in the named destination module.
+APPROVED_ACTION_MOVES = {
+    ("src/taxo/vehicle_maintenance_ui.py", "Button", "Закрити"):
+        "src/taxo/stoir_documents_ui.py",
+    ("src/taxo/vehicle_maintenance_ui.py", "Button", "Скасувати"):
+        "src/taxo/stoir_documents_ui.py",
+    ("src/taxo/vehicle_maintenance_ui.py", "Button", "Додати файл…"):
+        "src/taxo/stoir_documents_ui.py",
+    ("src/taxo/vehicle_maintenance_ui.py", "Button", "Відкрити вибране"):
+        "src/taxo/stoir_documents_ui.py",
+    ("src/taxo/vehicle_maintenance_ui.py", "Button", "Вибрати…"):
+        "src/taxo/stoir_documents_ui.py",
+    ("src/taxo/vehicle_maintenance_ui.py", "Button", "Додати файл"):
+        "src/taxo/stoir_documents_ui.py",
+}
+
 
 def _method_name(call):
     func = call.func
@@ -145,6 +163,21 @@ class FullTaxoButtonSurfaceGateTests(unittest.TestCase):
                 )
                 if replacement and new_actions[(kind, replacement)] >= count:
                     continue
+                moved_to = APPROVED_ACTION_MOVES.get(
+                    (filename, kind, label)
+                )
+                if moved_to:
+                    target_path = PROJECT / moved_to
+                    target_source = (
+                        target_path.read_text(encoding="utf-8")
+                        if target_path.is_file() else ""
+                    )
+                    target_actions = (
+                        visible_static_actions(target_source)
+                        if target_source else Counter()
+                    )
+                    if target_actions[(kind, label)] >= count:
+                        continue
                 missing.append("%s: %s %r x%d" % (filename, kind, label, count))
         self.assertEqual(
             missing, [],
@@ -167,6 +200,24 @@ class FullTaxoButtonSurfaceGateTests(unittest.TestCase):
             visible_static_actions(
                 'ttk.Button(parent, text="Перевірити документ", command=preview)'
             )[("Button", "Перевірити документ")],
+            1,
+        )
+
+    def test_approved_action_move_is_explicit_and_same_action(self):
+        key = (
+            "src/taxo/vehicle_maintenance_ui.py",
+            "Button",
+            "Додати файл…",
+        )
+        self.assertEqual(
+            APPROVED_ACTION_MOVES[key],
+            "src/taxo/stoir_documents_ui.py",
+        )
+        target = (
+            PROJECT / "src/taxo/stoir_documents_ui.py"
+        ).read_text(encoding="utf-8")
+        self.assertGreaterEqual(
+            visible_static_actions(target)[("Button", "Додати файл…")],
             1,
         )
 
