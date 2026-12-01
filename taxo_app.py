@@ -11,7 +11,8 @@ import main as core
 CANONICAL_APP_VERSION = core.APP_VERSION
 from application_context import build_application_services
 from feature_layers import install_feature_layers
-from version_identity import pin_application_version\nfrom localization import install_tk_localization
+from version_identity import pin_application_version
+from localization import install_tk_localization
 
 
 # Historical source-contract manifest.
