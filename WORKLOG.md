@@ -2255,3 +2255,15 @@
 - Stable/Latest remains [v10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4).
 - Recovery r1 is OPEN until public docs, private `profile/taxo` and a new 10-document Drive checkpoint are synchronized/read back.
 - Next free code revision after recovery closeout is 10.27-r2; do not start it before CLOSED / COMPLETE.
+
+
+## 01.12.2026 — 10.27-r1 recovery Drive checkpoint verified; final status marker
+
+- Public multilingual docs/recovery PR #763 merged as `363b9a8aecd79494715f095e65d74f4ac845b5f5`.
+- Private `profile/taxo` synchronized and recovery checkpoint closed in `8099b7bf5743486425122e584a6315672bf93cf9`.
+- Created Drive checkpoint `31_CURRENT_DOCS_2026-12-01_10.27-r1_TEST` / `1FdndgPnBIw_iVXYxJo723HLEWT1RWLmb` under the established Taxo recovery parent.
+- Folder contains exactly 10 standard recovery documents: WORKLOG, TAXO_PROFILE, CHECKPOINT_CURRENT, PROJECT_STATE, HANDOFF_CURRENT, DOCUMENT_STORAGE_AND_AI_CLASSIFICATION, RELEASE_INDEX, PRODUCT_STATUS, README, START_HERE.
+- First complete 10/10 read-back PASS: all files readable; version-bearing copies confirm Current Test `v10.27-r1`, exact source `2aed24532792c5c94a6a235ab69961891f1e30da`, publisher #46648148140 and Stable/Latest `v10.26-r4`; START_HERE is version-neutral by design.
+- This final public status-marker changes only HANDOFF_CURRENT / PROJECT_STATE / CHECKPOINT_CURRENT / WORKLOG. Product/tag/assets and Stable are unchanged.
+- After merge, these changed public docs are refreshed in the same Drive folder, TAXO_PROFILE remains from final private anchor, and the folder is read back again 10/10.
+- No 10.27-r2 product work was started.

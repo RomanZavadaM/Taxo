@@ -18,5 +18,11 @@
 - no business/schema/plan-fact/storage/user-data change.
 - route schedule parser deferred due shared `time_to_minutes`.
 
-## Recovery r1 — OPEN
-Next: merge public docs → update private `profile/taxo` → create a new Drive folder with exactly 10 standard recovery docs → full read-back → final public/private CLOSED / COMPLETE. Do not start 10.27-r2 before closeout.
+## Recovery r1 — CLOSED / COMPLETE
+- Public multilingual docs/recovery PR #763 merged as `363b9a8aecd79494715f095e65d74f4ac845b5f5`.
+- Private profile/history anchor: `8099b7bf5743486425122e584a6315672bf93cf9`.
+- Drive checkpoint: `31_CURRENT_DOCS_2026-12-01_10.27-r1_TEST` / `1FdndgPnBIw_iVXYxJo723HLEWT1RWLmb`.
+- Exactly 10 standard recovery documents.
+- First full 10/10 read-back: **PASS**. All files readable; version-bearing copies confirm r1 exact source `2aed24532792c5c94a6a235ab69961891f1e30da`, publisher #46648148140 and Stable/Latest r4; START_HERE is version-neutral.
+- After this status-marker merges, refresh changed public recovery docs in the same Drive folder and repeat the full 10/10 read-back.
+- Next free code revision after final mirror verification: **10.27-r2**. Stable `v10.26-r4` remains unchanged.

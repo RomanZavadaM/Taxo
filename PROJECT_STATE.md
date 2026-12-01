@@ -87,11 +87,15 @@ r6 exact navigation remains for correspondence/employee/vehicle documents. r7 ta
 - Drive checkpoint: `31_CURRENT_DOCS_2026-12-01_10.26-r10_TEST` / `1KUB1DSjLaEl2c-69XPXl8HyUNuoKVz3B`.
 - Exactly 10 recovery documents; repeated full 10/10 read-back PASS.
 
-## Recovery r1 — OPEN
-- Product/release checkpoint is complete and immutable.
-- Public multilingual documentation is being synchronized in PR #763.
-- After public docs merge: update private `profile/taxo`; create a new Drive checkpoint with exactly 10 standard recovery documents; perform full 10/10 read-back; then final public/private status-marker closeout.
-- Do not start 10.27-r2 before recovery r1 is CLOSED / COMPLETE.
+## Recovery r1 — CLOSED / COMPLETE
+- Public multilingual docs/recovery PR #763: `363b9a8aecd79494715f095e65d74f4ac845b5f5`.
+- Private profile/history anchor: `8099b7bf5743486425122e584a6315672bf93cf9`.
+- Drive checkpoint: `31_CURRENT_DOCS_2026-12-01_10.27-r1_TEST` / `1FdndgPnBIw_iVXYxJo723HLEWT1RWLmb`.
+- Exactly 10 standard recovery documents; first full 10/10 read-back PASS.
+- Version-bearing Drive copies confirm r1 exact source `2aed24532792c5c94a6a235ab69961891f1e30da`, publisher #46648148140 and Stable/Latest r4; START_HERE is version-neutral by design.
+- Final public status-marker is recovery-only; product source/tag/assets remain immutable and Stable remains r4.
+- After merge, changed public recovery copies are refreshed in the same Drive folder and the second 10/10 read-back confirms the mirror.
+- No 10.27-r2 code was started in this closeout.
 
 ## Next
-Finish r1 recovery only. After CLOSED / COMPLETE, next free code revision is **10.27-r2** and must start with fresh live reconciliation and a new small Issue #290 extraction.
+After final Drive refresh/read-back, next free code revision is **10.27-r2**. Start with fresh live reconciliation and one new small Issue #290 behavior-preserving extraction; do not big-bang refactor or mix in new business behavior.
