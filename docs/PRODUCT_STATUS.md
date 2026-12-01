@@ -1,20 +1,20 @@
 # Taxo — стан продукту
 
-**Актуально 30.11.2026:** Stable/Latest = **10.26-r4**; у `main` інтегровано **10.26-r8**; Current Test `v10.26-r8` опублікований як prerelease з 8 canonical assets, exact target `a4e135f5a620b131d981649090dd31f7da731103`; publisher #46495365505 SUCCESS.
+**Актуально 01.12.2026:** Stable/Latest = **10.26-r4**; у `main` інтегровано **10.26-r9**; Current Test `v10.26-r9` опублікований як prerelease з 8 canonical assets, exact target `c2e3b26c0c7a172ce697886930f8a5135eebe722`; publisher #46610755341 SUCCESS.
 
 ## Версії
 
 - **Stable / Latest:** [10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4)
 - Stable exact product source: `956f7804a34218f7264561a3c1e07a7965965cf0`
 - Stable assets: 8 canonical assets; prerelease=false; GitHub Latest
-- **Current Test:** [v10.26-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r8), exact product target `a4e135f5a620b131d981649090dd31f7da731103`
-- **Publisher:** #46495365505 — SUCCESS; guarded trigger merge `2d4014b699c16da8505736f9292b079cfb35d955`
-- Published Current Test: **v10.26-r8**, prerelease=true, 8 canonical assets
+- **Current Test:** [v10.26-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r9), exact product target `c2e3b26c0c7a172ce697886930f8a5135eebe722`
+- **Publisher:** #46610755341 — SUCCESS; guarded trigger merge `90c62e29f1adbe30a6d9ebcab0c07c66110e2c5c`
+- Published Current Test: **v10.26-r9**, prerelease=true, 8 canonical assets
 - Previous Stable / rollback: [10.26-r2](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r2)
 
 ## Поточний функціональний стан
 
-### Єдиний каталог документів — 10.26-r8
+### Єдиний каталог документів — 10.26-r9
 - СТОІР отримав окремий source-owned файловий домен для документів уже записаного факту ТО/ремонту;
 - bytes: `Data/STOIRDocuments`; metadata: існуюча основна БД, таблиця `vehicle_maintenance_documents`; stable ID: `vehicle_maintenance_documents.id`;
 - підтримуються акт ТО/ремонту, протокол/висновок, рахунок/накладна, фото робіт/стану та інший документ СТОІР;

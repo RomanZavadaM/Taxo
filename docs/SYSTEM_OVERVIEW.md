@@ -1,15 +1,26 @@
-# Огляд системи Taxo — Current Test 10.26-r8 / Stable 10.26-r4
+# Огляд системи Taxo — Current Test 10.26-r9 / Stable 10.26-r4
 
-> **Актуально 30.11.2026:** Stable/Latest — **10.26-r4**, exact product source `956f7804a34218f7264561a3c1e07a7965965cf0`, 8 assets, prerelease=false, GitHub Latest. **Current Test:** [v10.26-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r8), prerelease=true, 8 canonical assets, exact product/tag target `a4e135f5a620b131d981649090dd31f7da731103`; exact-source START/Windows/Win7/macOS + Defender/integrity — PASS; publisher #46495365505 — SUCCESS. **Stable/Latest лишається 10.26-r4.** UI Taxo зараз український; Windows installer — UA/EN; перекладені README UA/EN/DE/ES/FR/KO/JA не означають локалізований UI.
+> **Актуально 01.12.2026:** Stable/Latest — **10.26-r4**, exact product source `956f7804a34218f7264561a3c1e07a7965965cf0`, 8 assets, prerelease=false, GitHub Latest. **Current Test:** [v10.26-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r9), prerelease=true, 8 canonical assets, exact product/tag target `c2e3b26c0c7a172ce697886930f8a5135eebe722`; exact-source START/Windows/Win7/macOS + Defender/integrity — PASS; publisher #46610755341 — SUCCESS. **Stable/Latest лишається 10.26-r4.** UI Taxo зараз український; Windows installer — UA/EN; перекладені README UA/EN/DE/ES/FR/KO/JA не означають локалізований UI.
 
 Taxo — настільна інформаційна система для обліку роботи водіїв, планування змін, оформлення супровідних документів, контролю робочого часу та вибіркової роботи з аналоговими тахокартами.
 
 
 ## Поточний Stable
 
-Stable/Latest — **10.26-r4**, exact product source `956f7804a34218f7264561a3c1e07a7965965cf0`, 8 assets, prerelease=false, GitHub Latest. **Current Test:** [v10.26-r7](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r7), prerelease=true, 8 canonical assets, exact product/tag target `b411ba4e982a97fa2892e8b9dfcef7785959cb05`; final exact-source Windows/Win7/macOS + Defender/integrity — PASS; publisher #46474095549 — SUCCESS. **Stable/Latest лишається 10.26-r4.**
+Stable/Latest — **10.26-r4**, exact product source `956f7804a34218f7264561a3c1e07a7965965cf0`, 8 assets, prerelease=false, GitHub Latest. **Current Test:** [v10.26-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r9), prerelease=true, 8 canonical assets, exact target `c2e3b26c0c7a172ce697886930f8a5135eebe722`; START 1831/1831 + Windows/Win7/macOS + Defender/integrity PASS; publisher #46610755341 SUCCESS. **Stable/Latest лишається 10.26-r4.**
 
 **Локалізація:** UI Taxo наразі український; Windows installer — UA/EN; перекладені README доступні UA/EN/DE/ES/FR/KO/JA і не є перекладом UI.
+## Current Test — 10.26-r9
+
+Issue #289 продовжено source-owned файлами exact заявки на несправність/ремонт у СТОІР.
+
+- `vehicle_repair_requests.id` — business owner; `vehicle_repair_request_documents.id` — stable file identity;
+- bytes: `Data/STOIRDocuments/request_<request_id>/...`;
+- catalog source: read-only `stoir_request_document` з exact vehicle+request navigation;
+- backup/restore перевіряє request files;
+- storage/UI винесені в окремі тематичні модулі; `main.py` змінив тільки version;
+- generated `Output` не стає catalog source лише через існування PDF/DOCX.
+
 ## Current Test — 10.26-r8
 
 Issue #289 продовжено одним source-owned доменом без створення другої фізичної бази документів. r8 додає **реальні документи факту ТО/ремонту у СТОІР** і read-only показує їх у спільному каталозі.

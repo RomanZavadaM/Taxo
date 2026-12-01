@@ -1,6 +1,6 @@
 # Збереження, класифікація та AI-сортування документів Taxo
 
-**Стан реалізації 30.11.2026:** Stable/Latest — **10.26-r4**, exact product source `956f7804a34218f7264561a3c1e07a7965965cf0`, 8 assets, prerelease=false, GitHub Latest. **Current Test:** [v10.26-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r8), prerelease=true, 8 canonical assets, exact product/tag target `a4e135f5a620b131d981649090dd31f7da731103`; exact-source START #46493101879 — 1823/1823 PASS; Windows #46493100956, Win7 #46493100866, macOS #46493101025 — SUCCESS; Defender/integrity PASS; publisher #46495365505 — SUCCESS. **Stable/Latest лишається 10.26-r4.**
+**Стан реалізації 01.12.2026:** Stable/Latest — **10.26-r4**, exact product source `956f7804a34218f7264561a3c1e07a7965965cf0`, 8 assets, prerelease=false, GitHub Latest. **Current Test:** [v10.26-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r9), prerelease=true, 8 canonical assets, exact product/tag target `c2e3b26c0c7a172ce697886930f8a5135eebe722`; exact-source START #46608734785 — 1831/1831 PASS; Windows #46608734640, Win7 #46608734649, macOS #46608734653 — SUCCESS; Defender/integrity PASS; publisher #46610755341 — SUCCESS. **Stable/Latest лишається 10.26-r4.**
 
 **Нормативний документ.** Мета — зробити бібліотеку Taxo придатною не лише для ручної роботи, а й для безпечного розбору та впорядкування вже існуючої бази документів за допомогою ШІ.
 
@@ -99,6 +99,20 @@ r8 спочатку повторив inventory і **не знайшов** ще �
 **Не є новими r8 sources:** OTK protocol уже є `vehicle_document`; повернуті/підписані paper scans уже належать DocumentVault; tachograph scans уже належать r7 source; repair-request attachments ще не реалізовані; generated/export `Output` не є source сам по собі.
 
 
+
+## 1.5. 10.26-r9: файли заявок на несправність / ремонт у СТОІР
+
+r9 додає окремий source-owned domain до exact `vehicle_repair_requests.id`.
+
+- bytes: `Data/STOIRDocuments/request_<request_id>/...`;
+- metadata/stable ID: existing main DB / `vehicle_repair_request_documents.id`;
+- types: фото несправності/пошкодження, акт/дефектна відомість, діагностика/висновок, кошторис/рахунок, інший документ заявки;
+- logical catalog key: `stoir_request_document:<id>`;
+- exact navigation uses stable `vehicle_id + request_id`, never filename/date guessing;
+- backup/restore includes and integrity-checks these files;
+- catalog remains read-only and never becomes owner of source bytes.
+
+Generated waybills, activity-attestation forms, reports, schedules and other `Output` files remain outside source discovery unless a future domain explicitly persists a source-owned record relation.
 
 ## 2. Головний принцип: файл і класифікація — не одне й те саме
 

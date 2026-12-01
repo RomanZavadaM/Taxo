@@ -2181,3 +2181,21 @@
 - Private TAXO_PROFILE / DEVELOPMENT_LOG final recovery anchor is `5b6e2a9f995f25476a3cb4ea0f254c56e74868ee`.
 - This final public status-marker update records recovery CLOSED / COMPLETE. After merge, HANDOFF_CURRENT / PROJECT_STATE / CHECKPOINT_CURRENT / WORKLOG and TAXO_PROFILE are refreshed in the same Drive checkpoint and read back once more.
 - Issue #289 remains OPEN for a later fresh-inventory slice. No 10.26-r9 work was started. Stable/Latest remains v10.26-r4.
+
+
+## 01.12.2026 — 10.26-r9: STOIR repair-request documents / Current Test
+
+- Recovery started from fully closed r8: main `5891e73991c3679304d2492a7ee355f0e5a722f0`, private `5b6e2a9f995f25476a3cb4ea0f254c56e74868ee`, Stable r4, Current Test r8, Drive r8 checkpoint 10/10 PASS.
+- Verified r9 was free before coding.
+- Fresh inventory again excluded generated `Output` forms. Remaining concrete gap was repair/defect requests: stable `vehicle_repair_requests.id` existed, but no attachment files/IDs/backup contract.
+- Selected one slice: photo/damage evidence, defect act/list, diagnostics/conclusion, estimate/invoice and other real files attached to exact repair request.
+- Added `vehicle_repair_request_documents` metadata in existing main DB and managed bytes in `Data/STOIRDocuments/request_<id>`; no second document DB.
+- Added content/path/size/SHA256 integrity, one read-only catalog source `stoir_request_document`, exact request navigation, My Folders key and verified backup/restore.
+- Modularization was part of the slice: file persistence moved to `stoir_request_documents.py`; all STOIR file dialogs moved to `stoir_documents_ui.py`; r9 feature hookup is separate. `main.py` changed only version. `vehicle_maintenance_ui.py` became smaller.
+- First candidate START correctly failed the UI surface safeguard because old event-document buttons moved to another module. The safeguard was not weakened: an explicit old-file/action → new-module mapping was added and verifies the same buttons exist in the destination.
+- Final candidate head `28a6374812249177fb781b7bfc5d46abb8c04c6d`: START #46607836663 — 1831/1831 PASS; Windows #46607836486; Win7 #46607836608; macOS #46607836482 — SUCCESS; Defender/integrity PASS.
+- Product PR #752 merged as immutable product source `c2e3b26c0c7a172ce697886930f8a5135eebe722`.
+- Exact-source: START #46608734785 — 1831/1831 PASS; Windows #46608734640; Win7 #46608734649; macOS Intel/ARM #46608734653 — SUCCESS; Defender/integrity PASS.
+- Guarded trigger PR #753 merged as `90c62e29f1adbe30a6d9ebcab0c07c66110e2c5c`; publisher #46610755341 — SUCCESS.
+- [v10.26-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r9) published prerelease=true with 8 canonical assets, exact tag target `c2e3b26c0c7a172ce697886930f8a5135eebe722`. Stable/Latest remains v10.26-r4.
+- Public multilingual documentation/recovery closeout now begins. Recovery r9 remains OPEN until public docs, private profile and a new 10-document Drive checkpoint are finalized/read back.

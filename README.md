@@ -17,17 +17,41 @@
 - Windows, Windows 7, macOS Intel/ARM — SUCCESS;
 - Windows/Win7 Defender та post-scan integrity — PASS.
 
-### Current Test — 10.26-r8
+### Current Test — 10.26-r9
 
-**[Taxo 10.26-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r8)** опубліковано як Current Test/prerelease — наступний логічний етап Issue #289 «Єдиний каталог документів».
+**[Taxo 10.26-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r9)** опубліковано як Current Test/prerelease — наступний етап Issue #289 «Єдиний каталог документів».
 
-- exact immutable product/tag target: `a4e135f5a620b131d981649090dd31f7da731103`;
-- release-trigger merge: `2d4014b699c16da8505736f9292b079cfb35d955`; publisher #46495365505 — SUCCESS;
-- final exact-source CI: START #46493101879 — **1823/1823 PASS**; Windows #46493100956 — SUCCESS; Win7 #46493100866 — SUCCESS; macOS Intel/ARM #46493101025 — SUCCESS; Defender/integrity PASS;
+- exact immutable product/tag target: `c2e3b26c0c7a172ce697886930f8a5135eebe722`;
+- release-trigger merge: `90c62e29f1adbe30a6d9ebcab0c07c66110e2c5c`; publisher #46610755341 — SUCCESS;
+- final exact-source CI: START #46608734785 — **1831/1831 PASS**; Windows #46608734640 — SUCCESS; Win7 #46608734649 — SUCCESS; macOS Intel/ARM #46608734653 — SUCCESS; Defender/integrity PASS;
 - prerelease=true; 8 canonical assets.
 
-Усі посилання на встановлення нижче навмисно ведуть на **Stable 10.26-r4**. Current Test r8 призначений для перевірки реальних документів факту ТО/ремонту у СТОІР та їх read-only появи в єдиному каталозі.
+Усі посилання на встановлення нижче навмисно ведуть на **Stable 10.26-r4**. Current Test r9 призначений для перевірки фото/документів exact заявки на несправність/ремонт у СТОІР та їх read-only появи в єдиному каталозі.
 
+## Що додано у 10.26-r9
+
+### Фото та документи заявки на несправність / ремонт
+
+r9 додає source-owned файли саме до `vehicle_repair_requests.id`: фото несправності/пошкодження, акт або дефектну відомість, діагностику/висновок, кошторис/рахунок та інший документ заявки.
+
+- bytes: `Data/STOIRDocuments/request_<request_id>/...`;
+- metadata: existing main DB / `vehicle_repair_request_documents`;
+- stable ID: `vehicle_repair_request_documents.id`;
+- exact owner: `vehicle_repair_requests.id + vehicle_id`;
+- original user file is copied, not moved/deleted;
+- size/SHA-256, content and managed-path integrity are checked;
+- catalog source `stoir_request_document` is read-only;
+- «Перейти до джерела» opens exact vehicle + exact request;
+- «Мої папки» store only `stoir_request_document:<id>`;
+- workspace backup/restore includes and verifies these files.
+
+r9 також продовжує розділення коду по модулях: нове file storage живе у `stoir_request_documents.py`, document dialogs — у `stoir_documents_ui.py`, feature hookup — в окремому r9 layer. У монолітному `main.py` змінено лише номер версії; великий `vehicle_maintenance_ui.py` став коротшим після винесення файлових діалогів.
+
+Generated `Output` — шляхові листи, бланки підтвердження діяльності, звіти, графіки та інші сформовані PDF/DOCX — **не стають catalog source лише через існування файла**.
+
+OCR/AI лишається: **ANALYZE → PROPOSE → REVIEW → явний APPLY**. Автоматичного APPLY, злиття дублів або фізичного пересортування source-файлів немає.
+
+## Що додано у 10.26-r8
 ## Що додано у 10.26-r8
 
 ### Реальні документи факту ТО/ремонту у СТОІР

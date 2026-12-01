@@ -8,19 +8,19 @@ Taxo est un système de bureau pour les entreprises de transport : personnel et 
 
 **Stable / Latest :** [Taxo 10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4), 8 fichiers canoniques, source produit exacte `956f7804a34218f7264561a3c1e07a7965965cf0`, prerelease=false, GitHub Latest.
 
-**Current Test :** [Taxo 10.26-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r8), prerelease=true, 8 fichiers canoniques, cible immuable exacte produit/tag `a4e135f5a620b131d981649090dd31f7da731103`. START exact-source a réussi 1823/1823 ; Windows, Windows 7 et macOS Intel/ARM, ainsi que Defender/intégrité Windows/Win7, ont réussi ; le publisher #46495365505 a réussi.
+**Current Test :** [Taxo 10.26-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r9), prerelease=true, 8 fichiers canoniques, cible immuable exacte produit/tag `c2e3b26c0c7a172ce697886930f8a5135eebe722`. START exact-source a réussi 1831/1831 ; Windows, Windows 7 et macOS Intel/ARM, ainsi que Defender/intégrité Windows/Win7, ont réussi ; le publisher #46610755341 a réussi.
 
-**Stable / Latest reste v10.26-r4.** Utilisez r8 pour tester les vrais documents STOIR liés aux événements de maintenance/réparation dans le catalogue unifié ; les liens Stable restent volontairement sur r4.
+**Stable / Latest reste v10.26-r4.** Utilisez r9 pour tester les vraies photos/pièces jointes liées aux demandes STOIR exactes de panne/réparation ; les liens Stable restent sur r4.
 
-## Nouveautés de r8
+## Nouveautés de r9
 
-r8 ajoute un vrai domaine de fichiers, appartenant à STOIR, pour les fichiers qu’un utilisateur joint à un événement de maintenance/réparation déjà enregistré : acte, protocole/conclusion, facture/bon de livraison, photo des travaux/de l’état ou autre document STOIR. Les octets sont copiés dans `Data/STOIRDocuments` ; les métadonnées et l’ID stable restent dans la table `vehicle_maintenance_documents` de la base principale existante. Le fichier original sélectionné n’est ni déplacé ni supprimé.
+r9 ajoute un domaine source-owned pour les fichiers d’une demande exacte : photo de panne/dommage, acte/liste de défauts, diagnostic/conclusion, devis/facture ou autre document. Les octets sont stockés sous `Data/STOIRDocuments/request_<request_id>` ; les métadonnées et IDs stables restent dans la table existante `vehicle_repair_request_documents`. Les originaux sont copiés, non déplacés/supprimés.
 
-Le catalogue unifié ajoute une seule source en lecture seule, `stoir_document`. « Ouvrir la sélection » ouvre le fichier stocké après contrôle d’intégrité ; **« Aller à la source »** ouvre STOIR sur le véhicule et l’événement exacts. « Mes dossiers » ne conserve que `stoir_document:<id>`. La sauvegarde/restauration complète du workspace inclut ces fichiers et vérifie taille/SHA-256.
+Le catalogue ajoute la source read-only `stoir_request_document`. « Ouvrir la sélection » ouvre le fichier vérifié ; **« Aller à la source »** ouvre le véhicule et la demande exacts. « Mes dossiers » ne conserve que `stoir_request_document:<id>`. Backup/restore inclut et valide ces fichiers.
 
-Les fichiers générés dans `Output` — feuilles de route, formulaires de confirmation d’activité, rapports, plannings et autres sorties PDF/DOCX — ne deviennent pas des sources du catalogue simplement parce que Taxo les génère. Les protocoles OTK restent des documents véhicule ; les scans papier retournés restent dans DocumentVault ; les pièces jointes aux demandes de réparation ne font pas partie de ce slice r8.
+r9 poursuit la modularisation : stockage dans `stoir_request_documents.py`, dialogues de documents STOIR dans `stoir_documents_ui.py`, connexion de fonctionnalité séparée. `main.py` n’a changé que de version et le grand UI de maintenance a diminué.
 
-OCR/IA reste ANALYZE → PROPOSE → REVIEW avant un APPLY explicite. Aucun APPLY automatique, fusion automatique des doublons ou réorganisation physique des fichiers source.
+Les fichiers générés dans `Output` ne deviennent toujours pas des sources du catalogue par leur seule existence. OCR/IA reste ANALYZE → PROPOSE → REVIEW avant un APPLY explicite.
 
 ## État des langues
 
