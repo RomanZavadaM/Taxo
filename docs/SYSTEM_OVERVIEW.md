@@ -7,7 +7,7 @@ Taxo — настільна інформаційна система для об�
 
 ## Поточний Stable
 
-Stable/Latest — **10.26-r4**, exact product source `956f7804a34218f7264561a3c1e07a7965965cf0`, 8 assets, prerelease=false, GitHub Latest. **Current Test:** [v10.26-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r9), prerelease=true, 8 canonical assets, exact target `c2e3b26c0c7a172ce697886930f8a5135eebe722`; START 1831/1831 + Windows/Win7/macOS + Defender/integrity PASS; publisher #46610755341 SUCCESS. **Stable/Latest лишається 10.26-r4.**
+Stable/Latest — **10.26-r4**, exact product source `956f7804a34218f7264561a3c1e07a7965965cf0`, 8 assets, prerelease=false, GitHub Latest. **Current Test:** [v10.26-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r10), prerelease=true, 8 canonical assets, exact target `8fd14f9a1fea053176e7d71422e79eb95cea7b90`; START 1835/1835 + Windows/Win7/macOS + Defender/integrity PASS; publisher #46639423269 SUCCESS. **Stable/Latest лишається 10.26-r4.**
 
 **Локалізація:** UI Taxo наразі український; Windows installer — UA/EN; перекладені README доступні UA/EN/DE/ES/FR/KO/JA і не є перекладом UI.
 ## Current Test — 10.26-r10
@@ -27,7 +27,7 @@ Issue #289 продовжено source-owned файлами exact заявки �
 - storage/UI винесені в окремі тематичні модулі; `main.py` змінив тільки version;
 - generated `Output` не стає catalog source лише через існування PDF/DOCX.
 
-## Current Test — 10.26-r8
+## Previous Test — 10.26-r8
 
 Issue #289 продовжено одним source-owned доменом без створення другої фізичної бази документів. r8 додає **реальні документи факту ТО/ремонту у СТОІР** і read-only показує їх у спільному каталозі.
 
