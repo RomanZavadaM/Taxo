@@ -87,8 +87,14 @@ r6 exact navigation remains for correspondence/employee/vehicle documents. r7 ta
 - Windows installer: UA/EN;
 - public README: UA/EN/DE/ES/FR/KO/JA.
 
-## Recovery r9 — OPEN
-Public multilingual docs, private profile and new Drive checkpoint/read-back still have to be finalized. Do not start r10 and do not change Stable r4 without explicit owner instruction.
+## Recovery r9 — CLOSED / COMPLETE
+- Public multilingual docs/recovery PR #754 merged as `3994cd67ee0873795f2a09b3f126fde0c66517dd`.
+- Private `profile/taxo` recovery anchor: `1a7fadf2dd9f1122df63a9f13f50d45573b12d36`.
+- Drive checkpoint: `31_CURRENT_DOCS_2026-12-01_10.26-r9_TEST` / `1rwnov_ZiQ0j-1eE-EHmHMZKgKdAVC4Ej`.
+- Drive count: exactly 10 standard recovery documents; first full 10/10 read-back PASS.
+- Version-bearing recovery copies confirm r9 exact source `c2e3b26c0c7a172ce697886930f8a5135eebe722`, publisher #46610755341 and Stable r4; START_HERE remains version-neutral.
+- GitHub remains canonical; Drive is documentation/recovery backup only.
+- No r10 product work has been started.
 
 ## Next
 Finish r9 recovery closeout, then start the next product slice only after a new live reconciliation/inventory.

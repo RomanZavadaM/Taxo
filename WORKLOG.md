@@ -2199,3 +2199,15 @@
 - Guarded trigger PR #753 merged as `90c62e29f1adbe30a6d9ebcab0c07c66110e2c5c`; publisher #46610755341 — SUCCESS.
 - [v10.26-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r9) published prerelease=true with 8 canonical assets, exact tag target `c2e3b26c0c7a172ce697886930f8a5135eebe722`. Stable/Latest remains v10.26-r4.
 - Public multilingual documentation/recovery closeout now begins. Recovery r9 remains OPEN until public docs, private profile and a new 10-document Drive checkpoint are finalized/read back.
+
+
+## 01.12.2026 — 10.26-r9 recovery fully closed
+
+- Current Test remains `v10.26-r9`, exact immutable product/tag target `c2e3b26c0c7a172ce697886930f8a5135eebe722`, 8 canonical assets, publisher #46610755341 SUCCESS.
+- Stable/Latest remains `v10.26-r4`; no Stable promotion was performed.
+- Public multilingual documentation/recovery PR #754 merged as `3994cd67ee0873795f2a09b3f126fde0c66517dd`.
+- Private `profile/taxo` recovery anchor: `1a7fadf2dd9f1122df63a9f13f50d45573b12d36`.
+- Drive checkpoint `31_CURRENT_DOCS_2026-12-01_10.26-r9_TEST` / `1rwnov_ZiQ0j-1eE-EHmHMZKgKdAVC4Ej` contains exactly 10 standard recovery documents.
+- First full 10/10 read-back PASS: version-bearing copies confirm r9 exact source, publisher and Stable r4; START_HERE is version-neutral by design.
+- This recovery-only change marks HANDOFF_CURRENT / PROJECT_STATE / CHECKPOINT_CURRENT / WORKLOG CLOSED / COMPLETE. After merge those changed public copies plus TAXO_PROFILE are refreshed in the same Drive checkpoint and read back again.
+- Issue #289 remains OPEN. No 10.26-r10 product work was started.

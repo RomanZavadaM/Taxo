@@ -61,12 +61,16 @@ Owner rule is now explicit in this slice: **new business code does not grow mono
 - OCR/AI: **ANALYZE → PROPOSE → REVIEW → explicit APPLY**;
 - Stable/Latest must not change without direct owner instruction.
 
-## Recovery r9 — OPEN
+## Recovery r9 — CLOSED / COMPLETE
 
-- Public multilingual README/help/storage/release docs are being synchronized after the published Test release.
-- Private `profile/taxo` and a new Drive 10-document checkpoint still must be synchronized/read back.
+- Public multilingual docs/recovery PR #754 merged as `3994cd67ee0873795f2a09b3f126fde0c66517dd`.
+- Private `profile/taxo` recovery anchor: `1a7fadf2dd9f1122df63a9f13f50d45573b12d36`.
+- Drive checkpoint: `31_CURRENT_DOCS_2026-12-01_10.26-r9_TEST`, folder `1rwnov_ZiQ0j-1eE-EHmHMZKgKdAVC4Ej`.
+- Drive contains exactly 10 standard recovery documents; first full 10/10 read-back succeeded.
+- Version-bearing Drive copies confirm Current Test r9 exact source `c2e3b26c0c7a172ce697886930f8a5135eebe722`, publisher #46610755341 and Stable/Latest r4. `START_HERE.md` is intentionally version-neutral.
 - GitHub remains canonical; Drive is docs/recovery mirror only.
-- **Do not start 10.26-r10 until recovery r9 is CLOSED / COMPLETE.**
+- Recovery stop-rule is satisfied after this final public status-marker merge and the second Drive refresh/read-back.
+- No 10.26-r10 product work has been started.
 
 ## Одна наступна дія
 
