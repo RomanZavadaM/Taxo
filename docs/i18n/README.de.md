@@ -8,19 +8,15 @@ Taxo ist ein Desktop-System für Transportunternehmen: Personal und Fahrzeuge, D
 
 **Stable / Latest:** [Taxo 10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4), 8 kanonische Dateien, exakte Produktquelle `956f7804a34218f7264561a3c1e07a7965965cf0`, prerelease=false, GitHub Latest.
 
-**Current Test:** [Taxo 10.26-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r9), prerelease=true, 8 kanonische Dateien, exaktes unveränderliches Produkt-/Tag-Ziel `c2e3b26c0c7a172ce697886930f8a5135eebe722`. Exact-Source START bestand 1831/1831; Windows, Windows 7 und macOS Intel/ARM sowie Defender/Integrität für Windows/Win7 waren erfolgreich; Publisher #46610755341 war erfolgreich.
+**Current Test:** [Taxo 10.26-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r10), prerelease=true, 8 kanonische Dateien, exaktes unveränderliches Produkt-/Tag-Ziel `8fd14f9a1fea053176e7d71422e79eb95cea7b90`. Exact-Source START bestand 1835/1835; Windows, Windows 7 und macOS Intel/ARM sowie Defender/Integrität für Windows/Win7 waren erfolgreich; Publisher #46639423269 war erfolgreich.
 
-**Stable / Latest bleibt v10.26-r4.** r9 dient zur Prüfung realer Fotos/Dokumente, die exakten STOIR-Reparatur-/Defektmeldungen zugeordnet sind; die Stable-Download-Links bleiben bei r4.
+**Stable / Latest bleibt v10.26-r4.** r10 ist ein reiner Architektur-Test; die Stable-Download-Links bleiben bewusst bei r4.
 
-## Neu in r9
+## Änderungen in r10
 
-r9 ergänzt einen source-owned Dateibereich für exakte Reparaturanfragen: Schadensfotos, Defektakte/-liste, Diagnose/Befund, Kostenvoranschlag/Rechnung und andere Anfragedokumente. Bytes liegen unter `Data/STOIRDocuments/request_<request_id>`; Metadaten und stabile IDs liegen in der bestehenden Hauptdatenbanktabelle `vehicle_repair_request_documents`. Originaldateien werden kopiert, nicht verschoben oder gelöscht.
+r10 startet Issue #290 mit einem verhaltensneutralen Schritt: Parsing, Prognose/Anzeige, Plausibilitätswarnungen und Speicherung von Kilometerzähler/Fahrleistung des Fahrtenblatts wurden aus `main.py` nach `src/taxo/waybill_odometer.py` verschoben. `main.py` wurde von 15.738 auf 15.617 Zeilen verkleinert. Die bisherigen `main.<function>`-Namen bleiben per Import/Re-Export verfügbar.
 
-Der Katalog erhält die read-only Quelle `stoir_request_document`. „Auswahl öffnen“ öffnet die geprüfte Datei; **„Zur Quelle“** öffnet das exakte Fahrzeug und die exakte Anfrage. „Meine Ordner“ speichert nur `stoir_request_document:<id>`. Backup/Restore umfasst und prüft diese Dateien.
-
-r9 setzt die Modularisierung fort: Storage in `stoir_request_documents.py`, STOIR-Dateidialoge in `stoir_documents_ui.py`, eigener Feature-Anschluss. `main.py` änderte nur die Versionsnummer; das große Wartungs-UI wurde kleiner.
-
-Generierte `Output`-Dateien werden weiterhin nicht allein durch ihre Existenz zu Katalogquellen. OCR/AI bleibt ANALYZE → PROPOSE → REVIEW vor einem ausdrücklichen APPLY.
+Datenbankschema, Plan/Ist, Storage und Benutzerdaten ändern sich in r10 nicht. Der Dokumentkatalog und die source-owned Dokumentfunktionen aus r5–r9 bleiben unverändert. Issue #289 ist nach einem neuen Inventory abgeschlossen; generierte Dateien in `Output` werden nicht allein durch ihre Existenz zu Katalogquellen.
 
 ## Sprachstatus
 
