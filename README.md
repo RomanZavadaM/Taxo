@@ -1,6 +1,6 @@
 # Taxo / Driver Worktime
 
-🇺🇦 [Українська](README.md) · 🇬🇧 [English](docs/i18n/README.en.md) · 🇩🇪 [Deutsch](docs/i18n/README.de.md) · 🇪🇸 [Español](docs/i18n/README.es.md) · 🇫🇷 [Français](docs/i18n/README.fr.md) · 🇰🇷 [한국어](docs/i18n/README.ko.md) · 🇯🇵 [日本語](docs/i18n/README.ja.md)
+🇺🇦 [Українська](README.md) · 🇬🇧 [English](docs/i18n/README.en.md) · 🇩🇪 [Deutsch](docs/i18n/README.de.md) · 🇪🇸 [Español](docs/i18n/README.es.md) · 🇫🇷 [Français](docs/i18n/README.fr.md) · 🇰🇷 [한국어](docs/i18n/README.ko.md) · 🇯🇵 [日本語](docs/i18n/README.ja.md) · 🇨🇳 [简体中文](docs/i18n/README.zh-CN.md)
 
 **Taxo — настільна система для роботи автотранспортного підприємства:** працівники й транспорт, графіки та робочий час, шляхові листи, накази, документи, кореспонденція, інструктажі, технічне обслуговування, звіти, ТЦК-відомість та резервування.
 
@@ -139,36 +139,9 @@ r6 зберігає read-only модель r5 для **кореспонденц�
 
 ## Мови
 
-- **Інтерфейс застосунку:** український.
-- **Windows installer:** українська та English.
-- **README / публічний короткий опис:** українська, English, Deutsch, Español, Français, 한국어, 日本語.
+- **Інтерфейс застосунку 10.27-r3:** українська, English, Deutsch, Español, Français, 한국어, 日本語, 简体中文. Українська лишається канонічною мовою бізнес-значень; переклад є display-only.
+- **Перемикач мови:** у меню застосунку; вибір зберігається у робочому сховищі й застосовується після перезапуску Taxo.
+- **Windows / Windows 7 installer:** ті самі 8 мов.
+- **Документація:** усі поточні користувацькі/адміністративні матеріали підтримуються всіма мовами проєкту.
 
-Прапори й перекладені README означають переклад документації. **Перемикача мови інтерфейсу в Taxo зараз немає.**
-
-## Попередній Test 10.26-r8
-
-[Сторінка Test-релізу v10.26-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r8) — для перевірки документів факту ТО/ремонту у СТОІР та їх появи в єдиному read-only каталозі. Для щоденної Stable/Latest роботи лишається r4.
-
-## Завантаження Stable 10.27-r1
-
-**Windows 10/11 x64:** [інсталятор](https://github.com/RomanZavadaM/Taxo/releases/download/v10.27-r1/Taxo_v10_27_candidate_r1_Setup_Windows_x64.exe) · [portable](https://github.com/RomanZavadaM/Taxo/releases/download/v10.27-r1/Taxo_v10_27_candidate_r1_Windows_x64_Portable.zip)
-
-**Windows 7 SP1 x64:** [інсталятор](https://github.com/RomanZavadaM/Taxo/releases/download/v10.27-r1/Taxo_v10_27_candidate_r1_Setup_Windows7_x64.exe) · [portable](https://github.com/RomanZavadaM/Taxo/releases/download/v10.27-r1/Taxo_v10_27_candidate_r1_Windows7_x64_Portable.zip)
-
-**macOS:** [Apple Silicon](https://github.com/RomanZavadaM/Taxo/releases/download/v10.27-r1/Taxo_v10_27_candidate_r1_macOS_arm64_Portable.zip) · [Intel](https://github.com/RomanZavadaM/Taxo/releases/download/v10.27-r1/Taxo_v10_27_candidate_r1_macOS_x86_64_Portable.zip)
-
-**START / source:** [START ZIP](https://github.com/RomanZavadaM/Taxo/releases/download/v10.27-r1/Taxo_v10_27_candidate_r1_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.27-r1/SHA256SUMS_v10_27_r1.txt)
-
-## Дані й оновлення
-
-Робочі SQLite-бази, скани, персональні документи та робочі архіви **не входять у release**. Taxo зберігає робочі дані в окремому workspace, тому оновлення програми не повинно вимагати повторного введення даних.
-
-Перед оновленням або масовими змінами зробіть резервну копію. Для перенесення використовуйте штатну **«Повна копія / перенесення…»**.
-
-## Документація
-
-[Огляд системи](docs/SYSTEM_OVERVIEW.md) · [Стан продукту](docs/PRODUCT_STATUS.md) · [Збереження документів](docs/DOCUMENT_STORAGE_AND_AI_CLASSIFICATION.md) · [Інструкція користувача](docs/guides/USER_MANUAL.md) · [Короткий старт](docs/guides/QUICK_START.md) · [Адміністрування і backup](docs/guides/ADMIN_GUIDE.md) · [Персонал](docs/guides/PERSONNEL_GUIDE.md) · [Звіти](docs/guides/REPORTS_GUIDE.md) · [Тахограф](docs/guides/TACHOGRAPH_GUIDE.md) · [Типові проблеми](docs/guides/TROUBLESHOOTING.md) · [Експлуатація та СТОІР](docs/guides/OPERATIONS_STOIR_GUIDE.md) · [Історія випусків](docs/releases/RELEASE_INDEX.md)
-
-Для відновлення розробки джерелом істини є [START_HERE.md](START_HERE.md), актуальні state/handoff-файли та live GitHub.
-
-Taxo is **proprietary software**. Copyright © 2026 Roman Zavada (Роман Завада). All rights reserved. [LICENSE.md](LICENSE.md).
+Переклад інтерфейсу не змінює значення у SQLite, plan/fact, канонічні статуси або файли користувача. Офіційні українські вихідні форми не перекладаються автоматично.
