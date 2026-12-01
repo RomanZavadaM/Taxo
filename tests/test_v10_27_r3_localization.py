@@ -3,6 +3,9 @@
 from __future__ import annotations
 
 import inspect
+import os
+import subprocess
+import sys
 import unittest
 from pathlib import Path
 
@@ -143,6 +146,44 @@ class LocalizationR3Tests(unittest.TestCase):
                 "ja": "設定",
                 "zh-CN": "设置",
             }[locale])
+
+    def test_runtime_widget_translation_and_canonical_combobox_in_subprocess(self):
+        script = r'''
+import tkinter as tk
+from tkinter import ttk
+import localization
+
+localization.install_tk_localization("zh-CN")
+root = tk.Tk()
+root.withdraw()
+button = ttk.Button(root, text="Зберегти")
+assert button.cget("text") == "保存", button.cget("text")
+var = tk.StringVar(value="Регулярні пасажирські перевезення")
+combo = ttk.Combobox(
+    root,
+    textvariable=var,
+    state="readonly",
+    values=("Регулярні пасажирські перевезення", "Міжнародні вантажні перевезення"),
+)
+raw_values = str(combo.tk.call(combo._w, "cget", "-values"))
+assert "定期客运" in raw_values, raw_values
+assert combo.get() == "Регулярні пасажирські перевезення", combo.get()
+combo.set("Міжнародні вантажні перевезення")
+assert combo.get() == "Міжнародні вантажні перевезення", combo.get()
+assert var.get() == "Міжнародні вантажні перевезення", var.get()
+root.destroy()
+'''
+        env = dict(os.environ)
+        env["PYTHONPATH"] = str(ROOT / "src" / "taxo") + os.pathsep + env.get("PYTHONPATH", "")
+        result = subprocess.run(
+            [sys.executable, "-c", script],
+            cwd=str(ROOT),
+            env=env,
+            text=True,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + "\n" + result.stderr)
 
     def test_runtime_is_initialized_before_app_construction(self):
         source = (ROOT / "taxo_app.py").read_text("utf-8")
