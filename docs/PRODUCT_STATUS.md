@@ -1,27 +1,27 @@
 # Taxo — стан продукту
 
-**Актуально 01.12.2026:** Stable/Latest = **10.26-r4**; у `main` інтегровано **10.26-r10**; Current Test `v10.26-r10` опублікований як prerelease з 8 canonical assets, exact target `8fd14f9a1fea053176e7d71422e79eb95cea7b90`; publisher #46639423269 SUCCESS.
+**Актуально 01.12.2026:** Stable/Latest = **10.26-r4**; у `main` інтегровано **10.27-r1**; Current Test `v10.27-r1` опублікований як prerelease з 8 canonical assets, exact target `2aed24532792c5c94a6a235ab69961891f1e30da`; publisher #46648148140 SUCCESS.
 
 ## Версії
 
 - **Stable / Latest:** [10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4)
 - Stable exact product source: `956f7804a34218f7264561a3c1e07a7965965cf0`
 - Stable assets: 8 canonical assets; prerelease=false; GitHub Latest
-- **Current Test:** [v10.26-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r10), exact product target `8fd14f9a1fea053176e7d71422e79eb95cea7b90`
-- **Publisher:** #46639423269 — SUCCESS; guarded trigger merge `9e1180218a9f28bbacf4fdff0fdfa82fa5a10e5a`
-- Published Current Test: **v10.26-r10**, prerelease=true, 8 canonical assets
+- **Current Test:** [v10.27-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r1), exact product target `2aed24532792c5c94a6a235ab69961891f1e30da`
+- **Publisher:** #46648148140 — SUCCESS; guarded trigger merge `76a201062279bdb482a89131d122304981fca2e7`
+- Published Current Test: **v10.27-r1**, prerelease=true, 8 canonical assets
 - Previous Stable / rollback: [10.26-r2](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r2)
 
 ## Поточний функціональний стан
 
-### Архітектура — 10.26-r10
-- Issue #290 відкритий як окрема лінія поступового розділення великих Python-файлів;
-- `main.py` зменшено 15 738 → 15 617 рядків;
-- одометр/пробіг шляхівки винесено в `src/taxo/waybill_odometer.py`;
+### Архітектура — 10.27-r1
+- Issue #290 лишається активною лінією поступового розділення великих Python-файлів;
+- r10 owner `src/taxo/waybill_odometer.py` збережений;
+- r1 owner `src/taxo/waybill_datetime.py` отримав форматування дат/часу шляхівки;
+- `main.py`: 15 617 → 15 597 рядків у r1 (15 738 → 15 597 сумарно за r10+r1);
 - старі `main.<function>` збережені через import/re-export;
-- новий модуль не залежить від Tk або `main`;
-- schema, plan/fact, user data, storage та зовнішня поведінка r10 не змінені;
-- regression фіксує ownership і no-growth budget `main.py`.
+- schema, plan/fact, user data, storage та зовнішня поведінка не змінені;
+- regression фіксує ownership і no-growth budget `15597`.
 
 ### Єдиний каталог документів — стан після 10.26-r9
 - Issue #289 **CLOSED / completed** після fresh post-r9 inventory;
@@ -96,13 +96,12 @@
 
 ## Перевірки
 
-### r10 Test / exact-source verification
-- immutable release source `8fd14f9a1fea053176e7d71422e79eb95cea7b90`;
-- START #46638430057 — 1835/1835 PASS;
-- Windows #46638429997, Win7 #46638429939, macOS Intel/ARM #46638429926 — SUCCESS;
+### r1 Test / exact-source verification
+- immutable release source `2aed24532792c5c94a6a235ab69961891f1e30da`;
+- START #46646174114 — 1839/1839 PASS;
+- Windows #46646174016, Win7 #46646173968, macOS Intel/ARM #46646173956 — SUCCESS;
 - Windows/Win7 Defender/integrity — PASS;
-- publisher #46639423269 — SUCCESS; 8 canonical assets; prerelease=true.
-
+- publisher #46648148140 — SUCCESS; 8 canonical assets; prerelease=true.
 
 ### r8 Test / exact-source verification
 - immutable release source `a4e135f5a620b131d981649090dd31f7da731103`;

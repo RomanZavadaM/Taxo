@@ -8,15 +8,15 @@ Taxo es un sistema de escritorio para empresas de transporte: personal y vehícu
 
 **Stable / Latest:** [Taxo 10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4), 8 archivos canónicos, fuente exacta del producto `956f7804a34218f7264561a3c1e07a7965965cf0`, prerelease=false, GitHub Latest.
 
-**Current Test:** [Taxo 10.26-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r10), prerelease=true, 8 archivos canónicos, destino inmutable exacto de producto/tag `8fd14f9a1fea053176e7d71422e79eb95cea7b90`. START exact-source pasó 1835/1835; Windows, Windows 7 y macOS Intel/ARM, además de Defender/integridad de Windows/Win7, pasaron; publisher #46639423269 terminó con éxito.
+**Current Test:** [Taxo 10.27-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r1), prerelease=true, 8 archivos canónicos, destino inmutable exacto de producto/tag `2aed24532792c5c94a6a235ab69961891f1e30da`. START exact-source pasó 1839/1839; Windows, Windows 7 y macOS Intel/ARM, además de Defender/integridad de Windows/Win7, pasaron; publisher #46648148140 terminó con éxito.
 
-**Stable / Latest sigue siendo v10.26-r4.** r10 es una versión Test exclusivamente de arquitectura; los enlaces Stable siguen apuntando a r4.
+**Stable / Latest sigue siendo v10.26-r4.** r1 es el segundo paso Test exclusivamente de arquitectura de Issue #290; los enlaces Stable siguen apuntando a r4.
 
-## Cambios de r10
+## Cambios de r1
 
-r10 inicia Issue #290 con una extracción sin cambio de comportamiento: el odómetro/kilometraje de la hoja de ruta — validación, previsión/visualización, avisos de coherencia y persistencia — se movió de `main.py` a `src/taxo/waybill_odometer.py`. `main.py` bajó de 15.738 a 15.617 líneas. Los nombres `main.<function>` existentes siguen disponibles mediante import/re-export.
+r1 realiza una extracción sin cambiar el comportamiento: `waybill_date_range_label` y `waybill_time_label` se movieron de `main.py` a `src/taxo/waybill_datetime.py`. `main.py` bajó de 15.617 a 15.597 líneas. Los nombres `main.<function>` existentes siguen disponibles mediante import/re-export.
 
-r10 no cambia el esquema de base de datos, plan/real, almacenamiento ni datos de usuario. El catálogo unificado y las funciones documentales source-owned de r5–r9 siguen sin cambios. Issue #289 quedó completado tras un nuevo inventario; los archivos generados en `Output` no se convierten en fuentes del catálogo solo por existir.
+r1 no cambia el esquema de base de datos, plan/real, almacenamiento ni datos de usuario. La extracción previa r10 del odómetro/kilometraje permanece en `src/taxo/waybill_odometer.py`; el catálogo de documentos y las funciones source-owned siguen sin cambios.
 
 ## Estado de idiomas
 

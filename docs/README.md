@@ -3,11 +3,11 @@
 ## Актуальний стан — 01.12.2026
 
 - **Stable / Latest:** [Taxo 10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4), exact product source `956f7804a34218f7264561a3c1e07a7965965cf0`, 8 canonical assets, prerelease=false, GitHub Latest.
-- **Current Test:** [Taxo 10.26-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r10), prerelease=true, exact immutable product target `8fd14f9a1fea053176e7d71422e79eb95cea7b90`, 8 canonical assets; publisher #46639423269 — SUCCESS.
-- **Final exact-source r10 CI:** START #46638430057 — 1835/1835 PASS; Windows #46638429997 — SUCCESS; Win7 #46638429939 — SUCCESS; macOS #46638429926 — SUCCESS; Defender/integrity PASS.
-- **Stable / Latest:** r4 не змінювався; r10 лишається Test/prerelease.
+- **Current Test:** [Taxo 10.27-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r1), prerelease=true, exact immutable product target `2aed24532792c5c94a6a235ab69961891f1e30da`, 8 canonical assets; publisher #46648148140 — SUCCESS.
+- **Final exact-source r1 CI:** START #46646174114 — 1839/1839 PASS; Windows #46646174016 — SUCCESS; Win7 #46646173968 — SUCCESS; macOS #46646173956 — SUCCESS; Defender/integrity PASS.
+- **Stable / Latest:** r4 не змінювався.
 
-r10 — architecture-only slice Issue #290: блок одометра/пробігу шляхівки винесено з `main.py` у `src/taxo/waybill_odometer.py`; `main.py` зменшився 15 738 → 15 617 рядків без зміни бізнес-поведінки. Issue #289 завершений після fresh inventory; усі source families каталогу r5–r9 лишаються без змін, а generated `Output` не стає окремим джерелом лише через факт створення файла.
+r1 — architecture-only slice Issue #290: `waybill_date_range_label` і `waybill_time_label` винесено з `main.py` у `src/taxo/waybill_datetime.py`; `main.py` зменшився 15 617 → 15 597 рядків без зміни бізнес-поведінки. r10 odometer extraction лишається попереднім завершеним slice.
 
 Головна мова застосунку й повної документації — **українська**. Публічний короткий README додатково перекладений [англійською, німецькою, іспанською, французькою, корейською та японською](i18n/README.md). Ці переклади не означають локалізований UI: інтерфейс Taxo зараз український; Windows installer підтримує українську та English.
 

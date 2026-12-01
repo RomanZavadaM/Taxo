@@ -8,15 +8,15 @@ Taxo は運送事業者向けのデスクトップシステムです。従業員
 
 **Stable / Latest:** [Taxo 10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4)、canonical assets 8 個、正確な product source `956f7804a34218f7264561a3c1e07a7965965cf0`、prerelease=false、GitHub Latest。
 
-**Current Test:** [Taxo 10.26-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r10)、prerelease=true、canonical assets 8 個、正確な immutable product/tag target `8fd14f9a1fea053176e7d71422e79eb95cea7b90`。exact-source START は 1835/1835、Windows、Windows 7、macOS Intel/ARM、Windows/Win7 Defender・integrity gate は成功し、publisher #46639423269 も成功しました。
+**Current Test:** [Taxo 10.27-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r1)、prerelease=true、canonical assets 8 個、正確な immutable product/tag target `2aed24532792c5c94a6a235ab69961891f1e30da`。exact-source START は 1839/1839、Windows、Windows 7、macOS Intel/ARM、Windows/Win7 Defender・integrity gate は成功し、publisher #46648148140 も成功しました。
 
-**Stable / Latest は v10.26-r4 のままです。** r10 はアーキテクチャ専用の Test リリースで、Stable のダウンロード先は r4 のままです。
+**Stable / Latest は v10.26-r4 のままです。** r1 は Issue #290 の 2 番目のアーキテクチャ専用 Test スライスで、Stable のダウンロード先は r4 のままです。
 
-## r10 の変更内容
+## r1 の変更内容
 
-r10 は Issue #290 の最初の behavior-preserving extraction です。運行書類のオドメーター/走行距離について、検証、予測/表示、整合性警告、保存処理を `main.py` から `src/taxo/waybill_odometer.py` へ移しました。`main.py` は 15,738 行から 15,617 行へ減少しました。既存の `main.<function>` 名は import/re-export により引き続き利用できます。
+r1 は動作を変えない分離です。`waybill_date_range_label` と `waybill_time_label` を `main.py` から `src/taxo/waybill_datetime.py` へ移しました。`main.py` は 15,617 行から 15,597 行へ減少しました。既存の `main.<function>` 名は import/re-export により引き続き利用できます。
 
-r10 では DB schema、plan/fact、storage、ユーザーデータは変更されません。r5–r9 の統合文書カタログと source-owned 文書機能も変更されません。新しい inventory で追加すべき実在の file-bearing source domain が見つからなかったため Issue #289 は完了しました。`Output` の生成ファイルは存在するだけでは catalog source になりません。
+r1 では DB schema、plan/fact、storage、ユーザーデータは変更されません。前の r10 のオドメーター/走行距離分離は `src/taxo/waybill_odometer.py` に残り、文書カタログと source-owned 文書機能も変更されません。
 
 ## 言語の状態
 

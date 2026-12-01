@@ -2239,3 +2239,19 @@
 - Repeated full 10/10 read-back PASS: all documents readable; version-bearing copies confirm r10 exact source `8fd14f9a1fea053176e7d71422e79eb95cea7b90`, publisher #46639423269 and Stable/Latest r4; START_HERE is version-neutral.
 - Recovery r10 is CLOSED / COMPLETE. Stable/Latest remains v10.26-r4. No 10.27-r1 code was started.
 - Next: new chat, fresh live reconciliation, Issue #290, 10.27-r1, one small behavior-preserving architecture extraction.
+
+
+## 01.12.2026 — 10.27-r1: second architecture extraction / Current Test
+
+- Recovery started from fully closed r10: public main `1ebeac8472fb21fad6676a66a31f86ae1599f351`, private `ee18b00f7912a665763b02b55dd6f3ef644998e5`, Stable r4, Current Test r10, Drive r10 checkpoint 10/10 PASS.
+- Fresh Issue #290 inventory: `main.py` 15,617 lines; `personnel_v91.py` 3,817; `correspondence_ui.py` 2,415; `document_catalog_ui.py` 2,026; `tachograph.py` 1,581.
+- Selected one small behavior-preserving slice: `waybill_date_range_label` + `waybill_time_label` moved to `src/taxo/waybill_datetime.py`.
+- Old `main.<function>` names remain available by import/re-export. No DB/schema/plan-fact/storage/user-data/business behavior change. Route-schedule parser extraction was deliberately deferred because it still depends on shared `time_to_minutes`.
+- `main.py` reduced 15,617 → 15,597 lines; regression locks ownership and no-growth budget 15,597.
+- PR #761 merged as immutable product source `2aed24532792c5c94a6a235ab69961891f1e30da`.
+- Exact-source CI: START #46646174114 — 1839/1839 PASS; Windows #46646174016; Win7 #46646173968; macOS Intel/ARM #46646173956 — SUCCESS; Defender/integrity PASS.
+- Guarded trigger PR #762 merged as `76a201062279bdb482a89131d122304981fca2e7`; publisher #46648148140 — SUCCESS.
+- [v10.27-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r1) published prerelease=true with exactly 8 canonical assets, exact tag target `2aed24532792c5c94a6a235ab69961891f1e30da`.
+- Stable/Latest remains [v10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4).
+- Recovery r1 is OPEN until public docs, private `profile/taxo` and a new 10-document Drive checkpoint are synchronized/read back.
+- Next free code revision after recovery closeout is 10.27-r2; do not start it before CLOSED / COMPLETE.
