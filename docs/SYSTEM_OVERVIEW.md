@@ -7,9 +7,9 @@ Taxo — настільна інформаційна система для об�
 
 ## Поточний Stable
 
-Stable/Latest — **10.27-r1**, exact product source `2aed24532792c5c94a6a235ab69961891f1e30da`, 8 assets, prerelease=false, GitHub Latest. Попередній Stable `10.26-r4` — rollback checkpoint. Current Test — **10.27-r2**; наступна вільна ревізія — `10.27-r2`.
+Stable/Latest — **10.27-r1**, exact product source `2aed24532792c5c94a6a235ab69961891f1e30da`, 8 assets, prerelease=false, GitHub Latest. Попередній Stable `10.26-r4` — rollback checkpoint. Current Test — **10.27-r2**. Наступний кандидат у роботі — **10.27-r3**, повна локалізація Issue #769.
 
-**Локалізація:** UI Taxo наразі український; Windows installer — UA/EN; перекладені README доступні UA/EN/DE/ES/FR/KO/JA і не є перекладом UI.
+**Локалізація 10.27-r3:** runtime UI і Windows/Windows 7 installer — **uk/en/de/es/fr/ko/ja/zh-CN**. Українська лишається канонічною мовою persisted business values; переклад виконується на display-рівні. Вибір мови зберігається й застосовується після перезапуску. Офіційні українські вихідні форми автоматично не перекладаються.
 ## Stable 10.27-r1 — архітектурний крок
 
 r1 — другий architecture-only slice Issue #290. `waybill_date_range_label` та `waybill_time_label` винесено в `src/taxo/waybill_datetime.py`; `main.py` зменшився 15 617 → 15 597 рядків. Старий API збережений через import/re-export; schema, plan/fact, storage і користувацька поведінка не змінені.
