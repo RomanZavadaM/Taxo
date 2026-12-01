@@ -3,7 +3,7 @@ setlocal
 cd /d "%~dp0"
 
 echo ==============================================
-echo   Taxo 10.27-r1 - START
+echo   Taxo 10.27-r2 - START
 echo ==============================================
 echo.
 
@@ -40,6 +40,7 @@ if not exist "src\taxo\stoir_documents_ui.py" goto :package_incomplete
 if not exist "src\taxo\stoir_request_documents.py" goto :package_incomplete
 if not exist "src\taxo\waybill_odometer.py" goto :package_incomplete
 if not exist "src\taxo\waybill_datetime.py" goto :package_incomplete
+if not exist "src\taxo\attestation_period.py" goto :package_incomplete
 if not exist "src\taxo\operations_orders_ui.py" goto :package_incomplete
 if not exist "src\taxo\operations_settings_ui.py" goto :package_incomplete
 if not exist "src\taxo\order_register_ui.py" goto :package_incomplete
@@ -122,7 +123,7 @@ py -3.13 -m pip install -r "requirements.txt"
 if errorlevel 1 goto :install_failed
 
 echo.
-echo Starting Taxo 10.27-r1...
+echo Starting Taxo 10.27-r2...
 py -3.13 "taxo_app.py"
 if errorlevel 1 goto :app_failed
 exit /b 0

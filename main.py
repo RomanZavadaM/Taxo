@@ -111,7 +111,12 @@ from waybill_datetime import (
     waybill_time_label,
 )
 
-APP_VERSION = "10.27-r1"
+from attestation_period import (
+    format_attestation_period,
+    parse_attestation_period,
+)
+
+APP_VERSION = "10.27-r2"
 COPYRIGHT_OWNER = "Roman Zavada (Роман Завада)"
 COPYRIGHT_NOTICE = "© 2026 Roman Zavada. All rights reserved."
 LICENSE_LABEL = "Proprietary / All rights reserved"
@@ -3898,29 +3903,6 @@ def _monthly_shift_cell(row, segments):
     return f"{start}\n{end}"
 
 
-
-
-def parse_attestation_period(value):
-    """Розбирає дату/час періоду бланка у відомих форматах."""
-    raw=(value or "").strip()
-    if not raw:
-        return None
-    for fmt in (
-        "%H:%M %d.%m.%Y",
-        "%d.%m.%Y %H:%M",
-        "%Y-%m-%d %H:%M",
-        "%d.%m.%Y",
-        "%Y-%m-%d",
-    ):
-        try:
-            return datetime.strptime(raw,fmt)
-        except ValueError:
-            pass
-    return None
-
-
-def format_attestation_period(value):
-    return value.strftime("%H:%M %d.%m.%Y")
 
 
 def _attestation_is_active(row):

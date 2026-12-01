@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""10.27-r1 — behavior-preserving waybill date/time extraction guard."""
+"""10.27-r2 — behavior-preserving waybill date/time extraction guard."""
 from __future__ import annotations
 
 import inspect
@@ -21,9 +21,9 @@ EXTRACTED_NAMES = (
 
 class ArchitectureExtractionR1Tests(unittest.TestCase):
     def test_candidate_identity_and_stable_boundary(self):
-        self.assertEqual(main.APP_VERSION, "10.27-r1")
-        self.assertEqual((ROOT / "VERSION.txt").read_text("utf-8"), "Version: 10.27-r1\n")
-        self.assertEqual((ROOT / ".release" / "full-current").read_text("utf-8"), "10.27-r1\n")
+        self.assertEqual(main.APP_VERSION, "10.27-r2")
+        self.assertEqual((ROOT / "VERSION.txt").read_text("utf-8"), "Version: 10.27-r2\n")
+        self.assertEqual((ROOT / ".release" / "full-current").read_text("utf-8"), "10.27-r2\n")
         self.assertEqual((ROOT / ".release" / "stable-current").read_text("utf-8"), "10.27-r1\n")
 
     def test_datetime_logic_is_owned_by_dedicated_module_and_reexported(self):
