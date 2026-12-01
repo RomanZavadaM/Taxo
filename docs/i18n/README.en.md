@@ -8,19 +8,22 @@ Taxo is a desktop system for transport companies: staff and vehicles, schedules 
 
 **Stable / Latest:** [Taxo 10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4), 8 canonical assets, exact product source `956f7804a34218f7264561a3c1e07a7965965cf0`, prerelease=false, GitHub Latest.
 
-**Current Test:** [Taxo 10.26-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r9), prerelease=true, 8 canonical assets, exact immutable product/tag target `c2e3b26c0c7a172ce697886930f8a5135eebe722`. Exact-source START passed 1831/1831; Windows, Windows 7 and macOS Intel/ARM passed, including Windows/Win7 Defender and integrity gates; publisher #46610755341 succeeded.
+**Current Test:** [Taxo 10.26-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r10), prerelease=true, 8 canonical assets, exact immutable product/tag target `8fd14f9a1fea053176e7d71422e79eb95cea7b90`. Exact-source START passed 1835/1835; Windows, Windows 7 and macOS Intel/ARM passed, including Windows/Win7 Defender and integrity gates; publisher #46639423269 succeeded.
 
-**Stable / Latest remains v10.26-r4.** Use r9 to test real photos/documents attached to exact STOIR repair/defect requests; Stable download links below intentionally remain on r4.
+**Stable / Latest remains v10.26-r4.** r10 is the first behavior-preserving architecture slice under Issue #290; Stable download links below intentionally remain on r4.
 
-## What r9 adds
+## What r10 adds
 
-r9 adds a real source-owned file domain for exact repair requests: defect/damage photos, defect acts/lists, diagnostic conclusions, estimates/invoices and other request documents. Bytes live under `Data/STOIRDocuments/request_<request_id>`; metadata and stable IDs live in the existing main database table `vehicle_repair_request_documents`. Originals are copied, not moved or deleted.
+r10 does not add new business behavior. It moves the waybill odometer/mileage block out of monolithic `main.py` into `src/taxo/waybill_odometer.py`.
 
-The unified catalog adds read-only source `stoir_request_document`. “Open selected” opens the verified existing file; **“Go to source”** opens the exact vehicle and repair request. “My folders” stores only `stoir_request_document:<id>`. Workspace backup/restore includes and validates these files.
+- `main.py`: 15,738 → 15,617 lines;
+- the module owns odometer/route-distance parsing, forecast/display, consistency warnings and save/read of waybill odometer readings;
+- existing `main.<function>` names remain available through compatibility imports;
+- the new module has no Tk or `main` dependency;
+- a regression guard locks ownership and a post-extraction no-growth budget;
+- schema, plan/fact, user files, backups and Stable are unchanged.
 
-r9 also continues modularization: new storage is in `stoir_request_documents.py`, STOIR document dialogs are in `stoir_documents_ui.py`, and feature hookup is separate. `main.py` changed only the version; the large maintenance UI became smaller.
-
-Generated/export files in `Output` are still not catalog sources merely because Taxo generated them. OCR/AI remains ANALYZE → PROPOSE → REVIEW before explicit APPLY.
+Issue #289 is closed as completed after a fresh post-r9 inventory. Generated/export files in `Output` are still not catalog sources merely because Taxo generated them. OCR/AI remains ANALYZE → PROPOSE → REVIEW before explicit APPLY.
 
 ## Language status
 
