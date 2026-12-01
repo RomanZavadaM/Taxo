@@ -1,9 +1,10 @@
 # Випуски Taxo
 
-**Стан:** 01.12.2026: **Stable/Latest [v10.27-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r1)**, exact source `2aed24532792c5c94a6a235ab69961891f1e30da`, 8 canonical assets, START 1839/1839 + Windows/Win7/macOS + Defender/integrity PASS. Окремого новішого Current Test немає; попередній Stable v10.26-r4 лишається rollback.
+**Стан:** 01.12.2026: Stable/Latest [v10.27-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r1); Current Test [v10.27-r2](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r2), exact source `689813d2faa67a8e46a6f1c25e696841d9fa2a4a`, 8 assets, START 1843/1843 + Windows/Win7/macOS + Defender/integrity PASS.
 
 | Лінія | Версія | Призначення |
 |---|---|---|
+| Test / prerelease | [10.27-r2](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r2) | Architecture-only #290: attestation period helpers extracted to `src/taxo/attestation_period.py`; main 15 597 → 15 579; exact target `689813d2faa67a8e46a6f1c25e696841d9fa2a4a`; 8 assets; 1843/1843 + platform/security PASS. |
 | Стабільна / Latest | [10.27-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r1) | Architecture-only #290: waybill date/time labels extracted from `main.py` to `src/taxo/waybill_datetime.py`; main 15 617 → 15 597 lines; legacy API preserved; no business/schema/storage change; exact target `2aed24532792c5c94a6a235ab69961891f1e30da`; START 1839/1839; 8 assets; Defender/integrity PASS; publisher #46648148140 SUCCESS. |
 | Попередня тестова | [10.26-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r10) | Architecture-only #290: waybill odometer/mileage extracted from `main.py` to `src/taxo/waybill_odometer.py`; main 15 738 → 15 617 lines; exact target `8fd14f9a1fea053176e7d71422e79eb95cea7b90`; 8 assets; publisher #46639423269 SUCCESS. |
 | Попередня тестова | [10.26-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r9) | Exact STOIR repair-request files: damage photos, defect acts, diagnostics, estimates/invoices; `vehicle_repair_request_documents.id`; read-only `stoir_request_document`; exact vehicle+request navigation; modular storage/UI; verified backup/restore; Output excluded; exact target `c2e3b26c0c7a172ce697886930f8a5135eebe722`; 8 assets; Defender/integrity PASS; publisher #46610755341 SUCCESS. |

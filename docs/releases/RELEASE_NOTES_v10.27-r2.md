@@ -1,6 +1,6 @@
-# Taxo v10.27-r2 — candidate
+# Taxo v10.27-r2 — Current Test
 
-> Architecture-only slice for Issue #290. Stable/Latest remains **v10.27-r1**.
+> Published Current Test / prerelease. Exact source `689813d2faa67a8e46a6f1c25e696841d9fa2a4a`; 8 canonical assets; START #46703479214 — 1843/1843 PASS; Windows #46703478995; Win7 #46703478956; macOS #46703479192 — SUCCESS; Windows/Win7 Defender + integrity PASS. Stable/Latest remains **v10.27-r1**.
 
 ## Що змінюється
 

@@ -2293,3 +2293,17 @@
 - First full 10/10 read-back PASS: every document readable; all version-bearing copies confirm Stable/Latest r1 and exact product source `2aed24532792c5c94a6a235ab69961891f1e30da`; START_HERE is version-neutral.
 - Stable recovery marked CLOSED / COMPLETE. After this final public status-marker merge, refresh the changed public recovery docs and TAXO_PROFILE in the same folder and repeat 10/10 read-back as final mirror verification.
 - No 10.27-r2 product work started.
+
+
+## 01.12.2026 — 10.27-r2 architecture extraction published
+- Recovery started from fully closed Stable r1, public main `46c7e0c51a4fd5186c88ef14fcb6acb032b0f65c`.
+- Fresh Issue #290 inventory: main.py 15,597 lines. Route parser was rechecked but still shared `time_to_minutes`, so it was not moved and time logic was not duplicated.
+- Selected smaller behavior-preserving slice: `parse_attestation_period` + `format_attestation_period` → `src/taxo/attestation_period.py`.
+- `main.py` reduced 15,597 → 15,579. Compatibility `main.<function>` remains.
+- Candidate CI exposed hard-coded r1 current-version expectations. They were synchronized without changing the Stable r1 boundary; one accidental adjacent Stable expectation was caught and restored before acceptance.
+- PR #768 merged as exact product source `689813d2faa67a8e46a6f1c25e696841d9fa2a4a`.
+- Exact-source proof: START #46703479214 — 1843/1843 PASS; Windows #46703478995; Win7 #46703478956; macOS #46703479192 — SUCCESS; Windows/Win7 Defender + integrity PASS.
+- Release trigger PR #770 merged as `845961f1ea632b597df01f778eb1b9fc8ae0cc4f`; publisher #46706005312 SUCCESS.
+- `v10.27-r2` published prerelease=true with exactly 8 canonical assets and tag target `689813d2faa67a8e46a6f1c25e696841d9fa2a4a`. Stable/Latest remains `v10.27-r1`.
+- Owner set next priority: full runtime/installer/current-doc localization for uk/en/de/es/fr/ko/ja plus zh-CN; tracked as Issue #769.
+- Recovery r2 remains OPEN until public docs, private profile and Drive 10/10 are synchronized and read back.

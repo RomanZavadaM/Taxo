@@ -140,3 +140,11 @@ GitHub — канонічне джерело коду/releases/checksums. Роб
 Issue #290 лишається відкритим для малих behavior-preserving extraction із regression-захистом. Issue #289 завершений. Наступна code revision за правилом версій — 10.27-r1, але її не починати до Recovery r10 CLOSED / COMPLETE.
 
 [Release index](releases/RELEASE_INDEX.md) · [Release notes r10](releases/RELEASE_NOTES_v10.26-r10.md) · [Release notes r9](releases/RELEASE_NOTES_v10.26-r9.md) · [Release notes r8](releases/RELEASE_NOTES_v10.26-r8.md) · [Release notes r7](releases/RELEASE_NOTES_v10.26-r7.md) · [Release notes r6](releases/RELEASE_NOTES_v10.26-r6.md) · [User manual](guides/USER_MANUAL.md) · [Stable audit r4](maintenance/STABLE_CLOSEOUT_10_26_R4_2026-11-30.md)
+
+
+## Current Test 10.27-r2 — 01.12.2026
+- exact source `689813d2faa67a8e46a6f1c25e696841d9fa2a4a`; 8 canonical assets; prerelease=true.
+- START #46703479214 — 1843/1843 PASS; Windows #46703478995; Win7 #46703478956; macOS #46703479192 — SUCCESS; Windows/Win7 Defender + integrity PASS; publisher #46706005312 SUCCESS.
+- `attestation_period.py` owns parsing/formatting of activity-attestation period; main.py 15 597 → 15 579.
+- Stable remains 10.27-r1.
+- next after recovery: 10.27-r3 localization (Issue #769).
