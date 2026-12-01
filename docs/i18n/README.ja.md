@@ -27,3 +27,17 @@ r1 では DB schema、plan/fact、storage、ユーザーデータは変更され
 Taxo 10.27-r3 はアプリケーション UI を **ウクライナ語、英語、ドイツ語、スペイン語、フランス語、韓国語、日本語、簡体字中国語**で提供します。言語セレクターはアプリケーションメニューにあり、選択内容は保存され、Taxo の再起動後に適用されます。
 
 保存される業務値の正規言語は引き続きウクライナ語です。ローカライズは表示専用で、SQLite の値、計画/実績データ、ユーザーファイルを書き換えません。Windows / Windows 7 インストーラーも同じ 8 言語に対応します。現在のユーザー/管理者向けドキュメントは、すべてのプロジェクト言語で維持されます。
+
+## ダウンロード — Stable 10.27-r1
+
+[START ZIP](https://github.com/RomanZavadaM/Taxo/releases/download/v10.27-r1/Taxo_v10_27_candidate_r1_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.27-r1/SHA256SUMS_v10_27_r1.txt) · [完全なリリース](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r1)
+
+## データと文書
+
+データベースと文書は別のワークスペースに保存し、更新前にバックアップしてください。ユーザーデータベース、スキャン、個人文書は release に含まれません。
+
+[ユーザーガイド（ウクライナ語）](../guides/USER_MANUAL.md) · [クイックスタート（ウクライナ語）](../guides/QUICK_START.md) · [リリース履歴](../releases/RELEASE_INDEX.md)
+
+開発/recovery は [START_HERE.md](../../START_HERE.md) から開始します。ウクライナ語 README と実際の GitHub 状態が正本です。
+
+Copyright © 2026 Roman Zavada (Роман Завада). All rights reserved. [LICENSE](../../LICENSE.md).
