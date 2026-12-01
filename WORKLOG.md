@@ -2307,3 +2307,12 @@
 - `v10.27-r2` published prerelease=true with exactly 8 canonical assets and tag target `689813d2faa67a8e46a6f1c25e696841d9fa2a4a`. Stable/Latest remains `v10.27-r1`.
 - Owner set next priority: full runtime/installer/current-doc localization for uk/en/de/es/fr/ko/ja plus zh-CN; tracked as Issue #769.
 - Recovery r2 remains OPEN until public docs, private profile and Drive 10/10 are synchronized and read back.
+
+
+## 01.12.2026 — 10.27-r2 recovery first-pass CLOSED / COMPLETE
+
+- Public recovery/docs PR #771 merged as `275d290e1e881481957d98dfe0943b5833c15caa`.
+- Private profile/history anchor: `68568c6ea4f5a2d19d5be25a14ab6103c56f3278`.
+- Drive checkpoint `33_CURRENT_DOCS_2026-12-01_10.27-r2_TEST` / `1j9NQhAzW5K26_qXbtMD8n32YpO1BrCz9` contains exactly 10 standard recovery documents.
+- First full 10/10 read-back PASS: every document readable; version-bearing copies confirm Current Test `v10.27-r2`, exact product source `689813d2faa67a8e46a6f1c25e696841d9fa2a4a`, publisher #46706005312 and Stable/Latest `v10.27-r1`; START_HERE is version-neutral.
+- After this final public status-marker merge, refresh the changed public recovery docs and TAXO_PROFILE in the same Drive folder and repeat 10/10 before starting localization r3.
