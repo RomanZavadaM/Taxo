@@ -2267,3 +2267,19 @@
 - This final public status-marker changes only HANDOFF_CURRENT / PROJECT_STATE / CHECKPOINT_CURRENT / WORKLOG. Product/tag/assets and Stable are unchanged.
 - After merge, these changed public docs are refreshed in the same Drive folder, TAXO_PROFILE remains from final private anchor, and the folder is read back again 10/10.
 - No 10.27-r2 product work was started.
+
+
+## 01.12.2026 — v10.27-r1 promoted to Stable/Latest by owner decision
+
+- Owner explicitly accepted v10.27-r1 for Stable.
+- Promotion branch updated the Stable marker and synchronized README/documentation/localizations; no product code, tag target, release workflow or asset bytes were changed.
+- First promotion CI exposed 16 historical tests that hard-coded Stable r4. Only their `.release/stable-current` expectations were updated to r1; historical r4 business/data fixtures were left intact.
+- Final promotion branch `4c44eda9baa384befdd58b1fa02c8a6ccfdb747e`: START #46680971367 — SUCCESS; Windows #46680971292 — SUCCESS; Win7 #46680971386 — SUCCESS; macOS #46680971237 — SUCCESS; Windows/Win7 Defender and integrity — PASS.
+- PR #765 merged to main as `0f08c573dbc8f03848573f6bd8e518304c6a33b2`.
+- Stable publisher #46683654237 — SUCCESS.
+- Live release read-back: v10.27-r1 is prerelease=false, draft=false and GitHub Latest; immutable tag target remains `2aed24532792c5c94a6a235ab69961891f1e30da`; all 8 existing asset IDs/digests are unchanged.
+- Previous Stable v10.26-r4 remains rollback.
+- Public README and current documentation were synchronized; public README translations remain UA/EN/DE/ES/FR/KO/JA. Runtime UI remains Ukrainian; Windows installer UA/EN.
+- Created Drive folder `32_CURRENT_DOCS_2026-12-01_10.27-r1_STABLE` / `1z0BTgch6kFWJyEJRxiltEgLV1MtVCMZs`.
+- Stable closeout remains OPEN until private profile/history and exactly 10 Drive recovery documents are populated/read back.
+- No 10.27-r2 product work started.

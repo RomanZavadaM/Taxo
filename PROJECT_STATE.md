@@ -92,3 +92,15 @@ r6 exact navigation remains for correspondence/employee/vehicle documents. r7 ta
 
 ## Next
 After final Drive refresh/read-back, next free code revision is **10.27-r2**. Start with fresh live reconciliation and one new small Issue #290 behavior-preserving extraction; do not big-bang refactor or mix in new business behavior.
+
+
+## Stable promotion 10.27-r1 — 01.12.2026
+- Owner explicitly approved promotion of existing `v10.27-r1` to Stable/Latest.
+- Promotion PR #765 merged as `0f08c573dbc8f03848573f6bd8e518304c6a33b2`.
+- Publisher #46683654237 — SUCCESS.
+- Live release read-back: `v10.27-r1` is prerelease=false, draft=false, GitHub Latest; tag target remains `2aed24532792c5c94a6a235ab69961891f1e30da`.
+- Existing 8 asset IDs/digests are unchanged; no product rebuild/tag move/revision reuse.
+- Promotion-branch checks: START #46680971367, Windows #46680971292, Win7 #46680971386, macOS #46680971237 — SUCCESS; Windows/Win7 Defender/integrity PASS.
+- Public README and UA/EN/DE/ES/FR/KO/JA README translations plus current guides/state/release docs synchronized for Stable r1.
+- Stable recovery folder created: `32_CURRENT_DOCS_2026-12-01_10.27-r1_STABLE` / `1z0BTgch6kFWJyEJRxiltEgLV1MtVCMZs`.
+- Stable closeout remains **OPEN** until private profile/history and Drive exactly-10 document read-back are complete.
