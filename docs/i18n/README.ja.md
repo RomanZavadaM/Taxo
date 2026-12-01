@@ -8,19 +8,19 @@ Taxo は運送事業者向けのデスクトップシステムです。従業員
 
 **Stable / Latest:** [Taxo 10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4)、canonical assets 8 個、正確な product source `956f7804a34218f7264561a3c1e07a7965965cf0`、prerelease=false、GitHub Latest。
 
-**Current Test:** [Taxo 10.26-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r8)、prerelease=true、canonical assets 8 個、正確な immutable product/tag target `a4e135f5a620b131d981649090dd31f7da731103`。exact-source START は 1823/1823、Windows、Windows 7、macOS Intel/ARM、および Windows/Win7 Defender・integrity gate は成功し、publisher #46495365505 も成功しました。
+**Current Test:** [Taxo 10.26-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r9)、prerelease=true、canonical assets 8 個、正確な immutable product/tag target `c2e3b26c0c7a172ce697886930f8a5135eebe722`。exact-source START は 1831/1831、Windows、Windows 7、macOS Intel/ARM、Windows/Win7 Defender・integrity gate は成功し、publisher #46610755341 も成功しました。
 
-**Stable / Latest は v10.26-r4 のままです。** r8 は統合ドキュメントカタログで、STOIR の整備/修理イベントに実際に保存された文書を検証する Test 版です。Stable のダウンロードリンクは意図的に r4 のままです。
+**Stable / Latest は v10.26-r4 のままです。** r9 は exact STOIR 故障/修理依頼に紐づく実際の写真/文書を検証する Test 版です。
 
-## r8 の追加内容
+## r9 の追加内容
 
-r8 は、すでに記録された STOIR の整備/修理イベントにユーザーが実際に添付するファイルのための source-owned ドメインを追加します。対象は整備/修理の記録、プロトコル/所見、請求書/納品書、作業/状態写真、その他の STOIR 文書です。bytes は `Data/STOIRDocuments` にコピーされ、metadata と stable document ID は既存のメイン DB の `vehicle_maintenance_documents` テーブルに保存されます。選択した元ファイルは移動も削除もしません。
+r9 は exact repair request の source-owned ファイルドメインを追加します。故障/損傷写真、欠陥記録/リスト、診断/所見、見積/請求書、その他の依頼文書を保存できます。bytes は `Data/STOIRDocuments/request_<request_id>`、metadata と stable ID は既存の `vehicle_repair_request_documents` テーブルに保存されます。元ファイルはコピーされ、移動・削除されません。
 
-統合カタログには read-only source `stoir_document` を 1 つだけ追加します。「選択を開く」は整合性確認済みの保存ファイルを開き、**「ソースへ移動」**は STOIR で exact vehicle と exact maintenance event を開きます。「マイフォルダ」は `stoir_document:<id>` の論理キーだけを保存します。full workspace backup/restore はこれらのファイルを含め、size/SHA-256 を検証します。
+統合カタログには read-only source `stoir_request_document` を追加します。「選択を開く」は検証済みファイルを開き、**「ソースへ移動」**は exact vehicle と exact request を開きます。「マイフォルダ」は `stoir_request_document:<id>` だけを保存します。backup/restore はこれらを含めて検証します。
 
-`Output` に生成される運行書類、活動確認フォーム、レポート、勤務表などの PDF/DOCX は、Taxo が生成したという理由だけではカタログ source になりません。OTK プロトコルは引き続き車両文書、返却された紙のスキャンは DocumentVault のまま、修理依頼の添付は今回の r8 slice の対象外です。
+r9 はモジュール化も継続します。storage は `stoir_request_documents.py`、STOIR 文書ダイアログは `stoir_documents_ui.py`、機能接続は別モジュールです。`main.py` はバージョンのみ変更され、大きな maintenance UI は小さくなりました。
 
-OCR/AI は明示的 APPLY の前に ANALYZE → PROPOSE → REVIEW を維持します。自動 APPLY、自動 duplicate merge、source ファイルの物理的な再配置はありません。
+`Output` の生成ファイルは存在するだけではカタログ source になりません。OCR/AI は明示的 APPLY の前に ANALYZE → PROPOSE → REVIEW を維持します。
 
 ## 言語の状態
 

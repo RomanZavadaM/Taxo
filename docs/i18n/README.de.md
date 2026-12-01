@@ -8,19 +8,19 @@ Taxo ist ein Desktop-System für Transportunternehmen: Personal und Fahrzeuge, D
 
 **Stable / Latest:** [Taxo 10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4), 8 kanonische Dateien, exakte Produktquelle `956f7804a34218f7264561a3c1e07a7965965cf0`, prerelease=false, GitHub Latest.
 
-**Current Test:** [Taxo 10.26-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r8), prerelease=true, 8 kanonische Dateien, exaktes unveränderliches Produkt-/Tag-Ziel `a4e135f5a620b131d981649090dd31f7da731103`. Exact-Source START bestand 1823/1823; Windows, Windows 7 und macOS Intel/ARM sowie Defender/Integrität für Windows/Win7 waren erfolgreich; Publisher #46495365505 war erfolgreich.
+**Current Test:** [Taxo 10.26-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r9), prerelease=true, 8 kanonische Dateien, exaktes unveränderliches Produkt-/Tag-Ziel `c2e3b26c0c7a172ce697886930f8a5135eebe722`. Exact-Source START bestand 1831/1831; Windows, Windows 7 und macOS Intel/ARM sowie Defender/Integrität für Windows/Win7 waren erfolgreich; Publisher #46610755341 war erfolgreich.
 
-**Stable / Latest bleibt v10.26-r4.** r8 dient zur Prüfung real gespeicherter STOIR-Dokumente zu Wartungs-/Reparaturereignissen im gemeinsamen Dokumentenkatalog; die Stable-Download-Links bleiben absichtlich bei r4.
+**Stable / Latest bleibt v10.26-r4.** r9 dient zur Prüfung realer Fotos/Dokumente, die exakten STOIR-Reparatur-/Defektmeldungen zugeordnet sind; die Stable-Download-Links bleiben bei r4.
 
-## Neu in r8
+## Neu in r9
 
-r8 ergänzt einen echten, vom STOIR-Domain besessenen Dateibereich für Dateien, die der Benutzer an ein bereits gespeichertes Wartungs-/Reparaturereignis anhängt: Akt, Protokoll/Befund, Rechnung/Lieferschein, Foto der Arbeiten/des Zustands oder anderes STOIR-Dokument. Bytes werden nach `Data/STOIRDocuments` kopiert; Metadaten und stabile Dokument-ID liegen in der bestehenden Hauptdatenbanktabelle `vehicle_maintenance_documents`. Die ursprüngliche ausgewählte Datei wird weder verschoben noch gelöscht.
+r9 ergänzt einen source-owned Dateibereich für exakte Reparaturanfragen: Schadensfotos, Defektakte/-liste, Diagnose/Befund, Kostenvoranschlag/Rechnung und andere Anfragedokumente. Bytes liegen unter `Data/STOIRDocuments/request_<request_id>`; Metadaten und stabile IDs liegen in der bestehenden Hauptdatenbanktabelle `vehicle_repair_request_documents`. Originaldateien werden kopiert, nicht verschoben oder gelöscht.
 
-Der gemeinsame Katalog erhält genau eine neue schreibgeschützte Quelle `stoir_document`. „Auswahl öffnen“ öffnet die geprüfte gespeicherte Datei; **„Zur Quelle“** öffnet STOIR mit dem exakten Fahrzeug und Ereignisdatensatz. „Meine Ordner“ speichert nur `stoir_document:<id>`. Die vollständige Workspace-Sicherung/Wiederherstellung nimmt diese Dateien auf und prüft Größe/SHA-256.
+Der Katalog erhält die read-only Quelle `stoir_request_document`. „Auswahl öffnen“ öffnet die geprüfte Datei; **„Zur Quelle“** öffnet das exakte Fahrzeug und die exakte Anfrage. „Meine Ordner“ speichert nur `stoir_request_document:<id>`. Backup/Restore umfasst und prüft diese Dateien.
 
-Generierte Dateien in `Output` — Fahrtenblätter, Tätigkeitsnachweise, Berichte, Pläne und ähnliche PDF/DOCX-Ausgaben — werden nicht allein deshalb zu Katalogquellen. OTK-Protokolle bleiben Fahrzeugdokumente; zurückgeführte Papierscans bleiben DocumentVault-Daten; Anhänge zu Reparaturanfragen sind nicht Teil dieses r8-Slices.
+r9 setzt die Modularisierung fort: Storage in `stoir_request_documents.py`, STOIR-Dateidialoge in `stoir_documents_ui.py`, eigener Feature-Anschluss. `main.py` änderte nur die Versionsnummer; das große Wartungs-UI wurde kleiner.
 
-OCR/AI bleibt ANALYZE → PROPOSE → REVIEW vor einem ausdrücklichen APPLY. Kein automatisches APPLY, keine automatische Dubletten-Zusammenführung und keine physische Neuordnung der Quelldateien.
+Generierte `Output`-Dateien werden weiterhin nicht allein durch ihre Existenz zu Katalogquellen. OCR/AI bleibt ANALYZE → PROPOSE → REVIEW vor einem ausdrücklichen APPLY.
 
 ## Sprachstatus
 
