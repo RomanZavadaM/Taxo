@@ -25,3 +25,13 @@
 - First full 10/10 read-back: **PASS**. All files readable; version-bearing copies confirm r1 exact source `2aed24532792c5c94a6a235ab69961891f1e30da`, publisher #46648148140 and Stable/Latest r4; START_HERE is version-neutral.
 - After this status-marker merges, refresh changed public recovery docs in the same Drive folder and repeat the full 10/10 read-back.
 - Next free code revision after Stable closeout and final mirror verification: **10.27-r2**. Previous Stable `v10.26-r4` remains rollback.
+
+
+## Stable promotion proof — 01.12.2026
+- PR #765 merge: `0f08c573dbc8f03848573f6bd8e518304c6a33b2`.
+- Publisher #46683654237: SUCCESS.
+- Live GitHub: `v10.27-r1` = Latest, prerelease=false, draft=false, 8 unchanged canonical assets, tag target `2aed24532792c5c94a6a235ab69961891f1e30da`.
+- Promotion-branch CI: START #46680971367; Windows #46680971292; Win7 #46680971386; macOS #46680971237 — SUCCESS; Defender/integrity PASS.
+- Public multilingual README/docs synchronized.
+- New Stable Drive checkpoint: `32_CURRENT_DOCS_2026-12-01_10.27-r1_STABLE` / `1z0BTgch6kFWJyEJRxiltEgLV1MtVCMZs`.
+- Closeout **OPEN** pending private final anchor + Drive 10/10 population/read-back.
