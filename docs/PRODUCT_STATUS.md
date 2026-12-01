@@ -1,11 +1,11 @@
 # Taxo — стан продукту
 
-**Актуально 01.12.2026:** Stable/Latest = **10.26-r4**; у `main` інтегровано **10.27-r1**; Current Test `v10.27-r1` опублікований як prerelease з 8 canonical assets, exact target `2aed24532792c5c94a6a235ab69961891f1e30da`; publisher #46648148140 SUCCESS.
+**Актуально 01.12.2026:** Stable/Latest — **10.27-r1**; у `main` інтегровано **10.27-r1**; Current Test `v10.27-r1` опублікований як prerelease з 8 canonical assets, exact target `2aed24532792c5c94a6a235ab69961891f1e30da`; publisher #46648148140 SUCCESS.
 
 ## Версії
 
 - **Stable / Latest:** [10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4)
-- Stable exact product source: `956f7804a34218f7264561a3c1e07a7965965cf0`
+- Stable exact product source: `2aed24532792c5c94a6a235ab69961891f1e30da`
 - Stable assets: 8 canonical assets; prerelease=false; GitHub Latest
 - **Current Test:** [v10.27-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r1), exact product target `2aed24532792c5c94a6a235ab69961891f1e30da`
 - **Publisher:** #46648148140 — SUCCESS; guarded trigger merge `76a201062279bdb482a89131d122304981fca2e7`

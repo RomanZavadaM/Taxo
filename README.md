@@ -6,28 +6,23 @@
 
 ## Поточний стан
 
-### Stable / Latest — 10.26-r4
+### Stable / Latest — 10.27-r1
 
-**[Taxo 10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4)** — актуальний опублікований Stable/Latest від 30.11.2026.
+**[Taxo 10.27-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r1)** — затверджений власником Stable/Latest від 01.12.2026.
 
-- exact product source: `956f7804a34218f7264561a3c1e07a7965965cf0`;
+- exact immutable product source: `2aed24532792c5c94a6a235ab69961891f1e30da`;
 - 8 canonical assets;
 - `prerelease=false`, GitHub Latest;
-- START — **1795/1795 PASS**;
+- START — **1839/1839 PASS**;
 - Windows, Windows 7, macOS Intel/ARM — SUCCESS;
-- Windows/Win7 Defender та post-scan integrity — PASS.
+- Windows/Win7 Defender та post-scan integrity — PASS;
+- попередній Stable `10.26-r4` зберігається як rollback checkpoint.
 
-### Current Test — 10.27-r1
+### Current Test
 
-**[Taxo 10.27-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r1)** опубліковано як Current Test/prerelease — другий малий behavior-preserving architecture slice Issue #290.
+Окремої новішої тестової версії після переведення `10.27-r1` у Stable немає. Наступна вільна кодова ревізія — **10.27-r2**, вона ще не випущена.
 
-- exact immutable product/tag target: `2aed24532792c5c94a6a235ab69961891f1e30da`;
-- product PR #761;
-- release-trigger PR #762 merged as `76a201062279bdb482a89131d122304981fca2e7`; publisher #46648148140 — SUCCESS;
-- final exact-source CI: START #46646174114 — **1839/1839 PASS**; Windows #46646174016 — SUCCESS; Win7 #46646173968 — SUCCESS; macOS Intel/ARM #46646173956 — SUCCESS; Defender/integrity PASS;
-- prerelease=true; 8 canonical assets.
-
-Усі посилання на встановлення нижче навмисно ведуть на **Stable 10.26-r4**.
+Усі посилання на встановлення нижче ведуть на **Stable 10.27-r1**.
 
 ## Що змінилось у 10.27-r1
 
@@ -150,15 +145,15 @@ r6 зберігає read-only модель r5 для **кореспонденц�
 
 [Сторінка Test-релізу v10.26-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r8) — для перевірки документів факту ТО/ремонту у СТОІР та їх появи в єдиному read-only каталозі. Для щоденної Stable/Latest роботи лишається r4.
 
-## Завантаження Stable 10.26-r4
+## Завантаження Stable 10.27-r1
 
-**Windows 10/11 x64:** [інсталятор](https://github.com/RomanZavadaM/Taxo/releases/download/v10.26-r4/Taxo_v10_26_candidate_r4_Setup_Windows_x64.exe) · [portable](https://github.com/RomanZavadaM/Taxo/releases/download/v10.26-r4/Taxo_v10_26_candidate_r4_Windows_x64_Portable.zip)
+**Windows 10/11 x64:** [інсталятор](https://github.com/RomanZavadaM/Taxo/releases/download/v10.27-r1/Taxo_v10_27_candidate_r1_Setup_Windows_x64.exe) · [portable](https://github.com/RomanZavadaM/Taxo/releases/download/v10.27-r1/Taxo_v10_27_candidate_r1_Windows_x64_Portable.zip)
 
-**Windows 7 SP1 x64:** [інсталятор](https://github.com/RomanZavadaM/Taxo/releases/download/v10.26-r4/Taxo_v10_26_candidate_r4_Setup_Windows7_x64.exe) · [portable](https://github.com/RomanZavadaM/Taxo/releases/download/v10.26-r4/Taxo_v10_26_candidate_r4_Windows7_x64_Portable.zip)
+**Windows 7 SP1 x64:** [інсталятор](https://github.com/RomanZavadaM/Taxo/releases/download/v10.27-r1/Taxo_v10_27_candidate_r1_Setup_Windows7_x64.exe) · [portable](https://github.com/RomanZavadaM/Taxo/releases/download/v10.27-r1/Taxo_v10_27_candidate_r1_Windows7_x64_Portable.zip)
 
-**macOS:** [Apple Silicon](https://github.com/RomanZavadaM/Taxo/releases/download/v10.26-r4/Taxo_v10_26_candidate_r4_macOS_arm64_Portable.zip) · [Intel](https://github.com/RomanZavadaM/Taxo/releases/download/v10.26-r4/Taxo_v10_26_candidate_r4_macOS_x86_64_Portable.zip)
+**macOS:** [Apple Silicon](https://github.com/RomanZavadaM/Taxo/releases/download/v10.27-r1/Taxo_v10_27_candidate_r1_macOS_arm64_Portable.zip) · [Intel](https://github.com/RomanZavadaM/Taxo/releases/download/v10.27-r1/Taxo_v10_27_candidate_r1_macOS_x86_64_Portable.zip)
 
-**START / source:** [START ZIP](https://github.com/RomanZavadaM/Taxo/releases/download/v10.26-r4/Taxo_v10_26_candidate_r4_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.26-r4/SHA256SUMS_v10_26_r4.txt)
+**START / source:** [START ZIP](https://github.com/RomanZavadaM/Taxo/releases/download/v10.27-r1/Taxo_v10_27_candidate_r1_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.27-r1/SHA256SUMS_v10_27_r1.txt)
 
 ## Дані й оновлення
 

@@ -1,25 +1,18 @@
 # PROJECT_STATE — Taxo
 
-**Підтверджено 01.12.2026: Stable/Latest = 10.26-r4; Current Test = v10.27-r1, prerelease=true, 8 canonical assets, exact product target `2aed24532792c5c94a6a235ab69961891f1e30da`.**
+**Підтверджено 01.12.2026: Stable/Latest = v10.27-r1, 8 canonical assets, exact product source `2aed24532792c5c94a6a235ab69961891f1e30da`; окремого новішого Current Test немає.**
 
 ## Поточний Stable
-- `v10.26-r4`
-- exact immutable product source: `956f7804a34218f7264561a3c1e07a7965965cf0`
+- `v10.27-r1`
+- exact immutable product source: `2aed24532792c5c94a6a235ab69961891f1e30da`
 - 8 canonical assets
-- prerelease=false; GitHub Latest
-- previous rollback: `v10.26-r2`, source `5bf46477780f86de5e5ad42276a29bfdee70ed10`
-- Stable не рухався в r1 і не рухається без прямої команди власника.
-
-## Current Test — 10.27-r1
-- application/version identity: `10.27-r1`
-- release: [v10.27-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r1)
-- exact immutable product/tag target: `2aed24532792c5c94a6a235ab69961891f1e30da`
-- prerelease=true; 8 canonical assets
-- product PR #761 merged as exact source `2aed24532792c5c94a6a235ab69961891f1e30da`
-- guarded trigger PR #762 merged as `76a201062279bdb482a89131d122304981fca2e7`; publisher #46648148140 SUCCESS
+- prerelease=false; GitHub Latest після прямого рішення власника 01.12.2026
 - exact-source: START #46646174114 — 1839/1839 PASS; Windows #46646174016; Win7 #46646173968; macOS #46646173956 — SUCCESS; Defender/integrity PASS
-- `.release/stable-current = 10.26-r4`; `.release/full-current = 10.27-r1`
-- Issue #289 CLOSED / completed; Issue #290 OPEN
+- previous Stable / rollback: `v10.26-r4`, source `956f7804a34218f7264561a3c1e07a7965965cf0`
+- `.release/stable-current = 10.27-r1`; `.release/full-current = 10.27-r1`
+
+## Current Test
+Окремого новішого Test після promotion r1 немає. Наступна вільна кодова ревізія — **10.27-r2**; її ще не починали і не випускали.
 
 ## Unified document catalog — current source families
 - `paper`
@@ -92,8 +85,8 @@ r6 exact navigation remains for correspondence/employee/vehicle documents. r7 ta
 - Private profile/history anchor: `8099b7bf5743486425122e584a6315672bf93cf9`.
 - Drive checkpoint: `31_CURRENT_DOCS_2026-12-01_10.27-r1_TEST` / `1FdndgPnBIw_iVXYxJo723HLEWT1RWLmb`.
 - Exactly 10 standard recovery documents; first full 10/10 read-back PASS.
-- Version-bearing Drive copies confirm r1 exact source `2aed24532792c5c94a6a235ab69961891f1e30da`, publisher #46648148140 and Stable/Latest r4; START_HERE is version-neutral by design.
-- Final public status-marker is recovery-only; product source/tag/assets remain immutable and Stable remains r4.
+- Version-bearing Drive copies confirm r1 exact source `2aed24532792c5c94a6a235ab69961891f1e30da`; цей TEST-checkpoint передує promotion у Stable.
+- Product source/tag/assets remain immutable; owner approved the same r1 release for Stable on 01.12.2026.
 - After merge, changed public recovery copies are refreshed in the same Drive folder and the second 10/10 read-back confirms the mirror.
 - No 10.27-r2 code was started in this closeout.
 
