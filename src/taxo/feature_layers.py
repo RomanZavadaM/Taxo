@@ -83,6 +83,7 @@ from correspondence_feature import install as install_correspondence_feature
 from v1026_r1_tcc_vehicle_assignment import install as install_v1026_r1_tcc_vehicle_assignment
 from v1026_r3_tcc_driver_bus_binding import install as install_v1026_r3_tcc_driver_bus_binding
 from v1026_r8_stoir_documents import install as install_v1026_r8_stoir_documents
+from v1026_r9_stoir_request_documents import install as install_v1026_r9_stoir_request_documents
 
 Installer = Callable[..., type]
 
@@ -168,6 +169,7 @@ FEATURE_LAYERS: Tuple[FeatureLayer, ...] = (
     FeatureLayer("v1026-r1-tcc-vehicle-assignment", install_v1026_r1_tcc_vehicle_assignment, domain="vehicles"),
     FeatureLayer("v1026-r3-tcc-driver-bus-binding", install_v1026_r3_tcc_driver_bus_binding, domain="vehicles"),
     FeatureLayer("v1026-r8-stoir-documents", install_v1026_r8_stoir_documents, domain="maintenance"),
+    FeatureLayer("v1026-r9-stoir-request-documents", install_v1026_r9_stoir_request_documents, domain="maintenance"),
 )
 
 

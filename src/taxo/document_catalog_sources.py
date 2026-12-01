@@ -34,6 +34,7 @@ SOURCE_EMPLOYEE_DOCUMENT = "employee_document"
 SOURCE_VEHICLE_DOCUMENT = "vehicle_document"
 SOURCE_TACHOGRAPH_SCAN = "tachograph_scan"
 SOURCE_STOIR_DOCUMENT = "stoir_document"
+SOURCE_STOIR_REQUEST_DOCUMENT = "stoir_request_document"
 
 STOIR_DOCUMENT_LABELS = {
     "act": "Акт ТО / ремонту",
@@ -41,6 +42,20 @@ STOIR_DOCUMENT_LABELS = {
     "invoice": "Рахунок / накладна",
     "photo": "Фото робіт / стану",
     "other": "Інший документ СТОІР",
+}
+
+STOIR_REQUEST_DOCUMENT_LABELS = {
+    "defect_act": "Акт / дефектна відомість",
+    "photo": "Фото несправності / пошкодження",
+    "diagnostic": "Діагностика / висновок",
+    "estimate": "Кошторис / рахунок",
+    "other": "Інший документ заявки",
+}
+
+STOIR_REQUEST_STATUS_LABELS = {
+    "open": "Відкрита",
+    "in_progress": "У роботі",
+    "closed": "Закрита",
 }
 
 
@@ -723,6 +738,102 @@ def read_stoir_document_rows(root):
     return rows, status
 
 
+def read_stoir_request_document_rows(root):
+    """Read request-owned STOIR files without changing their source records."""
+    try:
+        con = _open_main_db(root)
+        if con is None:
+            return [], "Документи заявок СТОІР: база ще не створена."
+        try:
+            tables = _tables(con)
+            if "vehicle_repair_request_documents" not in tables:
+                return [], "Документи заявок СТОІР: таблиці ще немає."
+            if "vehicle_repair_requests" not in tables:
+                return [], "Документи заявок СТОІР: немає реєстру заявок."
+            raw = con.execute(
+                """
+                SELECT d.*, r.reported_at, r.defect, r.priority, r.status, r.resolution
+                FROM vehicle_repair_request_documents d
+                LEFT JOIN vehicle_repair_requests r ON r.id=d.request_id
+                ORDER BY d.id
+                """
+            ).fetchall()
+            vehicle_labels = {}
+            if "vehicles" in tables:
+                for vehicle in con.execute("SELECT * FROM vehicles").fetchall():
+                    vehicle_labels[int(vehicle["id"])] = _vehicle_label(
+                        vehicle["id"], vehicle
+                    )
+        finally:
+            con.close()
+    except (sqlite3.Error, OSError, RuntimeError, ValueError, TypeError) as exc:
+        return [], "Документи заявок СТОІР: помилка читання — %s" % exc
+
+    managed_root = Path(root) / "Data" / "STOIRDocuments"
+    rows = []
+    problems = 0
+    for item in raw:
+        file_info = _managed_file_state(
+            root,
+            item["stored_path"],
+            managed_root,
+            expected_size=int(item["size_bytes"] or 0),
+            expected_sha256=str(item["sha256"] or ""),
+        )
+        if file_info["file_path"] is None:
+            problems += 1
+        vehicle_id = int(item["vehicle_id"])
+        request_id = int(item["request_id"])
+        document_id = int(item["id"])
+        vehicle_label = vehicle_labels.get(
+            vehicle_id, "ТЗ Taxo #%d" % vehicle_id
+        )
+        kind_key = str(item["document_kind"] or "other")
+        kind_label = STOIR_REQUEST_DOCUMENT_LABELS.get(
+            kind_key, STOIR_REQUEST_DOCUMENT_LABELS["other"]
+        )
+        defect = str(item["defect"] or "").strip()
+        title = str(item["title"] or "").strip() or str(item["original_name"] or "")
+        entity_text = "%s заявка #%d %s" % (
+            vehicle_label, request_id, defect
+        )
+        rows.append({
+            "key": (SOURCE_STOIR_REQUEST_DOCUMENT, str(document_id), 0),
+            "source": SOURCE_STOIR_REQUEST_DOCUMENT,
+            "sources": (SOURCE_STOIR_REQUEST_DOCUMENT,),
+            "source_label": "Документ заявки СТОІР",
+            "source_id": document_id,
+            "date": _normalize_day(str(item["reported_at"] or "")[:10]),
+            "created_at": str(item["created_at"] or item["reported_at"] or ""),
+            "number": str(request_id),
+            "kind": kind_label,
+            "title": title,
+            "person": vehicle_label,
+            "employee_refs": (),
+            "vehicle_refs": (("vehicle:%d" % vehicle_id, vehicle_label),),
+            "entity_text": entity_text,
+            "category": CATEGORY_OPERATIONAL,
+            "origin": "vehicle_repair_request_documents",
+            "document_status": (
+                "Архівний" if int(item["archived"] or 0)
+                else STOIR_REQUEST_STATUS_LABELS.get(
+                    str(item["status"] or ""),
+                    str(item["status"] or "Збережений"),
+                )
+            ),
+            "revision_label": "",
+            "source_callback": "open_vehicle_maintenance",
+            "source_callback_args": (vehicle_id, None, request_id),
+            "stoir_request_id": request_id,
+            "original_name": str(item["original_name"] or ""),
+            **file_info,
+        })
+    status = "Документи заявок СТОІР: %d." % len(rows)
+    if problems:
+        status += " Проблемних файлів: %d." % problems
+    return rows, status
+
+
 def read_additional_catalog_sources(root):
     """Return all non-Paper/Vault/Order sources as one normalized snapshot part."""
     correspondence, correspondence_status = read_correspondence_rows(root)
@@ -730,11 +841,16 @@ def read_additional_catalog_sources(root):
     vehicles, vehicle_status = read_vehicle_document_rows(root)
     tachograph, tachograph_status = read_tachograph_scan_rows(root)
     stoir, stoir_status = read_stoir_document_rows(root)
+    stoir_requests, stoir_request_status = read_stoir_request_document_rows(root)
     return {
-        "rows": correspondence + employees + vehicles + tachograph + stoir,
+        "rows": (
+            correspondence + employees + vehicles + tachograph
+            + stoir + stoir_requests
+        ),
         "correspondence_status": correspondence_status,
         "employee_document_status": employee_status,
         "vehicle_document_status": vehicle_status,
         "tachograph_scan_status": tachograph_status,
         "stoir_document_status": stoir_status,
+        "stoir_request_document_status": stoir_request_status,
     }

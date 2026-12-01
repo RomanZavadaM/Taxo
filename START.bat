@@ -3,7 +3,7 @@ setlocal
 cd /d "%~dp0"
 
 echo ==============================================
-echo   Taxo 10.26-r8 - START
+echo   Taxo 10.26-r9 - START
 echo ==============================================
 echo.
 
@@ -33,7 +33,12 @@ if not exist "src\taxo\driver_registry_ui.py" goto :package_incomplete
 if not exist "src\taxo\driver_form_ui.py" goto :package_incomplete
 if not exist "src\taxo\vehicle_maintenance.py" goto :package_incomplete
 if not exist "src\taxo\vehicle_maintenance_ui.py" goto :package_incomplete
-if not exist "src\\taxo\\stoir_documents.py" goto :package_incomplete\r\nif not exist "src\\taxo\\v1026_r8_stoir_documents.py" goto :package_incomplete\r\nif not exist "src\taxo\operations_orders_ui.py" goto :package_incomplete
+if not exist "src\taxo\stoir_documents.py" goto :package_incomplete
+if not exist "src\taxo\v1026_r8_stoir_documents.py" goto :package_incomplete
+if not exist "src\taxo\v1026_r9_stoir_request_documents.py" goto :package_incomplete
+if not exist "src\taxo\stoir_documents_ui.py" goto :package_incomplete
+if not exist "src\taxo\stoir_request_documents.py" goto :package_incomplete
+if not exist "src\taxo\operations_orders_ui.py" goto :package_incomplete
 if not exist "src\taxo\operations_settings_ui.py" goto :package_incomplete
 if not exist "src\taxo\order_register_ui.py" goto :package_incomplete
 if not exist "src\taxo\order_editor_persistence.py" goto :package_incomplete
@@ -71,8 +76,9 @@ if not exist "src\taxo\prepared_document_registry.py" goto :package_incomplete
 if not exist "src\taxo\prepared_document_revision.py" goto :package_incomplete
 if not exist "src\taxo\prepared_document_pdf.py" goto :package_incomplete
 if not exist "src\taxo\prepared_document_pdf_images.py" goto :package_incomplete
-if not exist "src\taxo\document_vault_store.py" goto :package_incomplete\r\nif not exist "src\\taxo\\document_vault_paper_scans.py" goto :package_incomplete
-if not exist "src\\taxo\\document_vault_paper_scans_ui.py" goto :package_incomplete
+if not exist "src\taxo\document_vault_store.py" goto :package_incomplete
+if not exist "src\taxo\document_vault_paper_scans.py" goto :package_incomplete
+if not exist "src\taxo\document_vault_paper_scans_ui.py" goto :package_incomplete
 if not exist "src\taxo\document_vault_ui.py" goto :package_incomplete
 if not exist "src\taxo\prepared_document_list_ui.py" goto :package_incomplete
 if not exist "src\taxo\company_template_editor_ui.py" goto :package_incomplete
@@ -114,7 +120,7 @@ py -3.13 -m pip install -r "requirements.txt"
 if errorlevel 1 goto :install_failed
 
 echo.
-echo Starting Taxo 10.26-r6...
+echo Starting Taxo 10.26-r9...
 py -3.13 "taxo_app.py"
 if errorlevel 1 goto :app_failed
 exit /b 0

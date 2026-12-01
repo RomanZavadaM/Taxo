@@ -144,6 +144,7 @@ def open_document_catalog(
         "Документи ТЗ": "vehicle_document",
         "Тахографічні скани": "tachograph_scan",
         "Документи СТОІР": "stoir_document",
+        "Документи заявок СТОІР": "stoir_request_document",
     }
     selected_label = next(
         (
@@ -1168,6 +1169,7 @@ def open_document_catalog(
                 result.get("vehicle_document_status", ""),
                 result.get("tachograph_scan_status", ""),
                 result.get("stoir_document_status", ""),
+                result.get("stoir_request_document_status", ""),
                 result.get("paper_status", ""),
                 result.get("vault_status", ""),
                 result.get("paper_scan_status", ""),
@@ -1571,7 +1573,7 @@ def open_document_catalog(
             return
         if row["source"] in (
             "correspondence", "employee_document", "vehicle_document",
-            "tachograph_scan", "stoir_document",
+            "tachograph_scan", "stoir_document", "stoir_request_document",
         ):
             path = row.get("file_path")
             if path is not None:
