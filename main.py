@@ -106,7 +106,12 @@ from waybill_odometer import (
     waybill_mileage_display,
 )
 
-APP_VERSION = "10.26-r10"
+from waybill_datetime import (
+    waybill_date_range_label,
+    waybill_time_label,
+)
+
+APP_VERSION = "10.27-r1"
 COPYRIGHT_OWNER = "Roman Zavada (Роман Завада)"
 COPYRIGHT_NOTICE = "© 2026 Roman Zavada. All rights reserved."
 LICENSE_LABEL = "Proprietary / All rights reserved"
@@ -1636,31 +1641,6 @@ def time_to_minutes(value):
 def parse_hhmm(value):
     """Перевірити HH:MM і повернути кількість хвилин від початку доби."""
     return time_to_minutes(value)
-
-
-def waybill_date_range_label(start_date, end_date=None):
-    """Дата або повний інтервал дат однієї багатодобової шляхівки."""
-    if isinstance(start_date, str):
-        start_date=datetime.strptime(start_date, "%Y-%m-%d").date()
-    if isinstance(end_date, str):
-        end_date=datetime.strptime(end_date, "%Y-%m-%d").date()
-    end_date=end_date or start_date
-    if end_date <= start_date:
-        return start_date.strftime("%d.%m.%Y")
-    return f"{start_date.strftime('%d.%m.%Y')} - {end_date.strftime('%d.%m.%Y')}"
-
-
-def waybill_time_label(work_date, day_offset, time_value, show_date=False, separator=" "):
-    """Фактична календарна дата й час для друку замість службового D+N."""
-    if not time_value:
-        return ""
-    if isinstance(work_date, str):
-        work_date=datetime.strptime(work_date, "%Y-%m-%d").date()
-    day_offset=int(day_offset or 0)
-    actual_date=work_date+timedelta(days=day_offset)
-    if show_date or day_offset:
-        return f"{actual_date.strftime('%d.%m.%Y')}{separator}{time_value}"
-    return time_value
 
 
 ROUTE_POINT_TYPES=("АТП","Зупинка","Автостанція","Відпочинок","Нічліг","Інше")
