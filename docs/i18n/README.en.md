@@ -6,11 +6,11 @@ Taxo is a desktop system for transport companies: staff and vehicles, schedules 
 
 ## Current status
 
-**Stable / Latest:** [Taxo 10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4), 8 canonical assets, exact product source `956f7804a34218f7264561a3c1e07a7965965cf0`, prerelease=false, GitHub Latest.
+**Stable / Latest:** [Taxo 10.27-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r1), 8 canonical assets, exact product source `2aed24532792c5c94a6a235ab69961891f1e30da`, prerelease=false, GitHub Latest. Exact-source START passed 1839/1839; Windows, Windows 7 and macOS Intel/ARM passed, including Windows/Win7 Defender and integrity gates.
 
-**Current Test:** [Taxo 10.27-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r1), prerelease=true, 8 canonical assets, exact immutable product/tag target `2aed24532792c5c94a6a235ab69961891f1e30da`. Exact-source START passed 1839/1839; Windows, Windows 7 and macOS Intel/ARM passed, including Windows/Win7 Defender and integrity gates; publisher #46648148140 succeeded.
+**Current Test:** there is no separate newer test release after promotion. The next free development revision is 10.27-r2 and has not been released.
 
-**Stable / Latest remains v10.26-r4.** r1 is the second architecture-only Test slice in Issue #290. The Stable download links below intentionally remain on r4.
+**Stable / Latest is now v10.27-r1.** Previous Stable v10.26-r4 remains an immutable rollback checkpoint.
 
 ## What r1 changes
 
@@ -22,9 +22,9 @@ There is no database-schema, plan/fact, storage or user-data change in r1. The p
 
 The **Taxo application UI is currently Ukrainian**. There is no runtime UI language switch/i18n mechanism. The Windows installer supports Ukrainian and English. This page is an English documentation/README translation, not an English application UI.
 
-## Downloads — Stable 10.26-r4
+## Downloads — Stable 10.27-r1
 
-[START ZIP](https://github.com/RomanZavadaM/Taxo/releases/download/v10.26-r4/Taxo_v10_26_candidate_r4_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.26-r4/SHA256SUMS_v10_26_r4.txt) · [Full release](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4)
+[START ZIP](https://github.com/RomanZavadaM/Taxo/releases/download/v10.27-r1/Taxo_v10_27_candidate_r1_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.27-r1/SHA256SUMS_v10_27_r1.txt) · [Full release](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r1)
 
 ## Data and documentation
 

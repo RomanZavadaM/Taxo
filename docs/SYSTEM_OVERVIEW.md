@@ -1,16 +1,16 @@
-# Огляд системи Taxo — Current Test 10.27-r1 / Stable 10.26-r4
+# Огляд системи Taxo — Stable 10.27-r1
 
-> **Актуально 01.12.2026:** Stable/Latest — **10.26-r4**, exact product source `956f7804a34218f7264561a3c1e07a7965965cf0`, 8 assets, prerelease=false, GitHub Latest. **Current Test:** [v10.27-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r1), prerelease=true, 8 canonical assets, exact target `2aed24532792c5c94a6a235ab69961891f1e30da`; START 1839/1839 + Windows/Win7/macOS + Defender/integrity PASS; publisher #46648148140 SUCCESS. **Stable/Latest лишається 10.26-r4.**
+> **Актуально 01.12.2026:** Stable/Latest — **10.27-r1**, exact product source `2aed24532792c5c94a6a235ab69961891f1e30da`, 8 assets, prerelease=false, GitHub Latest; START 1839/1839 + Windows/Win7/macOS + Defender/integrity PASS. Попередній Stable `10.26-r4` збережено як rollback. Окремого новішого Current Test немає.
 
 Taxo — настільна інформаційна система для обліку роботи водіїв, планування змін, оформлення супровідних документів, контролю робочого часу та вибіркової роботи з аналоговими тахокартами.
 
 
 ## Поточний Stable
 
-Stable/Latest — **10.26-r4**, exact product source `956f7804a34218f7264561a3c1e07a7965965cf0`, 8 assets, prerelease=false, GitHub Latest. **Current Test:** [v10.27-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r1), prerelease=true, 8 canonical assets, exact target `2aed24532792c5c94a6a235ab69961891f1e30da`; START 1839/1839 + Windows/Win7/macOS + Defender/integrity PASS; publisher #46648148140 SUCCESS. **Stable/Latest лишається 10.26-r4.**
+Stable/Latest — **10.27-r1**, exact product source `2aed24532792c5c94a6a235ab69961891f1e30da`, 8 assets, prerelease=false, GitHub Latest. Попередній Stable `10.26-r4` — rollback checkpoint. Окремого новішого Current Test немає; наступна вільна ревізія — `10.27-r2`.
 
 **Локалізація:** UI Taxo наразі український; Windows installer — UA/EN; перекладені README доступні UA/EN/DE/ES/FR/KO/JA і не є перекладом UI.
-## Current Test — 10.27-r1
+## Stable 10.27-r1 — архітектурний крок
 
 r1 — другий architecture-only slice Issue #290. `waybill_date_range_label` та `waybill_time_label` винесено в `src/taxo/waybill_datetime.py`; `main.py` зменшився 15 617 → 15 597 рядків. Старий API збережений через import/re-export; schema, plan/fact, storage і користувацька поведінка не змінені.
 

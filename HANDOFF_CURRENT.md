@@ -1,5 +1,15 @@
 # HANDOFF_CURRENT — Taxo
 
+01.12.2026: власник затвердив переведення v10.27-r1 у Stable/Latest. Операція promotion розпочата, результат до live read-back НЕ підтверджений.
+
+- Попередній Stable v10.26-r4; exact source 956f7804a34218f7264561a3c1e07a7965965cf0.
+- Ціль v10.27-r1; exact source 2aed24532792c5c94a6a235ab69961891f1e30da; 8 existing assets, START 1839/1839 PASS; Windows/Win7/macOS SUCCESS, Defender/integrity PASS.
+- Використати існуючий publish-current workflow через stable-current; не перепаковувати, не пересувати tag.
+- Наступна дія: звірити live release/latest, SHA і 8 asset IDs/digests, потім README/документацію, private profile та Drive; не починати r2 до closeout.
+
+## Попередній checkpoint (історія)
+# HANDOFF_CURRENT — Taxo
+
 **01.12.2026 — Stable/Latest = 10.26-r4; Current Test = v10.27-r1 (prerelease=true, 8 canonical assets, exact target `2aed24532792c5c94a6a235ab69961891f1e30da`).**
 
 ## Підтверджена база
@@ -28,4 +38,5 @@
 - This final public status-marker does not alter product/tag/assets or Stable.
 - After merge, the changed recovery docs are refreshed in the same Drive folder and a second 10/10 read-back closes the mirror verification.
 - No 10.27-r2 product work started during closeout.
+
 

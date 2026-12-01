@@ -1,8 +1,8 @@
 # Дані, зберігання та резервування — Taxo 10.x
 
-**Актуальний стан 01.12.2026:** Stable/Latest — **10.26-r4**, exact product source `956f7804a34218f7264561a3c1e07a7965965cf0`, 8 assets, prerelease=false, GitHub Latest. **Current Test:** [v10.26-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r10), prerelease=true, 8 canonical assets, exact product/tag target `8fd14f9a1fea053176e7d71422e79eb95cea7b90`; exact-source START #46638430057 — 1835/1835 PASS; Windows #46638429997, Win7 #46638429939, macOS #46638429926 — SUCCESS; Defender/integrity PASS; publisher #46639423269 — SUCCESS. **Stable/Latest лишається 10.26-r4.**
+**Актуально 01.12.2026:** Stable/Latest — **10.27-r1**, exact product source `2aed24532792c5c94a6a235ab69961891f1e30da`, 8 assets, prerelease=false, GitHub Latest; exact-source START 1839/1839 + Windows/Win7/macOS + Defender/integrity PASS. Окремого новішого Current Test немає; наступна вільна ревізія — 10.27-r2.
 
-## Current Test 10.26-r10: storage contract unchanged
+## Stable 10.27-r1: storage contract unchanged
 
 r10 — architecture-only крок: одометр/пробіг шляхівки винесено з `main.py` у `src/taxo/waybill_odometer.py`. Схема БД, каталоги workspace, backup/restore, ownership документів і правила цілісності **не змінюються**. Issue #289 завершений після fresh inventory; source families r5–r9 лишаються чинними.
 
@@ -106,7 +106,7 @@ UI має окрему дію **«Перейти до джерела»**. Вон
 Робочі бази, скани та документи з персональними даними не входять до GitHub-репозиторію та не повинні прикріплюватися до відкритих issues. Релізні пакети перевіряються на відсутність SQLite-баз користувача.
 
 
-## Сховище документів (актуально для Stable 10.26-r4; базова реалізація успадкована з 10.23-r1/10.24-r3)
+## Сховище документів (актуально для Stable 10.27-r1; базова реалізація успадкована з 10.23-r1/10.24-r3)
 
 Готові контрольовані редакції, скани, історія заміни/прибирання, позначка паперового підпису та логічні папки зберігаються у робочому сховищі; повне резервування і відновлення зберігає їхні зв'язки. Логічна папка не створює фізичної копії документа. Не відновлюйте поверх неперевіреного робочого сховища.
 
