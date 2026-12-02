@@ -79,6 +79,38 @@ def _literal_text(node):
     return None
 
 
+def _literal_choice_values(node, constants):
+    if isinstance(node, (ast.Tuple, ast.List, ast.Set)):
+        values = []
+        for item in node.elts:
+            text = _literal_text(item)
+            if text is None:
+                return ()
+            values.append(text)
+        return tuple(values)
+    if isinstance(node, ast.Name):
+        return constants.get(node.id, ())
+    if isinstance(node, ast.Call) and _call_name(node.func) in {"tuple", "list"} and node.args:
+        return _literal_choice_values(node.args[0], constants)
+    return ()
+
+
+def _module_literal_choices(tree):
+    constants = {}
+    for node in tree.body:
+        if not isinstance(node, (ast.Assign, ast.AnnAssign)):
+            continue
+        targets = node.targets if isinstance(node, ast.Assign) else [node.target]
+        value = node.value
+        choices = _literal_choice_values(value, constants)
+        if not choices:
+            continue
+        for target in targets:
+            if isinstance(target, ast.Name):
+                constants[target.id] = choices
+    return constants
+
+
 def _add(out, path, node, text, kind):
     if not text or not localization.contains_ukrainian(text):
         return
@@ -143,6 +175,35 @@ def _visible_literals(path):
 
 
 class LocalizationSurfaceR3Tests(unittest.TestCase):
+    def test_literal_combobox_choices_have_display_translation(self):
+        failures = []
+        for path in SOURCES:
+            if path.name == "localization_catalogs.py":
+                continue
+            tree = ast.parse(path.read_text("utf-8"), filename=str(path))
+            constants = _module_literal_choices(tree)
+            for node in ast.walk(tree):
+                if not isinstance(node, ast.Call) or _call_name(node.func) != "Combobox":
+                    continue
+                values_node = next((kw.value for kw in node.keywords if kw.arg == "values"), None)
+                if values_node is None:
+                    continue
+                for source in _literal_choice_values(values_node, constants):
+                    if not localization.contains_ukrainian(source):
+                        continue
+                    for locale in localization_catalogs.SUPPORTED_LOCALES[1:]:
+                        rendered = localization.tr(source, locale)
+                        if localization.contains_ukrainian(rendered):
+                            failures.append(
+                                f"{path.relative_to(ROOT).as_posix()}:{getattr(node, 'lineno', 0)} "
+                                f"{locale} {source!r} -> {rendered!r}"
+                            )
+        if failures:
+            self.fail(
+                "Literal Combobox choices lack display localization "
+                f"({len(failures)} cases):\n" + "\n".join(failures[:300])
+            )
+
     def test_visible_ui_literals_have_no_ukrainian_residue_in_non_uk_locales(self):
         visible = []
         for path in SOURCES:
