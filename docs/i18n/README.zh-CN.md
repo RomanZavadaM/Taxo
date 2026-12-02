@@ -8,9 +8,9 @@ Taxo 是面向运输企业的桌面系统：员工与车辆、排班与工作时
 
 **Stable / Latest：** [Taxo 10.27-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r1)，8 个规范发布文件，精确产品源码 `2aed24532792c5c94a6a235ab69961891f1e30da`，`prerelease=false`，GitHub Latest。精确源码 START 1839/1839 通过；Windows、Windows 7、macOS Intel/ARM 以及 Windows/Win7 Defender 与完整性检查均通过。
 
-**Current Test：** [Taxo 10.27-r2](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r2)，8 个规范发布文件，精确源码 `689813d2faa67a8e46a6f1c25e696841d9fa2a4a`，`prerelease=true`。START 1843/1843、Windows、Windows 7、macOS Intel/ARM 以及 Defender/完整性检查均通过。Stable/Latest 仍为 v10.27-r1。
+**Current Test：** [Taxo 10.27-r3](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r3)，8 个规范发布文件，精确产品源码 `4a13bae3ef4790f01ae65e8da0717d7ea014aac7`，`prerelease=true`，`draft=false`。START 1875/1875、Windows、Windows 7、macOS Intel/ARM 以及 Windows/Win7 Defender/完整性检查均通过；publisher #46969384618 成功。Stable/Latest 仍为 v10.27-r1。
 
-**10.27-r3 正在作为本地化候选版本开发。** 在通过完整回归、平台构建和发布检查之前，它不会替代 Stable 或 Current Test。
+**10.27-r3 已作为 Current Test / prerelease 发布。** Stable/Latest 仍为 10.27-r1；r3 不会自动替代 Stable。
 
 ## 10.27-r3 本地化
 

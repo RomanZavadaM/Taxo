@@ -1,18 +1,30 @@
 # Taxo — стан продукту
 
-**Актуально 01.12.2026:** Stable/Latest — **10.27-r1**; у `main` інтегровано **10.27-r1**; Current Test `v10.27-r1` опублікований як prerelease з 8 canonical assets, exact target `2aed24532792c5c94a6a235ab69961891f1e30da`; publisher #46648148140 SUCCESS.
+**Актуально 02.12.2026:** Stable/Latest — **10.27-r1**; Current Test — **v10.27-r3**, exact product source `4a13bae3ef4790f01ae65e8da0717d7ea014aac7`, 8 canonical assets, prerelease=true; publisher #46969384618 SUCCESS.
 
 ## Версії
 
 - **Stable / Latest:** [10.27-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r1)
 - Stable exact product source: `2aed24532792c5c94a6a235ab69961891f1e30da`
 - Stable assets: 8 canonical assets; prerelease=false; GitHub Latest
-- **Current Test:** [v10.27-r2](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r2), exact source `689813d2faa67a8e46a6f1c25e696841d9fa2a4a`, 8 assets, prerelease=true
-- r2 verification: START 1843/1843; Windows/Win7/macOS + Defender/integrity PASS; publisher #46706005312 SUCCESS
-- **Candidate in development:** 10.27-r3 — localization Issue #769
+- **Current Test:** [v10.27-r3](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r3), exact source `4a13bae3ef4790f01ae65e8da0717d7ea014aac7`, 8 assets, prerelease=true, draft=false
+- r3 verification: START 1875/1875; Windows/Win7/macOS + Defender/integrity PASS; publisher #46969384618 SUCCESS
+- **Localization Issue #769:** product scope integrated; recovery closeout in progress
 - Previous Stable / rollback: [10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4)
 
 ## Поточний функціональний стан
+
+### Повна локалізація — 10.27-r3
+- runtime UI підтримує українську, English, Deutsch, Español, Français, 한국어, 日本語, 简体中文;
+- перемикач мови зберігає вибір і застосовує його після перезапуску;
+- Windows/Win7 installer має ті самі 8 мов;
+- current user/admin/product docs мають 8-мовні дерева;
+- persisted business values лишаються канонічними українськими; локалізація не змінює schema/plan/fact/user files;
+- Combobox показує localized display, але зберігає canonical value;
+- ПІБ, назви ТЗ, назви документів та інші довільні дані користувача не перекладаються як UI;
+- офіційні українські вихідні документи не перекладаються автоматично;
+- localization completeness та CJK Unicode smoke входять у regression на Windows, Win7 і macOS.
+
 
 ### Архітектура — 10.27-r1
 - Issue #290 лишається активною лінією поступового розділення великих Python-файлів;

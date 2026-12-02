@@ -2324,3 +2324,17 @@
 - Restored the localization catalog test contract, kept the existing `main.py` no-growth limit, and reduced the previously reported visible UI localization residue from 47 known literals with safe phrase-level and explicit dynamic-value localization.
 - Dynamic user/business values remain canonical: names, identifiers, dates, vehicle data and stored database values are not translated or rewritten.
 - Stable remains `10.27-r1`; `10.27-r3` remains a test candidate until START + Windows + Win7 + macOS checks are green.
+
+
+## 02.12.2026 — 10.27-r3 localization Test published
+- Issue #769 localization product merged through PR #773 as exact immutable source `4a13bae3ef4790f01ae65e8da0717d7ea014aac7`; final green PR tree and merged tree are identical.
+- Runtime UI, persistent language selector, Windows/Win7 installer and current docs support uk/en/de/es/fr/ko/ja/zh-CN.
+- Localization remains display-only: persisted canonical business values, schema, plan/fact, user data and files are not translated or migrated. Arbitrary entity/user text is excluded from phrase translation. Official Ukrainian output forms remain Ukrainian.
+- Exact-source checks: START #46957941240 — 1875/1875 PASS; Windows #46957941216; Win7 #46957941325; macOS #46957941162 — SUCCESS; Windows/Win7 Defender and integrity PASS.
+- Initial publisher attempts failed before release creation only because GitHub artifact storage returned HTTP 503 `Egress is over the account limit` for macOS artifacts.
+- Maintenance PR #776 merged as `c6df0135662f4bf745a408daf6395e3690a21c31`: bounded per-artifact retries + explicit exact-product-source selection; product bytes/source unchanged.
+- Final release trigger PR #777 merged as `0b0006ab80b1c8717afb8ee7343c6053c6325b59`. One PR Win7 check retry was needed only because Defender signature update on the hosted runner hit transient install/network errors; retry on the same SHA passed regression, Defender and integrity.
+- Publisher #46969384618 SUCCESS.
+- [v10.27-r3](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r3) is prerelease=true, draft=false, exact tag target `4a13bae3ef4790f01ae65e8da0717d7ea014aac7`, exactly 8 canonical assets with GitHub SHA-256 digests.
+- Stable/Latest remains [v10.27-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r1), exact target `2aed24532792c5c94a6a235ab69961891f1e30da`.
+- Recovery r3 remains OPEN until public docs merge, private `profile/taxo`, canonical Drive folder `34_CURRENT_DOCS_2026-12-02_10.27-r3_TEST` exactly-10 population and repeated 10/10 read-back are complete.

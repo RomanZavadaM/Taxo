@@ -1,6 +1,6 @@
 # Taxo product status
 
-**Stable / Latest:** 10.27-r1. **Current Test:** 10.27-r2. **Candidate in development:** 10.27-r3 localization (Issue #769).
+**Stable / Latest:** 10.27-r1. **Current Test:** 10.27-r3, exact product source `4a13bae3ef4790f01ae65e8da0717d7ea014aac7`, 8 canonical assets, prerelease=true; publisher #46969384618 succeeded. Issue #769 product scope is integrated; recovery closeout is in progress.
 
 ## Current functional state
 Taxo includes personnel and driver records, working-time planning and fact, routes and waybills, orders, correspondence, briefings/internships, vehicle records and document control, STOIR, analogue tachograph work, reports, document storage and workspace backup/restore.

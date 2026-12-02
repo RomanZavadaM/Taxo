@@ -1,6 +1,6 @@
 # PROJECT_STATE — Taxo
 
-**Підтверджено 01.12.2026: Stable/Latest = v10.27-r1; Current Test = v10.27-r2, exact product source `689813d2faa67a8e46a6f1c25e696841d9fa2a4a`, 8 canonical assets.**
+**Підтверджено 02.12.2026: Stable/Latest = v10.27-r1; Current Test = v10.27-r3, exact product source `4a13bae3ef4790f01ae65e8da0717d7ea014aac7`, 8 canonical assets.**
 
 ## Поточний Stable
 - `v10.27-r1`
@@ -9,10 +9,10 @@
 - prerelease=false; GitHub Latest після прямого рішення власника 01.12.2026
 - exact-source: START #46646174114 — 1839/1839 PASS; Windows #46646174016; Win7 #46646173968; macOS #46646173956 — SUCCESS; Defender/integrity PASS
 - previous Stable / rollback: `v10.26-r4`, source `956f7804a34218f7264561a3c1e07a7965965cf0`
-- `.release/stable-current = 10.27-r1`; `.release/full-current = 10.27-r2`
+- `.release/stable-current = 10.27-r1`; `.release/full-current = 10.27-r3`
 
 ## Current Test
-Current Test: **v10.27-r2**, exact source `689813d2faa67a8e46a6f1c25e696841d9fa2a4a`, prerelease=true, 8 canonical assets. START #46703479214 — 1843/1843 PASS; Windows #46703478995; Win7 #46703478956; macOS #46703479192 — SUCCESS; Windows/Win7 Defender + integrity PASS. Publisher #46706005312 SUCCESS. Stable/Latest remains v10.27-r1.
+Current Test: **v10.27-r3**, exact source `4a13bae3ef4790f01ae65e8da0717d7ea014aac7`, prerelease=true, draft=false, 8 canonical assets. START #46957941240 — 1875/1875 PASS; Windows #46957941216; Win7 #46957941325; macOS #46957941162 — SUCCESS; Windows/Win7 Defender + integrity PASS. Publisher #46969384618 SUCCESS. Stable/Latest remains v10.27-r1.
 
 ## Unified document catalog — current source families
 - `paper`
@@ -68,11 +68,16 @@ r6 exact navigation remains for correspondence/employee/vehicle documents. r7 ta
 - r1 exact source `2aed24532792c5c94a6a235ab69961891f1e30da`.
 - older release/tag rollback anchors remain immutable.
 
-## Localization
-- Taxo UI: Ukrainian;
-- runtime UI language switch: absent;
-- Windows installer: UA/EN;
-- public README: UA/EN/DE/ES/FR/KO/JA.
+## Localization — 10.27-r3
+- runtime UI: uk/en/de/es/fr/ko/ja/zh-CN;
+- visible language selector is persistent and applies after restart;
+- Windows / Windows 7 installer: the same 8 languages;
+- current public/user/admin documentation: all 8 project languages;
+- Ukrainian remains the canonical persisted business language; localization is display-only;
+- Combobox display values map back to canonical stored values;
+- arbitrary user/entity data is not phrase-translated;
+- official Ukrainian output forms are not silently translated;
+- completeness + Unicode smoke run in START/Windows/Win7/macOS regression.
 
 ## Previous recovery — r10 CLOSED / COMPLETE
 - Public final main after r10 recovery: `1ebeac8472fb21fad6676a66a31f86ae1599f351`.
@@ -135,3 +140,13 @@ After final Drive refresh/read-back, next free code revision is **10.27-r2**. St
 - Version-bearing copies confirm Current Test `v10.27-r2`, exact source `689813d2faa67a8e46a6f1c25e696841d9fa2a4a`, publisher #46706005312 and Stable/Latest `v10.27-r1`; START_HERE is version-neutral.
 - Final same-folder refresh/read-back after this marker merge is mirror verification only.
 - No 10.27-r3 code has started.
+
+
+## 10.27-r3 — full localization / Current Test
+- Issue #769 product work merged through PR #773 as exact immutable product source `4a13bae3ef4790f01ae65e8da0717d7ea014aac7`.
+- Final PR tree and merged product tree are identical (`4cea69fbf4eb6fb35d73f9758a49ad6944ff5f66`).
+- Exact-source matrix: START #46957941240 — 1875/1875 PASS; Windows #46957941216; Win7 #46957941325; macOS #46957941162 — SUCCESS; Defender/integrity PASS.
+- `v10.27-r3` published by #46969384618 as prerelease=true with exactly 8 canonical assets and exact tag target `4a13bae…`.
+- GitHub artifact-storage transient 503s were handled by release-maintenance PR #776; this did not change product source or Stable.
+- Stable/Latest remains `v10.27-r1`; previous Current Test r2 remains immutable history.
+- Recovery r3 is OPEN until public/private docs and Drive `34_CURRENT_DOCS_2026-12-02_10.27-r3_TEST` are verified 10/10 and final mirror read-back passes.
