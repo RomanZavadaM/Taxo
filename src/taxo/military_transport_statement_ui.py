@@ -8,6 +8,7 @@ import entity_choices
 import military_transport_2026 as mt
 import military_transport_statement as statement
 import operations_orders as ops
+from localization import tr as _tr
 
 
 def _alive(widget):
@@ -735,7 +736,7 @@ def install(core, base_app):
                         values=(
                             row["plate"] or "—", row["name"], row["scope_label"],
                             row["vehicle_type"] or "—", row["technical_condition"] or "—",
-                            row["residual_value"] or "—", row["worker_names"] or "Без закріплення",
+                            row["residual_value"] or "—", row["worker_names"] or _tr("Без закріплення"),
                         ),
                         tags=(row["report_scope"],),
                     )
