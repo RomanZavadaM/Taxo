@@ -173,3 +173,18 @@ r6 зберігає read-only модель r5 для **кореспонденц�
 Для відновлення розробки джерелом істини є [START_HERE.md](START_HERE.md), актуальні state/handoff-файли та live GitHub.
 
 Taxo is **proprietary software**. Copyright © 2026 Roman Zavada (Роман Завада). All rights reserved. [LICENSE.md](LICENSE.md).
+
+## Мови документації
+
+Основна документація проєкту ведеться українською. Повні локалізовані дерева довідки:
+
+- [English](docs/i18n/en/README.md)
+- [Deutsch](docs/i18n/de/README.md)
+- [Español](docs/i18n/es/README.md)
+- [Français](docs/i18n/fr/README.md)
+- [한국어](docs/i18n/ko/README.md)
+- [日本語](docs/i18n/ja/README.md)
+- [简体中文](docs/i18n/zh-CN/README.md)
+
+Перемикання мови інтерфейсу не змінює канонічні бізнес-дані в базі та не перекладає офіційні українські вихідні форми.
+
