@@ -2,6 +2,8 @@
 """Tk UI for Taxo military-transport vehicle accounting (10.4-r10)."""
 from __future__ import annotations
 
+from localization import tr as _tr
+
 from datetime import date, datetime
 
 import military_transport_2026 as mt
@@ -209,7 +211,7 @@ def install(core, base_app):
             vehicle_tree.tag_configure("normal", foreground="#0B5D1E")
 
             selected = {"vehicle_id": None}
-            detail_var = core.tk.StringVar(value="Виберіть транспортний засіб")
+            detail_var = core.tk.StringVar(value=_tr("Виберіть транспортний засіб"))
             core.ttk.Label(right, textvariable=detail_var, style="Subtitle.TLabel", wraplength=440, justify="left").pack(anchor="w")
             profile_text = core.tk.Text(right, height=13, wrap="word")
             profile_text.pack(fill="both", expand=True, pady=(6,8))
@@ -329,7 +331,7 @@ def install(core, base_app):
                 vid=current_vehicle_id(False)
                 profile_text.configure(state="normal"); profile_text.delete("1.0","end")
                 if vid is None:
-                    detail_var.set("Виберіть транспортний засіб")
+                    detail_var.set(_tr("Виберіть транспортний засіб"))
                     profile_text.insert("end","Статус військово-транспортного обліку не визначає operational active/inactive картки ТЗ.")
                     profile_text.configure(state="disabled"); return
                 con=core.db()
