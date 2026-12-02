@@ -7,6 +7,7 @@ from datetime import date, datetime
 import employee_reminders as reminders
 import personnel_registry as personnel_registry
 import vehicle_registry
+from localization import tr as _tr
 
 APP_VERSION = "10.4-r8"
 
@@ -85,25 +86,25 @@ def _ensure_vehicle_registry_toolbar(app, core):
 
 
 def _vehicle_status_label(status):
-    return {
+    return _tr({
         "no_changes": "Відповідає",
         "fill": "Доповнити",
         "difference": "Розбіжність",
         "critical": "Критичний конфлікт",
         "new_registry": "Нове в реєстрі",
         "local_only": "Є лише в Taxo",
-    }.get(status, status)
+    }.get(status, status))
 
 
 def _employee_status_label(status):
-    return {
+    return _tr({
         "update": "Оновити / доповнити",
         "no_changes": "Відповідає",
         "unmatched": "Нова картка",
         "ambiguous": "Неоднозначно",
         "conflict": "Конфлікт",
         "local_only": "Є лише в Taxo",
-    }.get(status, status)
+    }.get(status, status))
 
 
 def _create_unmatched_employees(core, preview):
@@ -400,7 +401,7 @@ def install(core, base_app):
             tree.tag_configure("today",foreground="#8A1C1C")
             tree.tag_configure("due",foreground="#7A5B00")
             if not rows:
-                tree.insert("","end",values=("Немає днів народження в найближчі 30 днів","","","",""))
+                tree.insert("","end",values=(_tr("Немає днів народження в найближчі 30 днів"),"","","",""))
             win.transient(self)
 
         # ------------------------------------------------------------------
@@ -464,7 +465,7 @@ def install(core, base_app):
                     "; ".join(row.get("notes") or []) or "—",
                 ),tags=(row["status"],))
             for row in preview.get("local_only",[]):
-                tree.insert("","end",values=("Є лише в Taxo",row["employee_name"],"—","—",row["note"]),tags=("local_only",))
+                tree.insert("","end",values=(_tr("Є лише в Taxo"),row["employee_name"],"—","—",row["note"]),tags=("local_only",))
             tree.tag_configure("no_changes",foreground="#0B5D1E")
             tree.tag_configure("update",foreground="#7A5B00")
             tree.tag_configure("unmatched",foreground="#005B96")
@@ -593,7 +594,7 @@ def install(core, base_app):
                     row["item"].get("registry_status","") or "—","; ".join(row.get("notes") or []) or "—",
                 ),tags=(row["status"],))
             for row in preview.get("local_only",[]):
-                tree.insert("","end",values=("Є лише в Taxo",row["vehicle_name"],"—","—","—",row["note"]),tags=("local_only",))
+                tree.insert("","end",values=(_tr("Є лише в Taxo"),row["vehicle_name"],"—","—","—",row["note"]),tags=("local_only",))
             tree.tag_configure("no_changes",foreground="#0B5D1E")
             tree.tag_configure("fill",foreground="#005B96")
             tree.tag_configure("new_registry",foreground="#005B96")
@@ -656,9 +657,9 @@ def install(core, base_app):
             tree.grid(row=0,column=0,sticky="nsew"); sy.grid(row=0,column=1,sticky="ns")
             for field,label in vehicle_registry.FIELD_LABELS.items():
                 tree.insert("","end",values=(label,(data or {}).get(field,"") or "—"))
-            tree.insert("","end",values=("Останнє джерело",(data or {}).get("registry_last_source_name","") or "—"))
+            tree.insert("","end",values=(_tr("Останнє джерело"),(data or {}).get("registry_last_source_name","") or "—"))
             verified=(data or {}).get("registry_last_verified_at","") or ""
-            tree.insert("","end",values=("Останнє підтвердження",verified or "—"))
+            tree.insert("","end",values=(_tr("Останнє підтвердження"),verified or "—"))
             win.transient(self)
 
     core._TAXO_1048_INSTALLED=True
