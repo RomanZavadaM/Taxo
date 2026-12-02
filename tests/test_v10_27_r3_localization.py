@@ -62,6 +62,12 @@ class LocalizationR3Tests(unittest.TestCase):
                 "ORDER_GROUP_LABELS",
             ),
             "vehicle_documents.py": ("DOCUMENT_TYPES",),
+            "stoir_documents.py": ("DOCUMENT_KINDS",),
+            "vehicle_maintenance.py": (
+                "PROFILE_LABELS",
+                "REQUEST_STATUS_LABELS",
+                "REQUEST_PRIORITY_LABELS",
+            ),
             "military_transport_2026.py": (
                 "STATUS_LABELS",
                 "READINESS_LABELS",
