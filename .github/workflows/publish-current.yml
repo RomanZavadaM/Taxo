@@ -114,10 +114,17 @@ jobs:
       - name: Resolve exact source checkpoint
         id: source
         shell: bash
+        env:
+          HEAD_COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
         run: |
           set -euo pipefail
           if [ "${GITHUB_EVENT_NAME}" = "push" ]; then
-            target="${{ github.event.before }}"
+            explicit="$(printf '%s\n' "${HEAD_COMMIT_MESSAGE:-}" | sed -nE 's/.*exact product source[[:space:]]+([0-9a-f]{40}).*/\1/p' | head -n 1)"
+            if [[ "${explicit}" =~ ^[0-9a-f]{40}$ ]]; then
+              target="${explicit}"
+            else
+              target="${{ github.event.before }}"
+            fi
           else
             target="${GITHUB_SHA}"
           fi
@@ -216,9 +223,28 @@ jobs:
             fi
           done
           mkdir -p collected/windows collected/win7 collected/macos
-          gh run download "${win}" --repo "${GITHUB_REPOSITORY}" --dir collected/windows
-          gh run download "${win7}" --repo "${GITHUB_REPOSITORY}" --dir collected/win7
-          gh run download "${mac}" --repo "${GITHUB_REPOSITORY}" --dir collected/macos
+
+          download_artifact() {
+            id="$1"
+            name="$2"
+            dest="$3"
+            for attempt in 1 2 3 4 5; do
+              if gh run download "${id}" --repo "${GITHUB_REPOSITORY}" --name "${name}" --dir "${dest}"; then
+                return 0
+              fi
+              echo "::warning::Artifact download failed: ${name} (attempt ${attempt}/5)."
+              if [ "${attempt}" -lt 5 ]; then
+                sleep $((attempt * 8))
+              fi
+            done
+            echo "::error::Artifact download failed after retries: ${name}" >&2
+            return 1
+          }
+
+          download_artifact "${win}" "Taxo-Windows-x64-run-${win}" collected/windows
+          download_artifact "${win7}" "Taxo-Windows7-x64-run-${win7}" collected/win7
+          download_artifact "${mac}" "Taxo-current-macOS-arm64" collected/macos
+          download_artifact "${mac}" "Taxo-current-macOS-x86_64" collected/macos
 
       - name: Assemble exact release files
         if: ${{ steps.mode.outputs.mode != 'stable' }}
