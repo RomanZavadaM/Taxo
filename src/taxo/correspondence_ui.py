@@ -51,6 +51,7 @@ from document_vault_store import list_document_vault
 from document_vault_ui import prepare_document_vault_view_copy
 from paper_document_store import catalog_dir, list_documents, open_file
 from table_sorting import configure_sortable_tree, restore_tree_selection
+from localization import tr as _tr
 
 
 DATE_FORMAT = "%d.%m.%Y"
@@ -430,7 +431,7 @@ def open_attachments_dialog(
                 "",
                 "end",
                 iid=record.attachment_id,
-                values=(kind + " · прибрано", name, _human_size(record.size_bytes), record.attachment_id),
+                values=(kind + " · " + _tr("прибрано"), name, _human_size(record.size_bytes), record.attachment_id),
             )
 
         retained = [iid for iid in selected if iid in state["active"]]
