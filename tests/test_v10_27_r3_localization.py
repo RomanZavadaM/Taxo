@@ -210,6 +210,40 @@ root.destroy()
         )
         self.assertEqual(result.returncode, 0, result.stdout + "\n" + result.stderr)
 
+    def test_cjk_unicode_widget_smoke_all_locales_in_subprocess(self):
+        script = r'''
+import tkinter as tk
+from tkinter import ttk
+import localization
+
+root = tk.Tk()
+root.withdraw()
+expected = {
+    "ko": "저장",
+    "ja": "保存",
+    "zh-CN": "保存",
+}
+for locale, value in expected.items():
+    localization.set_locale(locale)
+    button = ttk.Button(root, text=localization.tr("Зберегти"))
+    assert button.cget("text") == value, (locale, button.cget("text"))
+    encoded = button.cget("text").encode("utf-8")
+    assert encoded.decode("utf-8") == value
+    button.destroy()
+root.destroy()
+'''
+        env = dict(os.environ)
+        env["PYTHONPATH"] = str(ROOT / "src" / "taxo") + os.pathsep + env.get("PYTHONPATH", "")
+        result = subprocess.run(
+            [sys.executable, "-c", script],
+            cwd=str(ROOT),
+            env=env,
+            text=True,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + "\n" + result.stderr)
+
     def test_runtime_is_initialized_before_app_construction(self):
         source = (ROOT / "taxo_app.py").read_text("utf-8")
         init_pos = source.index('install_tk_localization(core.get_setting("ui_language", "uk"))')
