@@ -2,6 +2,8 @@
 """One browser for ready documents from all supported Taxo sources."""
 from __future__ import annotations
 
+from localization import tr as _tr
+
 import queue
 import threading
 from pathlib import Path
@@ -1275,7 +1277,7 @@ def open_document_catalog(
             state["category_sort"] if state["sort_field"] == "category" else "default",
             state["library_filter"],
         )
-        source_status.set("Завантаження документів…")
+        source_status.set(_tr("Завантаження документів…"))
         if not state["busy"]:
             start_worker(state["generation"], state["wanted"])
 
