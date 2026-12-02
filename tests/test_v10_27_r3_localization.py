@@ -253,5 +253,48 @@ root.destroy()
         self.assertIn('FeatureLayer("v1027-r3-localization"', feature)
 
 
+    def test_language_selector_persists_only_ui_language_setting(self):
+        feature_source = (ROOT / "src" / "taxo" / "localization_feature.py").read_text("utf-8")
+        self.assertIn("set_setting", feature_source)
+        self.assertIn('"ui_language"', feature_source)
+        self.assertIn("locale_from_language_name", feature_source)
+        self.assertIn("language_choices", feature_source)
+
+    def test_localization_layer_has_no_output_or_database_dependencies(self):
+        source = (ROOT / "src" / "taxo" / "localization.py").read_text("utf-8")
+        forbidden = (
+            "sqlite3", "openpyxl", "python-docx", "docx", "reportlab",
+            "DB_PATH", "OUTPUT_DIR", "shutil.copy", "shutil.move",
+        )
+        for token in forbidden:
+            self.assertNotIn(token, source, token)
+
+    def test_localized_document_trees_are_distinct(self):
+        relative = (
+            "README.md",
+            "SYSTEM_OVERVIEW.md",
+            "PRODUCT_STATUS.md",
+            "DATA_MODEL_AND_STORAGE.md",
+            "DOCUMENT_STORAGE_AND_AI_CLASSIFICATION.md",
+            "LEGAL_AND_COPYRIGHT.md",
+            "guides/QUICK_START.md",
+            "guides/USER_MANUAL.md",
+            "guides/ADMIN_GUIDE.md",
+            "guides/PERSONNEL_GUIDE.md",
+            "guides/REPORTS_GUIDE.md",
+            "guides/OPERATIONS_STOIR_GUIDE.md",
+            "guides/TACHOGRAPH_GUIDE.md",
+            "guides/TROUBLESHOOTING.md",
+        )
+        bodies = {}
+        for locale in EXPECTED[1:]:
+            root = ROOT / "docs" / "i18n" / locale
+            bodies[locale] = "\n".join((root / item).read_text("utf-8") for item in relative)
+        self.assertEqual(len(set(bodies.values())), len(bodies))
+        for locale, body in bodies.items():
+            self.assertNotEqual(body, bodies["en"] if locale != "en" else bodies["de"])
+
+
+
 if __name__ == "__main__":
     unittest.main()
