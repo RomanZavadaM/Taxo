@@ -16,6 +16,7 @@ import os
 import re
 from datetime import date, datetime, timedelta
 from pathlib import Path
+from localization import tr as _tr
 
 from work_regime import (
     REGIME_FIVE_DAY,
@@ -3535,7 +3536,7 @@ def install(core, base_app):
                 writable=[x for x in rows if x[2] in ("Додати відсутність","Замінити ручний запис")]
                 if not writable:
                     core.messagebox.showinfo("Відсутність","Немає дат для запису.",parent=win); return
-                if not core.messagebox.askyesno("Відсутність",f"Записати «{dtype.get()}» на {len(writable)} дн.?",parent=win): return
+                if not core.messagebox.askyesno("Відсутність",f"{_tr('Записати')} «{_tr(dtype.get())}» {_tr('на')} {len(writable)} {_tr('дн.')}?",parent=win): return
                 emp,_dates=plan; con=core.db(); now=datetime.now().isoformat(timespec="seconds"); added=0
                 for d,_before,action in rows:
                     if action not in ("Додати відсутність","Замінити ручний запис"): continue
