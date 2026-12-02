@@ -3248,6 +3248,21 @@ _ROWS = [
     ("З ТЦК / СБУ / розвідувальним органом", "With TCC / SBU / intelligence authority", "Mit TCC / SBU / Nachrichtendienst", "Con TCC / SBU / organismo de inteligencia", "Avec TCC / SBU / service de renseignement", "TCC / SBU / 정보기관과 대조", "TCC / SBU / 情報機関との照合", "与 TCC / SBU / 情报机关核对"),
     ("З ТЦК іншої адміністративно-територіальної одиниці", "With TCC of another administrative-territorial unit", "Mit TCC einer anderen Verwaltungseinheit", "Con TCC de otra unidad administrativo-territorial", "Avec le TCC d’une autre unité administrative-territoriale", "다른 행정구역 TCC와 대조", "別行政区域の TCC との照合", "与其他行政区域 TCC 核对"),
     ("Електронне звіряння через Дію / кабінет персонального обліку", "Electronic reconciliation via Diia / personal-accounting portal", "Elektronischer Abgleich über Diia / Personalerfassungsportal", "Conciliación electrónica mediante Diia / portal de registro personal", "Rapprochement électronique via Diia / portail du registre personnel", "Diia / 개인 등록 포털 전자 대조", "Diia / 個人登録ポータルによる電子照合", "通过 Diia / 个人登记门户电子核对"),
+    ("Акт ТО / ремонту", "Maintenance / repair act", "Wartungs- / Reparaturakt", "Acta de mantenimiento / reparación", "Acte d’entretien / réparation", "정비 / 수리 확인서", "整備 / 修理記録書", "保养 / 维修记录"),
+    ("Протокол / висновок", "Protocol / conclusion", "Protokoll / Schlussfolgerung", "Protocolo / conclusión", "Procès-verbal / conclusion", "프로토콜 / 결론", "プロトコル / 結論", "协议 / 结论"),
+    ("Рахунок / накладна", "Invoice / delivery note", "Rechnung / Lieferschein", "Factura / albarán", "Facture / bon de livraison", "청구서 / 납품서", "請求書 / 納品書", "发票 / 送货单"),
+    ("Фото робіт / стану", "Work / condition photo", "Foto der Arbeiten / des Zustands", "Foto de trabajos / estado", "Photo des travaux / de l’état", "작업 / 상태 사진", "作業 / 状態写真", "工作 / 状态照片"),
+    ("Інший документ СТОІР", "Other STOIR document", "Anderes STOIR-Dokument", "Otro documento STOIR", "Autre document STOIR", "기타 STOIR 문서", "その他の STOIR 文書", "其他 STOIR 文档"),
+    ("Легковий автомобіль / автобус", "Passenger car / bus", "Pkw / Bus", "Turismo / autobús", "Voiture / autobus", "승용차 / 버스", "乗用車 / バス", "乘用车 / 公交车"),
+    ("Вантажний / автобус на вантажній базі / причіп", "Truck / truck-based bus / trailer", "Lkw / Bus auf Lkw-Basis / Anhänger", "Camión / autobús sobre base de camión / remolque", "Camion / autobus sur base camion / remorque", "화물차 / 화물차 기반 버스 / 트레일러", "トラック / トラックベースのバス / トレーラー", "货车 / 货车底盘公交车 / 挂车"),
+    ("За документацією виробника / локальний профіль", "Manufacturer documentation / local profile", "Herstellerdokumentation / lokales Profil", "Documentación del fabricante / perfil local", "Documentation constructeur / profil local", "제조사 문서 / 로컬 프로필", "メーカー資料 / ローカルプロファイル", "制造商文档 / 本地配置"),
+    ("Відкрита", "Open", "Offen", "Abierta", "Ouverte", "열림", "未処理", "开放"),
+    ("У роботі", "In progress", "In Bearbeitung", "En curso", "En cours", "처리 중", "対応中", "处理中"),
+    ("Закрита", "Closed", "Geschlossen", "Cerrada", "Clôturée", "종료됨", "完了", "已关闭"),
+    ("Низький", "Low", "Niedrig", "Bajo", "Faible", "낮음", "低", "低"),
+    ("Звичайний", "Normal", "Normal", "Normal", "Normal", "보통", "通常", "普通"),
+    ("Високий", "High", "Hoch", "Alto", "Élevé", "높음", "高", "高"),
+    ("Критичний", "Critical", "Kritisch", "Crítico", "Critique", "긴급", "重大", "关键"),
 ]
 
 TRANSLATION_ROWS = tuple(_ROWS)
