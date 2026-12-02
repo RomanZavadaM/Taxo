@@ -15237,7 +15237,9 @@ class App(tk.Tk):
             "Підтвердження остаточного видалення",
             "Для остаточного видалення введіть слово ВИДАЛИТИ:",parent=self
         )
-        if (token or "").strip().upper()!="ВИДАЛИТИ":
+        allowed_tokens = {"ВИДАЛИТИ", "DELETE", "LÖSCHEN", "ELIMINAR", "SUPPRIMER", "삭제", "削除", "删除"}
+        normalized_token = (token or "").strip()
+        if not any(normalized_token.casefold() == value.casefold() for value in allowed_tokens):
             messagebox.showinfo("Скасовано","Остаточне видалення скасовано.",parent=self)
             return
 
