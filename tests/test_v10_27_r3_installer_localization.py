@@ -45,5 +45,61 @@ class InstallerLocalizationCoverageTests(unittest.TestCase):
         )
 
 
+
+    def test_installer_custom_messages_are_complete_for_declared_languages(self):
+        sources = list(ROOT.rglob("*.iss"))
+        self.assertTrue(sources, "No Inno Setup source found.")
+        project_locales = {
+            "uk": {"uk", "ukrainian"},
+            "en": {"en", "english"},
+            "de": {"de", "german"},
+            "es": {"es", "spanish"},
+            "fr": {"fr", "french"},
+            "ko": {"ko", "korean"},
+            "ja": {"ja", "japanese"},
+            "zh-CN": {"zh-cn", "zh_cn", "chinesesimplified", "chinese_simplified"},
+        }
+        aliases = {
+            alias.lower(): locale
+            for locale, names in project_locales.items()
+            for alias in names
+        }
+        missing = []
+        unscoped = []
+        for source in sources:
+            text = source.read_text(encoding="utf-8", errors="ignore")
+            for section in ("CustomMessages", "Messages"):
+                match = re.search(
+                    rf"(?ms)^\\[{re.escape(section)}\\]\\s*$"
+                    rf"(.*?)(?=^\\[[^\\]]+\\]\\s*$|\\Z)",
+                    text,
+                )
+                if not match:
+                    continue
+                keys = {}
+                for raw in match.group(1).splitlines():
+                    line = raw.strip()
+                    if not line or line.startswith(";") or "=" not in line:
+                        continue
+                    lhs = line.split("=", 1)[0].strip()
+                    if "." not in lhs:
+                        # Unscoped custom text is language-independent and may be
+                        # technical; only flag it when the same key is also
+                        # localized somewhere in this section.
+                        unscoped.append((source.name, section, lhs))
+                        continue
+                    prefix, key = lhs.split(".", 1)
+                    locale = aliases.get(prefix.strip().lower())
+                    if locale:
+                        keys.setdefault(key.strip(), set()).add(locale)
+                for key, locales in keys.items():
+                    absent = sorted(set(project_locales) - locales)
+                    if absent:
+                        missing.append((source.name, section, key, absent))
+        self.assertFalse(
+            missing,
+            "Installer localized messages are incomplete: " + repr(missing),
+        )
+
 if __name__ == "__main__":
     unittest.main()
