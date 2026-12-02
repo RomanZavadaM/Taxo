@@ -79,13 +79,28 @@ class LocalizationR3Tests(unittest.TestCase):
                 if not isinstance(node, ast.Assign):
                     continue
                 for target in node.targets:
-                    if isinstance(target, ast.Name) and target.id in names:
-                        found[target.id] = ast.literal_eval(node.value)
+                    if not isinstance(target, ast.Name) or target.id not in names:
+                        continue
+                    if isinstance(node.value, ast.Dict):
+                        values = tuple(
+                            value.value
+                            for value in node.value.values
+                            if isinstance(value, ast.Constant) and isinstance(value.value, str)
+                        )
+                    elif isinstance(node.value, (ast.Tuple, ast.List, ast.Set)):
+                        values = tuple(
+                            value.value
+                            for value in node.value.elts
+                            if isinstance(value, ast.Constant) and isinstance(value.value, str)
+                        )
+                    else:
+                        values = ()
+                    found[target.id] = values
             self.assertEqual(set(found), set(names), filename)
-            for mapping in found.values():
-                values = mapping.values() if isinstance(mapping, dict) else mapping
+            for values in found.values():
+                self.assertTrue(values, (filename, names))
                 for source in values:
-                    if not isinstance(source, str) or not localization.contains_ukrainian(source):
+                    if not localization.contains_ukrainian(source):
                         continue
                     for locale in EXPECTED[1:]:
                         rendered = localization.tr(source, locale)
