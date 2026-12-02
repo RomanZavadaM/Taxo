@@ -19,6 +19,7 @@ from order_editor_ui import open_order_editor
 from order_entities_ui import install_order_entities_tab
 from order_pdf_workflow import save_and_preview_order
 from order_preview_ui import open_order_preview
+from localization import tr as _tr
 
 
 @dataclass
@@ -332,8 +333,10 @@ def install_order_register(
             return
         if not core.messagebox.askyesno(
             "Скасувати наказ?",
-            "Позначити наказ №%s як скасований? Це не видаляє файл чи паперовий документ.\\n"
-            "Наказ можна буде знову відредагувати або ввести в дію." % row["order_no"],
+            f"{_tr('Позначити наказ')} №{row['order_no']} "
+            + _tr("як скасований? Це не видаляє файл чи паперовий документ.")
+            + "\\n"
+            + _tr("Наказ можна буде знову відредагувати або ввести в дію."),
             parent=win,
         ):
             return
@@ -352,11 +355,13 @@ def install_order_register(
             return
         if not core.messagebox.askyesno(
             "Видалити наказ?",
-            "Видалити наказ №%s від %s із робочого реєстру Taxo?\\n\\n"
-            "Пов'язані з ним закріплення та учасники теж будуть вилучені з обліку Taxo. "
-            "Паперові примірники й уже створені DOCX/PDF/JPG залишаться на диску. "
-            "Відомості про видалення зберігатимуться в журналі." %
-            (row["order_no"],ops.display_day(row["order_date"])),
+            f"{_tr('Видалити наказ')} №{row['order_no']} {_tr('від')} "
+            f"{ops.display_day(row['order_date'])} {_tr('із робочого реєстру Taxo?')}\\n\\n"
+            + _tr("Пов'язані з ним закріплення та учасники теж будуть вилучені з обліку Taxo.")
+            + " "
+            + _tr("Паперові примірники й уже створені DOCX/PDF/JPG залишаться на диску.")
+            + " "
+            + _tr("Відомості про видалення зберігатимуться в журналі."),
             parent=win,
         ):
             return
