@@ -3363,6 +3363,15 @@ _ROWS = [
     ("Виберіть працівника", "Select an employee", "Mitarbeiter auswählen", "Seleccione un empleado", "Sélectionnez un employé", "직원을 선택하세요", "従業員を選択", "请选择员工"),
     ("Попереднє читання DocumentVault ще триває.", "The previous DocumentVault read is still in progress.", "Das vorherige Lesen von DocumentVault läuft noch.", "La lectura anterior de DocumentVault aún está en curso.", "La lecture précédente de DocumentVault est toujours en cours.", "이전 DocumentVault 읽기가 아직 진행 중입니다.", "前回の DocumentVault 読み込みがまだ実行中です。", "上一次 DocumentVault 读取仍在进行。"),
     ("Перевіряю DocumentVault…", "Checking DocumentVault…", "DocumentVault wird geprüft…", "Comprobando DocumentVault…", "Vérification de DocumentVault…", "DocumentVault 확인 중…", "DocumentVault を確認中…", "正在检查 DocumentVault…"),
+    ("Весь місяць", "Whole month", "Ganzer Monat", "Mes completo", "Mois entier", "전체 월", "月全体", "整月"),
+    ("Місяць + маршрути", "Month + routes", "Monat + Routen", "Mes + rutas", "Mois + itinéraires", "월 + 노선", "月 + ルート", "月份 + 路线"),
+    ("Останні створені/змінені", "Recently created/changed", "Zuletzt erstellt/geändert", "Últimos creados/modificados", "Derniers créés/modifiés", "최근 생성/변경", "最近作成/変更", "最近创建/更改"),
+    ("Період — новіші", "Period — newer", "Zeitraum — neuer", "Período — más recientes", "Période — plus récents", "기간 — 최신순", "期間 — 新しい順", "期间 — 较新"),
+    ("Період — старіші", "Period — older", "Zeitraum — älter", "Período — más antiguos", "Période — plus anciens", "기간 — 오래된순", "期間 — 古い順", "期间 — 较旧"),
+    ("Деталізація змін (PDF)", "Shift details (PDF)", "Schichtdetails (PDF)", "Detalles de turnos (PDF)", "Détail des équipes (PDF)", "교대 상세 (PDF)", "シフト詳細 (PDF)", "班次明细（PDF）"),
+    ("Усе", "All", "Alles", "Todo", "Tout", "전체", "すべて", "全部"),
+    ("Немає у витягу", "Not in extract", "Nicht im Auszug", "No está en el extracto", "Absent de l’extrait", "자료에 없음", "抽出にありません", "摘录中没有"),
+    ("Активні рішення", "Active decisions", "Aktive Entscheidungen", "Decisiones activas", "Décisions actives", "활성 결정", "有効な決定", "活动决定"),
 ]
 
 TRANSLATION_ROWS = tuple(_ROWS)
