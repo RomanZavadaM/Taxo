@@ -2293,7 +2293,7 @@ def install(core, base_app):
                 text="Підказка: подвійний клік по працівнику відкриває його картку.",
                 style="Muted.TLabel",
             ).pack(side="left")
-            self.personnel_count_var=core.tk.StringVar(value="Всього: 0")
+            self.personnel_count_var=core.tk.StringVar(value=_tr("Всього: 0"))
             core.ttk.Label(
                 footer,textvariable=self.personnel_count_var,style="Muted.TLabel"
             ).pack(side="right")
