@@ -105,7 +105,10 @@ class InstallerLocalizationCoverageTests(unittest.TestCase):
     def test_simplified_chinese_installer_messages_are_vendored_and_complete(self):
         iss = (ROOT / "packaging" / "installer" / "Taxo.iss").read_text(encoding="utf-8")
         chinese = ROOT / "packaging" / "installer" / "ChineseSimplified.isl"
+        license_file = ROOT / "packaging" / "installer" / "INNO_SETUP_LICENSE.txt"
         self.assertTrue(chinese.is_file(), "Vendored Simplified Chinese Inno Setup messages are missing.")
+        self.assertTrue(license_file.is_file(), "Vendored Inno Setup license is missing.")
+        self.assertIn("Inno Setup License", license_file.read_text(encoding="utf-8-sig"))
         text = chinese.read_text(encoding="utf-8-sig")
         self.assertIn('Name: "zhcn"; MessagesFile: "ChineseSimplified.isl"', iss)
         self.assertIn("LanguageName=简体中文", text)
