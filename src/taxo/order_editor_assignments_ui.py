@@ -7,6 +7,8 @@ operations_orders API.
 """
 from __future__ import annotations
 
+from localization import tr as _tr
+
 
 class OrderEditorAssignmentSection:
     """Own assignment controls without owning order persistence."""
@@ -195,7 +197,7 @@ class OrderEditorAssignmentSection:
             command=self._import_prepared_pairs,
         ).pack(side="left", padx=6)
 
-        self.assignment_count_var.set("Підготовлено пар: 0.")
+        self.assignment_count_var.set(_tr("Підготовлено пар: 0."))
         self.core.ttk.Label(
             self.box,
             text=(
@@ -571,7 +573,7 @@ class OrderEditorAssignmentSection:
         except Exception:
             pass
         self._render_staged_pairs()
-        self.assignment_count_var.set("Підготовлено пар: 0.")
+        self.assignment_count_var.set(_tr("Підготовлено пар: 0."))
 
     def _build_existing_order_section(self, existing):
         connection = self.core.db()
