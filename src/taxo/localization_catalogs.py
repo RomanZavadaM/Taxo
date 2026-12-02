@@ -3103,6 +3103,8 @@ _ROWS = [
     (" напрямку порушена послідовність днів/часу біля точки «", " direction has an invalid day/time sequence near point “", " Richtung ist die Tages-/Zeitfolge bei Punkt „ fehlerhaft", " sentido tiene una secuencia día/hora inválida cerca del punto «", " sens présente une séquence jours/heures incorrecte près du point «", " 방향에서 지점 ‘ 근처 날짜/시간 순서가 잘못되었습니다", " 方向では地点「付近の日/時刻順序が不正です", " 方向在站点“附近的日期/时间顺序无效"),
 ]
 
+TRANSLATION_ROWS = tuple(_ROWS)
+
 CATALOGS = {locale: {} for locale in SUPPORTED_LOCALES}
 for row in _ROWS:
     source = row[0]
