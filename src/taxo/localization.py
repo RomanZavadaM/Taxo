@@ -109,7 +109,12 @@ def tr(value, locale=None):
         if len(source) < 4 or source not in translated:
             continue
         target = catalog[source]
-        pattern = r"(?<!\w)" + re.escape(source) + r"(?!\w)"
+        # Add a word boundary only when that edge of the phrase is itself a
+        # word character. A phrase ending in punctuation/whitespace must still
+        # match before runtime values such as numbers, names and IDs.
+        left = r"(?<!\w)" if re.match(r"\w", source[0], re.UNICODE) else ""
+        right = r"(?!\w)" if re.match(r"\w", source[-1], re.UNICODE) else ""
+        pattern = left + re.escape(source) + right
         translated = re.sub(pattern, lambda _m, t=target: t, translated)
     return translated
 
