@@ -52,6 +52,49 @@ class LocalizationR3Tests(unittest.TestCase):
         self.assertIn("Відсутність / відпочинок", main.ACTIVITIES.values())
         self.assertIn("Робота", main.DAY_TYPES)
 
+    def test_canonical_choice_dictionaries_have_display_translation(self):
+        targets = {
+            "work_regime.py": ("REGIME_LABELS", "PERIOD_LABELS"),
+            "operations_orders.py": (
+                "ORDER_STATUS_LABELS",
+                "ORDER_TYPE_LABELS",
+                "ORDER_SERIES_LABELS",
+                "ORDER_GROUP_LABELS",
+            ),
+            "vehicle_documents.py": ("DOCUMENT_TYPES",),
+            "military_transport_2026.py": (
+                "STATUS_LABELS",
+                "READINESS_LABELS",
+                "ORDER_LABELS",
+                "ORDER_STATUS_LABELS",
+                "ACTION_LABELS",
+                "EVENT_LABELS",
+            ),
+            "military_accounting_2026.py": ("ACTION_LABELS", "RECONCILIATION_LABELS"),
+        }
+        for filename, names in targets.items():
+            tree = ast.parse((ROOT / "src" / "taxo" / filename).read_text("utf-8"))
+            found = {}
+            for node in tree.body:
+                if not isinstance(node, ast.Assign):
+                    continue
+                for target in node.targets:
+                    if isinstance(target, ast.Name) and target.id in names:
+                        found[target.id] = ast.literal_eval(node.value)
+            self.assertEqual(set(found), set(names), filename)
+            for mapping in found.values():
+                values = mapping.values() if isinstance(mapping, dict) else mapping
+                for source in values:
+                    if not isinstance(source, str) or not localization.contains_ukrainian(source):
+                        continue
+                    for locale in EXPECTED[1:]:
+                        rendered = localization.tr(source, locale)
+                        self.assertNotEqual(rendered, source, (filename, locale, source))
+                        self.assertFalse(
+                            localization.contains_ukrainian(rendered),
+                            (filename, locale, source, rendered),
+                        )
+
     def test_personnel_absence_choices_have_display_translation_in_all_locales(self):
         tree = ast.parse((ROOT / "src" / "taxo" / "personnel_v91.py").read_text("utf-8"))
         absence_types = None
