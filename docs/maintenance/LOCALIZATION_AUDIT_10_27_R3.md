@@ -73,3 +73,25 @@ Custom captions для ярлика/запуску переведені на с�
 6. installer language selection, особливо ko/ja/zh-CN.
 
 Stable не рухати без прямого рішення власника.
+
+
+## Автоматичний аудит повноти UI
+
+Після первинного центрального шару додано окремий AST-gate `tests/test_v10_27_r3_localization_surface.py`. Він проходить по `main.py`, `taxo_app.py` та всіх `src/taxo/*.py` і перевіряє лише display-boundary: widget `text=`, menu `label=`, заголовки вікон, message/file/simple dialogs та Treeview headings. Довільні business/data literals не вважаються UI автоматично.
+
+Контрольна точка до масового доповнення каталогів: **1942 унікальні видимі UI-рядки / 12726 locale-string випадків** із залишком українського тексту. Після перших великих пакетів точний START-gate на `c13327f3a28936fdcbc022df866af0e40f1d512d` зменшив залишок до **1080 унікальних UI-рядків**. Після цієї точки каталоги додатково суттєво розширені; остаточний результат приймається лише за новим exact-head CI, а не арифметикою кількості рядків каталогу.
+
+Для formatted/f-string текстів gate підставляє нейтральне `TAXO_DYNAMIC_123`. Тому не можна обійти перевірку штучним записом із `{...}`: потрібен реальний phrase-level переклад, який працює і з динамічними значеннями.
+
+## Захист канонічних і користувацьких даних
+
+- Combobox перекладає persisted choices тільки через exact display↔canonical mapping.
+- `StringVar.get()` / `Combobox.get()` повертають канонічне українське business value.
+- Довільні назви людей, ТЗ, документів та інші Combobox values не проходять phrase-translation.
+- Шляхи та URL не перекладаються.
+- Локалізаційний runtime не імпортує БД, XLSX/DOCX/PDF exporters і не має права змінювати workspace.
+- П-5, шляхові листи, підтвердження діяльності та інші офіційні українські вихідні форми не перекладаються автоматично display-шаром.
+
+## Unicode / CJK
+
+Окремий Tk smoke створює widgets для `ko`, `ja`, `zh-CN`, перевіряє видимий переклад і UTF-8 round-trip. Цей regression запускається у спільному наборі тестів Windows, Windows 7 та macOS.
