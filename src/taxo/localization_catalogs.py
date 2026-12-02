@@ -3292,6 +3292,12 @@ _ROWS = [
     ("ч", "Male", "Männlich", "Masculino", "Masculin", "남성", "男性", "男"),
     ("ж", "Female", "Weiblich", "Femenino", "Féminin", "여성", "女性", "女"),
     ("Без закріплення", "Unassigned", "Nicht zugeordnet", "Sin asignación", "Sans affectation", "미배정", "未割当", "未分配"),
+    ("Невизначено", "Undefined", "Nicht bestimmt", "No definido", "Non défini", "미정", "未定", "未定义"),
+    ("Оренда", "Rental", "Miete", "Alquiler", "Location", "임대", "賃貸", "租赁"),
+    ("Лізинг", "Leasing", "Leasing", "Leasing", "Crédit-bail", "리스", "リース", "融资租赁"),
+    ("Позичка / інше користування", "Loan / other use", "Leihe / sonstige Nutzung", "Préstamo / otro uso", "Prêt / autre utilisation", "대여 / 기타 사용", "貸借 / その他利用", "借用 / 其他使用"),
+    ("Максимальна швидкість", "Maximum speed", "Höchstgeschwindigkeit", "Velocidad máxima", "Vitesse maximale", "최고 속도", "最高速度", "最高速度"),
+    ("Стан шайби", "Chart status", "Status der Tachoscheibe", "Estado del disco", "État du disque", "기록지 상태", "チャート状態", "记录盘状态"),
 ]
 
 TRANSLATION_ROWS = tuple(_ROWS)
