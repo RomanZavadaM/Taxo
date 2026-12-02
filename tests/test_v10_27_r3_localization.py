@@ -68,6 +68,12 @@ class LocalizationR3Tests(unittest.TestCase):
                 "REQUEST_STATUS_LABELS",
                 "REQUEST_PRIORITY_LABELS",
             ),
+            "employee_document_register.py": ("STATE_LABELS", "SOURCE_LABELS"),
+            "template_library_service.py": (
+                "CATEGORY_LABELS",
+                "DOCUMENT_KIND_LABELS",
+                "STATUS_LABELS",
+            ),
             "military_transport_2026.py": (
                 "STATUS_LABELS",
                 "READINESS_LABELS",
