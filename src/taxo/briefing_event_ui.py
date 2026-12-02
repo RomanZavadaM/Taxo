@@ -204,7 +204,7 @@ def open_event_dialog(
 
     footer = core.ttk.Frame(body)
     footer.grid(row=4, column=0, sticky="ew", pady=(8, 0))
-    count_var = core.tk.StringVar(value="Вибрано: 0")
+    count_var = core.tk.StringVar(value=_tr("Вибрано: 0"))
     core.ttk.Label(
         footer, textvariable=count_var, style="Muted.TLabel"
     ).pack(side="left")
