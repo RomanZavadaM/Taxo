@@ -8,6 +8,7 @@ outside this gate.
 from __future__ import annotations
 
 import ast
+import re
 import unittest
 from pathlib import Path
 
@@ -56,6 +57,22 @@ def _literal_text(node):
         right = _literal_text(node.right)
         if left is not None and right is not None:
             return left + right
+    if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Mod):
+        left = _literal_text(node.left)
+        if left is not None:
+            return re.sub(
+                r"%(?:\([^)]+\))?[#0 +\-]?(?:\d+|\*)?(?:\.\d+|\.\*)?[hlL]?[diouxXeEfFgGcrsa%]",
+                lambda match: "%" if match.group(0) == "%%" else "{…}",
+                left,
+            )
+    if (
+        isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Attribute)
+        and node.func.attr == "format"
+    ):
+        base = _literal_text(node.func.value)
+        if base is not None:
+            return re.sub(r"\{[^{}]*\}", "{…}", base)
     return None
 
 
