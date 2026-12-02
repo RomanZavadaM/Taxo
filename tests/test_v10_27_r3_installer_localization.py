@@ -101,5 +101,35 @@ class InstallerLocalizationCoverageTests(unittest.TestCase):
             "Installer localized messages are incomplete: " + repr(missing),
         )
 
+
+    def test_installer_has_no_unscoped_ukrainian_custom_text(self):
+        uk = re.compile(r"[А-Яа-яІіЇїЄєҐґ]")
+        failures = []
+        for source in ROOT.rglob("*.iss"):
+            text = source.read_text(encoding="utf-8", errors="ignore")
+            for section in ("CustomMessages", "Messages"):
+                match = re.search(
+                    rf"(?ms)^\\[{re.escape(section)}\\]\\s*$"
+                    rf"(.*?)(?=^\\[[^\\]]+\\]\\s*$|\\Z)",
+                    text,
+                )
+                if not match:
+                    continue
+                for number, raw in enumerate(match.group(1).splitlines(), start=1):
+                    line = raw.strip()
+                    if not line or line.startswith(";") or "=" not in line:
+                        continue
+                    lhs, value = line.split("=", 1)
+                    if "." in lhs:
+                        continue
+                    if len(uk.findall(value)) >= 3:
+                        failures.append((source.name, section, number, line))
+        self.assertEqual(
+            failures,
+            [],
+            "unscoped Ukrainian installer text would leak into other languages: "
+            + repr(failures),
+        )
+
 if __name__ == "__main__":
     unittest.main()
