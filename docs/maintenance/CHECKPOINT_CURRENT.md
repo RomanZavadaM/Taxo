@@ -1,31 +1,39 @@
 # CHECKPOINT_CURRENT — Taxo
 
-**01.12.2026 — Stable/Latest v10.27-r1; Current Test v10.27-r2.**
+**02.12.2026 — Stable/Latest v10.27-r1; Current Test v10.27-r3.**
 
 ## Exact anchors
-- Stable: `v10.27-r1` / `2aed24532792c5c94a6a235ab69961891f1e30da` / 8 assets / prerelease=false.
-- Current Test: `v10.27-r2` / `689813d2faa67a8e46a6f1c25e696841d9fa2a4a` / 8 assets / prerelease=true.
-- START #46703479214 — 1843/1843 PASS; Windows #46703478995; Win7 #46703478956; macOS #46703479192 — SUCCESS; Windows/Win7 Defender + integrity PASS.
-- Publisher #46706005312 — SUCCESS.
-- markers: stable `10.27-r1`; full `10.27-r2`.
+- Stable: `v10.27-r1` / `2aed24532792c5c94a6a235ab69961891f1e30da` / 8 assets / prerelease=false / GitHub Latest.
+- Current Test: `v10.27-r3` / `4a13bae3ef4790f01ae65e8da0717d7ea014aac7` / 8 canonical assets / prerelease=true / draft=false.
+- START #46957941240 — **1875/1875 PASS**.
+- Windows #46957941216; Win7 #46957941325; macOS Intel/ARM #46957941162 — SUCCESS.
+- Windows/Win7 Defender + post-scan integrity — PASS.
+- Publisher #46969384618 — SUCCESS.
+- markers: stable `10.27-r1`; full `10.27-r3`.
 
-## Architecture r2
-- Issue #290 OPEN.
-- `parse_attestation_period` + `format_attestation_period` → `src/taxo/attestation_period.py`.
-- compatibility re-export preserved.
-- `main.py` 15 597 → **15 579**.
-- no business/schema/plan-fact/storage/user-data change.
-- route schedule parser remains deferred due shared `time_to_minutes`.
+## Localization r3
+- Runtime UI: uk/en/de/es/fr/ko/ja/zh-CN.
+- Persistent language choice with restart application.
+- Windows and Windows 7 installer: the same 8 languages.
+- Current user/admin/product documentation: all 8 project languages.
+- Display-only boundary: database/schema/plan/fact/canonical business values/user files are not translated or rewritten.
+- Combobox display↔canonical adapter stores canonical values only.
+- Arbitrary user/entity values (names, vehicle labels, document titles) are not phrase-translated.
+- Official Ukrainian output documents remain Ukrainian unless a separate explicit output mode exists.
+- Cross-platform Unicode smoke and localization completeness gates are part of regression.
 
-## Recovery r2 — CLOSED / COMPLETE
-- Public documentation synchronization is this step.
-- Next: private `profile/taxo` → Drive `33_CURRENT_DOCS_2026-12-01_10.27-r2_TEST` exactly 10 documents → full 10/10 read-back → final public/private marker → repeated 10/10 read-back.
-- No 10.27-r3 code may start before CLOSED / COMPLETE.
+## Release path
+- Product PR #773 → `4a13bae3ef4790f01ae65e8da0717d7ea014aac7`.
+- Publisher initially hit GitHub artifact-storage HTTP 503; no release/tag was created by failed attempts.
+- Maintenance PR #776 → `c6df0135662f4bf745a408daf6395e3690a21c31`: exact-source parsing + per-artifact bounded retry.
+- Final trigger PR #777 → `0b0006ab80b1c8717afb8ee7343c6053c6325b59`.
+- `v10.27-r3` tag target read-back = exact product source `4a13bae…`.
+- Stable/Latest remains `v10.27-r1`.
 
-## Next product slice
-Issue #769: full localization for uk/en/de/es/fr/ko/ja/zh-CN across runtime UI, installer and current documentation. Stable r1 remains unchanged unless owner explicitly promotes another release.
+## Recovery r3 — OPEN
+- Canonical Drive folder: `34_CURRENT_DOCS_2026-12-02_10.27-r3_TEST` / `11WCWiHYiZDiOA7uOOLBgMdwMQydCNAEj`.
+- A second empty duplicate folder was renamed `34_DUPLICATE_EMPTY_2026-12-02_10.27-r3_TEST`; it is not a recovery checkpoint.
+- Next: merge public recovery docs → synchronize private `profile/taxo` → populate exactly 10 standard Drive docs → 10/10 read-back → final status marker → refresh changed copies + TAXO_PROFILE → repeated 10/10 read-back.
 
-- Public recovery/docs base: `275d290e1e881481957d98dfe0943b5833c15caa`.
-- Private final first-pass anchor: `68568c6ea4f5a2d19d5be25a14ab6103c56f3278`.
-- Drive checkpoint `33_CURRENT_DOCS_2026-12-01_10.27-r2_TEST` / `1j9NQhAzW5K26_qXbtMD8n32YpO1BrCz9`: exactly 10 documents; first full 10/10 read-back PASS.
-- After this marker merges, refresh changed recovery copies + TAXO_PROFILE in the same folder and repeat 10/10 as final mirror verification.
+## Next product work
+No new code revision starts until r3 recovery is CLOSED / COMPLETE. Stable r1 does not move without explicit owner instruction.
