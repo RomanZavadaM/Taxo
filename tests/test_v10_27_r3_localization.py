@@ -75,6 +75,12 @@ class LocalizationR3Tests(unittest.TestCase):
         finally:
             localization.set_locale(old)
 
+    def test_localization_catalog_source_keys_are_unique(self):
+        rows = localization_catalogs.TRANSLATION_ROWS
+        sources = [row[0] for row in rows]
+        duplicates = sorted({source for source in sources if sources.count(source) > 1})
+        self.assertEqual(duplicates, [], "duplicate localization source keys: " + repr(duplicates))
+
     def test_dynamic_phrase_fragments_translate_before_runtime_values(self):
         old = localization.current_locale()
         try:
