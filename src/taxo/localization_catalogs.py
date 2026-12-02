@@ -3298,6 +3298,23 @@ _ROWS = [
     ("Позичка / інше користування", "Loan / other use", "Leihe / sonstige Nutzung", "Préstamo / otro uso", "Prêt / autre utilisation", "대여 / 기타 사용", "貸借 / その他利用", "借用 / 其他使用"),
     ("Максимальна швидкість", "Maximum speed", "Höchstgeschwindigkeit", "Velocidad máxima", "Vitesse maximale", "최고 속도", "最高速度", "最高速度"),
     ("Стан шайби", "Chart status", "Status der Tachoscheibe", "Estado del disco", "État du disque", "기록지 상태", "チャート状態", "记录盘状态"),
+    ("Кандидатів/інтервалів", "Candidates / intervals", "Kandidaten / Intervalle", "Candidatos / intervalos", "Candidats / intervalles", "후보 / 구간", "候補 / 区間", "候选 / 区间"),
+    ("Час керування", "Driving time", "Lenkzeit", "Tiempo de conducción", "Temps de conduite", "운전 시간", "運転時間", "驾驶时间"),
+    ("год", "h", "Std.", "h", "h", "시간", "時間", "小时"),
+    ("хв", "min", "Min.", "min", "min", "분", "分", "分钟"),
+    ("км/год (орієнтовно)", "km/h (estimated)", "km/h (geschätzt)", "km/h (estimado)", "km/h (estimé)", "km/h (추정)", "km/h（推定）", "km/h（估算）"),
+    ("не визначено", "undefined", "nicht bestimmt", "no definido", "non défini", "미정", "未定", "未定义"),
+    ("Розпізнано", "Recognized", "Erkannt", "Reconocido", "Reconnu", "인식됨", "認識済み", "已识别"),
+    ("кандидатів", "candidates", "Kandidaten", "candidatos", "candidats", "후보", "候補", "候选"),
+    ("перевірити", "review", "prüfen", "revisar", "vérifier", "검토", "確認", "检查"),
+    ("Контрольний протокол збережено", "Control protocol saved", "Kontrollprotokoll gespeichert", "Protocolo de control guardado", "Protocole de contrôle enregistré", "관리 프로토콜 저장됨", "管理プロトコルを保存", "控制协议已保存"),
+    ("Оберіть скан", "Select a scan", "Scan auswählen", "Seleccione un escaneo", "Sélectionnez un scan", "스캔을 선택하세요", "スキャンを選択", "请选择扫描件"),
+    ("Перегляд недоступний: не встановлено Pillow", "Preview unavailable: Pillow is not installed", "Vorschau nicht verfügbar: Pillow ist nicht installiert", "Vista previa no disponible: Pillow no está instalado", "Aperçu indisponible : Pillow n’est pas installé", "미리보기 불가: Pillow가 설치되지 않음", "プレビュー不可: Pillow が未インストール", "无法预览：未安装 Pillow"),
+    ("Завантаження перегляду…", "Loading preview…", "Vorschau wird geladen…", "Cargando vista previa…", "Chargement de l’aperçu…", "미리보기 불러오는 중…", "プレビューを読み込み中…", "正在加载预览…"),
+    ("Не вдалося відкрити скан", "Could not open scan", "Scan konnte nicht geöffnet werden", "No se pudo abrir el escaneo", "Impossible d’ouvrir le scan", "스캔을 열 수 없습니다", "スキャンを開けませんでした", "无法打开扫描件"),
+    ("Завантаження…", "Loading…", "Wird geladen…", "Cargando…", "Chargement…", "불러오는 중…", "読み込み中…", "正在加载…"),
+    ("100% — доступна прокрутка", "100% — scrolling available", "100 % — Scrollen verfügbar", "100 % — desplazamiento disponible", "100 % — défilement disponible", "100% — 스크롤 가능", "100% — スクロール可能", "100% — 可滚动"),
+    ("Вміщено у вікно", "Fit to window", "An Fenster angepasst", "Ajustado a la ventana", "Ajusté à la fenêtre", "창에 맞춤", "ウィンドウに合わせる", "适应窗口"),
 ]
 
 TRANSLATION_ROWS = tuple(_ROWS)
