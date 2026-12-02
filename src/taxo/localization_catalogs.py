@@ -2955,6 +2955,18 @@ _ROWS = [
     ("Записати результат фіксації", "Record result", "Erfassungsergebnis speichern", "Registrar resultado", "Enregistrer le résultat", "기록 결과 저장", "記録結果を保存", "记录结果"),
     ("Журнал фактичних звірянь", "Completed reconciliation log", "Journal tatsächlicher Abgleiche", "Registro de conciliaciones realizadas", "Journal des rapprochements réalisés", "실제 대조 로그", "実施済み照合台帳", "实际核对日志"),
     ("Відкрити в Дії", "Open in Diia", "In Diia öffnen", "Abrir en Diia", "Ouvrir dans Diia", "Diia에서 열기", "Diia で開く", "在 Diia 中打开"),
+    ("Додатки до наказів", "Order attachments", "Anlagen zu Anordnungen", "Anexos a órdenes", "Annexes aux ordres", "명령 첨부", "命令の添付", "命令附件"),
+    ("Додатки зберігаються структуровано. Статус наказу або паперовий підпис не блокують їх редагування.", "Attachments are stored in a structured way. Order status or paper signature does not block editing them.", "Anlagen werden strukturiert gespeichert. Status der Anordnung oder Papierunterschrift blockieren ihre Bearbeitung nicht.", "Los anexos se guardan de forma estructurada. El estado de la orden o la firma en papel no bloquean su edición.", "Les annexes sont stockées de manière structurée. L’état de l’ordre ou la signature papier ne bloque pas leur modification.", "첨부는 구조화되어 저장됩니다. 명령 상태나 종이 서명은 편집을 막지 않습니다.", "添付は構造化して保存します。命令状態や紙署名は編集を妨げません。", "附件结构化保存。命令状态或纸质签名不会阻止编辑。"),
+    ("Додаток до наказу", "Order attachment", "Anlage zur Anordnung", "Anexo a la orden", "Annexe à l’ordre", "명령 첨부", "命令の添付", "命令附件"),
+    ("Додатки", "Attachments", "Anlagen", "Anexos", "Annexes", "첨부", "添付", "附件"),
+    ("Виберіть додаток.", "Select an attachment.", "Wählen Sie eine Anlage.", "Seleccione un anexo.", "Sélectionnez une annexe.", "첨부를 선택하세요.", "添付を選択してください。", "请选择附件。"),
+    ("Видалити додаток?", "Delete attachment?", "Anlage löschen?", "¿Eliminar anexo?", "Supprimer l’annexe ?", "첨부를 삭제할까요?", "添付を削除しますか？", "删除附件？"),
+    ("Видалити вибраний додаток з наказу?", "Delete the selected attachment from the order?", "Ausgewählte Anlage aus der Anordnung löschen?", "¿Eliminar el anexo seleccionado de la orden?", "Supprimer l’annexe sélectionnée de l’ordre ?", "선택한 첨부를 명령에서 삭제할까요?", "選択した添付を命令から削除しますか？", "从命令中删除所选附件？"),
+    ("Додати додаток", "Add attachment", "Anlage hinzufügen", "Añadir anexo", "Ajouter une annexe", "첨부 추가", "添付を追加", "添加附件"),
+    ("Номер додатка", "Attachment number", "Anlagennummer", "Número de anexo", "Numéro d’annexe", "첨부 번호", "添付番号", "附件编号"),
+    ("Зміст", "Content", "Inhalt", "Contenido", "Contenu", "내용", "内容", "内容"),
+    ("Додаток", "Attachment", "Anlage", "Anexo", "Annexe", "첨부", "添付", "附件"),
+    ("Номер додатка має бути цілим числом.", "Attachment number must be an integer.", "Die Anlagennummer muss eine ganze Zahl sein.", "El número de anexo debe ser entero.", "Le numéro d’annexe doit être un entier.", "첨부 번호는 정수여야 합니다.", "添付番号は整数で入力してください。", "附件编号必须为整数。"),
 ]
 
 CATALOGS = {locale: {} for locale in SUPPORTED_LOCALES}
