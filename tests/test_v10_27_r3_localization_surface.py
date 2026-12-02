@@ -44,13 +44,16 @@ def _call_name(node):
 def _literal_text(node):
     if isinstance(node, ast.Constant) and isinstance(node.value, str):
         return node.value
+    if isinstance(node, ast.Call) and _call_name(node.func) in {"tr", "_tr"}:
+        return "{localized}"
     if isinstance(node, ast.JoinedStr):
         parts = []
         for value in node.values:
             if isinstance(value, ast.Constant) and isinstance(value.value, str):
                 parts.append(value.value)
             elif isinstance(value, ast.FormattedValue):
-                parts.append("{…}")
+                nested = _literal_text(value.value)
+                parts.append("{localized}" if nested == "{localized}" else "{…}")
         return "".join(parts)
     if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Add):
         left = _literal_text(node.left)
@@ -88,6 +91,9 @@ def _visible_literals(path):
     for node in ast.walk(tree):
         if isinstance(node, ast.Call):
             name = _call_name(node.func)
+
+            if name in {"tr", "_tr"} and node.args:
+                _add(out, path, node, _literal_text(node.args[0]), "explicit-tr")
 
             if name in TEXT_KEYWORD_CALLS:
                 for kw in node.keywords:
