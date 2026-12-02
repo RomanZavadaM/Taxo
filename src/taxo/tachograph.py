@@ -26,6 +26,7 @@ from workspace import (
     stored_path,
 )
 from table_sorting import configure_sortable_tree, restore_tree_selection
+from localization import tr as _tr
 
 try:
     import cv2
@@ -1210,10 +1211,10 @@ class TachographModule:
         rid=int(values[0])
         description=""
         if len(values)>=4:
-            description=f" {values[1]}–{values[2]} ({values[3]})"
+            description=f" {values[1]}–{values[2]} ({_tr(str(values[3]))})"
         if not messagebox.askyesno(
             "Видалення інтервалу",
-            f"Видалити інтервал{description}?\n\nЦю дію не можна скасувати.",
+            f"{_tr('Видалити інтервал')}{description}?\n\n{_tr('Цю дію не можна скасувати.')}",
             parent=self.parent,
         ):
             return
