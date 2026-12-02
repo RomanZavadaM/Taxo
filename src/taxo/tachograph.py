@@ -453,7 +453,7 @@ class TachographModule:
         self.timeline_canvas.pack(fill="x",padx=4,pady=4)
         self.timeline_canvas.bind("<Button-1>",self._timeline_click)
         self.timeline_canvas.bind("<Double-1>",self._timeline_double_click)
-        self.timeline_hint=tk.StringVar(value="Оберіть шайбу")
+        self.timeline_hint=tk.StringVar(value=_tr("Оберіть шайбу"))
         ttk.Label(timeline_box,textvariable=self.timeline_hint,foreground="gray").pack(anchor="w",padx=6,pady=(0,4))
 
         image_frame=ttk.LabelFrame(
@@ -505,7 +505,7 @@ class TachographModule:
             nav_bar,text="← До перегляду",
             command=lambda:self.tacho_pages.select(self.preview_page)
         ).pack(side="left",padx=2)
-        self.candidate_var=tk.StringVar(value="Кандидатів: 0")
+        self.candidate_var=tk.StringVar(value=_tr("Кандидатів: 0"))
         ttk.Label(nav_bar,textvariable=self.candidate_var,foreground="gray").pack(side="left",padx=(8,3))
 
         ib=ttk.Frame(result_frame)
@@ -994,7 +994,7 @@ class TachographModule:
             return "Оберіть шайбу"
         r=self._selected()
         if not r:
-            self.stats_var.set("Оберіть шайбу")
+            self.stats_var.set(_tr("Оберіть шайбу"))
             return "Оберіть шайбу"
         rows=tdb().execute("SELECT * FROM intervals WHERE disc_id=? ORDER BY start_min",(self.current_id,)).fetchall()
         totals={"Керування":0,"Інша робота":0,"Відпочинок":0,"Готовність":0,"Невизначено":0}
@@ -1083,7 +1083,7 @@ class TachographModule:
 
         if not self.current_id:
             c.create_text(width/2, 66, text="Оберіть шайбу", fill="#888888")
-            self.timeline_hint.set("Оберіть шайбу")
+            self.timeline_hint.set(_tr("Оберіть шайбу"))
             return
 
         # Two visual lanes: the first for activity, the second for overlaps/conflicts.
