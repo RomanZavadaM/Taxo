@@ -88,13 +88,23 @@ class LocalizationR3Tests(unittest.TestCase):
         finally:
             localization.set_locale(old)
 
-    def test_permanent_delete_prompt_keeps_canonical_confirmation_token(self):
-        for locale in localization_catalogs.SUPPORTED_LOCALES[1:]:
+    def test_permanent_delete_prompt_uses_localized_confirmation_token(self):
+        expected = {
+            "en": "DELETE",
+            "de": "LÖSCHEN",
+            "es": "ELIMINAR",
+            "fr": "SUPPRIMER",
+            "ko": "삭제",
+            "ja": "削除",
+            "zh-CN": "删除",
+        }
+        for locale, token in expected.items():
             prompt = localization.tr(
                 "Для остаточного видалення введіть слово ВИДАЛИТИ:",
                 locale,
             )
-            self.assertIn("ВИДАЛИТИ", prompt)
+            self.assertIn(token, prompt)
+            self.assertEqual(localization.tr("ВИДАЛИТИ", locale), token)
 
     def test_combobox_adapter_does_not_translate_arbitrary_user_data(self):
         old = localization.current_locale()
