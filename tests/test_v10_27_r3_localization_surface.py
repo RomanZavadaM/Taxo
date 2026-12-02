@@ -129,19 +129,25 @@ class LocalizationSurfaceR3Tests(unittest.TestCase):
 
         self.assertGreater(len(visible), 100, "UI surface audit unexpectedly found too little text")
 
-        failures = []
+        failures = {}
         for locale in localization_catalogs.SUPPORTED_LOCALES[1:]:
             for filename, line, kind, source in visible:
                 rendered = localization.tr(source, locale)
                 if localization.contains_ukrainian(rendered):
-                    failures.append(
-                        f"{locale} {filename}:{line} [{kind}] {source!r} -> {rendered!r}"
-                    )
+                    key = (filename, line, kind, source)
+                    failures.setdefault(key, []).append(locale)
 
         if failures:
+            rows = []
+            for (filename, line, kind, source), locales in failures.items():
+                rows.append(
+                    f"{filename}:{line} [{kind}] locales={','.join(locales)} source={source!r}"
+                )
             self.fail(
                 "Visible UI localization residue remains "
-                f"({len(failures)} locale/string cases):\n" + "\n".join(failures[:220])
+                f"({len(failures)} unique UI literals; "
+                f"{sum(len(v) for v in failures.values())} locale/string cases):\n"
+                + "\n".join(rows[:500])
             )
 
 
