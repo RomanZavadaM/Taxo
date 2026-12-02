@@ -154,7 +154,6 @@ def write_output_file(writer, target_path, parent=None, kind="файл", error_t
     )
 
 
-
 def configure_runtime_workspace(root):
     """Оновити модульні шляхи до створення БД/інтерфейсу."""
     global DATA_ROOT,DATA_DIR,BACKUP_DIR,OUTPUT_DIR,LOG_DIR
