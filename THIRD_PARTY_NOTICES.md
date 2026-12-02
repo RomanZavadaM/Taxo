@@ -25,4 +25,4 @@ See [LICENSE.md](LICENSE.md) for the Taxo proprietary license.
 
 ## Inno Setup build tooling and Simplified Chinese messages
 
-Taxo's Windows installers are built with Inno Setup. The repository vendors the official Simplified Chinese message file at `packaging/installer/ChineseSimplified.isl` because the Inno Setup 6 package used by the cloud runner does not bundle that official translation. The file is sourced from the upstream `jrsoftware/issrc` project and retains its upstream maintainer notices. Inno Setup is distributed under the Inno Setup License, which permits use, modification, and redistribution subject to its conditions.
+Taxo's Windows installers are built with Inno Setup. The repository vendors the official Simplified Chinese message file at `packaging/installer/ChineseSimplified.isl` because the Inno Setup 6 package used by the cloud runner does not bundle that official translation. The file is sourced from the upstream `jrsoftware/issrc` project and retains its upstream maintainer notices. The complete upstream Inno Setup License is preserved at `packaging/installer/INNO_SETUP_LICENSE.txt`.
