@@ -764,7 +764,7 @@ def open_maintenance_center(
         restore_tree_selection(report_tree, selected_rows["fleet"])
 
         if otk is None:
-            inspection_status.set("Протокол ОТК: відсутній у реєстрі документів ТЗ.")
+            inspection_status.set(_tr("Протокол ОТК: відсутній у реєстрі документів ТЗ."))
         else:
             status = document_status("inspection", otk["valid_until"])
             inspection_status.set("Протокол ОТК / перевірки технічного стану\n"
