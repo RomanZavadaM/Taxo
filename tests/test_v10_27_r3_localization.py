@@ -75,6 +75,31 @@ class LocalizationR3Tests(unittest.TestCase):
         finally:
             localization.set_locale(old)
 
+    def test_combobox_adapter_does_not_translate_arbitrary_user_data(self):
+        old = localization.current_locale()
+        try:
+            localization.set_locale("de")
+            mapping = localization._choice_mapping([
+                "Регулярні пасажирські перевезення",
+                "Сервіс Транспорт",
+                "Іван Іваненко",
+            ])
+            self.assertIsNotNone(mapping)
+            self.assertEqual(
+                mapping["canonical_to_display"]["Регулярні пасажирські перевезення"],
+                "Linienpersonenverkehr",
+            )
+            self.assertEqual(
+                mapping["canonical_to_display"]["Сервіс Транспорт"],
+                "Сервіс Транспорт",
+            )
+            self.assertEqual(
+                mapping["canonical_to_display"]["Іван Іваненко"],
+                "Іван Іваненко",
+            )
+        finally:
+            localization.set_locale(old)
+
     def test_start_package_guards_localization_modules(self):
         start = (ROOT / "START.bat").read_text("utf-8")
         for path in (
