@@ -75,6 +75,27 @@ class LocalizationR3Tests(unittest.TestCase):
         finally:
             localization.set_locale(old)
 
+    def test_dynamic_phrase_fragments_translate_before_runtime_values(self):
+        old = localization.current_locale()
+        try:
+            localization.set_locale("en")
+            rendered = localization.tr(
+                "Бланк №123 повністю видалено. Файлів стерто: 4."
+            )
+            self.assertNotRegex(rendered, r"[А-Яа-яІіЇїЄєҐґ]")
+            self.assertIn("123", rendered)
+            self.assertIn("4", rendered)
+        finally:
+            localization.set_locale(old)
+
+    def test_permanent_delete_prompt_keeps_canonical_confirmation_token(self):
+        for locale in localization_catalogs.SUPPORTED_LOCALES[1:]:
+            prompt = localization.tr(
+                "Для остаточного видалення введіть слово ВИДАЛИТИ:",
+                locale,
+            )
+            self.assertIn("ВИДАЛИТИ", prompt)
+
     def test_combobox_adapter_does_not_translate_arbitrary_user_data(self):
         old = localization.current_locale()
         try:
