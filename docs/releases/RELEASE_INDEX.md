@@ -1,10 +1,11 @@
 # Випуски Taxo
 
-**Стан:** 01.12.2026: Stable/Latest [v10.27-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r1); Current Test [v10.27-r2](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r2), exact source `689813d2faa67a8e46a6f1c25e696841d9fa2a4a`, 8 assets, START 1843/1843 + Windows/Win7/macOS + Defender/integrity PASS.
+**Стан:** 02.12.2026: Stable/Latest [v10.27-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r1); Current Test [v10.27-r3](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r3), exact source `4a13bae3ef4790f01ae65e8da0717d7ea014aac7`, 8 assets, START 1875/1875 + Windows/Win7/macOS + Defender/integrity PASS; publisher #46969384618 SUCCESS.
 
 | Лінія | Версія | Призначення |
 |---|---|---|
-| Test / prerelease | [10.27-r2](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r2) | Architecture-only #290: attestation period helpers extracted to `src/taxo/attestation_period.py`; main 15 597 → 15 579; exact target `689813d2faa67a8e46a6f1c25e696841d9fa2a4a`; 8 assets; 1843/1843 + platform/security PASS. |
+| Test / prerelease | [10.27-r3](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r3) | Issue #769: full display-only localization of runtime UI + Windows/Win7 installer + current docs for uk/en/de/es/fr/ko/ja/zh-CN; canonical persisted business values unchanged; exact target `4a13bae3ef4790f01ae65e8da0717d7ea014aac7`; 8 assets; START 1875/1875 + platform/security PASS; publisher #46969384618. |
+| Попередня тестова | [10.27-r2](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r2) | Architecture-only #290: attestation period helpers extracted to `src/taxo/attestation_period.py`; main 15 597 → 15 579; exact target `689813d2faa67a8e46a6f1c25e696841d9fa2a4a`; 8 assets; 1843/1843 + platform/security PASS. |
 | Стабільна / Latest | [10.27-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r1) | Architecture-only #290: waybill date/time labels extracted from `main.py` to `src/taxo/waybill_datetime.py`; main 15 617 → 15 597 lines; legacy API preserved; no business/schema/storage change; exact target `2aed24532792c5c94a6a235ab69961891f1e30da`; START 1839/1839; 8 assets; Defender/integrity PASS; publisher #46648148140 SUCCESS. |
 | Попередня тестова | [10.26-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r10) | Architecture-only #290: waybill odometer/mileage extracted from `main.py` to `src/taxo/waybill_odometer.py`; main 15 738 → 15 617 lines; exact target `8fd14f9a1fea053176e7d71422e79eb95cea7b90`; 8 assets; publisher #46639423269 SUCCESS. |
 | Попередня тестова | [10.26-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r9) | Exact STOIR repair-request files: damage photos, defect acts, diagnostics, estimates/invoices; `vehicle_repair_request_documents.id`; read-only `stoir_request_document`; exact vehicle+request navigation; modular storage/UI; verified backup/restore; Output excluded; exact target `c2e3b26c0c7a172ce697886930f8a5135eebe722`; 8 assets; Defender/integrity PASS; publisher #46610755341 SUCCESS. |
@@ -95,3 +96,14 @@ v10.23-r3 навмисно не публікувався за рішенням �
 Номери виданих ревізій і теги не перевикористовуються. Призначення stable змінюється лише окремим рішенням власника. Детальна історія попередніх контрольних точок збережена у приватній гілці проєктного профілю та в історії Git.
 
 Архівні контрольні точки: Taxo 10.4-r7 — `9f397a092fe828570927bc39cef7a3a467e2aff0` (immutable); [v9.0.1](https://github.com/RomanZavadaM/Taxo/releases/tag/v9.0.1) — historical rollback.
+
+
+## Current Test 10.27-r3 — 02.12.2026
+- exact immutable product source `4a13bae3ef4790f01ae65e8da0717d7ea014aac7`;
+- tag `v10.27-r3`, prerelease=true, draft=false, exactly 8 canonical assets;
+- START #46957941240 — 1875/1875 PASS;
+- Windows #46957941216, Win7 #46957941325, macOS #46957941162 — SUCCESS; Defender/integrity PASS;
+- publisher #46969384618 — SUCCESS;
+- runtime UI + Windows/Win7 installer + current documentation: uk/en/de/es/fr/ko/ja/zh-CN;
+- display-only localization preserves canonical stored business values and official Ukrainian output forms;
+- Stable/Latest remains `v10.27-r1`.
