@@ -102,6 +102,22 @@ class InstallerLocalizationCoverageTests(unittest.TestCase):
         )
 
 
+    def test_simplified_chinese_installer_messages_are_vendored_and_complete(self):
+        iss = (ROOT / "packaging" / "installer" / "Taxo.iss").read_text(encoding="utf-8")
+        chinese = ROOT / "packaging" / "installer" / "ChineseSimplified.isl"
+        self.assertTrue(chinese.is_file(), "Vendored Simplified Chinese Inno Setup messages are missing.")
+        text = chinese.read_text(encoding="utf-8-sig")
+        self.assertIn('Name: "zhcn"; MessagesFile: "ChineseSimplified.isl"', iss)
+        self.assertIn("LanguageName=简体中文", text)
+        self.assertIn("LanguageID=$0804", text)
+        self.assertIn("[Messages]", text)
+        self.assertIn("[CustomMessages]", text)
+        self.assertIn("ButtonInstall=安装", text)
+        self.assertIn("WizardSelectDir=选择目标位置", text)
+        self.assertIn("WizardInstalling=正在安装", text)
+        self.assertIn("ConfirmUninstall=", text)
+        self.assertGreater(len(text.splitlines()), 350)
+
     def test_installer_has_no_unscoped_ukrainian_custom_text(self):
         uk = re.compile(r"[А-Яа-яІіЇїЄєҐґ]")
         failures = []
