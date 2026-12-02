@@ -471,7 +471,7 @@ class TachographModule:
             preview_controls,text="До результатів →",
             command=lambda:self.tacho_pages.select(self.results_page)
         ).pack(side="left",padx=2)
-        self.preview_status=tk.StringVar(value="Оберіть скан")
+        self.preview_status=tk.StringVar(value=_tr("Оберіть скан"))
         ttk.Label(preview_bar,textvariable=self.preview_status,foreground="gray").pack(anchor="w",padx=4,pady=(2,0))
 
         # Внутрішній Canvas зображення має власні X/Y scrollbar. Висота
@@ -558,7 +558,7 @@ class TachographModule:
             ),
             foreground="gray",wraplength=760
         ).pack(anchor="w",padx=3,pady=(0,6))
-        self.stats_var=tk.StringVar(value="Оберіть шайбу")
+        self.stats_var=tk.StringVar(value=_tr("Оберіть шайбу"))
 
         # Коли користувач повертається до Перегляду, перемальовуємо fit-image
         # вже за реальними розмірами видимої підвкладки.
@@ -662,7 +662,7 @@ class TachographModule:
         for r in rows:
             self.tree.insert(
                 "","end",iid=str(r["id"]),
-                values=(r["id"],r["scan_name"],r["disc_no"],r["disc_date"],r["status"])
+                values=(r["id"],r["scan_name"],r["disc_no"],r["disc_date"],_tr(str(r["status"])))
             )
         self.apply_disc_sort()
         restore_tree_selection(self.tree,selected_ids)
@@ -761,12 +761,12 @@ class TachographModule:
         self.image_canvas.xview_moveto(0)
         self.image_canvas.yview_moveto(0)
         self.preview_status.set(
-            "100% — доступна прокрутка" if not fit else f"Вміщено у вікно — {round(scale*100)}%"
+            _tr("100% — доступна прокрутка") if not fit else f"{_tr('Вміщено у вікно')} — {round(scale*100)}%"
         )
 
     def show_image(self,r):
         if Image is None:
-            self.preview_status.set("Перегляд недоступний: не встановлено Pillow")
+            self.preview_status.set(_tr("Перегляд недоступний: не встановлено Pillow"))
             return
         try:
             im=Image.open(scan_path(r["source_path"])).convert("RGB")
@@ -777,11 +777,11 @@ class TachographModule:
                              outline=(220,30,30),width=max(3,int(r["radius"]*0.01)))
             self.preview_image=im
             self.preview_zoom_mode="fit"
-            self.preview_status.set("Завантаження перегляду…")
+            self.preview_status.set(_tr("Завантаження перегляду…"))
             self.parent.after_idle(self._render_image_preview)
         except Exception as e:
             self.preview_image=None
-            self.preview_status.set("Не вдалося відкрити скан")
+            self.preview_status.set(_tr("Не вдалося відкрити скан"))
             self.image_canvas.delete("all")
             self.image_canvas.create_text(20,20,anchor="nw",text=str(e),fill="red")
 
@@ -988,9 +988,9 @@ class TachographModule:
 
     def update_stats(self):
         if not hasattr(self,"stats_var"):
-            return "Оберіть шайбу"
+            return _tr("Оберіть шайбу")
         if not self.current_id:
-            self.stats_var.set("Оберіть шайбу")
+            self.stats_var.set(_tr("Оберіть шайбу"))
             return "Оберіть шайбу"
         r=self._selected()
         if not r:
@@ -1001,17 +1001,17 @@ class TachographModule:
         for x in rows:
             dur=(int(x["end_min"])-int(x["start_min"]))%1440
             totals[x["activity"]]=totals.get(x["activity"],0)+dur
-        def hh(mm): return f"{mm//60} год {mm%60:02d} хв"
+        def hh(mm): return f"{mm//60} {_tr('год')} {mm%60:02d} {_tr('хв')}"
         max_speed=estimate_max_speed(scan_path(r["source_path"]),r["cx"],r["cy"],r["radius"],float(r["rotation_deg"] or 0)) if r["radius"] else None
-        max_txt=f"{max_speed} км/год (орієнтовно)" if max_speed is not None else "не визначено"
-        msg=(f"Кандидатів/інтервалів: {len(rows)}\n"
-             f"Час керування: {hh(totals.get('Керування',0))}\n"
-             f"Інша робота: {hh(totals.get('Інша робота',0))}\n"
-             f"Відпочинок: {hh(totals.get('Відпочинок',0))}\n"
-             f"Готовність: {hh(totals.get('Готовність',0))}\n"
-             f"Невизначено: {hh(totals.get('Невизначено',0))}\n"
-             f"Максимальна швидкість: {max_txt}\n"
-             f"Стан шайби: {r['status']}")
+        max_txt=f"{max_speed} {_tr('км/год (орієнтовно)')}" if max_speed is not None else _tr("не визначено")
+        msg=(f"{_tr('Кандидатів/інтервалів')}: {len(rows)}\n"
+             f"{_tr('Час керування')}: {hh(totals.get('Керування',0))}\n"
+             f"{_tr('Інша робота')}: {hh(totals.get('Інша робота',0))}\n"
+             f"{_tr('Відпочинок')}: {hh(totals.get('Відпочинок',0))}\n"
+             f"{_tr('Готовність')}: {hh(totals.get('Готовність',0))}\n"
+             f"{_tr('Невизначено')}: {hh(totals.get('Невизначено',0))}\n"
+             f"{_tr('Максимальна швидкість')}: {max_txt}\n"
+             f"{_tr('Стан шайби')}: {_tr(str(r['status']))}")
         self.stats_var.set(msg)
         return msg
 
@@ -1273,7 +1273,7 @@ class TachographModule:
             toolbar=ttk.Frame(win)
             toolbar.pack(fill="x",padx=8,pady=(8,2))
             view_mode=tk.StringVar(value="fit")
-            view_status=tk.StringVar(value="Завантаження…")
+            view_status=tk.StringVar(value=_tr("Завантаження…"))
 
             outer=ttk.Frame(win)
             outer.pack(fill="both",expand=True,padx=8,pady=(2,6))
@@ -1537,7 +1537,7 @@ class TachographModule:
                 "","end",iid=str(p["id"]),
                 values=(
                     p["id"],created,self.fdate(p["disc_date"] or ""),
-                    p["scan_name"],p["interval_count"],drive,speed,p["status"]
+                    p["scan_name"],p["interval_count"],drive,speed,_tr(str(p["status"]))
                 )
             )
 
