@@ -7,6 +7,8 @@ thread, and all close paths protect unsaved user text.
 """
 from __future__ import annotations
 
+from localization import tr as _tr
+
 import queue
 import threading
 from tkinter import messagebox, ttk
@@ -39,7 +41,7 @@ def open_company_template_editor(
     body.columnconfigure(1, weight=1)
     body.rowconfigure(3, weight=1)
 
-    status = StringVar(value="Завантажую шаблон…")
+    status = StringVar(value=_tr("Завантажую шаблон…"))
     ttk.Label(
         body, textvariable=status, justify="left", wraplength=930
     ).grid(row=0, column=0, columnspan=2, sticky="ew", pady=(0, 7))
@@ -273,7 +275,7 @@ def open_company_template_editor(
                         )
                         render_model(payload)
                     else:
-                        status.set("Не вдалося відкрити власний шаблон.")
+                        status.set(_tr("Не вдалося відкрити власний шаблон."))
                         messagebox.showerror(
                             "Редактор шаблону", str(payload), parent=win
                         )
@@ -284,12 +286,12 @@ def open_company_template_editor(
                         state="normal" if state["model"] else "disabled"
                     )
                     if ok:
-                        status.set("Зміни збережено як нову власну редакцію.")
+                        status.set(_tr("Зміни збережено як нову власну редакцію."))
                         render_model(payload, preferred_key=preferred_key)
                         if callable(on_saved):
                             on_saved()
                     else:
-                        status.set("Не вдалося зберегти зміни.")
+                        status.set(_tr("Не вдалося зберегти зміни."))
                         messagebox.showerror(
                             "Редактор шаблону", str(payload), parent=win
                         )
@@ -321,7 +323,7 @@ def open_company_template_editor(
         save_button.configure(state="disabled")
         title_entry.configure(state="disabled")
         editor.configure(state="disabled")
-        status.set("Зберігаю нову власну редакцію…")
+        status.set(_tr("Зберігаю нову власну редакцію…"))
 
         def worker():
             with _EDITOR_WRITER_SLOT:
