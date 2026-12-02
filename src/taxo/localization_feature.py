@@ -9,6 +9,8 @@ from localization import (
     LANGUAGE_NAMES,
     SUPPORTED_LOCALES,
     current_locale,
+    language_choices,
+    locale_from_language_name,
     normalize_locale,
     tr,
 )
@@ -26,15 +28,18 @@ def install(core, base_app):
             self._ui_language_menu_var = tk.StringVar(
                 value=LANGUAGE_NAMES[normalize_locale(current_locale())]
             )
-            for code in SUPPORTED_LOCALES:
+            for name in language_choices():
                 language_menu.add_radiobutton(
-                    label=LANGUAGE_NAMES[code],
-                    value=LANGUAGE_NAMES[code],
+                    label=name,
+                    value=name,
                     variable=self._ui_language_menu_var,
-                    command=lambda c=code: self._select_ui_language(c),
+                    command=lambda n=name: self._select_ui_language_name(n),
                 )
             menubar.add_cascade(label="Мова / Language", menu=language_menu)
             return result
+
+        def _select_ui_language_name(self, name):
+            self._select_ui_language(locale_from_language_name(name))
 
         def _select_ui_language(self, code):
             code = normalize_locale(code)
