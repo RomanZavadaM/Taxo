@@ -15,6 +15,7 @@ import sys
 import shutil
 import tempfile
 import traceback
+from localization import tr as _tr
 from datetime import date, datetime, timedelta
 from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
@@ -152,7 +153,6 @@ def write_output_file(writer, target_path, parent=None, kind="файл", error_t
         error_title=error_title,
         append_error_log=_append_error_log,
     )
-
 
 def configure_runtime_workspace(root):
     """Оновити модульні шляхи до створення БД/інтерфейсу."""
@@ -8092,7 +8092,7 @@ class App(tk.Tk):
             "Відновити дані з цієї резервної копії?\n\n"
             f"Файл: {p.name}\n"
             f"Дата файлу: {modified}\n"
-            f"Розмір: {size_mb:.2f} МБ\n"
+            f"Розмір: {size_mb:.2f} MB\n"
             f"{details}\n\n"
             "Перед відновленням програма автоматично створить страхову копію "
             "поточної бази. Після підтвердження поточні дані буде замінено даними з копії.",
@@ -8714,7 +8714,7 @@ class App(tk.Tk):
                 f"SELECT COUNT(*) FROM employee_time_entries WHERE employee_id=? AND work_date IN ({','.join('?' for _ in days)})",
                 (employee["id"],*[d.isoformat() for d in days]),
             ).fetchone()[0]
-            if existing and not messagebox.askyesno("Вставлення",f"Для {existing} вибраних дат уже є ручні записи. Замінити їх скопійованими даними?",parent=win):
+            if existing and not messagebox.askyesno("Вставлення",f"{_tr('Для')} {existing} вибраних дат уже є ручні записи. Замінити їх скопійованими даними?",parent=win):
                 con.close(); return
             now=datetime.now().isoformat(timespec="seconds")
             for work_date in days:
@@ -8786,7 +8786,7 @@ class App(tk.Tk):
             if not employee or not start: return
             if not messagebox.askyesno(
                 "Небезпечна масова дія",
-                f"Заповнити ПОРОЖНІ будні {month.get()}.{year.get()} для {self.employee_full_name(employee)} планом 8:00?\n\n"
+                f"Заповнити ПОРОЖНІ будні {month.get()}.{year.get()} {_tr('для')} {self.employee_full_name(employee)} планом 8:00?\n\n"
                 "Існуючі ручні записи, графік водія та зміни персоналу не змінюються. Факт залишиться порожнім.\nПродовжити?",
                 parent=win,
             ): return
@@ -13762,12 +13762,12 @@ class App(tk.Tk):
                 for stop in stop_data[direction]:
                     arrival_day=int(stop.get("arrival_day_offset",stop.get("day_offset",0))); departure_day=int(stop.get("departure_day_offset",stop.get("day_offset",0)))
                     if min(arrival_day,departure_day) < start_day or max(arrival_day,departure_day) > end_day:
-                        messagebox.showerror("Маршрут",f"У {label} напрямку точка «{stop['stop_name']}» має день поза межами маршруту.",parent=win); return
+                        messagebox.showerror("Маршрут",f"{_tr('У')} {_tr(label)} напрямку точка «{stop['stop_name']}» має день поза межами маршруту.",parent=win); return
                     moments=[]
                     if stop.get("arrival_time"): moments.append(arrival_day*1440+time_to_minutes(stop["arrival_time"]))
                     if stop.get("departure_time"): moments.append(departure_day*1440+time_to_minutes(stop["departure_time"]))
                     if moments and (moments!=sorted(moments) or moments[0]<previous):
-                        messagebox.showerror("Маршрут",f"У {label} напрямку порушена послідовність днів/часу біля точки «{stop['stop_name']}».",parent=win); return
+                        messagebox.showerror("Маршрут",f"{_tr('У')} {_tr(label)} напрямку порушена послідовність днів/часу біля точки «{stop['stop_name']}».",parent=win); return
                     if moments: previous=moments[-1]
             vehicle=vehicle_map.get(vv["vehicle"].get())
             vehicle_text=self.vehicle_label(vehicle) if vehicle else vv["vehicle"].get().strip()
