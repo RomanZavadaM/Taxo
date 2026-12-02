@@ -8,7 +8,7 @@ Taxo est un système de bureau pour les entreprises de transport : personnel et 
 
 **Stable / Latest :** [Taxo 10.27-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r1), 8 fichiers canoniques, source produit exacte `2aed24532792c5c94a6a235ab69961891f1e30da`, prerelease=false, GitHub Latest. START exact-source a réussi 1839/1839 ; Windows, Windows 7 et macOS Intel/ARM, ainsi que Defender/intégrité Windows/Win7, ont réussi.
 
-**Current Test :** [Taxo 10.27-r2](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r2), 8 fichiers canoniques, source exacte `689813d2faa67a8e46a6f1c25e696841d9fa2a4a`, prerelease=true. START 1843/1843, Windows, Windows 7, macOS Intel/ARM et Defender/intégrité ont réussi. Stable/Latest reste v10.27-r1.
+**Current Test :** [Taxo 10.27-r3](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r3), 8 fichiers canoniques, source produit exacte `4a13bae3ef4790f01ae65e8da0717d7ea014aac7`, prerelease=true, draft=false. START 1875/1875, Windows, Windows 7, macOS Intel/ARM et Defender/intégrité Windows/Win7 ont réussi ; publisher #46969384618 a réussi. Stable/Latest reste v10.27-r1.
 
 **Stable / Latest est maintenant v10.27-r1.** L’ancienne Stable v10.26-r4 reste un point de retour immuable.
 
