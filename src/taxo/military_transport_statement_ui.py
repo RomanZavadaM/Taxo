@@ -731,12 +731,15 @@ def install(core, base_app):
                     counts[row["report_scope"]] = counts.get(row["report_scope"], 0) + 1
                     iid = str(row["vehicle_id"])
                     rows_by_id[iid] = row
+                    worker_names = row["worker_names"] or "Без закріплення"
+                    if not row["worker_names"]:
+                        worker_names = _tr(worker_names)
                     tree.insert(
                         "", "end", iid=iid,
                         values=(
                             row["plate"] or "—", row["name"], row["scope_label"],
                             row["vehicle_type"] or "—", row["technical_condition"] or "—",
-                            row["residual_value"] or "—", row["worker_names"] or _tr("Без закріплення"),
+                            row["residual_value"] or "—", worker_names,
                         ),
                         tags=(row["report_scope"],),
                     )
