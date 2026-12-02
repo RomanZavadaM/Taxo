@@ -20,13 +20,19 @@
 
 ### Current Test
 
-**[Taxo 10.27-r2](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r2)** — Current Test / prerelease. Exact source: `689813d2faa67a8e46a6f1c25e696841d9fa2a4a`; 8 canonical assets; START **1843/1843 PASS**; Windows, Windows 7, macOS Intel/ARM — SUCCESS; Windows/Win7 Defender та integrity — PASS. Stable/Latest лишається **10.27-r1**.
+**[Taxo 10.27-r3](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r3)** — Current Test / prerelease. Exact product source: `4a13bae3ef4790f01ae65e8da0717d7ea014aac7`; 8 canonical assets; START **1875/1875 PASS**; Windows, Windows 7, macOS Intel/ARM — SUCCESS; Windows/Win7 Defender та integrity — PASS; publisher #46969384618 — SUCCESS. Stable/Latest лишається **10.27-r1**.
 
-Основні посилання нижче ведуть на **Stable 10.27-r1**; Current Test r2 доступний на окремій сторінці релізу.
+Основні посилання нижче ведуть на **Stable 10.27-r1**; Current Test r3 доступний на окремій сторінці релізу.
 
-## Що змінилось у 10.27-r2
+## Що змінилось у 10.27-r3
 
-r2 не змінює бізнес-правила. `parse_attestation_period` і `format_attestation_period` винесено з `main.py` у `src/taxo/attestation_period.py`. Старі `main.<function>` збережені через import/re-export. `main.py` зменшився **15 597 → 15 579** рядків. Маршрутний parser не переносився; спільний `time_to_minutes` не дублювався.
+r3 додає повну display-only локалізацію Taxo: runtime UI, перемикач мови, Windows/Windows 7 installer і поточну документацію для **uk/en/de/es/fr/ko/ja/zh-CN**. Вибрана мова зберігається й застосовується після перезапуску.
+
+Канонічні бізнес-значення у SQLite/settings не перекладаються: Combobox показує локалізований текст, але повертає старе canonical value. ПІБ, назви ТЗ, назви документів та інші довільні дані користувача не проходять через фразовий переклад. Офіційні українські вихідні форми не перекладаються автоматично. Regression містить localization completeness та Unicode smoke для Korean/Japanese/Simplified Chinese на Windows, Win7 і macOS.
+
+## Попередній Current Test 10.27-r2
+
+r2 не змінював бізнес-правила. `parse_attestation_period` і `format_attestation_period` винесено з `main.py` у `src/taxo/attestation_period.py`. Старі `main.<function>` збережені через import/re-export. `main.py` зменшився **15 597 → 15 579** рядків.
 
 ## Що змінилось у 10.27-r1
 
