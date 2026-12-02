@@ -2,6 +2,8 @@
 """Taxo 10.4-r9 — employee registry reconciliation and military-accounting view."""
 from __future__ import annotations
 
+from localization import tr as _tr
+
 from datetime import date, datetime
 
 import inspect
@@ -251,7 +253,7 @@ def install(core, base_app):
 
             # Field details.
             right.rowconfigure(1, weight=1); right.columnconfigure(0, weight=1)
-            detail_var = core.tk.StringVar(value="Виберіть працівника")
+            detail_var = core.tk.StringVar(value=_tr("Виберіть працівника"))
             core.ttk.Label(right,textvariable=detail_var,style="Subtitle.TLabel").grid(row=0,column=0,sticky="w",pady=(0,5))
             field_frame = core.ttk.Frame(right)
             field_frame.grid(row=1,column=0,sticky="nsew")
