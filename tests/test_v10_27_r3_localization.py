@@ -2,6 +2,7 @@
 """Taxo 10.27-r3 localization guards."""
 from __future__ import annotations
 
+import ast
 import inspect
 import os
 import subprocess
@@ -50,6 +51,27 @@ class LocalizationR3Tests(unittest.TestCase):
         self.assertEqual(main.DEFAULT_TRANSPORT_PROFILE, "Регулярні пасажирські перевезення")
         self.assertIn("Відсутність / відпочинок", main.ACTIVITIES.values())
         self.assertIn("Робота", main.DAY_TYPES)
+
+    def test_personnel_absence_choices_have_display_translation_in_all_locales(self):
+        tree = ast.parse((ROOT / "src" / "taxo" / "personnel_v91.py").read_text("utf-8"))
+        absence_types = None
+        for node in tree.body:
+            if not isinstance(node, ast.Assign):
+                continue
+            if any(isinstance(target, ast.Name) and target.id == "ABSENCE_TYPES" for target in node.targets):
+                absence_types = ast.literal_eval(node.value)
+                break
+        self.assertIsNotNone(absence_types)
+        self.assertGreater(len(absence_types), 20)
+        for source in absence_types:
+            self.assertEqual(localization.tr(source, "uk"), source)
+            for locale in EXPECTED[1:]:
+                rendered = localization.tr(source, locale)
+                self.assertNotEqual(rendered, source, (locale, source))
+                self.assertFalse(
+                    localization.contains_ukrainian(rendered),
+                    (locale, source, rendered),
+                )
 
     def test_combobox_adapter_maps_display_back_to_canonical(self):
         mapping = localization._choice_mapping([
