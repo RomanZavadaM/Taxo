@@ -29,6 +29,19 @@ class DocumentationLocalizationCoverageTests(unittest.TestCase):
                 failures[locale] = {"missing": missing, "extra": extra}
         self.assertEqual(failures, {}, "localized documentation trees differ: " + repr(failures))
 
+    def test_root_readme_links_all_localized_documentation(self):
+        readme = (ROOT / "README.md").read_text(encoding="utf-8", errors="ignore")
+        missing = [
+            locale
+            for locale in LOCALES
+            if f"docs/i18n/{locale}/README.md" not in readme
+        ]
+        self.assertEqual(
+            missing,
+            [],
+            "root README does not link localized documentation: " + repr(missing),
+        )
+
     def test_each_locale_has_readme_and_guides(self):
         for locale in LOCALES:
             root = I18N / locale
