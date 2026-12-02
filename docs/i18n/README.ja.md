@@ -8,7 +8,7 @@ Taxo は運送事業者向けのデスクトップシステムです。従業員
 
 **Stable / Latest:** [Taxo 10.27-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r1)、canonical assets 8 個、正確な product source `2aed24532792c5c94a6a235ab69961891f1e30da`、prerelease=false、GitHub Latest。exact-source START は 1839/1839、Windows、Windows 7、macOS Intel/ARM、Windows/Win7 Defender・integrity gate は成功しました。
 
-**Current Test:** [Taxo 10.27-r2](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r2)、canonical assets 8 個、正確な source `689813d2faa67a8e46a6f1c25e696841d9fa2a4a`、prerelease=true。START 1843/1843、Windows、Windows 7、macOS Intel/ARM、Defender・integrity gate は成功しました。Stable/Latest は v10.27-r1 のままです。
+**Current Test:** [Taxo 10.27-r3](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r3)、canonical assets 8 個、正確な product source `4a13bae3ef4790f01ae65e8da0717d7ea014aac7`、prerelease=true、draft=false。START 1875/1875、Windows、Windows 7、macOS Intel/ARM、Windows/Win7 Defender・integrity gate は成功し、publisher #46969384618 も成功しました。Stable/Latest は v10.27-r1 のままです。
 
 **Stable / Latest は現在 v10.27-r1 です。** 以前の Stable v10.26-r4 は不変のロールバック・チェックポイントとして保持されます。
 
