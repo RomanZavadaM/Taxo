@@ -50,3 +50,14 @@ The candidate adds guards for:
 - official Ukrainian forms.
 
 Manual owner acceptance is required before any Stable promotion.
+
+
+## Localization verification
+
+The candidate is guarded by an AST-based visible-UI completeness test rather than by a small sample of navigation labels. It scans Tk/ttk display boundaries across `main.py`, `taxo_app.py` and `src/taxo/*.py`. Formatted strings are tested with neutral dynamic values so untranslated Ukrainian fragments cannot be hidden behind placeholders.
+
+The runtime keeps database/business values canonical. Persisted Combobox choices use exact display↔canonical mapping; arbitrary user values such as employee names or vehicle labels are not phrase-translated. Paths/URLs and official Ukrainian output forms are outside the display-translation boundary.
+
+Korean, Japanese and Simplified Chinese have an isolated Tk Unicode smoke in the common regression suite used by Windows, Windows 7 and macOS builds.
+
+A verified intermediate checkpoint reduced the visible-UI residue from 1942 unique literals to 1080; further catalog expansion is accepted only when the current exact-source CI reaches zero. This note does not claim release readiness until all START/Windows/Win7/macOS and integrity/security gates are green.
