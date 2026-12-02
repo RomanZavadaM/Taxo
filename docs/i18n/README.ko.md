@@ -1,6 +1,6 @@
 # Taxo / Driver Worktime
 
-🇺🇦 [Українська](../../README.md) · 🇬🇧 [English](README.en.md) · 🇩🇪 [Deutsch](README.de.md) · 🇪🇸 [Español](README.es.md) · 🇫🇷 [Français](README.fr.md) · 🇰🇷 [한국어](README.ko.md) · 🇯🇵 [日本語](README.ja.md)
+🇺🇦 [Українська](../../README.md) · 🇬🇧 [English](README.en.md) · 🇩🇪 [Deutsch](README.de.md) · 🇪🇸 [Español](README.es.md) · 🇫🇷 [Français](README.fr.md) · 🇰🇷 [한국어](README.ko.md) · 🇯🇵 [日本語](README.ja.md) · 🇨🇳 [简体中文](README.zh-CN.md)
 
 Taxo는 운송 사업자를 위한 데스크톱 시스템입니다. 직원과 차량, 근무표와 근로시간, 운행 문서, 명령서, 문서, 서신, 정비, 보고서, TCC 차량 명세서 및 백업을 다룹니다.
 
@@ -22,9 +22,11 @@ r1은 동작을 바꾸지 않는 분리 작업입니다. `waybill_date_range_lab
 
 r1은 DB 스키마, plan/fact, 저장 구조 또는 사용자 데이터를 변경하지 않습니다. 이전 r10의 주행거리계/주행거리 분리는 `src/taxo/waybill_odometer.py`에 그대로 있으며 문서 카탈로그와 source-owned 문서 기능도 변경되지 않습니다.
 
-## 언어 상태
+## 언어 지원
 
-**Taxo 애플리케이션 UI는 현재 우크라이나어입니다.** 실행 중 UI 언어 전환/i18n 기능은 없습니다. Windows 설치 프로그램은 우크라이나어와 영어를 지원합니다. 이 페이지는 한국어 문서/README 번역이며, 한국어 애플리케이션 UI를 의미하지 않습니다.
+Taxo 10.27-r3는 애플리케이션 UI를 **우크라이나어, 영어, 독일어, 스페인어, 프랑스어, 한국어, 일본어, 중국어 간체**로 제공합니다. 언어 선택기는 애플리케이션 메뉴에 있으며, 선택 내용은 저장되고 Taxo를 다시 시작한 뒤 적용됩니다.
+
+저장되는 업무 값의 기준 언어는 계속 우크라이나어입니다. 현지화는 표시 계층에만 적용되며 SQLite 값, 계획/실적 데이터 또는 사용자 파일을 다시 쓰지 않습니다. Windows 및 Windows 7 설치 프로그램도 동일한 8개 언어를 지원합니다. 현재 사용자/관리자 문서는 모든 프로젝트 언어로 유지됩니다.
 
 ## 다운로드 — Stable 10.27-r1
 
@@ -37,5 +39,7 @@ r1은 DB 스키마, plan/fact, 저장 구조 또는 사용자 데이터를 변�
 [사용자 안내서(우크라이나어)](../guides/USER_MANUAL.md) · [빠른 시작(우크라이나어)](../guides/QUICK_START.md) · [릴리스 기록](../releases/RELEASE_INDEX.md)
 
 개발/recovery는 [START_HERE.md](../../START_HERE.md)에서 시작합니다. 우크라이나어 README와 실제 GitHub 상태가 기준입니다.
+
+[한국어 문서](ko/README.md)
 
 Copyright © 2026 Roman Zavada (Роман Завада). All rights reserved. [LICENSE](../../LICENSE.md).

@@ -31,6 +31,7 @@ from personnel_v91 import (
     driver_plan_conflict,
 )
 from output_files import report_font_candidates
+from localization import tr as _tr
 
 APP_VERSION = "10.11-r5"
 
@@ -922,10 +923,10 @@ def install(core, base_app):
                 core.messagebox.showinfo(
                     "Графік",
                     (
-                        "Додано змін: %(added)d\n"
-                        "Переплановано: %(replaced)d\n"
-                        "Водіїв залишено у спеціальному графіку: %(skipped_driver)d днів\n"
-                        "Пропущено через відсутність/факт/наявний план/конфлікт: %(skipped)d"
+                        f"{_tr('Додано змін:')} %(added)d\n"
+                        f"{_tr('Переплановано:')} %(replaced)d\n"
+                        f"{_tr('Водіїв залишено у спеціальному графіку:')} %(skipped_driver)d {_tr('днів')}\n"
+                        f"{_tr('Пропущено через відсутність/факт/наявний план/конфлікт:')} %(skipped)d"
                     )
                     % {
                         **result,

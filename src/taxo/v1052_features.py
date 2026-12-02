@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import vehicle_reconciliation as reconciliation
 import vehicle_registry
+from localization import tr as _tr
 
 APP_VERSION = "10.5-r2"
 
@@ -33,14 +34,14 @@ def _configure_window(core, win, title, width=1220, height=760):
 
 
 def _row_status_label(status):
-    return {
+    return _tr({
         "no_changes": "Відповідає",
         "fill": "Можна доповнити",
         "difference": "Є розбіжності",
         "critical": "Критичний конфлікт",
         "new_registry": "Нове в реєстрі",
         "local_only": "Є лише в Taxo",
-    }.get(status, status)
+    }.get(status, status))
 
 
 def install(core, base_app):
@@ -132,7 +133,7 @@ def install(core, base_app):
             for idx, row in enumerate(preview.get("local_only") or []):
                 vehicle_tree.insert(
                     "", "end", iid="l:%d" % idx,
-                    values=("Є лише в Taxo", row["vehicle_name"], "—", "—"), tags=("local_only",),
+                    values=(_tr("Є лише в Taxo"), row["vehicle_name"], "—", "—"), tags=("local_only",),
                 )
             vehicle_tree.tag_configure("no_changes", foreground="#0B5D1E")
             vehicle_tree.tag_configure("fill", foreground="#005B96")
@@ -143,9 +144,9 @@ def install(core, base_app):
 
             right.rowconfigure(2, weight=1)
             right.columnconfigure(0, weight=1)
-            field_title = core.tk.StringVar(value="Поля — виберіть ТЗ")
+            field_title = core.tk.StringVar(value=_tr("Поля — виберіть ТЗ"))
             core.ttk.Label(right, textvariable=field_title, style="SubTitle.TLabel").grid(row=0, column=0, sticky="w", pady=(0, 3))
-            field_hint = core.tk.StringVar(value="Рішення зберігаються між квартальними витягами.")
+            field_hint = core.tk.StringVar(value=_tr("Рішення зберігаються між квартальними витягами."))
             core.ttk.Label(right, textvariable=field_hint, style="Muted.TLabel", wraplength=720, justify="left").grid(row=1, column=0, sticky="ew", pady=(0, 5))
             field_frame = core.ttk.Frame(right)
             field_frame.grid(row=2, column=0, sticky="nsew")
@@ -206,17 +207,17 @@ def install(core, base_app):
                     idx = int(iid.split(":", 1)[1])
                     row = preview["local_only"][idx]
                     field_title.set("Поля — %s" % row["vehicle_name"])
-                    field_hint.set("Є у Taxo, але немає у цьому витягу. Нічого не видаляється і не деактивується.")
+                    field_hint.set(_tr("Є у Taxo, але немає у цьому витягу. Нічого не видаляється і не деактивується."))
                     load_fields(None)
                     return
                 idx = int(iid.split(":", 1)[1])
                 row = plan[idx]
                 field_title.set("Поля — %s" % row["vehicle_name"])
                 if row["vehicle_id"] is None:
-                    field_hint.set("Нова/конфліктна картка: спочатку потрібно однозначно зіставити або створити ТЗ.")
+                    field_hint.set(_tr("Нова/конфліктна картка: спочатку потрібно однозначно зіставити або створити ТЗ."))
                     load_fields(None)
                 else:
-                    field_hint.set("VIN і державний номер — ідентифікаційні поля; їх розбіжність виділяється червоним і потребує явного рішення.")
+                    field_hint.set(_tr("VIN і державний номер — ідентифікаційні поля; їх розбіжність виділяється червоним і потребує явного рішення."))
                     load_fields(int(row["vehicle_id"]))
 
             vehicle_tree.bind("<<TreeviewSelect>>", vehicle_selected)

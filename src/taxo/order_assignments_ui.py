@@ -1,3 +1,4 @@
+from localization import tr as _tr
 # -*- coding: utf-8 -*-
 """Driver and vehicle assignment management for operations orders."""
 
@@ -7,7 +8,7 @@ def install_assignment_tab(core, ops, win, assignments_tab, order_tree,
                            require_mutable_order, refresh_open_order_previews):
     # Assignments
     at=core.ttk.Frame(assignments_tab,padding=(10,10,10,4)); at.pack(fill="x")
-    selected_order_var=core.tk.StringVar(value="Виберіть наказ про закріплення або створіть новий.")
+    selected_order_var=core.tk.StringVar(value=_tr("Виберіть наказ про закріплення або створіть новий."))
     core.ttk.Label(at,textvariable=selected_order_var,style="Subtitle.TLabel").pack(side="left")
     core.ttk.Button(at,text="Створити наказ про закріплення",style="Accent.TButton",command=create_assignment_order).pack(side="right")
     aframe=core.ttk.Frame(assignments_tab); aframe.pack(fill="both",expand=True,padx=10,pady=(0,10)); aframe.rowconfigure(0,weight=1); aframe.columnconfigure(0,weight=1)
@@ -24,7 +25,7 @@ def install_assignment_tab(core, ops, win, assignments_tab, order_tree,
     def refresh_assignments():
         for iid in atree.get_children(): atree.delete(iid)
         assignment_cache.clear(); row=current_assignment_order()
-        if row is None: selected_order_var.set("Виберіть наказ про закріплення або створіть новий."); return
+        if row is None: selected_order_var.set(_tr("Виберіть наказ про закріплення або створіть новий.")); return
         state_label = "Діє в Taxo" if row["status"]==ops.ORDER_APPROVED else ops.ORDER_STATUS_LABELS.get(row["status"],row["status"])
         con2=core.db()
         try: items=ops.order_assignments(con2,row["id"])
@@ -94,7 +95,7 @@ def install_assignment_tab(core, ops, win, assignments_tab, order_tree,
         dlist.grid(row=1,column=1,sticky="nsew",padx=(4,0),pady=4)
         for item in vehicles: vlist.insert("end",item["label"])
         for item in drivers: dlist.insert("end",item["label"])
-        count_var=core.tk.StringVar(value="Вибрано: ТЗ — 0; водіїв — 0")
+        count_var=core.tk.StringVar(value=_tr("Вибрано: ТЗ — 0; водіїв — 0"))
         def update_count(_event=None):
             count_var.set("Вибрано: ТЗ — %d; водіїв — %d" % (len(vlist.curselection()),len(dlist.curselection())))
         vlist.bind("<<ListboxSelect>>",update_count); dlist.bind("<<ListboxSelect>>",update_count)

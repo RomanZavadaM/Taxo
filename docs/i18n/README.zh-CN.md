@@ -1,0 +1,54 @@
+# Taxo / Driver Worktime
+
+🇺🇦 [Українська](../../README.md) · 🇬🇧 [English](README.en.md) · 🇩🇪 [Deutsch](README.de.md) · 🇪🇸 [Español](README.es.md) · 🇫🇷 [Français](README.fr.md) · 🇰🇷 [한국어](README.ko.md) · 🇯🇵 [日本語](README.ja.md) · 🇨🇳 [简体中文](README.zh-CN.md)
+
+Taxo 是面向运输企业的桌面系统：员工与车辆、排班与工作时间、路单、命令、文档、往来函件、安全培训、维护维修、报表、TCC 车辆报表以及备份。
+
+## 当前状态
+
+**Stable / Latest：** [Taxo 10.27-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r1)，8 个规范发布文件，精确产品源码 `2aed24532792c5c94a6a235ab69961891f1e30da`，`prerelease=false`，GitHub Latest。精确源码 START 1839/1839 通过；Windows、Windows 7、macOS Intel/ARM 以及 Windows/Win7 Defender 与完整性检查均通过。
+
+**Current Test：** [Taxo 10.27-r2](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r2)，8 个规范发布文件，精确源码 `689813d2faa67a8e46a6f1c25e696841d9fa2a4a`，`prerelease=true`。START 1843/1843、Windows、Windows 7、macOS Intel/ARM 以及 Defender/完整性检查均通过。Stable/Latest 仍为 v10.27-r1。
+
+**10.27-r3 正在作为本地化候选版本开发。** 在通过完整回归、平台构建和发布检查之前，它不会替代 Stable 或 Current Test。
+
+## 10.27-r3 本地化
+
+Taxo 10.27-r3 提供 **乌克兰语、英语、德语、西班牙语、法语、韩语、日语和简体中文**界面。
+
+- 语言选择器位于应用程序菜单中；
+- 选择会保存在当前工作空间中，并在重新启动 Taxo 后生效；
+- 乌克兰语继续作为数据库中业务值的规范语言；
+- 翻译仅用于显示，不会改写 SQLite 值、计划/实际数据或用户文件；
+- Windows 与 Windows 7 安装程序支持同样的 8 种语言；
+- 官方乌克兰语输出表单不会被静默自动翻译。
+
+## r2 的变化
+
+r2 不改变业务行为：`parse_attestation_period` 与 `format_attestation_period` 从 `main.py` 移至 `src/taxo/attestation_period.py`。`main.py` 从 15,597 行减少到 15,579 行。路由解析器没有移动，共用的 `time_to_minutes` 逻辑也没有复制。
+
+## 主要模块
+
+- **人员：** 员工档案、角色、证件与有效期、排班、考勤和报表。
+- **驾驶员与工作时间：** 计划/实际、班次片段、工作与休息控制、60 天登记和活动证明。
+- **运营：** 路线、路单、明确的驾驶员–车辆配对、命令、参与人员与车辆。
+- **文档：** 自有模板、准备好的 DOCX/PDF、版本控制、纸质签字与扫描件、筛选和逻辑文件夹。
+- **往来函件：** 收文/发文、编号、附件、状态、期限、案卷/主题和关联链。
+- **培训与实习：** 典型课程、计划、员工、准备文档、事件式培训及实际完成记录。
+- **车辆与维护维修：** 车辆档案、里程、文档、托管副本、维护/维修和状态控制。
+- **行车记录仪：** 模拟纸盘、已核验时间区间和报告。
+- **备份：** 轻量备份和完整工作空间迁移。
+
+## 下载 — Stable 10.27-r1
+
+[START ZIP](https://github.com/RomanZavadaM/Taxo/releases/download/v10.27-r1/Taxo_v10_27_candidate_r1_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.27-r1/SHA256SUMS_v10_27_r1.txt) · [完整发布页](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r1)
+
+## 数据与文档
+
+数据库、扫描件和个人文档保存在独立工作空间中，不包含在程序发布包里。更新或批量修改前请先建立备份。
+
+[用户文档索引](zh-CN/README.md) · [乌克兰语原始文档](../README.md)
+
+开发/恢复流程从 [START_HERE.md](../../START_HERE.md) 开始；实时 GitHub 状态是分支、PR、CI 和发布状态的最终依据。
+
+Taxo 是 **专有软件**。Copyright © 2026 Roman Zavada (Роман Завада). All rights reserved. [LICENSE](../../LICENSE.md).

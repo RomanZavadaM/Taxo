@@ -9,6 +9,7 @@ import stoir_documents_ui as stoir_docs_ui
 from vehicle_documents import best_current_document, document_status, display_date
 from table_sorting import configure_sortable_tree, restore_tree_selection
 from workspace import load_workspace_root
+from localization import tr as _tr
 
 MAINTENANCE_STATUS_LABELS = {
     "unknown": "немає базового ТО",
@@ -750,7 +751,7 @@ def open_maintenance_center(
             vehicle = item["vehicle"]; fplan = item["plan"]
             label = " — ".join(x for x in (str(vehicle["plate"] or "").strip(), str(vehicle["name"] or vehicle["make_model"] or "").strip()) if x)
             favg = fplan.get("average_daily_km")
-            report_tree.insert("", "end", iid=str(vehicle["id"]), values=(label or f"ТЗ #{vehicle['id']}", fplan["current_odometer_km"] or "", f"{favg:.1f}" if favg else "",
+            report_tree.insert("", "end", iid=str(vehicle["id"]), values=(label or f"{_tr('ТЗ')} #{vehicle['id']}", fplan["current_odometer_km"] or "", f"{favg:.1f}" if favg else "",
                                                     _due_text(fplan["to1"]), _due_text(fplan["to2"]), item["open_requests"]))
 
         apply_mileage_sort()
@@ -763,7 +764,7 @@ def open_maintenance_center(
         restore_tree_selection(report_tree, selected_rows["fleet"])
 
         if otk is None:
-            inspection_status.set("Протокол ОТК: відсутній у реєстрі документів ТЗ.")
+            inspection_status.set(_tr("Протокол ОТК: відсутній у реєстрі документів ТЗ."))
         else:
             status = document_status("inspection", otk["valid_until"])
             inspection_status.set("Протокол ОТК / перевірки технічного стану\n"

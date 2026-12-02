@@ -1,0 +1,24 @@
+# Taxo system overview
+
+Taxo is a desktop information system for a transport company. It combines personnel, vehicles, schedules, working time, waybills, orders, correspondence, briefings, document storage, maintenance, tachograph records, reports and backup in one workspace.
+
+## Main modules
+1. **Personnel** — employee cards, roles with date ranges, employee documents, validity control, schedules, timesheets and reports.
+2. **Drivers and working time** — plan/fact, split shifts, driving/work/rest control, 60-day activity register and activity-attestation forms.
+3. **Vehicles** — vehicle cards, odometer data, documents, managed copies, local document-validity control and TCC reporting assignments.
+4. **Operations** — routes, waybills, explicit driver–vehicle pairs, orders, participants and vehicles.
+5. **Documents** — company templates, prepared DOCX/PDF, revisions, paper-signature marker, optional scans, logical folders and a unified read-only catalog of source-owned files.
+6. **Correspondence** — incoming/outgoing registers, numbering, attachments, sent/received facts, deadlines, cases and related chains.
+7. **Briefings and internships** — standard programs, planning, employee lists, prepared documents and separate completion evidence.
+8. **Maintenance (STOIR)** — maintenance/repair facts, requests, odometer links and managed event/request files.
+9. **Tachograph** — analogue chart scans, recognised candidates, manual verification and reports.
+10. **Backup** — lightweight backup and full workspace migration/restore.
+
+## Storage model
+Application binaries and working data are separate. The selected workspace owns SQLite databases, managed document copies, scans, output, backups, archives and logs. Installing or updating Taxo must not require re-entering working data.
+
+## Localization
+10.27-r3 adds a display-only localization boundary for uk/en/de/es/fr/ko/ja/zh-CN. Ukrainian remains canonical for persisted business values. Official Ukrainian output forms are not silently translated.
+
+## Safety boundary
+Taxo assists with records and document preparation; automated suggestions and recognition require human verification. Registry data, local operational data and stored file copies have separate ownership and must not be silently merged.

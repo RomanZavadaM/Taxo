@@ -6,6 +6,7 @@ from pathlib import Path
 
 import personnel_registry as registry
 import employee_document_control_r7 as docctl
+from localization import tr as _tr
 
 APP_VERSION = "10.4-r5"
 
@@ -44,20 +45,20 @@ def _selected_employee_id(app):
 
 
 def _source_label(kind):
-    return {
+    return _tr({
         registry.SOURCE_DETAILED:"Відомості персонального обліку",
         registry.SOURCE_SUMMARY:"Відомості про працівників",
-    }.get(kind,kind or "Невідоме джерело")
+    }.get(kind,kind or "Невідоме джерело"))
 
 
 def _status_label(status):
-    return {
+    return _tr({
         "update":"Оновити",
         "no_changes":"Без змін",
         "unmatched":"Не знайдено",
         "ambiguous":"Неоднозначно",
         "conflict":"Конфлікт",
-    }.get(status,status)
+    }.get(status,status))
 
 
 def _match_label(kind):
@@ -346,7 +347,7 @@ def install(core, base_app):
                 ),tags=(row["status"],))
             for offset,row in enumerate(local_only,start=len(plan)):
                 tree.insert("","end",iid="local-%d" % offset,values=(
-                    "Є лише в Taxo",row["employee_name"],"—","—",row["note"]
+                    _tr("Є лише в Taxo"),row["employee_name"],"—","—",row["note"]
                 ),tags=("local_only",))
             tree.tag_configure("local_only",foreground="#7A5B00")
             tree.tag_configure("update",foreground="#0B5D1E")

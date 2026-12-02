@@ -1,6 +1,6 @@
 # Taxo / Driver Worktime
 
-🇺🇦 [Українська](README.md) · 🇬🇧 [English](docs/i18n/README.en.md) · 🇩🇪 [Deutsch](docs/i18n/README.de.md) · 🇪🇸 [Español](docs/i18n/README.es.md) · 🇫🇷 [Français](docs/i18n/README.fr.md) · 🇰🇷 [한국어](docs/i18n/README.ko.md) · 🇯🇵 [日本語](docs/i18n/README.ja.md)
+🇺🇦 [Українська](README.md) · 🇬🇧 [English](docs/i18n/README.en.md) · 🇩🇪 [Deutsch](docs/i18n/README.de.md) · 🇪🇸 [Español](docs/i18n/README.es.md) · 🇫🇷 [Français](docs/i18n/README.fr.md) · 🇰🇷 [한국어](docs/i18n/README.ko.md) · 🇯🇵 [日本語](docs/i18n/README.ja.md) · 🇨🇳 [简体中文](docs/i18n/README.zh-CN.md)
 
 **Taxo — настільна система для роботи автотранспортного підприємства:** працівники й транспорт, графіки та робочий час, шляхові листи, накази, документи, кореспонденція, інструктажі, технічне обслуговування, звіти, ТЦК-відомість та резервування.
 
@@ -139,11 +139,12 @@ r6 зберігає read-only модель r5 для **кореспонденц�
 
 ## Мови
 
-- **Інтерфейс застосунку:** український.
-- **Windows installer:** українська та English.
-- **README / публічний короткий опис:** українська, English, Deutsch, Español, Français, 한국어, 日本語.
+- **Інтерфейс застосунку 10.27-r3:** українська, English, Deutsch, Español, Français, 한국어, 日本語, 简体中文. Українська лишається канонічною мовою бізнес-значень; переклад є display-only.
+- **Перемикач мови:** у меню застосунку; вибір зберігається у робочому сховищі й застосовується після перезапуску Taxo.
+- **Windows / Windows 7 installer:** ті самі 8 мов.
+- **Документація:** усі поточні користувацькі/адміністративні матеріали підтримуються всіма мовами проєкту.
 
-Прапори й перекладені README означають переклад документації. **Перемикача мови інтерфейсу в Taxo зараз немає.**
+Переклад інтерфейсу не змінює значення у SQLite, plan/fact, канонічні статуси або файли користувача. Офіційні українські вихідні форми не перекладаються автоматично.
 
 ## Попередній Test 10.26-r8
 
@@ -172,3 +173,18 @@ r6 зберігає read-only модель r5 для **кореспонденц�
 Для відновлення розробки джерелом істини є [START_HERE.md](START_HERE.md), актуальні state/handoff-файли та live GitHub.
 
 Taxo is **proprietary software**. Copyright © 2026 Roman Zavada (Роман Завада). All rights reserved. [LICENSE.md](LICENSE.md).
+
+## Мови документації
+
+Основна документація проєкту ведеться українською. Повні локалізовані дерева довідки:
+
+- [English](docs/i18n/en/README.md)
+- [Deutsch](docs/i18n/de/README.md)
+- [Español](docs/i18n/es/README.md)
+- [Français](docs/i18n/fr/README.md)
+- [한국어](docs/i18n/ko/README.md)
+- [日本語](docs/i18n/ja/README.md)
+- [简体中文](docs/i18n/zh-CN/README.md)
+
+Перемикання мови інтерфейсу не змінює канонічні бізнес-дані в базі та не перекладає офіційні українські вихідні форми.
+

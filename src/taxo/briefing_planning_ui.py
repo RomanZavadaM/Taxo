@@ -2,6 +2,8 @@
 """UI for 10.25-r3 program revisions and planned briefing preparation."""
 from __future__ import annotations
 
+from localization import tr as _tr
+
 from datetime import date, datetime
 from pathlib import Path
 
@@ -600,7 +602,7 @@ def open_planning_preparation(
 
     footer = core.ttk.Frame(body)
     footer.grid(row=3, column=0, sticky="ew", pady=(8, 0))
-    count_var = core.tk.StringVar(value="Вибрано: 0")
+    count_var = core.tk.StringVar(value=_tr("Вибрано: 0"))
     core.ttk.Label(
         footer, textvariable=count_var, style="Muted.TLabel"
     ).pack(side="left")

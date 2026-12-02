@@ -7,6 +7,8 @@ and real signatures remain the user's source of confirmation.
 """
 from __future__ import annotations
 
+from localization import tr as _tr
+
 from datetime import date
 
 import entity_choices as ops
@@ -331,7 +333,7 @@ def open_quarter_view(parent, core, year=None, quarter=None):
                 direction=filter_value.get(),
             )
         except Exception as exc:
-            status_value.set("Не вдалося прочитати план")
+            status_value.set(_tr("Не вдалося прочитати план"))
             try:
                 core.messagebox.showerror(
                     "Квартальний план", str(exc), parent=window

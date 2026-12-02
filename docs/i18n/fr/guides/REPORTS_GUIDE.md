@@ -1,0 +1,9 @@
+# Rapports et impression
+
+Taxo produit PDF et/ou Excel pour feuilles de temps, plannings, personnel, contrôle travail/repos conducteur, registre 60 jours, feuilles de route, attestations d’activités, état des documents véhicules et autres registres.
+
+Les faits manquants ne sont pas inventés. PDF vise l’impression ; Excel l’édition/analyse contrôlée. Vérifiez avant usage officiel. Signature papier et scan sont distincts. Output généré ne devient pas automatiquement document source.
+
+Pour les plannings personnel, sélectionnez explicitement les personnes. Les rapports de documents véhicules dépendent de la date ; le contrôle local est indépendant du rapprochement registre.
+
+PDF/images peuvent être vus en interne ; DOCX s’ouvre à l’extérieur selon le cas. Si un fichier généré manque, régénérez-le depuis son enregistrement propriétaire.

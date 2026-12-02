@@ -163,7 +163,7 @@ class TccDriverBusBindingR3Test(unittest.TestCase):
             "Сформувати відомість без закріпленого водія / працівника",
             source,
         )
-        self.assertIn('row["worker_names"] or "Без закріплення"', source)
+        self.assertIn('row["worker_names"] or _tr("Без закріплення")', source)
 
     def test_ui_is_driver_first_but_keeps_explicit_other_employee_option(self):
         source = inspect.getsource(statement_ui._worker_assignment_dialog)
@@ -176,7 +176,7 @@ class TccDriverBusBindingR3Test(unittest.TestCase):
     def test_statement_table_displays_names_not_only_count(self):
         source = inspect.getsource(statement_ui.install)
         self.assertIn('"Працівників для ТЦК — водій / інший працівник"', source)
-        self.assertIn('row["worker_names"] or "Без закріплення"', source)
+        self.assertIn('row["worker_names"] or _tr("Без закріплення")', source)
         self.assertNotIn('row["residual_value"] or "—", row["worker_count"]', source)
 
     def test_vehicle_card_uses_next_tcc_reporting_deadline(self):
@@ -196,10 +196,10 @@ class TccDriverBusBindingR3Test(unittest.TestCase):
         )
 
     def test_candidate_identity_is_r4_and_stable_is_r4(self):
-        self.assertEqual((ROOT / "VERSION.txt").read_text("utf-8"), "Version: 10.27-r2\n")
-        self.assertIn('APP_VERSION = "10.27-r2"', (ROOT / "main.py").read_text("utf-8"))
-        self.assertIn("Taxo 10.27-r2", (ROOT / "START.bat").read_text("utf-8"))
-        self.assertEqual((ROOT / ".release" / "full-current").read_text("utf-8"), "10.27-r2\n")
+        self.assertEqual((ROOT / "VERSION.txt").read_text("utf-8"), "Version: 10.27-r3\n")
+        self.assertIn('APP_VERSION = "10.27-r3"', (ROOT / "main.py").read_text("utf-8"))
+        self.assertIn("Taxo 10.27-r3", (ROOT / "START.bat").read_text("utf-8"))
+        self.assertEqual((ROOT / ".release" / "full-current").read_text("utf-8"), "10.27-r3\n")
         self.assertEqual((ROOT / ".release" / "stable-current").read_text("utf-8"), "10.27-r1\n")
 
 

@@ -9,6 +9,8 @@ and writes are performed off the Tk thread with bounded workers.
 """
 from __future__ import annotations
 
+from localization import tr as _tr
+
 import queue
 import threading
 from tkinter import ttk, messagebox
@@ -48,7 +50,7 @@ def open_template_library(parent, services):
     ttk.Label(body, text="Бібліотека шаблонів",
               font=("TkDefaultFont", 13, "bold")).grid(row=0, column=0, sticky="w")
 
-    status = StringVar(value="Перевіряю бібліотеку…")
+    status = StringVar(value=_tr("Перевіряю бібліотеку…"))
     details = StringVar(value="")
     path = StringVar(value="")
     ttk.Label(body, textvariable=status, wraplength=850, justify="left").grid(
@@ -95,7 +97,7 @@ def open_template_library(parent, services):
     footer = ttk.Frame(body)
     footer.grid(row=5, column=0, sticky="ew")
     footer.columnconfigure(0, weight=1)
-    count = StringVar(value="Шаблонів: 0")
+    count = StringVar(value=_tr("Шаблонів: 0"))
     ttk.Label(footer, textvariable=count).grid(row=0, column=0, sticky="w")
     refresh_button = ttk.Button(footer, text="Оновити")
     refresh_button.grid(row=0, column=1, padx=(4, 8))
@@ -235,7 +237,7 @@ def open_template_library(parent, services):
                 fill_button.configure(state="normal")
                 if ok:
                     if mode == "created":
-                        status.set("Власну копію створено.")
+                        status.set(_tr("Власну копію створено."))
                         details.set(
                             "Створено: %s · власних копій: %d" % (
                                 result.title,
@@ -243,7 +245,7 @@ def open_template_library(parent, services):
                             )
                         )
                     else:
-                        status.set("Власна копія вже існує — відкриваю її.")
+                        status.set(_tr("Власна копія вже існує — відкриваю її."))
                         details.set(
                             "%s · власна редакція r%d" % (
                                 result.title, result.edit_revision
@@ -258,7 +260,7 @@ def open_template_library(parent, services):
                             win, services, result.company_template_id
                         )
                 else:
-                    status.set("Не вдалося відкрити власну копію.")
+                    status.set(_tr("Не вдалося відкрити власну копію."))
                     messagebox.showerror(
                         "Бібліотека шаблонів", str(result), parent=win
                     )
@@ -337,7 +339,7 @@ def open_template_library(parent, services):
         state["generation"] += 1
         generation = state["generation"]
         refresh_button.configure(state="disabled")
-        status.set("Перевіряю бібліотеку…")
+        status.set(_tr("Перевіряю бібліотеку…"))
 
         def worker():
             with _READER_SLOT:

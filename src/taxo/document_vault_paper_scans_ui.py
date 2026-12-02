@@ -2,6 +2,8 @@
 """User-facing paper-scan list with safe add/open/removal history."""
 from __future__ import annotations
 
+from localization import tr as _tr
+
 import queue
 import threading
 from pathlib import Path
@@ -79,7 +81,7 @@ def open_paper_scans_dialog(
         justify="left",
     ).grid(row=1, column=0, sticky="ew", pady=(4, 2))
 
-    status = core.tk.StringVar(value="Читаю прикріплені скани…")
+    status = core.tk.StringVar(value=_tr("Читаю прикріплені скани…"))
     core.ttk.Label(
         body,
         textvariable=status,
@@ -249,7 +251,7 @@ def open_paper_scans_dialog(
         elif records:
             status.set("Прикріплених сканів: %d." % len(records))
         else:
-            status.set("Прикріплених сканів ще немає.")
+            status.set(_tr("Прикріплених сканів ще немає."))
         selection_changed()
 
     def show_history(items):
@@ -360,7 +362,7 @@ def open_paper_scans_dialog(
         if state["closed"] or state["busy"]:
             return
         if not _IO_SLOT.acquire(blocking=False):
-            status.set("Попередня операція зі сканами ще триває.")
+            status.set(_tr("Попередня операція зі сканами ще триває."))
             return
         state["generation"] += 1
         generation = state["generation"]
@@ -387,7 +389,7 @@ def open_paper_scans_dialog(
             raise
 
     def refresh():
-        status.set("Перевіряю прикріплені скани…")
+        status.set(_tr("Перевіряю прикріплені скани…"))
         start_background(
             "refresh",
             lambda: list_paper_scans(Path(workspace_root), vault_id),
@@ -400,7 +402,7 @@ def open_paper_scans_dialog(
         record = state["rows"].get(selected[0]) if selected else None
         if record is None:
             return
-        status.set("Перевіряю скан перед відкриттям…")
+        status.set(_tr("Перевіряю скан перед відкриттям…"))
         start_background(
             "open",
             lambda: load_paper_scan(
@@ -429,7 +431,7 @@ def open_paper_scans_dialog(
         ):
             return
 
-        status.set("Прибираю скан з активного списку…")
+        status.set(_tr("Прибираю скан з активного списку…"))
 
         def worker():
             removed = remove_paper_scan(
@@ -447,7 +449,7 @@ def open_paper_scans_dialog(
     def view_history():
         if state["busy"]:
             return
-        status.set("Перевіряю історію сканів…")
+        status.set(_tr("Перевіряю історію сканів…"))
         start_background(
             "history",
             lambda: list_removed_paper_scans(
@@ -490,7 +492,7 @@ def open_paper_scans_dialog(
             return
 
         source_path = Path(source)
-        status.set("Зберігаю новий скан і фіксую заміну…")
+        status.set(_tr("Зберігаю новий скан і фіксую заміну…"))
 
         def worker():
             replacement = replace_paper_scan(
@@ -534,7 +536,7 @@ def open_paper_scans_dialog(
             return
 
         source_path = Path(source)
-        status.set("Копіюю скан у сховище…")
+        status.set(_tr("Копіюю скан у сховище…"))
 
         def worker():
             record = register_paper_scan(

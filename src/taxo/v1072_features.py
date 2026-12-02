@@ -2,6 +2,8 @@
 """Taxo 10.7-r2 — «Експлуатація», накази і контроль відомості ТЦК."""
 from __future__ import annotations
 
+from localization import tr as _tr
+
 import re
 import sys
 
@@ -288,11 +290,11 @@ def install(core, base_app):
                         )
                     )
                 elif approval is not None:
-                    approval_var.set("Дані змінено після затвердження — потрібне повторне підтвердження.")
+                    approval_var.set(_tr("Дані змінено після затвердження — потрібне повторне підтвердження."))
                 elif responsible:
                     approval_var.set("Очікує затвердження: %s" % responsible)
                 else:
-                    approval_var.set("У «Експлуатація → Відповідальні» не вибрано відповідального.")
+                    approval_var.set(_tr("У «Експлуатація → Відповідальні» не вибрано відповідального."))
 
             def approve():
                 try:

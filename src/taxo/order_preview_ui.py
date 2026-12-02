@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """Preview and export the current version of an operations order."""
 from order_pdf_workflow import generate_order_formats, open_order_format
+from localization import tr as _tr
 
 
 def open_order_preview(core, ops, win, row, _order_print_data,
@@ -36,7 +37,7 @@ def open_order_preview(core, ops, win, row, _order_print_data,
     viewer.insert("1.0",preview); viewer.configure(state="disabled")
 
     generated={}
-    status_var=core.tk.StringVar(value="Файли ще не створено.")
+    status_var=core.tk.StringVar(value=_tr("Файли ще не створено."))
     def refresh_preview_content():
         nonlocal row,assignments,entities,company,control
         row,assignments,entities,company,control=_order_print_data(row)
@@ -65,7 +66,7 @@ def open_order_preview(core, ops, win, row, _order_print_data,
             return
         generated.update(results)
         if not results:
-            status_var.set("Файл не створено.")
+            status_var.set(_tr("Файл не створено."))
             return
         summary=", ".join(
             "%s: %d" % (kind.upper(), len(paths))

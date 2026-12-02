@@ -15,6 +15,7 @@ import briefing_planning_ui as planning_ui
 import briefing_prepared_output as prepared_output
 import entity_choices
 from workspace import load_workspace_root
+from localization import tr as _tr
 
 
 def _ui_to_iso(value, label):
@@ -203,7 +204,7 @@ def open_event_dialog(
 
     footer = core.ttk.Frame(body)
     footer.grid(row=4, column=0, sticky="ew", pady=(8, 0))
-    count_var = core.tk.StringVar(value="Вибрано: 0")
+    count_var = core.tk.StringVar(value=_tr("Вибрано: 0"))
     core.ttk.Label(
         footer, textvariable=count_var, style="Muted.TLabel"
     ).pack(side="left")
@@ -332,9 +333,10 @@ def open_event_dialog(
         core.messagebox.showinfo(
             "За подією",
             (
-                "Подієвий захід збережено%s. Це не означає, що він "
-                "проведений або підписаний."
-                % (" і DOCX підготовлено" if path else "")
+                _tr("Подієвий захід збережено")
+                + (" " + _tr("і DOCX підготовлено") if path else "")
+                + ". "
+                + _tr("Це не означає, що він проведений або підписаний.")
             ),
             parent=win,
         )

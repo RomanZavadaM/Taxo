@@ -2316,3 +2316,11 @@
 - Drive checkpoint `33_CURRENT_DOCS_2026-12-01_10.27-r2_TEST` / `1j9NQhAzW5K26_qXbtMD8n32YpO1BrCz9` contains exactly 10 standard recovery documents.
 - First full 10/10 read-back PASS: every document readable; version-bearing copies confirm Current Test `v10.27-r2`, exact product source `689813d2faa67a8e46a6f1c25e696841d9fa2a4a`, publisher #46706005312 and Stable/Latest `v10.27-r1`; START_HERE is version-neutral.
 - After this final public status-marker merge, refresh the changed public recovery docs and TAXO_PROFILE in the same Drive folder and repeat 10/10 before starting localization r3.
+
+
+## 2026-12-02 — 10.27-r3 localization CI recovery
+
+- PR #773 localization pass continued after chat input-stream interruption; live GitHub remained the source of truth.
+- Restored the localization catalog test contract, kept the existing `main.py` no-growth limit, and reduced the previously reported visible UI localization residue from 47 known literals with safe phrase-level and explicit dynamic-value localization.
+- Dynamic user/business values remain canonical: names, identifiers, dates, vehicle data and stored database values are not translated or rewritten.
+- Stable remains `10.27-r1`; `10.27-r3` remains a test candidate until START + Windows + Win7 + macOS checks are green.

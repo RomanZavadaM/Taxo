@@ -140,7 +140,7 @@ class TccFlexibleAssignmentR4Test(unittest.TestCase):
         install_source = inspect.getsource(statement_ui.install)
         self.assertIn("Той самий водій може бути закріплений за кількома ТЗ", dialog_source)
         self.assertIn("лишатися без ТЦК-закріплення", dialog_source)
-        self.assertIn('row["worker_names"] or "Без закріплення"', install_source)
+        self.assertIn('row["worker_names"] or _tr("Без закріплення")', install_source)
         self.assertNotIn("missing_tcc_workers", install_source)
         self.assertNotIn(
             "Сформувати відомість без закріпленого водія / працівника",
@@ -148,10 +148,10 @@ class TccFlexibleAssignmentR4Test(unittest.TestCase):
         )
 
     def test_candidate_identity_is_r4_stable_is_r4(self):
-        self.assertEqual((ROOT / "VERSION.txt").read_text("utf-8"), "Version: 10.27-r2\n")
-        self.assertIn('APP_VERSION = "10.27-r2"', (ROOT / "main.py").read_text("utf-8"))
-        self.assertIn("Taxo 10.27-r2", (ROOT / "START.bat").read_text("utf-8"))
-        self.assertEqual((ROOT / ".release" / "full-current").read_text("utf-8"), "10.27-r2\n")
+        self.assertEqual((ROOT / "VERSION.txt").read_text("utf-8"), "Version: 10.27-r3\n")
+        self.assertIn('APP_VERSION = "10.27-r3"', (ROOT / "main.py").read_text("utf-8"))
+        self.assertIn("Taxo 10.27-r3", (ROOT / "START.bat").read_text("utf-8"))
+        self.assertEqual((ROOT / ".release" / "full-current").read_text("utf-8"), "10.27-r3\n")
         self.assertEqual((ROOT / ".release" / "stable-current").read_text("utf-8"), "10.27-r1\n")
 
 

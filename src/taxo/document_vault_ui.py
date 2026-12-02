@@ -7,6 +7,8 @@ reads and verifies the immutable vault.
 """
 from __future__ import annotations
 
+from localization import tr as _tr
+
 import queue
 import stat
 import tempfile
@@ -172,7 +174,7 @@ def open_document_vault(parent, core, workspace_root):
         justify="left",
     ).grid(row=1, column=0, sticky="ew", pady=(4, 4))
 
-    status = core.tk.StringVar(value="Читаю DocumentVault…")
+    status = core.tk.StringVar(value=_tr("Читаю DocumentVault…"))
     core.ttk.Label(
         body,
         textvariable=status,
@@ -335,13 +337,13 @@ def open_document_vault(parent, core, workspace_root):
         if state["closed"] or state["busy"]:
             return
         if not _READER_SLOT.acquire(blocking=False):
-            status.set("Попереднє читання DocumentVault ще триває.")
+            status.set(_tr("Попереднє читання DocumentVault ще триває."))
             return
         state["busy"] = True
         state["generation"] += 1
         generation = state["generation"]
         refresh_button.configure(state="disabled")
-        status.set("Перевіряю DocumentVault…")
+        status.set(_tr("Перевіряю DocumentVault…"))
 
         def worker():
             try:
