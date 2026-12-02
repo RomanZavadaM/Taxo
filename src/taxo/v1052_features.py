@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import vehicle_reconciliation as reconciliation
 import vehicle_registry
+from localization import tr as _tr
 
 APP_VERSION = "10.5-r2"
 
@@ -33,14 +34,14 @@ def _configure_window(core, win, title, width=1220, height=760):
 
 
 def _row_status_label(status):
-    return {
+    return _tr({
         "no_changes": "Відповідає",
         "fill": "Можна доповнити",
         "difference": "Є розбіжності",
         "critical": "Критичний конфлікт",
         "new_registry": "Нове в реєстрі",
         "local_only": "Є лише в Taxo",
-    }.get(status, status)
+    }.get(status, status))
 
 
 def install(core, base_app):
@@ -132,7 +133,7 @@ def install(core, base_app):
             for idx, row in enumerate(preview.get("local_only") or []):
                 vehicle_tree.insert(
                     "", "end", iid="l:%d" % idx,
-                    values=("Є лише в Taxo", row["vehicle_name"], "—", "—"), tags=("local_only",),
+                    values=(_tr("Є лише в Taxo"), row["vehicle_name"], "—", "—"), tags=("local_only",),
                 )
             vehicle_tree.tag_configure("no_changes", foreground="#0B5D1E")
             vehicle_tree.tag_configure("fill", foreground="#005B96")
