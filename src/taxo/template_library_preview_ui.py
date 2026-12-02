@@ -7,6 +7,8 @@ thread. The child can be closed without waiting on an unavailable network disk.
 """
 from __future__ import annotations
 
+from localization import tr as _tr
+
 import queue
 import threading
 from tkinter import Toplevel, StringVar, Text, TclError, ttk
@@ -32,10 +34,10 @@ def open_template_preview(parent, library_root, app_version, template_id, revisi
     body.columnconfigure(0, weight=1)
     body.rowconfigure(2, weight=1)
 
-    title = StringVar(value="Завантаження шаблону…")
+    title = StringVar(value=_tr("Завантаження шаблону…"))
     ttk.Label(body, textvariable=title, font=("TkDefaultFont", 12, "bold"),
               wraplength=900).grid(row=0, column=0, sticky="ew", pady=(0, 4))
-    status = StringVar(value="Текст лише для перегляду. Не є затвердженим документом.")
+    status = StringVar(value=_tr("Текст лише для перегляду. Не є затвердженим документом."))
     ttk.Label(body, textvariable=status, wraplength=900,
               justify="left").grid(row=1, column=0, sticky="ew", pady=(0, 6))
 
@@ -123,7 +125,7 @@ def open_template_preview(parent, library_root, app_version, template_id, revisi
                 lines.extend(["", "Примітки до джерел:", result.source_notes])
             show(fields, "\n".join(lines))
         else:
-            title.set("Не вдалося відкрити шаблон")
+            title.set(_tr("Не вдалося відкрити шаблон"))
             status.set(str(result))
             show(text, "Файл не змінено. Перевірте цілісність бібліотеки та повторіть спробу.")
         state["after"] = None
