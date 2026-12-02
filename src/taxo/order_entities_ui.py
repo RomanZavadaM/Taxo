@@ -1,3 +1,4 @@
+from localization import tr as _tr
 # -*- coding: utf-8 -*-
 """People and vehicles associated with an operations order."""
 
@@ -7,7 +8,7 @@ def install_order_entities_tab(core, ops, win, entities_tab, order_tree,
                                refresh_open_order_previews=None):
     # Structured employees / vehicles for non-assignment orders.
     ehead=core.ttk.Frame(entities_tab,padding=(10,10,10,4)); ehead.pack(fill="x")
-    selected_entity_order_var=core.tk.StringVar(value="Виберіть наказ.")
+    selected_entity_order_var=core.tk.StringVar(value=_tr("Виберіть наказ."))
     identity_label=core.ttk.Label(ehead,textvariable=selected_entity_order_var,style="Subtitle.TLabel",justify="left")
     identity_label.pack(fill="x",anchor="w")
     hint=core.ttk.Label(
@@ -67,7 +68,7 @@ def install_order_entities_tab(core, ops, win, entities_tab, order_tree,
         if assignment_button is not None:
             assignment_button.pack_forget()
         if order is None:
-            selected_entity_order_var.set("Виберіть наказ.")
+            selected_entity_order_var.set(_tr("Виберіть наказ."))
             return
         state_label="Діє в Taxo" if order["status"]==ops.ORDER_APPROVED else ops.ORDER_STATUS_LABELS.get(order["status"],order["status"])
         selected_entity_order_var.set(
@@ -149,7 +150,7 @@ def install_order_entities_tab(core, ops, win, entities_tab, order_tree,
         lb.configure(yscrollcommand=lsy.set); lb.grid(row=0,column=0,sticky="nsew"); lsy.grid(row=0,column=1,sticky="ns")
         visible=[]
         selected_ids=set()
-        selected_count=core.tk.StringVar(value="Вибрано: 0")
+        selected_count=core.tk.StringVar(value=_tr("Вибрано: 0"))
         count_bar=core.ttk.Frame(frm)
         count_bar.grid(row=5,column=0,sticky="ew",pady=(5,0))
         core.ttk.Label(count_bar,textvariable=selected_count).pack(side="left")
@@ -162,7 +163,7 @@ def install_order_entities_tab(core, ops, win, entities_tab, order_tree,
         def clear_selection():
             selected_ids.clear()
             lb.selection_clear(0,"end")
-            selected_count.set("Вибрано: 0")
+            selected_count.set(_tr("Вибрано: 0"))
 
         core.ttk.Button(count_bar,text="Очистити весь вибір",command=clear_selection).pack(side="right")
         lb.bind("<<ListboxSelect>>",lambda _e:capture_selection(),add="+")
