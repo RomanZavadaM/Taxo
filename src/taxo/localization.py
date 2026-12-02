@@ -106,7 +106,8 @@ def tr(value, locale=None):
     # Longest-first phrase replacement makes formatted strings such as
     # "Робоче місце: DESKTOP-01" localizable while preserving dynamic data.
     for source in sorted(catalog, key=len, reverse=True):
-        if len(source) < 4 or source not in translated:
+        safe_short = {"МБ", "км", "дн.", "П-5", "ЄДРПОУ"}
+        if (len(source) < 4 and source not in safe_short) or source not in translated:
             continue
         target = catalog[source]
         # Add a word boundary only when that edge of the phrase is itself a
