@@ -6,6 +6,8 @@ window. It owns no storage logic and never modifies the vendor TemplateLibrary.
 """
 from __future__ import annotations
 
+from localization import tr as _tr
+
 import queue
 import threading
 from tkinter import messagebox, ttk
@@ -40,7 +42,7 @@ def open_company_templates(parent, services):
         font=("TkDefaultFont", 13, "bold"),
     ).grid(row=0, column=0, sticky="w")
 
-    status = StringVar(value="Завантажую власні шаблони…")
+    status = StringVar(value=_tr("Завантажую власні шаблони…"))
     ttk.Label(body, textvariable=status, justify="left", wraplength=780).grid(
         row=1, column=0, sticky="ew", pady=(7, 7)
     )
@@ -152,7 +154,7 @@ def open_company_templates(parent, services):
                     state["rows"] = payload
                     render(payload)
                 else:
-                    status.set("Не вдалося прочитати власні шаблони.")
+                    status.set(_tr("Не вдалося прочитати власні шаблони."))
                     messagebox.showerror(
                         "Власні шаблони", str(payload), parent=win
                     )
@@ -170,7 +172,7 @@ def open_company_templates(parent, services):
         refresh_button.configure(state="disabled")
         edit_button.configure(state="disabled")
         draft_button.configure(state="disabled")
-        status.set("Завантажую власні шаблони…")
+        status.set(_tr("Завантажую власні шаблони…"))
 
         def worker():
             with _LIST_READER_SLOT:
