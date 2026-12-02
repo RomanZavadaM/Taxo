@@ -75,6 +75,27 @@ class LocalizationR3Tests(unittest.TestCase):
         finally:
             localization.set_locale(old)
 
+    def test_catalog_rows_are_complete_and_nonempty(self):
+        rows = localization_catalogs.TRANSLATION_ROWS
+        self.assertTrue(rows)
+        failures = []
+        for index, row in enumerate(rows, start=1):
+            if len(row) != 8:
+                failures.append((index, "width", len(row)))
+                continue
+            for column, value in enumerate(row):
+                if not isinstance(value, str) or not value.strip():
+                    failures.append((index, column, value))
+        self.assertEqual(failures, [], "incomplete localization rows: " + repr(failures[:80]))
+
+    def test_critical_controls_are_translated_in_every_non_uk_locale(self):
+        critical = ("Зберегти", "Скасувати", "Закрити", "Вихід")
+        for source in critical:
+            for locale in localization_catalogs.SUPPORTED_LOCALES[1:]:
+                rendered = localization.tr(source, locale)
+                self.assertNotEqual(rendered, source, (source, locale))
+                self.assertFalse(localization.contains_ukrainian(rendered), (source, locale, rendered))
+
     def test_localization_catalog_source_keys_are_unique(self):
         rows = localization_catalogs.TRANSLATION_ROWS
         sources = [row[0] for row in rows]
