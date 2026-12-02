@@ -3288,6 +3288,10 @@ _ROWS = [
     ("Версія бібліотеки не сумісна із Taxo.", "Library version is not compatible with Taxo.", "Bibliotheksversion ist nicht mit Taxo kompatibel.", "La versión de la biblioteca no es compatible con Taxo.", "La version de la bibliothèque n’est pas compatible avec Taxo.", "라이브러리 버전이 Taxo와 호환되지 않습니다.", "ライブラリのバージョンは Taxo と互換性がありません。", "模板库版本与 Taxo 不兼容。"),
     ("Бібліотека містить пошкоджені або непідтримувані дані.", "Library contains damaged or unsupported data.", "Bibliothek enthält beschädigte oder nicht unterstützte Daten.", "La biblioteca contiene datos dañados o no compatibles.", "La bibliothèque contient des données endommagées ou non prises en charge.", "라이브러리에 손상되었거나 지원되지 않는 데이터가 있습니다.", "ライブラリに破損または未対応のデータがあります。", "模板库包含损坏或不支持的数据。"),
     ("Немає доступу до бібліотеки.", "Library is unavailable.", "Kein Zugriff auf die Bibliothek.", "No hay acceso a la biblioteca.", "La bibliothèque est inaccessible.", "라이브러리에 접근할 수 없습니다.", "ライブラリにアクセスできません。", "无法访问模板库。"),
+    ("За видами", "By types", "Nach Typen", "Por tipos", "Par types", "유형별", "種類別", "按类型"),
+    ("ч", "Male", "Männlich", "Masculino", "Masculin", "남성", "男性", "男"),
+    ("ж", "Female", "Weiblich", "Femenino", "Féminin", "여성", "女性", "女"),
+    ("Без закріплення", "Unassigned", "Nicht zugeordnet", "Sin asignación", "Sans affectation", "미배정", "未割当", "未分配"),
 ]
 
 TRANSLATION_ROWS = tuple(_ROWS)
