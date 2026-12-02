@@ -149,7 +149,12 @@ class LocalizationSurfaceR3Tests(unittest.TestCase):
         failures = {}
         for locale in localization_catalogs.SUPPORTED_LOCALES[1:]:
             for filename, line, kind, source in visible:
-                rendered = localization.tr(source, locale)
+                # A catalog entry containing the audit placeholder "{…}" would
+                # not match the real runtime value. Probe formatted strings
+                # with a neutral dynamic value so phrase-level translation is
+                # required around user/runtime data.
+                probe = source.replace("{…}", "TAXO_DYNAMIC_123")
+                rendered = localization.tr(probe, locale)
                 if localization.contains_ukrainian(rendered):
                     key = (filename, line, kind, source)
                     failures.setdefault(key, []).append(locale)
