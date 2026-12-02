@@ -172,7 +172,15 @@ def _patch_widget_setitem(cls):
 
 def _choice_mapping(values):
     canonical = tuple(values or ())
-    displayed = tuple(tr(v) if isinstance(v, str) else v for v in canonical)
+    # Combobox values may be either canonical business choices or arbitrary
+    # user/entity data (employee names, vehicle labels, document titles).
+    # Translate only exact catalog keys. Phrase replacement is intentionally
+    # disabled here so user data can never be visually rewritten by accident.
+    catalog = CATALOGS[normalize_locale(_LOCALE)]
+    displayed = tuple(
+        catalog.get(v, v) if isinstance(v, str) else v
+        for v in canonical
+    )
     if canonical == displayed:
         return None
     c2d = {c: d for c, d in zip(canonical, displayed) if isinstance(c, str)}
