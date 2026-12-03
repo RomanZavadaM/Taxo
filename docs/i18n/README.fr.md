@@ -8,9 +8,13 @@ Taxo est un système de bureau pour les entreprises de transport : personnel et 
 
 **Stable / Latest :** [Taxo 10.27-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r1), 8 fichiers canoniques, source produit exacte `2aed24532792c5c94a6a235ab69961891f1e30da`, prerelease=false, GitHub Latest. START exact-source a réussi 1839/1839 ; Windows, Windows 7 et macOS Intel/ARM, ainsi que Defender/intégrité Windows/Win7, ont réussi.
 
-**Current Test :** [Taxo 10.27-r3](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r3), 8 fichiers canoniques, source produit exacte `4a13bae3ef4790f01ae65e8da0717d7ea014aac7`, prerelease=true, draft=false. START 1875/1875, Windows, Windows 7, macOS Intel/ARM et Defender/intégrité Windows/Win7 ont réussi ; publisher #46969384618 a réussi. Stable/Latest reste v10.27-r1.
+**Current Test :** [Taxo 10.27-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4), 8 fichiers canoniques, source produit exacte `10ee33ff66d8f79757ab40291ea7f709951421bb`, prerelease=true, draft=false. START 1876/1876, Windows, Windows 7, macOS Intel/ARM et Defender/intégrité Windows/Win7 ont réussi ; publisher #47074674630 a réussi. Stable/Latest reste v10.27-r1.
 
 **Stable / Latest est maintenant v10.27-r1.** L’ancienne Stable v10.26-r4 reste un point de retour immuable.
+
+## Changements de r4
+
+r4 renforce **Ordres → Participants / Véhicules**. Avant d’enregistrer un rôle ou une note, Taxo vérifie de nouveau l’ordre actif. Si la sélection du registre a changé pendant que la boîte de modification restait ouverte, l’ancienne boîte refuse l’écriture, conserve la ligne d’origine et demande de rouvrir la modification. La régression existante couvre déjà ajout/recherche/modification/suppression/réouverture/preview/DOCX/PDF/JPG et backup→restore. L’Issue #553 reste ouverte jusqu’à l’acceptation manuelle du propriétaire.
 
 ## Changements de r2
 
@@ -24,7 +28,7 @@ r1 ne modifie ni le schéma de base, ni plan/réel, ni le stockage, ni les donn�
 
 ## Langues
 
-Taxo 10.27-r3 propose l’interface de l’application en **ukrainien, anglais, allemand, espagnol, français, coréen, japonais et chinois simplifié**. Le sélecteur de langue se trouve dans le menu de l’application ; le choix est enregistré et prend effet après le redémarrage de Taxo.
+Taxo 10.27-r4 propose l’interface de l’application en **ukrainien, anglais, allemand, espagnol, français, coréen, japonais et chinois simplifié**. Le sélecteur de langue se trouve dans le menu de l’application ; le choix est enregistré et prend effet après le redémarrage de Taxo.
 
 L’ukrainien reste la langue canonique des valeurs métier enregistrées. La localisation concerne uniquement l’affichage : elle ne réécrit pas les valeurs SQLite, les données plan/réel ni les fichiers utilisateur. Les installateurs Windows et Windows 7 prennent en charge les mêmes huit langues. La documentation utilisateur et administrateur actuelle est maintenue dans toutes les langues du projet.
 
