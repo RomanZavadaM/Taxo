@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 from pathlib import Path
 
-from taxo import work_analysis_ext as ext
+import work_analysis_ext as ext
 
 
 def test_control_340_filename_matches_user_facing_report_name():
