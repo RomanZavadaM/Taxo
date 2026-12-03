@@ -2359,3 +2359,18 @@
 - Candidate identity synchronized to `10.27-r4`; `.release/stable-current` remains `10.27-r1`.
 - Full START/Windows/Win7/macOS candidate CI is required before merge; no Stable promotion is implied.
 
+## 03.12.2026 — 10.27-r4 Test published
+
+- Started from fully closed r3 recovery main `9f10ce0b356a8d5100325e66bc1c4f5a25c8d905`; Stable/Latest remained `v10.27-r1`.
+- Fresh Issue #553/#556 audit confirmed the existing participant/vehicle path already covers add, cumulative search selection, role/note edit, remove, reopen, preview, DOCX/PDF/JPG and backup→restore.
+- r4 fixes the remaining stale-edit risk: before saving role/note, Taxo re-checks the active order. If the register moved to another order while the edit dialog remained open, the old dialog refuses the write and tells the user to reopen it.
+- Live UI regression proves the original participant role/note remain unchanged after an active-order switch. The new visible message is available in all 8 display locales.
+- Candidate PR #780 passed START/Windows/Win7/macOS and merged as exact immutable product source `10ee33ff66d8f79757ab40291ea7f709951421bb`.
+- Exact-source checks: START #47072541871 — 1876/1876 PASS; Windows #47072541751; Win7 #47072542166; macOS #47072541783 — SUCCESS; Windows/Win7 Defender + integrity PASS.
+- Release-trigger PR #781 merged as `d32857b2b3fcf044d7a898b815893cac6db098e0`.
+- Publisher #47074674630 SUCCESS.
+- `v10.27-r4` live read-back: prerelease=true, draft=false, exact target `10ee33ff66d8f79757ab40291ea7f709951421bb`, exactly 8 canonical assets with GitHub SHA-256 digests.
+- Stable/Latest remains `v10.27-r1`; no Stable promotion occurred.
+- Issue #553 remains OPEN because its acceptance rule requires manual owner acceptance.
+- Recovery r4 remains OPEN until public docs, private `profile/taxo` and a new 10-document Drive checkpoint are synchronized and repeatedly read back.
+
