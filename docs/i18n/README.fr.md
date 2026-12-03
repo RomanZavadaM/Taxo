@@ -8,9 +8,13 @@ Taxo est un système de bureau pour les entreprises de transport : personnel et 
 
 **Stable / Latest :** [Taxo 10.27-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4), 8 fichiers canoniques inchangés, source produit exacte `10ee33ff66d8f79757ab40291ea7f709951421bb`, prerelease=false, GitHub Latest. START exact-source a réussi 1876/1876 ; Windows, Windows 7 et macOS Intel/ARM, ainsi que Defender/intégrité Windows/Win7, ont réussi. Le publisher de promotion #47096686322 a réussi.
 
-**Current Test :** [Taxo 10.27-r7](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r7), source exacte `f63c9fbf7530e562c60bd1cd9499aa4d531bb27f`, 8 assets, prerelease=true ; publisher #47165097397 réussi. Stable/Latest reste 10.27-r4.
+**Current Test :** [Taxo 10.27-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r8), source exacte `a1f2eb2a045e44a86e55f0e6cb83077bcf0bbd48`, 8 assets, prerelease=true ; publisher #47188508045 réussi. Stable/Latest reste 10.27-r4.
 
 **Stable précédente / rollback :** v10.27-r1 reste conservée sans modification.
+
+## Changements de r8
+
+Dans **Contrôle №340 / bilan d’un conducteur**, le nom PDF proposé correspond désormais au nom de la fonction et au standard UX commun : `Контроль_340_YYYY-MM_<nom>.pdf` au lieu de `Аналіз_340_<nom>_YYYY_MM.pdf`. Les calculs, le contenu PDF, la sélection conducteur/mois, DB/schéma, plan/réel, stockage/sauvegarde et les formulaires ukrainiens officiels restent inchangés. L’Issue #164 reste ouverte pour la ligne UX/noms de rapports plus large.
 
 ## Changements de r7
 
