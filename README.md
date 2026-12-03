@@ -18,18 +18,24 @@
 - Windows/Win7 Defender та post-scan integrity — PASS;
 - попередній Stable `10.27-r1` зберігається як rollback checkpoint.
 
-### Current Test — 10.27-r7
+### Current Test — 10.27-r8
 
-**[Taxo 10.27-r7](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r7)** — Test / prerelease.
+**[Taxo 10.27-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r8)** — Test / prerelease.
 
-- exact immutable product source: `f63c9fbf7530e562c60bd1cd9499aa4d531bb27f`;
+- exact immutable product source: `a1f2eb2a045e44a86e55f0e6cb83077bcf0bbd48`;
 - 8 canonical assets;
 - `prerelease=true`; Stable/Latest лишається **10.27-r4**;
-- final PR-head START — **1892/1892 PASS**;
+- exact-source START — **1897/1897 PASS**;
 - Windows, Windows 7, macOS Intel/ARM — SUCCESS;
-- publisher #47165097397 — SUCCESS.
+- publisher #47188508045 — SUCCESS.
 
 Усі основні посилання на встановлення нижче й далі ведуть на **Stable 10.27-r4**.
+
+## Що змінилось у 10.27-r8
+
+У **Контроль №340 / баланс одного водія** запропоноване ім’я PDF тепер відповідає назві функції та єдиному UX-стандарту: `Контроль_340_YYYY-MM_<ПІБ>.pdf` замість `Аналіз_340_<ПІБ>_YYYY_MM.pdf`.
+
+Це filename-only UX slice Issue #164: розрахунки №340, зміст PDF, вибір водія/місяця, DB/schema, plan/fact, storage/backup та офіційні українські форми не змінені. Логіка лишається у `src/taxo/work_analysis_ext.py`; нової логіки у `main.py` немає.
 
 ## Що змінилось у 10.27-r7
 
