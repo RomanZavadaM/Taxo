@@ -8,9 +8,13 @@ Taxo 是面向运输企业的桌面系统：员工与车辆、排班与工作时
 
 **Stable / Latest：** [Taxo 10.27-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4)，8 个未改变的规范发布文件，精确产品源码 `10ee33ff66d8f79757ab40291ea7f709951421bb`，`prerelease=false`，GitHub Latest。精确源码 START 1876/1876 通过；Windows、Windows 7、macOS Intel/ARM 以及 Windows/Win7 Defender 与完整性检查均通过；promotion publisher #47096686322 成功。
 
-**Current Test：** [Taxo 10.27-r5](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r5)，精确源码 `5555ec71fd1b08a01b68e0bc66e812448451933d`，8 个 assets，prerelease=true，publisher #47139184537 成功。Stable/Latest 仍为 10.27-r4。
+**Current Test：** [Taxo 10.27-r6](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r6)，精确源码 `5bf5b40001dc24d09600c4b0af9085038494cc64`，8 个 assets，prerelease=true，publisher #47151689394 成功。Stable/Latest 仍为 10.27-r4。
 
 **上一 Stable / rollback：** v10.27-r1 保持不变。
+
+## 10.27-r6 变化
+
+在 **命令 → 参与人员 / 车辆** 中，选择提示和编辑窗口中的 identity 会根据容器实际宽度动态换行。Live Tk regression 检查 picker 760×520 与 edit dialog 520×240，并确认主要操作按钮仍可见且可访问。这只是 UI 变化：DB/schema、业务逻辑、storage 和官方乌克兰语输出表单均不改变。Issue #556 继续保持 OPEN，用于更广泛的手动 DPI/导航验收。
 
 ## 10.27-r5 变化
 
