@@ -2338,3 +2338,14 @@
 - [v10.27-r3](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r3) is prerelease=true, draft=false, exact tag target `4a13bae3ef4790f01ae65e8da0717d7ea014aac7`, exactly 8 canonical assets with GitHub SHA-256 digests.
 - Stable/Latest remains [v10.27-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r1), exact target `2aed24532792c5c94a6a235ab69961891f1e30da`.
 - Recovery r3 remains OPEN until public docs merge, private `profile/taxo`, canonical Drive folder `34_CURRENT_DOCS_2026-12-02_10.27-r3_TEST` exactly-10 population and repeated 10/10 read-back are complete.
+
+## 03.12.2026 — 10.27-r3 recovery CLOSED / COMPLETE
+
+- Live reconciliation confirmed PR #778 merged as `210b57791f4dad72fcef68d27d7d4b4f96d80107`; START, Windows, Windows 7 and macOS checks are SUCCESS.
+- Stable/Latest remains `v10.27-r1`; Current Test remains `v10.27-r3`, exact immutable product source `4a13bae3ef4790f01ae65e8da0717d7ea014aac7`, 8 canonical assets.
+- Private recovery anchor: `4a109d9d8bc13d8605f3c96e1b284945ab7a895a`.
+- Canonical Drive checkpoint `34_CURRENT_DOCS_2026-12-02_10.27-r3_TEST` / `11WCWiHYiZDiOA7uOOLBgMdwMQydCNAEj` contains exactly 10 standard recovery documents.
+- Full first read-back 10/10 PASS. TAXO_PROFILE was then refreshed from the synchronized private branch, and the repeated full read-back also passed 10/10.
+- All ten Drive documents are readable and semantically match their current public/private sources; version-bearing copies confirm r3 exact source and Stable r1. START_HERE remains version-neutral.
+- Recovery `10.27-r3 TEST` is CLOSED / COMPLETE. No Stable promotion and no post-r3 product code occurred in this closeout.
+

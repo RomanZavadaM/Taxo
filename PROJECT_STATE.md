@@ -149,4 +149,14 @@ After final Drive refresh/read-back, next free code revision is **10.27-r2**. St
 - `v10.27-r3` published by #46969384618 as prerelease=true with exactly 8 canonical assets and exact tag target `4a13bae…`.
 - GitHub artifact-storage transient 503s were handled by release-maintenance PR #776; this did not change product source or Stable.
 - Stable/Latest remains `v10.27-r1`; previous Current Test r2 remains immutable history.
-- Recovery r3 is OPEN until public/private docs and Drive `34_CURRENT_DOCS_2026-12-02_10.27-r3_TEST` are verified 10/10 and final mirror read-back passes.
+- Recovery r3 is **CLOSED / COMPLETE**: public recovery foundation `210b57791f4dad72fcef68d27d7d4b4f96d80107`; private anchor `4a109d9d8bc13d8605f3c96e1b284945ab7a895a`; Drive `34_CURRENT_DOCS_2026-12-02_10.27-r3_TEST` / `11WCWiHYiZDiOA7uOOLBgMdwMQydCNAEj`, exactly 10 standard documents, first and repeated 10/10 read-back PASS.
+
+## Recovery 10.27-r3 — CLOSED / COMPLETE
+- Public product source remains immutable: `4a13bae3ef4790f01ae65e8da0717d7ea014aac7`; release `v10.27-r3` remains Test/prerelease with 8 canonical assets.
+- Public recovery foundation PR #778 merged as `210b57791f4dad72fcef68d27d7d4b4f96d80107`; all PR checks passed.
+- Private recovery anchor: `4a109d9d8bc13d8605f3c96e1b284945ab7a895a`.
+- Drive checkpoint: `34_CURRENT_DOCS_2026-12-02_10.27-r3_TEST` / `11WCWiHYiZDiOA7uOOLBgMdwMQydCNAEj`.
+- Exactly 10 standard recovery documents; first 10/10 and repeated 10/10 read-back PASS.
+- Stable/Latest remains `v10.27-r1`; no promotion was performed.
+- No post-r3 product code was started during this recovery closeout.
+
