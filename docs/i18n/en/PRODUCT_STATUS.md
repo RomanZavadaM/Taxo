@@ -2,6 +2,13 @@
 
 **Stable / Latest:** 10.27-r4, exact source `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 assets, GitHub Latest. **Current Test:** 10.27-r5, exact source `5555ec71fd1b08a01b68e0bc66e812448451933d`, 8 assets, prerelease=true; publisher #47139184537 SUCCESS.
 
+## 10.27-r6 narrow-window participant UI
+- selection hint and edit identity wrap to the actual container width;
+- live Tk regression covers picker 760×520 and edit dialog 520×240;
+- primary action buttons remain mapped and inside the dialog bounds;
+- DB/schema/business/storage and official Ukrainian output forms are unchanged;
+- Issue #556 remains open for the wider manual DPI/navigation acceptance.
+
 ## 10.27-r5 P-5 filename scope
 - active-only: `Табель_П5_YYYY-MM_активні-працівники.*`;
 - all employees: `Табель_П5_YYYY-MM_усі-працівники.*`;
