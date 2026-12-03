@@ -1,18 +1,19 @@
 # PROJECT_STATE — Taxo
 
-**Підтверджено 03.12.2026: Stable/Latest = v10.27-r1; Current Test = v10.27-r4, exact product source `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 canonical assets.**
+**Підтверджено 03.12.2026: Stable/Latest = v10.27-r4, exact product source `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 canonical assets; окремого новішого Current Test немає.**
 
 ## Поточний Stable
-- `v10.27-r1`
-- exact immutable product source: `2aed24532792c5c94a6a235ab69961891f1e30da`
+- `v10.27-r4`
+- exact immutable product source: `10ee33ff66d8f79757ab40291ea7f709951421bb`
 - 8 canonical assets
-- prerelease=false; GitHub Latest після прямого рішення власника 01.12.2026
-- exact-source: START #46646174114 — 1839/1839 PASS; Windows #46646174016; Win7 #46646173968; macOS #46646173956 — SUCCESS; Defender/integrity PASS
-- previous Stable / rollback: `v10.26-r4`, source `956f7804a34218f7264561a3c1e07a7965965cf0`
-- `.release/stable-current = 10.27-r1`; `.release/full-current = 10.27-r4`
+- prerelease=false; GitHub Latest після прямого рішення власника 03.12.2026
+- exact-source: START #47072541871 — 1876/1876 PASS; Windows #47072541751; Win7 #47072542166; macOS #47072541783 — SUCCESS; Defender/integrity PASS
+- promotion publisher #47096686322 — SUCCESS; existing asset IDs/digests unchanged
+- previous Stable / rollback: `v10.27-r1`, source `2aed24532792c5c94a6a235ab69961891f1e30da`
+- `.release/stable-current = 10.27-r4`; `.release/full-current = 10.27-r4`
 
 ## Current Test
-Current Test: **v10.27-r4**, exact source `10ee33ff66d8f79757ab40291ea7f709951421bb`, prerelease=true, draft=false, 8 canonical assets. START #47072541871 — 1876/1876 PASS; Windows #47072541751; Win7 #47072542166; macOS #47072541783 — SUCCESS; Windows/Win7 Defender + integrity PASS. Publisher #47074674630 SUCCESS. Stable/Latest remains v10.27-r1.
+Окремого новішого Test після promotion r4 немає. Наступна вільна кодова ревізія — **10.27-r5**; її ще не починали і не випускали.
 
 ## Unified document catalog — current source families
 - `paper`
@@ -180,4 +181,11 @@ After final Drive refresh/read-back, next free code revision is **10.27-r2**. St
 - Exactly 10 standard recovery documents; first 10/10 and repeated 10/10 read-back PASS.
 - Stable/Latest remains `v10.27-r1`; no promotion was performed.
 - Issue #553 remains OPEN only because manual owner acceptance is still required.
+
+## Stable promotion 10.27-r4 — 03.12.2026
+- Owner explicitly approved existing `v10.27-r4` for Stable/Latest.
+- Promotion PR #784 merged as `273dc268c8b40fee2362060bd96ede66644fc2e3`; publisher #47096686322 SUCCESS.
+- Live release read-back: prerelease=false, draft=false, GitHub Latest, exact target `10ee33ff66d8f79757ab40291ea7f709951421bb`.
+- Existing 8 asset IDs and SHA-256 digests are unchanged; no rebuild or tag move.
+- Stable recovery remains OPEN until public docs, private profile/history and separate exactly-10 Drive Stable checkpoint are synchronized and repeatedly read back.
 
