@@ -8,9 +8,13 @@ Taxo는 운송 사업자를 위한 데스크톱 시스템입니다. 직원과 �
 
 **Stable / Latest:** [Taxo 10.27-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r1), canonical asset 8개, 정확한 제품 소스 `2aed24532792c5c94a6a235ab69961891f1e30da`, prerelease=false, GitHub Latest. exact-source START 1839/1839, Windows, Windows 7, macOS Intel/ARM 및 Windows/Win7 Defender·무결성 검사를 통과했습니다.
 
-**Current Test:** [Taxo 10.27-r3](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r3), canonical asset 8개, 정확한 제품 소스 `4a13bae3ef4790f01ae65e8da0717d7ea014aac7`, prerelease=true, draft=false. START 1875/1875, Windows, Windows 7, macOS Intel/ARM 및 Windows/Win7 Defender·무결성 검사를 통과했고 publisher #46969384618도 성공했습니다. Stable/Latest는 v10.27-r1로 유지됩니다.
+**Current Test:** [Taxo 10.27-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4), canonical asset 8개, 정확한 제품 소스 `10ee33ff66d8f79757ab40291ea7f709951421bb`, prerelease=true, draft=false. START 1876/1876, Windows, Windows 7, macOS Intel/ARM 및 Windows/Win7 Defender·무결성 검사를 통과했고 publisher #47074674630도 성공했습니다. Stable/Latest는 v10.27-r1로 유지됩니다.
 
 **Stable / Latest는 이제 v10.27-r1입니다.** 이전 Stable v10.26-r4는 변경 불가능한 롤백 체크포인트로 유지됩니다.
+
+## r4 변경 사항
+
+r4는 **명령 → 참여자 / 차량** 편집을 강화합니다. 역할이나 메모를 저장하기 직전에 Taxo가 활성 명령을 다시 확인합니다. 편집 창이 열린 동안 레지스트리의 활성 명령이 바뀌면 오래된 창은 쓰기를 거부하고 원래 행을 그대로 유지하며 편집을 다시 열도록 안내합니다. 기존 regression은 추가/검색/편집/삭제/재열기/preview/DOCX/PDF/JPG 및 backup→restore를 이미 다룹니다. Issue #553은 소유자의 수동 승인 전까지 열려 있습니다.
 
 ## r2 변경 사항
 
@@ -24,7 +28,7 @@ r1은 DB 스키마, plan/fact, 저장 구조 또는 사용자 데이터를 변�
 
 ## 언어 지원
 
-Taxo 10.27-r3는 애플리케이션 UI를 **우크라이나어, 영어, 독일어, 스페인어, 프랑스어, 한국어, 일본어, 중국어 간체**로 제공합니다. 언어 선택기는 애플리케이션 메뉴에 있으며, 선택 내용은 저장되고 Taxo를 다시 시작한 뒤 적용됩니다.
+Taxo 10.27-r4는 애플리케이션 UI를 **우크라이나어, 영어, 독일어, 스페인어, 프랑스어, 한국어, 일본어, 중국어 간체**로 제공합니다. 언어 선택기는 애플리케이션 메뉴에 있으며, 선택 내용은 저장되고 Taxo를 다시 시작한 뒤 적용됩니다.
 
 저장되는 업무 값의 기준 언어는 계속 우크라이나어입니다. 현지화는 표시 계층에만 적용되며 SQLite 값, 계획/실적 데이터 또는 사용자 파일을 다시 쓰지 않습니다. Windows 및 Windows 7 설치 프로그램도 동일한 8개 언어를 지원합니다. 현재 사용자/관리자 문서는 모든 프로젝트 언어로 유지됩니다.
 
