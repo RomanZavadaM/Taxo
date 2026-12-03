@@ -4,9 +4,10 @@
 
 ## 현재 버전
 - **Stable / Latest:** 10.27-r4
-- **Current Test:** 10.27-r5, 정확한 소스 `5555ec71fd1b08a01b68e0bc66e812448451933d`, asset 8개, prerelease=true
-- r5는 P-5 제안 파일명만 바꾸어 활성 직원과 전체 직원을 구분합니다.
-- Issue #164는 더 넓은 UX 작업을 위해 열려 있습니다.
+- **Current Test:** 10.27-r6, 정확한 소스 `5bf5b40001dc24d09600c4b0af9085038494cc64`, asset 8개, prerelease=true, publisher #47151689394 SUCCESS
+- r6는 명령 → 참여자 / 차량의 텍스트 줄바꿈을 좁은 창에 맞추고 주요 버튼 접근성을 유지합니다.
+- Issue #556은 더 넓은 수동 DPI/내비게이션 점검을 위해 열려 있습니다.
+- 이전 Test: 10.27-r5
 
 ## 가이드
 - [빠른 시작](guides/QUICK_START.md)
