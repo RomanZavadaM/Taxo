@@ -2459,3 +2459,13 @@
 - Historical r1-r4 release/recovery records remain historical and are not rewritten as current.
 - Recovery remains OPEN until private profile/history + separate exactly-10 Drive r5 TEST checkpoint pass first/repeated/final 10/10 read-back.
 
+## 03.12.2026 — 10.27-r5 recovery CLOSED / COMPLETE
+
+- Public docs/recovery foundation: `79d3ee4d921f06892d26e5b99ca3994b6052d4d6`.
+- Private profile close anchor: `74ea71c6de3fd15e126aa85b6ec5d318872a7952`.
+- Drive checkpoint `37_CURRENT_DOCS_2026-12-03_10.27-r5_TEST` / `1pPJ0Z36Yp2wyfxnFOex0_BEWitdog9Xn` contains exactly 10 standard documents.
+- First full 10/10 read-back PASS; after TAXO_PROFILE refresh, repeated full 10/10 read-back PASS.
+- Current Test remains `v10.27-r5`, exact source `5555ec71fd1b08a01b68e0bc66e812448451933d`, 8 assets; Stable/Latest remains `v10.27-r4`.
+- Final same-folder refresh after this public closeout is mirror verification only.
+- No next product revision started during recovery closeout.
+
