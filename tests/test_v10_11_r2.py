@@ -32,6 +32,38 @@ class PersonnelFilenameTests(unittest.TestCase):
         data["employees"] = data["employees"][:1]
         self.assertEqual(schedule.employee_schedule_filename(data, "pdf"), "Простий_графік_роботи_2026-11_Галань-Михайло.pdf")
 
+    def test_missing_name_uses_human_readable_personnel_number_fallback(self):
+        data = sample_data(2026, 11, 30)
+        data["employees"] = [
+            {
+                "employee_id": 7,
+                "personnel_no": "0007",
+                "name": "",
+                "roles": "Водій",
+                "cells": ["Р"] * 30,
+            }
+        ]
+        self.assertEqual(
+            schedule.employee_schedule_filename(data, "pdf"),
+            "Простий_графік_роботи_2026-11_працівник-0007.pdf",
+        )
+
+    def test_missing_name_and_personnel_number_uses_taxo_id_fallback(self):
+        data = sample_data(2026, 11, 30)
+        data["employees"] = [
+            {
+                "employee_id": 42,
+                "personnel_no": "",
+                "name": "",
+                "roles": "Механік",
+                "cells": ["Р"] * 30,
+            }
+        ]
+        self.assertEqual(
+            schedule.employee_schedule_filename(data, "pdf"),
+            "Простий_графік_роботи_2026-11_працівник-42.pdf",
+        )
+
     def test_different_groups_have_different_stable_names(self):
         data = sample_data(2026, 11, 30)
         first = dict(data); first["employees"] = data["employees"][:2]

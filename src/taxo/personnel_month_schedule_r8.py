@@ -97,7 +97,10 @@ def _employee_filename_label(employee, *, surname_only=False):
     if parts:
         visible = parts[:1] if surname_only else parts[:2]
         return _filename_token("-".join(visible), 32 if surname_only else 48)
-    return "ID-%s" % int(employee.get("employee_id") or 0)
+    personnel_no = _filename_token(employee.get("personnel_no"), 24)
+    if personnel_no != "без-назви":
+        return "працівник-%s" % personnel_no
+    return "працівник-%s" % int(employee.get("employee_id") or 0)
 
 
 def employee_schedule_filename(data, kind="pdf"):
