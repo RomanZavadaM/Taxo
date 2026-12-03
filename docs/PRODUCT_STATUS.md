@@ -1,17 +1,23 @@
 # Taxo — стан продукту
 
-**Актуально 03.12.2026:** Stable/Latest — **v10.27-r4**, exact source `10ee33ff66d8f79757ab40291ea7f709951421bb`; Current Test — **v10.27-r7**, exact source `f63c9fbf7530e562c60bd1cd9499aa4d531bb27f`, 8 assets, prerelease=true, publisher #47165097397 SUCCESS.
+**Актуально 03.12.2026:** Stable/Latest — **v10.27-r4**, exact source `10ee33ff66d8f79757ab40291ea7f709951421bb`; Current Test — **v10.27-r8**, exact source `a1f2eb2a045e44a86e55f0e6cb83077bcf0bbd48`, 8 assets, prerelease=true, publisher #47188508045 SUCCESS.
 
 ## Версії
 - **Stable / Latest:** [v10.27-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4)
-- **Current Test:** [v10.27-r7](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r7)
-- r7 exact source: `f63c9fbf7530e562c60bd1cd9499aa4d531bb27f`
-- r7 assets: 8 canonical assets; prerelease=true
-- **r7 scope:** vehicle-document report filename includes date + vehicle scope + status scope
+- **Current Test:** [v10.27-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r8)
+- r8 exact source: `a1f2eb2a045e44a86e55f0e6cb83077bcf0bbd48`
+- r8 assets: 8 canonical assets; prerelease=true
+- **r8 scope:** Control №340 PDF filename uses `Контроль_340_YYYY-MM_<ПІБ>.pdf`
 - **Previous Test:** v10.27-r5
 - **Previous Stable / rollback:** v10.27-r1
 
 ## Поточний функціональний стан
+
+### Контроль №340 — 10.27-r8
+- suggested PDF filename: `Контроль_340_YYYY-MM_<ПІБ>.pdf`;
+- calculations and PDF contents unchanged;
+- Issue #164 remains OPEN for the wider UX/report naming line.
+
 
 ### Назви звіту документів авто — 10.27-r7
 - для 4 комбінацій «в експлуатації/усі авто» × «проблемні/усі стани» формуються різні читабельні PDF/XLSX filename;
