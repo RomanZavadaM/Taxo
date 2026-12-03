@@ -25,6 +25,7 @@ if not exist "src\taxo\pdf_engine.py" goto :package_incomplete
 if not exist "src\taxo\vehicle_documents.py" goto :package_incomplete
 if not exist "src\taxo\vehicle_documents_ui.py" goto :package_incomplete
 if not exist "src\taxo\vehicle_documents_report_ui.py" goto :package_incomplete
+if not exist "src\taxo\vehicle_document_report_filename.py" goto :package_incomplete
 if not exist "src\taxo\vehicle_registry_ui.py" goto :package_incomplete
 if not exist "src\taxo\vehicle_form_ui.py" goto :package_incomplete
 if not exist "src\taxo\table_sorting.py" goto :package_incomplete
