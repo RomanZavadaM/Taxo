@@ -2599,3 +2599,12 @@
 - Historical release notes/recovery records remain historical.
 - Recovery remains OPEN until private profile/history + separate exactly-10 Drive r8 TEST checkpoint pass first/repeated/final 10/10 read-back.
 
+## 03.12.2026 — 10.27-r8 recovery CLOSED / COMPLETE
+
+- Public docs/recovery foundation: `1ba795120eedcd535e176ddf0344887e15209036`.
+- Private recovery anchor: `175bb3ad89ddb4ee265eb2289c0827e23866588b`.
+- Drive checkpoint `40_CURRENT_DOCS_2026-12-03_10.27-r8_TEST` / `1vlsGKuD-RHSnUE-SgO1iktUU2Lk7eKpp` contains exactly 10 standard documents.
+- First full 10/10 read-back PASS; after TAXO_PROFILE refresh, repeated full 10/10 read-back PASS.
+- Current Test remains `v10.27-r8`, exact source `a1f2eb2a045e44a86e55f0e6cb83077bcf0bbd48`, 8 assets; Stable/Latest remains `v10.27-r4`.
+- Final same-folder refresh after this public closeout is mirror verification only. No r9 product code started during recovery closeout.
+
