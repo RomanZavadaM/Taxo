@@ -3,13 +3,10 @@
 Cet arbre contient la documentation actuelle de Taxo en français. L’ukrainien reste la langue canonique des données métier ; la localisation ne modifie que l’affichage.
 
 ## État des versions
-- **Stable / Latest :** 10.27-r4, source exacte `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 assets inchangés, GitHub Latest.
-- **Current Test :** aucune prerelease séparée plus récente ; la prochaine révision libre est 10.27-r5.
-- **Stable précédente / rollback :** 10.27-r1.
-- r4 a été explicitement accepté par le propriétaire ; l’Issue #553 est fermée comme completed.
-
-## Langues dans Stable 10.27-r4
-Ukrainien, anglais, allemand, espagnol, français, coréen, japonais et chinois simplifié. La langue est choisie dans le menu, enregistrée puis appliquée après redémarrage. La localisation ne concerne que l’affichage : elle ne réécrit pas silencieusement les valeurs métier persistées, les données plan/réel, les données utilisateur libres ni les documents de sortie officiels ukrainiens.
+- **Stable / Latest :** 10.27-r4.
+- **Current Test :** 10.27-r5, source exacte `5555ec71fd1b08a01b68e0bc66e812448451933d`, 8 assets, prerelease=true.
+- r5 ne change que le nom proposé du P-5 afin de distinguer actifs et tous les employés.
+- L’Issue #164 reste ouverte pour la ligne UX plus large.
 
 ## Guides
 - [Démarrage rapide](guides/QUICK_START.md)
