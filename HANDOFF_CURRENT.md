@@ -1,27 +1,24 @@
 # HANDOFF_CURRENT — Taxo
 
-**02.12.2026 — Stable/Latest = v10.27-r1; Current Test = v10.27-r3.**
+**03.12.2026 — Stable/Latest = v10.27-r1; Current Test = v10.27-r4.**
 
 ## Підтверджена база
 - Stable/Latest: `v10.27-r1`, exact immutable source `2aed24532792c5c94a6a235ab69961891f1e30da`, 8 assets, prerelease=false, GitHub Latest.
-- Current Test: `v10.27-r3`, exact immutable product source `4a13bae3ef4790f01ae65e8da0717d7ea014aac7`, 8 canonical assets, prerelease=true, draft=false.
-- r3 exact-source proof: START #46957941240 — 1875/1875 PASS; Windows #46957941216; Win7 #46957941325; macOS #46957941162 — SUCCESS; Windows/Win7 Defender + integrity PASS.
-- r3 publisher #46969384618 — SUCCESS.
-- `.release/stable-current = 10.27-r1`; `.release/full-current = 10.27-r3`.
-- Issue #769 product scope is integrated: runtime UI, Windows/Win7 installer and current documentation support uk/en/de/es/fr/ko/ja/zh-CN.
-- Localization is display-only: persisted canonical business values remain Ukrainian; user/entity data is not phrase-translated; official Ukrainian output forms are not silently translated.
+- Current Test: `v10.27-r4`, exact immutable product source `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 canonical assets, prerelease=true, draft=false.
+- r4 exact-source proof: START #47072541871 — 1876/1876 PASS; Windows #47072541751; Win7 #47072542166; macOS #47072541783 — SUCCESS; Windows/Win7 Defender + integrity PASS.
+- r4 publisher #47074674630 — SUCCESS.
+- `.release/stable-current = 10.27-r1`; `.release/full-current = 10.27-r4`.
+- r4 fixes a stale «Змінити роль / примітку» dialog: after the active order changes, it can no longer write to the previously active order.
+- Issue #553 remains OPEN until manual owner acceptance of the end-to-end «Накази → Учасники / ТЗ → друк» path.
+- Runtime localization remains display-only in uk/en/de/es/fr/ko/ja/zh-CN; persisted business values and official Ukrainian output forms are unchanged.
 - Issue #290 remains OPEN for gradual modularization.
 
-## Recovery r3 — CLOSED / COMPLETE
-- Product PR #773 merged as exact product source `4a13bae3ef4790f01ae65e8da0717d7ea014aac7`.
-- Release-maintenance PR #776 merged as `c6df0135662f4bf745a408daf6395e3690a21c31`; it only hardens publisher retries/exact-source selection.
-- Final release-trigger PR #777 merged as `0b0006ab80b1c8717afb8ee7343c6053c6325b59`.
-- Public recovery foundation PR #778 merged as `210b57791f4dad72fcef68d27d7d4b4f96d80107`.
-- Published release: `v10.27-r3`, 8 assets, prerelease=true; Stable/Latest remains `v10.27-r1`.
-- Private recovery anchor: `4a109d9d8bc13d8605f3c96e1b284945ab7a895a`.
-- Canonical Drive checkpoint: `34_CURRENT_DOCS_2026-12-02_10.27-r3_TEST` / `11WCWiHYiZDiOA7uOOLBgMdwMQydCNAEj`.
-- Drive contains exactly 10 standard documents; first full read-back 10/10 PASS and repeated full read-back 10/10 PASS.
-- Recovery `10.27-r3 TEST` is **CLOSED / COMPLETE**.
+## Recovery r4 — OPEN
+- Product PR #780 merged as exact product source `10ee33ff66d8f79757ab40291ea7f709951421bb`.
+- Release-trigger PR #781 merged as `d32857b2b3fcf044d7a898b815893cac6db098e0`.
+- Published release: `v10.27-r4`, 8 assets, prerelease=true; Stable/Latest remains `v10.27-r1`.
+- Public recovery docs are being synchronized.
+- Recovery is not CLOSED until private `profile/taxo` is synchronized, a new canonical Drive checkpoint contains exactly 10 standard documents, full 10/10 read-back passes, final public/private marker is synchronized, and repeated 10/10 read-back passes.
 
 ## Next
-Start no new code until a fresh live reconciliation is complete. Stable stays `v10.27-r1` unless the owner explicitly promotes another release. Choose the next Taxo functional slice from the live backlog without a big-bang rewrite; Issue #290 modularization remains an architectural constraint, not a reason to move new code back into `main.py`.
+Complete r4 recovery only: public docs → private profile/log → Drive exactly 10 docs → first 10/10 read-back → final status marker → refresh changed copies + TAXO_PROFILE → repeated 10/10 read-back. Do not start another code revision and do not move Stable without an explicit owner command.
