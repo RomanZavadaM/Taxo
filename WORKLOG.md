@@ -2374,3 +2374,13 @@
 - Issue #553 remains OPEN because its acceptance rule requires manual owner acceptance.
 - Recovery r4 remains OPEN until public docs, private `profile/taxo` and a new 10-document Drive checkpoint are synchronized and repeatedly read back.
 
+## 03.12.2026 — 10.27-r4 recovery CLOSED / COMPLETE
+
+- Public recovery/docs PR #782 merged as `5c9848e192cfe77f7ac2001ac1a710c3bb332e40` after final START/Windows/Win7/macOS SUCCESS.
+- Stable/Latest remains `v10.27-r1`; Current Test remains `v10.27-r4`, exact immutable product source `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 canonical assets.
+- Private recovery anchor: `30afb85b4d0132e6497e1a642e7a782dc951cebd`.
+- Canonical Drive checkpoint `35_CURRENT_DOCS_2026-12-03_10.27-r4_TEST` / `1K17r2NQjjY8XN8TaBYPwEUuCXAfuI0Yk` contains exactly 10 standard recovery documents.
+- Full first read-back 10/10 PASS. TAXO_PROFILE was refreshed from private `profile/taxo`; repeated full read-back also passed 10/10.
+- Recovery `10.27-r4 TEST` is CLOSED / COMPLETE. Final same-folder refresh after this public closeout is mirror verification only.
+- No Stable promotion and no post-r4 product code occurred in this closeout.
+
