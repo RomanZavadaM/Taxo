@@ -8,9 +8,13 @@ Taxo is a desktop system for transport companies: staff and vehicles, schedules 
 
 **Stable / Latest:** [Taxo 10.27-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4), 8 unchanged canonical assets, exact product source `10ee33ff66d8f79757ab40291ea7f709951421bb`, prerelease=false, GitHub Latest. Exact-source START passed 1876/1876; Windows, Windows 7 and macOS Intel/ARM passed, including Windows/Win7 Defender and integrity gates. Promotion publisher #47096686322 succeeded.
 
-**Current Test:** [Taxo 10.27-r7](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r7), exact source `f63c9fbf7530e562c60bd1cd9499aa4d531bb27f`, 8 assets, prerelease=true; publisher #47165097397 succeeded. Stable/Latest remains 10.27-r4.
+**Current Test:** [Taxo 10.27-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r8), exact source `a1f2eb2a045e44a86e55f0e6cb83077bcf0bbd48`, 8 assets, prerelease=true; publisher #47188508045 succeeded. Stable/Latest remains 10.27-r4.
 
 **Previous Stable / rollback:** v10.27-r1 remains immutable.
+
+## What r8 changes
+
+In **Control №340 / one-driver balance**, the suggested PDF filename now matches the feature name and shared UX convention: `Контроль_340_YYYY-MM_<name>.pdf` instead of `Аналіз_340_<name>_YYYY_MM.pdf`. Calculations, PDF contents, driver/month selection, DB/schema, plan/fact, storage/backup and official Ukrainian output forms are unchanged. Issue #164 remains open for the broader UX/report-naming line.
 
 ## What r7 changes
 

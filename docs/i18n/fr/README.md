@@ -4,10 +4,10 @@ Cet arbre contient la documentation actuelle de Taxo en français. L’ukrainien
 
 ## État des versions
 - **Stable / Latest :** 10.27-r4.
-- **Current Test :** 10.27-r6, source exacte `5bf5b40001dc24d09600c4b0af9085038494cc64`, 8 assets, prerelease=true ; publisher #47151689394 SUCCESS.
-- r6 adapte le retour à la ligne dans Ordres → Participants / Véhicules aux fenêtres étroites tout en gardant les actions principales accessibles.
-- L’Issue #556 reste ouverte pour l’audit manuel DPI/navigation plus large.
-- Test précédent : 10.27-r5.
+- **Current Test :** 10.27-r8, source exacte `a1f2eb2a045e44a86e55f0e6cb83077bcf0bbd48`, 8 assets, prerelease=true ; publisher #47188508045 SUCCESS.
+- r8 modifie uniquement le nom PDF proposé du Contrôle №340 en `Контроль_340_YYYY-MM_<nom>.pdf` ; les calculs et le contenu PDF restent inchangés.
+- L’Issue #164 reste ouverte pour la ligne UX/noms de rapports ; l’Issue #556 reste ouverte pour l’acceptation manuelle DPI/navigation.
+- Test précédent : 10.27-r7.
 
 ## Guides
 - [Démarrage rapide](guides/QUICK_START.md)

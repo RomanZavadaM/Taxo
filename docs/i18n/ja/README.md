@@ -4,10 +4,10 @@
 
 ## 現在のバージョン
 - **Stable / Latest:** 10.27-r4
-- **Current Test:** 10.27-r6、正確な source `5bf5b40001dc24d09600c4b0af9085038494cc64`、assets 8 個、prerelease=true、publisher #47151689394 SUCCESS
-- r6 は 命令 → 参加者 / 車両 のテキスト折返しを狭いウィンドウに適応し、主要ボタンを到達可能なまま保ちます。
-- Issue #556 はより広い手動 DPI/ナビゲーション確認のため OPEN です。
-- 以前の Test: 10.27-r5
+- **Current Test:** 10.27-r8、正確な source `a1f2eb2a045e44a86e55f0e6cb83077bcf0bbd48`、assets 8 個、prerelease=true、publisher #47188508045 SUCCESS
+- r8 は Control №340 の提案 PDF ファイル名だけを `Контроль_340_YYYY-MM_<氏名>.pdf` に変更し、計算と PDF 内容は変わりません。
+- Issue #164 はより広い UX/レポート名改善のため、Issue #556 は手動 DPI/ナビゲーション確認のため OPEN のままです。
+- 以前の Test: 10.27-r7
 
 ## ガイド
 - [クイックスタート](guides/QUICK_START.md)

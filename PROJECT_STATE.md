@@ -1,6 +1,6 @@
 # PROJECT_STATE — Taxo
 
-**Підтверджено 03.12.2026: Stable/Latest = v10.27-r4; Current Test = v10.27-r7, exact product source `f63c9fbf7530e562c60bd1cd9499aa4d531bb27f`, 8 canonical assets, prerelease=true.**
+**Підтверджено 03.12.2026: Stable/Latest = v10.27-r4; Current Test = v10.27-r8, exact product source `a1f2eb2a045e44a86e55f0e6cb83077bcf0bbd48`, 8 canonical assets, prerelease=true.**
 
 ## Поточний Stable
 - `v10.27-r4`
@@ -9,14 +9,13 @@
 - previous Stable / rollback: `v10.27-r1`
 - `.release/stable-current = 10.27-r4`
 
-## Current Test — 10.27-r7
-- exact immutable source: `f63c9fbf7530e562c60bd1cd9499aa4d531bb27f`;
-- product PR #797 merge source and release target: `f63c9fbf7530e562c60bd1cd9499aa4d531bb27f`;
-- final PR head `433542e47398319117b21047a2d5e0ceb9a6819b` has identical tree `b58d4c2fcab22e4d6c7b38d247e8aa8e30bbe424`;
-- 8 canonical assets; prerelease=true;
-- final PR-head START **1892/1892 PASS**, Windows/Win7/macOS SUCCESS; merge-source push matrix also SUCCESS;
-- release trigger #798 → `bb9db295f87788ec6e1afa5b0b27d4b91fc3c80e`; publisher #47165097397 SUCCESS;
-- scope: vehicle-document status report filename now identifies report date, vehicle scope and status scope; report contents/filters unchanged.
+## Current Test — 10.27-r8
+- exact immutable source: `a1f2eb2a045e44a86e55f0e6cb83077bcf0bbd48`;
+- product PR #801 merged as this exact release target;
+- 8 canonical assets; prerelease=true; publisher #47188508045 SUCCESS;
+- exact-source START/Windows/Win7/macOS SUCCESS;
+- release trigger #802 → `b4c0ee8a2d2d5aa19ef70ac1761ebb5b0646f07d`;
+- scope: Control №340 suggested PDF filename is `Контроль_340_YYYY-MM_<ПІБ>.pdf`; calculation and PDF contents unchanged.
 
 ## Unified document catalog — current source families
 - `paper`
@@ -252,4 +251,11 @@ After final Drive refresh/read-back, next free code revision is **10.27-r2**. St
 - Stable/Latest remains `v10.27-r4`.
 - Issue #164 remains OPEN for broader UX/report naming; Issue #556 remains OPEN for broader/manual DPI/navigation acceptance.
 - Next free product revision after final mirror: `10.27-r8`.
+
+## 10.27-r8 — Control №340 filename / Current Test
+- Suggested PDF filename changed from `Аналіз_340_<ПІБ>_YYYY_MM.pdf` to `Контроль_340_YYYY-MM_<ПІБ>.pdf`.
+- Unsafe filename characters in the driver name remain sanitized.
+- Calculations, PDF contents, driver/month selection, DB/schema, plan/fact, storage/backup and official forms are unchanged.
+- Product owner remains `src/taxo/work_analysis_ext.py`; no new logic in `main.py`.
+- Recovery r8 remains OPEN until public/private/Drive repeated/final 10/10 closeout.
 

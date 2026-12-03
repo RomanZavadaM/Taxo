@@ -1,6 +1,12 @@
 # État du produit Taxo
 
-**Stable / Latest :** 10.27-r4, source exacte `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 assets, GitHub Latest. **Current Test :** 10.27-r7, source exacte `f63c9fbf7530e562c60bd1cd9499aa4d531bb27f`, 8 assets, prerelease=true ; publisher #47165097397 SUCCESS.
+**Stable / Latest :** 10.27-r4, source exacte `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 assets, GitHub Latest. **Current Test :** 10.27-r7, source exacte `a1f2eb2a045e44a86e55f0e6cb83077bcf0bbd48`, 8 assets, prerelease=true ; publisher #47188508045 SUCCESS.
+
+## 10.27-r8 — nom du Contrôle №340
+- nom PDF proposé : `Контроль_340_YYYY-MM_<nom>.pdf` ;
+- l’ancien `Аналіз_340_<nom>_YYYY_MM.pdf` n’est plus proposé ;
+- calculs, contenu PDF, sélection conducteur/mois, DB/schéma, plan/réel, stockage/sauvegarde restent inchangés ;
+- l’Issue #164 reste ouverte pour la ligne UX/noms de rapports plus large.
 
 ## 10.27-r7 — nom du rapport d’état des documents véhicule
 - le nom contient la date du rapport, le périmètre des véhicules et le périmètre des états ;

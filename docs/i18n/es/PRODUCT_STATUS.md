@@ -1,6 +1,12 @@
 # Estado del producto Taxo
 
-**Stable / Latest:** 10.27-r4, fuente exacta `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 assets, GitHub Latest. **Current Test:** 10.27-r7, fuente exacta `f63c9fbf7530e562c60bd1cd9499aa4d531bb27f`, 8 assets, prerelease=true; publisher #47165097397 SUCCESS.
+**Stable / Latest:** 10.27-r4, fuente exacta `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 assets, GitHub Latest. **Current Test:** 10.27-r8, fuente exacta `a1f2eb2a045e44a86e55f0e6cb83077bcf0bbd48`, 8 assets, prerelease=true; publisher #47188508045 SUCCESS.
+
+## 10.27-r8 — nombre de Control №340
+- nombre PDF sugerido: `Контроль_340_YYYY-MM_<nombre>.pdf`;
+- ya no se sugiere `Аналіз_340_<nombre>_YYYY_MM.pdf`;
+- no cambian cálculos, contenido PDF, selección conductor/mes, DB/esquema, plan/real, almacenamiento/backup;
+- Issue #164 sigue abierto para la línea UX/nombres de informes más amplia.
 
 ## 10.27-r7 — nombre del informe de documentos del vehículo
 - el nombre incluye fecha del informe, alcance de vehículos y alcance de estados;

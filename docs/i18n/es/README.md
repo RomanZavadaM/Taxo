@@ -4,10 +4,10 @@ Este árbol contiene la documentación actual de Taxo en español. El ucraniano 
 
 ## Estado de versiones
 - **Stable / Latest:** 10.27-r4.
-- **Current Test:** 10.27-r6, fuente exacta `5bf5b40001dc24d09600c4b0af9085038494cc64`, 8 assets, prerelease=true; publisher #47151689394 SUCCESS.
-- r6 adapta el ajuste de texto de Órdenes → Participantes / Vehículos a ventanas estrechas y mantiene accesibles las acciones principales.
-- Issue #556 sigue abierto para la auditoría manual más amplia de DPI/navegación.
-- Test anterior: 10.27-r5.
+- **Current Test:** 10.27-r8, fuente exacta `a1f2eb2a045e44a86e55f0e6cb83077bcf0bbd48`, 8 assets, prerelease=true; publisher #47188508045 SUCCESS.
+- r8 solo cambia el nombre PDF sugerido de Control №340 a `Контроль_340_YYYY-MM_<nombre>.pdf`; los cálculos y el contenido PDF no cambian.
+- Issue #164 sigue abierto para la línea UX/nombres de informes; Issue #556 sigue abierto para la aceptación manual de DPI/navegación.
+- Test anterior: 10.27-r7.
 
 ## Guías
 - [Inicio rápido](guides/QUICK_START.md)

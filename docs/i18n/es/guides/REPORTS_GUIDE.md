@@ -11,3 +11,6 @@ PDF/imágenes pueden verse internamente; DOCX se abre externamente cuando corres
 ## Nombres de archivo del informe de documentos del vehículo — 10.27-r7
 El nombre sugerido para PDF/XLSX incluye ahora fecha del informe, alcance de vehículos (`en servicio` o `todos`) y alcance de estados (`problemas/avisos` o `todos los estados`). El contenido y los filtros no cambian; solo se evita que distintas combinaciones propongan el mismo nombre.
 
+## Nombre PDF de Control №340 — 10.27-r8
+Para **Control №340 / balance de un conductor**, el nombre PDF sugerido ahora es `Контроль_340_YYYY-MM_<nombre>.pdf` en lugar de `Аналіз_340_<nombre>_YYYY_MM.pdf`. Los cálculos, el contenido PDF y los datos del informe no cambian; solo cambia el nombre sugerido.
+

@@ -11,3 +11,6 @@ PDF/images peuvent être vus en interne ; DOCX s’ouvre à l’extérieur selon
 ## Noms de fichier du rapport des documents véhicule — 10.27-r7
 Le nom proposé pour PDF/XLSX contient désormais la date du rapport, le périmètre des véhicules (`en exploitation` ou `tous`) et le périmètre des états (`problèmes/alertes` ou `tous les états`). Le contenu et les filtres ne changent pas ; seul le risque de collision entre plusieurs sélections est supprimé.
 
+## Nom PDF du Contrôle №340 — 10.27-r8
+Pour **Contrôle №340 / bilan d’un conducteur**, le nom PDF proposé est désormais `Контроль_340_YYYY-MM_<nom>.pdf` au lieu de `Аналіз_340_<nom>_YYYY_MM.pdf`. Les calculs, le contenu PDF et les données du rapport restent inchangés ; seul le nom proposé change.
+

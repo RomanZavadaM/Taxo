@@ -4,10 +4,10 @@ This tree is the current English documentation for Taxo. The canonical business-
 
 ## Current release state
 - **Stable / Latest:** 10.27-r4.
-- **Current Test:** 10.27-r7, exact source `f63c9fbf7530e562c60bd1cd9499aa4d531bb27f`, 8 assets, prerelease=true; publisher #47165097397 SUCCESS.
-- r7 gives each vehicle-document status-report selection a distinct filename containing date + vehicle scope + status scope.
+- **Current Test:** 10.27-r8, exact source `a1f2eb2a045e44a86e55f0e6cb83077bcf0bbd48`, 8 assets, prerelease=true; publisher #47188508045 SUCCESS.
+- r8 changes only the suggested Control №340 PDF filename to `Контроль_340_YYYY-MM_<name>.pdf`; calculations and PDF contents stay unchanged.
 - Issue #164 remains open for the broader UX/report-naming program; Issue #556 remains open for manual DPI/navigation acceptance.
-- Previous Test: 10.27-r6.
+- Previous Test: 10.27-r7.
 
 ## Guides
 - [Quick start](guides/QUICK_START.md)

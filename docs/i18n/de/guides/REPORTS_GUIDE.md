@@ -15,3 +15,6 @@ PDF/Bilder können intern angesehen werden; DOCX wird bei Bedarf extern geöffne
 ## Dateinamen des Fahrzeugdokumentberichts — 10.27-r7
 Der vorgeschlagene PDF/XLSX-Dateiname enthält jetzt Berichtsdatum, Fahrzeugumfang (`in Betrieb` oder `alle Fahrzeuge`) und Statusumfang (`Probleme/Warnungen` oder `alle Status`). Inhalt und Filter des Berichts bleiben unverändert; nur Kollisionen verschiedener Filterkombinationen beim Speichern werden vermieden.
 
+## PDF-Dateiname für Kontrolle №340 — 10.27-r8
+Für **Kontrolle №340 / Bilanz eines Fahrers** lautet der vorgeschlagene PDF-Dateiname jetzt `Контроль_340_YYYY-MM_<Name>.pdf` statt `Аналіз_340_<Name>_YYYY_MM.pdf`. Berechnungen, PDF-Inhalt und Berichtsdaten bleiben unverändert; geändert wird nur der vorgeschlagene Dateiname.
+

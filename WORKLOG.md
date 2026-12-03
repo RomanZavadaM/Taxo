@@ -2579,3 +2579,23 @@
 - Feature assertions, report calculation logic, PDF contents, DB/schema/plan-fact/storage contracts and Stable marker were not weakened or changed.
 - This commit is the final non-skip exact-head validation trigger after reconciliation.
 
+## 03.12.2026 — 10.27-r8 Current Test published
+
+- Bounded Issue #164 slice: «Контроль №340 / баланс одного водія» now suggests `Контроль_340_YYYY-MM_<ПІБ>.pdf`.
+- Product PR #801 merged as exact immutable source `a1f2eb2a045e44a86e55f0e6cb83077bcf0bbd48`.
+- Exact-source START/Windows/Win7/macOS SUCCESS.
+- Release-trigger PR #802 merged as `b4c0ee8a2d2d5aa19ef70ac1761ebb5b0646f07d`; publisher #47188508045 SUCCESS.
+- Live `v10.27-r8`: prerelease=true, draft=false, exact target `a1f2eb2a045e44a86e55f0e6cb83077bcf0bbd48`, exactly 8 canonical assets.
+- Stable/Latest remains `v10.27-r4`.
+- Calculations/PDF contents, DB/schema, plan/fact, storage/backup and official Ukrainian forms are unchanged.
+- Recovery r8 is OPEN until public/private/Drive repeated/final 10/10 closeout.
+
+## 03.12.2026 — 10.27-r8 public documentation synchronization ready
+
+- Live Current Test: `v10.27-r8`, exact immutable source `a1f2eb2a045e44a86e55f0e6cb83077bcf0bbd48`, 8 canonical assets, prerelease=true; publisher #47188508045 SUCCESS.
+- Exact-source START #47184439040 — **1892/1892 PASS**; Windows/Win7/macOS SUCCESS.
+- r8 changes only the suggested Control №340 PDF filename to `Контроль_340_YYYY-MM_<ПІБ>.pdf`; calculations/PDF contents and data contracts are unchanged.
+- Current README/product/release/recovery docs and uk/en/de/es/fr/ko/ja/zh-CN README/PRODUCT_STATUS/REPORTS_GUIDE trees are synchronized to r8.
+- Historical release notes/recovery records remain historical.
+- Recovery remains OPEN until private profile/history + separate exactly-10 Drive r8 TEST checkpoint pass first/repeated/final 10/10 read-back.
+

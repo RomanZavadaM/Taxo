@@ -8,9 +8,13 @@ Taxo 是面向运输企业的桌面系统：员工与车辆、排班与工作时
 
 **Stable / Latest：** [Taxo 10.27-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4)，8 个未改变的规范发布文件，精确产品源码 `10ee33ff66d8f79757ab40291ea7f709951421bb`，`prerelease=false`，GitHub Latest。精确源码 START 1876/1876 通过；Windows、Windows 7、macOS Intel/ARM 以及 Windows/Win7 Defender 与完整性检查均通过；promotion publisher #47096686322 成功。
 
-**Current Test：** [Taxo 10.27-r7](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r7)，精确源码 `f63c9fbf7530e562c60bd1cd9499aa4d531bb27f`，8 个 assets，prerelease=true，publisher #47165097397 成功。Stable/Latest 仍为 10.27-r4。
+**Current Test：** [Taxo 10.27-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r8)，精确源码 `a1f2eb2a045e44a86e55f0e6cb83077bcf0bbd48`，8 个 assets，prerelease=true，publisher #47188508045 成功。Stable/Latest 仍为 10.27-r4。
 
 **上一 Stable / rollback：** v10.27-r1 保持不变。
+
+## 10.27-r8 变化
+
+在 **Control №340 / 单个驾驶员余额** 中，建议的 PDF 文件名现在与功能名称和统一 UX 规则一致：`Контроль_340_YYYY-MM_<姓名>.pdf`，替代旧的 `Аналіз_340_<姓名>_YYYY_MM.pdf`。计算、PDF 内容、驾驶员/月选择、DB/schema、plan/fact、storage/backup 以及官方乌克兰语输出表单均未改变。Issue #164 仍保持 OPEN，用于更广泛的 UX/报告命名工作。
 
 ## 10.27-r7 变化
 

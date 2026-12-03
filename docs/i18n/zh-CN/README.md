@@ -4,10 +4,10 @@
 
 ## 当前版本
 - **Stable / Latest：** 10.27-r4
-- **Current Test：** 10.27-r6，精确源码 `5bf5b40001dc24d09600c4b0af9085038494cc64`，8 个 assets，prerelease=true，publisher #47151689394 SUCCESS
-- r6 让“命令 → 参与人员 / 车辆”的文本换行适应窄窗口，并保持主要按钮可访问。
-- Issue #556 继续保持 OPEN，用于更广泛的手动 DPI/导航验收。
-- 上一 Test：10.27-r5
+- **Current Test：** 10.27-r8，精确源码 `a1f2eb2a045e44a86e55f0e6cb83077bcf0bbd48`，8 个 assets，prerelease=true，publisher #47188508045 SUCCESS
+- r8 仅将 Control №340 的建议 PDF 文件名改为 `Контроль_340_YYYY-MM_<姓名>.pdf`，计算和 PDF 内容不变。
+- Issue #164 继续用于更广泛的 UX/报告命名工作，Issue #556 继续用于手动 DPI/导航验收。
+- 上一 Test：10.27-r7
 
 ## 使用指南
 - [快速开始](guides/QUICK_START.md)

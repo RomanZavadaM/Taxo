@@ -1,6 +1,12 @@
 # Taxo 产品状态
 
-**Stable / Latest：** 10.27-r4，精确源码 `10ee33ff66d8f79757ab40291ea7f709951421bb`，8 个 assets，GitHub Latest。**Current Test：** 10.27-r7，精确源码 `f63c9fbf7530e562c60bd1cd9499aa4d531bb27f`，8 个 assets，prerelease=true，publisher #47165097397 SUCCESS。
+**Stable / Latest：** 10.27-r4，精确源码 `10ee33ff66d8f79757ab40291ea7f709951421bb`，8 个 assets，GitHub Latest。**Current Test：** 10.27-r7，精确源码 `a1f2eb2a045e44a86e55f0e6cb83077bcf0bbd48`，8 个 assets，prerelease=true，publisher #47188508045 SUCCESS。
+
+## 10.27-r8 — Control №340 文件名
+- 建议 PDF 文件名：`Контроль_340_YYYY-MM_<姓名>.pdf`；
+- 不再建议旧格式 `Аналіз_340_<姓名>_YYYY_MM.pdf`；
+- 计算、PDF 内容、驾驶员/月选择、DB/schema、plan/fact、storage/backup 均未改变；
+- Issue #164 仍保持 OPEN，用于更广泛的 UX/报告命名工作。
 
 ## 10.27-r7 — 车辆文档状态报表文件名
 - 文件名包含状态日期、车辆范围和状态范围；
