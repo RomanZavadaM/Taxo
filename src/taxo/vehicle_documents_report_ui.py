@@ -13,6 +13,7 @@ from tkinter import filedialog, messagebox, ttk
 
 from document_viewer import open_document
 from output_files import open_external
+from vehicle_document_report_filename import vehicle_document_report_filename
 from vehicle_documents import (
     display_date,
     ensure_vehicle_documents_schema,
@@ -162,7 +163,9 @@ def open_vehicle_documents_report(
             rows = [row for row in rows if row["rank"] < 3]
         target = cache["date"]
         suffix = ".pdf" if kind == "pdf" else ".xlsx"
-        initial = f"Стан_документів_авто_{target.isoformat()}{suffix}"
+        initial = vehicle_document_report_filename(
+            target, bool(active_only.get()), bool(only_issues.get()), kind
+        )
         path = filedialog.asksaveasfilename(
             parent=win,
             title="Зберегти звіт стану документів авто",
