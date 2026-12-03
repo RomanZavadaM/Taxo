@@ -15,7 +15,6 @@ on:
       - '!PROJECT_STATE.md'
       - '!WORKLOG.md'
       - '!docs/**'
-      - 'docs/releases/**'
   pull_request:
     paths:
       - '**'
@@ -26,7 +25,6 @@ on:
       - '!PROJECT_STATE.md'
       - '!WORKLOG.md'
       - '!docs/**'
-      - 'docs/releases/**'
   workflow_dispatch:
 
 permissions:

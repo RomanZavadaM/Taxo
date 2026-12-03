@@ -2413,3 +2413,13 @@
 - Stable recovery `10.27-r4` is CLOSED / COMPLETE. Final same-folder refresh after this public closeout is mirror verification only.
 - No 10.27-r5 product code occurred during closeout.
 
+## 03.12.2026 — maintenance: Issue #251 docs-only CI scope
+
+- Fresh evidence: docs/recovery PR #785 changed only documentation but still ran START, Windows, Windows 7 and macOS full workflows.
+- Root cause in workflow triggers: `docs/releases/**` was explicitly re-enabled after `!docs/**`; Windows PR classifier also excluded `docs/releases/**` from docs-only classification.
+- Maintenance branch `maintenance/ci-docs-only-r1` removes release notes/index from heavy START/Win7/macOS triggers.
+- Windows PR check remains present for every PR, but all heavy product/build/security steps stay skipped when the changed files are only root documentation or `docs/**`; multilingual documentation verification still runs and now explicitly includes zh-CN.
+- Workflow/build/security/test changes remain product-sensitive and still trigger full platform CI.
+- Added `tests/test_ci_docs_only_scope.py` to prevent release docs from silently re-enabling heavy builds.
+- No Taxo product version, product source, schema, plan/fact, user data or Stable/Latest marker is changed by this maintenance slice.
+

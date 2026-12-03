@@ -14,7 +14,6 @@ on:
       - '!PROJECT_STATE.md'
       - '!WORKLOG.md'
       - '!docs/**'
-      - 'docs/releases/**'
   pull_request:
 
 permissions:
@@ -57,8 +56,8 @@ jobs:
           $rootDocs = @('README.md','START_HERE.md','HANDOFF_CURRENT.md','PROJECT_RULES.md','PROJECT_STATE.md','WORKLOG.md')
           foreach ($file in $files) {
             $isRootDoc = $file -in $rootDocs
-            $isOrdinaryDocsTree = $file.StartsWith('docs/') -and -not $file.StartsWith('docs/releases/')
-            if (-not ($isRootDoc -or $isOrdinaryDocsTree)) { $docsOnly = $false; break }
+            $isDocsTree = $file.StartsWith('docs/')
+            if (-not ($isRootDoc -or $isDocsTree)) { $docsOnly = $false; break }
           }
           "docs_only=$($docsOnly.ToString().ToLowerInvariant())" >> $env:GITHUB_OUTPUT
 
@@ -88,7 +87,8 @@ jobs:
           $required = @(
             'README.md',
             'docs/i18n/README.en.md','docs/i18n/README.de.md','docs/i18n/README.es.md',
-            'docs/i18n/README.fr.md','docs/i18n/README.ko.md','docs/i18n/README.ja.md'
+            'docs/i18n/README.fr.md','docs/i18n/README.ko.md','docs/i18n/README.ja.md',
+            'docs/i18n/README.zh-CN.md'
           )
           foreach ($file in $required) {
             if (!(Test-Path $file)) { throw "Missing documentation file: $file" }
