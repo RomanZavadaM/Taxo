@@ -7,3 +7,7 @@ No se inventan hechos ausentes. PDF está orientado a impresión; Excel a edici�
 En horarios de personal seleccione explícitamente personas. Informes de vehículos son sensibles a fecha; el control local no depende de conciliación estatal.
 
 PDF/imágenes pueden verse internamente; DOCX se abre externamente cuando corresponde. Si falta un archivo generado, regenérelo desde su registro propietario.
+
+## Nombres de archivo del informe de documentos del vehículo — 10.27-r7
+El nombre sugerido para PDF/XLSX incluye ahora fecha del informe, alcance de vehículos (`en servicio` o `todos`) y alcance de estados (`problemas/avisos` o `todos los estados`). El contenido y los filtros no cambian; solo se evita que distintas combinaciones propongan el mismo nombre.
+
