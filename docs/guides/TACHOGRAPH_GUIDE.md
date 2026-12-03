@@ -1,8 +1,8 @@
-# Робота з тахографом — Taxo Stable 10.27-r1
+# Робота з тахографом — Taxo Stable 10.27-r4
 
-**Актуально 01.12.2026:** Stable/Latest — **10.27-r1**, exact product source `2aed24532792c5c94a6a235ab69961891f1e30da`, 8 assets, prerelease=false, GitHub Latest; exact-source START 1839/1839 + Windows/Win7/macOS + Defender/integrity PASS. Current Test — **10.27-r2**, exact source `689813d2faa67a8e46a6f1c25e696841d9fa2a4a`; наступна вільна ревізія після recovery — **10.27-r3**.
+**Актуально 03.12.2026:** Stable/Latest — **10.27-r4**, exact product source `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 unchanged assets, prerelease=false, GitHub Latest; exact-source START 1876/1876 + Windows/Win7/macOS + Defender/integrity PASS; promotion publisher #47096686322 SUCCESS. Окремого новішого Current Test немає; наступна вільна ревізія — **10.27-r5**.
 
-> **10.26-r10:** користувацька логіка цього розділу не змінювалася. r10 — architecture-only slice: одометр/пробіг шляхівки винесено з `main.py` у `waybill_odometer.py`; Stable r4 та функції r5–r9 збережені.
+> **Stable 10.27-r4:** тахографічна логіка не змінювалася; r4 стосується лише захисту редагування учасника наказу.
 
 > **10.26-r8:** r8 не змінює роботу тахографа. Функція, додана в 10.26-r7, лишається чинною: тахографічні скани тепер також видно в єдиному каталозі «Документи». Каталог не копіює scan: він читає `Data/TachographScans` за stable `discs.id`. «Відкрити вибране» відкриває файл, а «Перейти до джерела» відкриває цей exact запис у вкладці «Тахограф» без запуску автоматичного розпізнавання. Для повної резервної копії scan bytes має бути ввімкнена штатна опція тахографічних сканів.
 
