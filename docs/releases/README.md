@@ -4,12 +4,13 @@
 
 **Current main:** 10.27-r4; exact immutable product/release source `10ee33ff66d8f79757ab40291ea7f709951421bb`; START 1876/1876 + Windows/Win7/macOS + Defender/integrity PASS.
 
-**Current Test release:** [10.27-r5](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r5), exact source `5555ec71fd1b08a01b68e0bc66e812448451933d`, 8 assets, prerelease=true; publisher #47139184537 SUCCESS.
+**Current Test release:** [10.27-r6](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r6), exact source `5bf5b40001dc24d09600c4b0af9085038494cc64`, 8 assets, prerelease=true.
 
 **Previous Stable / rollback:** [10.27-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r1), exact source `2aed24532792c5c94a6a235ab69961891f1e30da`.
 
 **Older rollback:** [10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4).
 
+- [Примітки 10.27-r6](RELEASE_NOTES_v10.27-r6.md)
 - [Примітки 10.27-r5](RELEASE_NOTES_v10.27-r5.md)
 - [Примітки 10.27-r4 — Stable](RELEASE_NOTES_v10.27-r4.md)
 - [Примітки 10.27-r3](RELEASE_NOTES_v10.27-r3.md)

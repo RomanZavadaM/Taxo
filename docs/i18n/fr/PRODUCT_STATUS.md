@@ -1,6 +1,13 @@
 # État du produit Taxo
 
-**Stable / Latest :** 10.27-r4, source exacte `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 assets, GitHub Latest. **Current Test :** 10.27-r5, source exacte `5555ec71fd1b08a01b68e0bc66e812448451933d`, 8 assets, prerelease=true ; publisher #47139184537 SUCCESS.
+**Stable / Latest :** 10.27-r4, source exacte `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 assets, GitHub Latest. **Current Test :** 10.27-r6, source exacte `5bf5b40001dc24d09600c4b0af9085038494cc64`, 8 assets, prerelease=true ; publisher #47151689394 SUCCESS.
+
+## 10.27-r6 — participants dans les fenêtres étroites
+- l’aide de sélection et l’identité d’édition adaptent le retour à la ligne à la largeur réelle ;
+- la régression live Tk couvre le picker 760×520 et le dialogue 520×240 ;
+- les actions principales restent visibles et dans les limites du dialogue ;
+- DB/schéma/business/storage et formulaires officiels ukrainiens ne changent pas ;
+- l’Issue #556 reste ouverte pour l’acceptation manuelle DPI/navigation plus large.
 
 ## 10.27-r5 — nom P-5 selon le périmètre
 - actifs uniquement : `Табель_П5_YYYY-MM_активні-працівники.*` ;

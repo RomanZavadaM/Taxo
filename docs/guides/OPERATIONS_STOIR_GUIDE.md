@@ -1,12 +1,14 @@
 # Експлуатація та СТОІР — Taxo Stable 10.27-r4
 
-> **Актуально 03.12.2026:** Stable/Latest — **10.27-r4**, exact product source `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 unchanged assets, prerelease=false, GitHub Latest; exact-source START 1876/1876 + Windows/Win7/macOS + Defender/integrity PASS; promotion publisher #47096686322 SUCCESS. Окремого новішого Current Test немає; наступна вільна ревізія — **10.27-r5**.
+> **Актуально 03.12.2026:** Stable/Latest — **10.27-r4**; Current Test — **10.27-r6**, exact product source `5bf5b40001dc24d09600c4b0af9085038494cc64`, 8 assets, prerelease=true, publisher #47151689394 SUCCESS.
 >
 > Runtime UI та Windows/Windows 7 installer підтримують uk/en/de/es/fr/ko/ja/zh-CN; українська лишається канонічною мовою persisted business values, локалізація — display-only.
 
 > **Stable 10.27-r4:** у «Накази → Учасники / ТЗ» додано захист від stale edit-dialog після зміни active order; решта експлуатаційної/СТОІР логіки та документні можливості збережені.
 
 Це короткий робочий порядок для щоденної експлуатації транспорту. Він описує, **з чого починати**, а не внутрішню будову Taxo.
+
+> **Current Test 10.27-r6:** у «Накази → Учасники / ТЗ» picker hint та identity у редагуванні динамічно переносять текст за реальною шириною; live regression перевіряє 760×520 і 520×240. Business logic/DB/storage не змінені.
 
 ## 1. З чого почати
 

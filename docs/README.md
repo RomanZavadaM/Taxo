@@ -3,8 +3,8 @@
 ## Актуальний стан — 03.12.2026
 
 - **Stable / Latest:** 10.27-r4.
-- **Current Test:** 10.27-r5, exact source `5555ec71fd1b08a01b68e0bc66e812448451933d`, 8 assets, prerelease=true.
-- r5 змінює лише запропоноване ім'я файла П-5: період + active/all employee scope.
+- **Current Test:** 10.27-r6, exact source `5bf5b40001dc24d09600c4b0af9085038494cc64`, 8 assets, prerelease=true.
+- r6 змінює лише компонування «Накази → Учасники / ТЗ» у вузьких вікнах; r5 P-5 filename scope збережений.
 - Stable localization boundary лишається uk/en/de/es/fr/ko/ja/zh-CN, display-only.
 - Історичні release notes/audits не переписуються як поточний стан.
 

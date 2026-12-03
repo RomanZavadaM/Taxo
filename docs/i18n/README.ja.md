@@ -8,9 +8,13 @@ Taxo は運送事業者向けのデスクトップシステムです。従業員
 
 **Stable / Latest:** [Taxo 10.27-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4)、変更されていない canonical assets 8 個、正確な product source `10ee33ff66d8f79757ab40291ea7f709951421bb`、prerelease=false、GitHub Latest です。exact-source START は 1876/1876、Windows、Windows 7、macOS Intel/ARM、Windows/Win7 Defender・integrity gate は成功し、promotion publisher #47096686322 も成功しました。
 
-**Current Test:** [Taxo 10.27-r5](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r5)、正確な source `5555ec71fd1b08a01b68e0bc66e812448451933d`、8 assets、prerelease=true、publisher #47139184537 成功。Stable/Latest は 10.27-r4 のままです。
+**Current Test:** [Taxo 10.27-r6](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r6)、正確な source `5bf5b40001dc24d09600c4b0af9085038494cc64`、8 assets、prerelease=true、publisher #47151689394 成功。Stable/Latest は 10.27-r4 のままです。
 
 **以前の Stable / rollback:** v10.27-r1 は変更せず保持されます。
+
+## r6 の変更内容
+
+**命令 → 参加者 / 車両**で、選択ヒントと編集ダイアログの identity が実際のコンテナ幅に合わせて動的に折り返されます。Live Tk regression は picker 760×520、edit dialog 520×240 で主要ボタンが引き続き到達可能であることを確認します。UI のみの変更で、DB/schema、業務ロジック、storage、公式ウクライナ語出力様式は変更しません。Issue #556 はより広い手動 DPI/ナビゲーション受入のため OPEN のままです。
 
 ## r5 の変更内容
 

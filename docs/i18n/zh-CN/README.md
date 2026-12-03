@@ -4,9 +4,10 @@
 
 ## 当前版本
 - **Stable / Latest：** 10.27-r4
-- **Current Test：** 10.27-r5，精确源码 `5555ec71fd1b08a01b68e0bc66e812448451933d`，8 个 assets，prerelease=true
-- r5 仅改变 P-5 建议文件名，以区分活动员工与全部员工。
-- Issue #164 继续用于更广泛的 UX 工作。
+- **Current Test：** 10.27-r6，精确源码 `5bf5b40001dc24d09600c4b0af9085038494cc64`，8 个 assets，prerelease=true，publisher #47151689394 SUCCESS
+- r6 让“命令 → 参与人员 / 车辆”的文本换行适应窄窗口，并保持主要按钮可访问。
+- Issue #556 继续保持 OPEN，用于更广泛的手动 DPI/导航验收。
+- 上一 Test：10.27-r5
 
 ## 使用指南
 - [快速开始](guides/QUICK_START.md)

@@ -8,9 +8,13 @@ Taxo es un sistema de escritorio para empresas de transporte: personal y vehícu
 
 **Stable / Latest:** [Taxo 10.27-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4), 8 archivos canónicos sin cambios, fuente exacta del producto `10ee33ff66d8f79757ab40291ea7f709951421bb`, prerelease=false, GitHub Latest. START exact-source pasó 1876/1876; Windows, Windows 7 y macOS Intel/ARM, además de Defender/integridad de Windows/Win7, pasaron. El publisher de promoción #47096686322 terminó correctamente.
 
-**Current Test:** [Taxo 10.27-r5](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r5), fuente exacta `5555ec71fd1b08a01b68e0bc66e812448451933d`, 8 assets, prerelease=true; publisher #47139184537 correcto. Stable/Latest sigue en 10.27-r4.
+**Current Test:** [Taxo 10.27-r6](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r6), fuente exacta `5bf5b40001dc24d09600c4b0af9085038494cc64`, 8 assets, prerelease=true; publisher #47151689394 correcto. Stable/Latest sigue en 10.27-r4.
 
 **Stable anterior / rollback:** v10.27-r1 se conserva sin cambios.
+
+## Cambios de r6
+
+En **Órdenes → Participantes / Vehículos**, la ayuda de selección y la identidad del diálogo de edición ajustan ahora el salto de línea al ancho real del contenedor. La regresión Tk verifica el selector a 760×520 y el diálogo de edición a 520×240, incluidas las acciones principales accesibles. Es un cambio solo de UI: no cambia DB/esquema, lógica de negocio, almacenamiento ni formularios oficiales ucranianos. Issue #556 sigue abierto para la aceptación manual más amplia de DPI/navegación.
 
 ## Cambios de r5
 

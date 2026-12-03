@@ -4,9 +4,10 @@ Cet arbre contient la documentation actuelle de Taxo en français. L’ukrainien
 
 ## État des versions
 - **Stable / Latest :** 10.27-r4.
-- **Current Test :** 10.27-r5, source exacte `5555ec71fd1b08a01b68e0bc66e812448451933d`, 8 assets, prerelease=true.
-- r5 ne change que le nom proposé du P-5 afin de distinguer actifs et tous les employés.
-- L’Issue #164 reste ouverte pour la ligne UX plus large.
+- **Current Test :** 10.27-r6, source exacte `5bf5b40001dc24d09600c4b0af9085038494cc64`, 8 assets, prerelease=true ; publisher #47151689394 SUCCESS.
+- r6 adapte le retour à la ligne dans Ordres → Participants / Véhicules aux fenêtres étroites tout en gardant les actions principales accessibles.
+- L’Issue #556 reste ouverte pour l’audit manuel DPI/navigation plus large.
+- Test précédent : 10.27-r5.
 
 ## Guides
 - [Démarrage rapide](guides/QUICK_START.md)

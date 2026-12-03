@@ -8,9 +8,13 @@ Taxo는 운송 사업자를 위한 데스크톱 시스템입니다. 직원과 �
 
 **Stable / Latest:** [Taxo 10.27-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4), 변경되지 않은 canonical asset 8개, 정확한 제품 소스 `10ee33ff66d8f79757ab40291ea7f709951421bb`, prerelease=false, GitHub Latest입니다. exact-source START 1876/1876, Windows, Windows 7, macOS Intel/ARM 및 Windows/Win7 Defender·무결성 검사를 통과했고 promotion publisher #47096686322도 성공했습니다.
 
-**Current Test:** [Taxo 10.27-r5](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r5), 정확한 소스 `5555ec71fd1b08a01b68e0bc66e812448451933d`, asset 8개, prerelease=true, publisher #47139184537 성공. Stable/Latest는 10.27-r4입니다.
+**Current Test:** [Taxo 10.27-r6](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r6), 정확한 소스 `5bf5b40001dc24d09600c4b0af9085038494cc64`, asset 8개, prerelease=true, publisher #47151689394 성공. Stable/Latest는 10.27-r4입니다.
 
 **이전 Stable / rollback:** v10.27-r1은 변경 없이 보존됩니다.
+
+## r6 변경 사항
+
+**명령 → 참여자 / 차량**에서 선택 안내와 편집 창의 identity가 실제 컨테이너 너비에 맞춰 동적으로 줄바꿈됩니다. Live Tk regression은 picker 760×520, edit dialog 520×240에서 주요 버튼이 계속 접근 가능한지 확인합니다. UI 전용 변경이며 DB/schema, 업무 로직, storage, 공식 우크라이나어 출력 양식은 바뀌지 않습니다. Issue #556은 더 넓은 수동 DPI/내비게이션 승인 작업을 위해 열려 있습니다.
 
 ## r5 변경 사항
 

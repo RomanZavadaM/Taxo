@@ -1,6 +1,13 @@
 # Estado del producto Taxo
 
-**Stable / Latest:** 10.27-r4, fuente exacta `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 assets, GitHub Latest. **Current Test:** 10.27-r5, fuente exacta `5555ec71fd1b08a01b68e0bc66e812448451933d`, 8 assets, prerelease=true; publisher #47139184537 SUCCESS.
+**Stable / Latest:** 10.27-r4, fuente exacta `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 assets, GitHub Latest. **Current Test:** 10.27-r6, fuente exacta `5bf5b40001dc24d09600c4b0af9085038494cc64`, 8 assets, prerelease=true; publisher #47151689394 SUCCESS.
+
+## 10.27-r6 — participantes en ventanas estrechas
+- la ayuda de selección y la identidad de edición ajustan el texto al ancho real;
+- la regresión live Tk cubre picker 760×520 y diálogo 520×240;
+- las acciones principales siguen visibles y dentro del diálogo;
+- DB/schema/business/storage y formularios oficiales ucranianos no cambian;
+- Issue #556 sigue abierto para la aceptación manual más amplia de DPI/navegación.
 
 ## 10.27-r5 — nombre P-5 según alcance
 - solo activos: `Табель_П5_YYYY-MM_активні-працівники.*`;

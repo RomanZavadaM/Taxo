@@ -8,9 +8,13 @@ Taxo est un système de bureau pour les entreprises de transport : personnel et 
 
 **Stable / Latest :** [Taxo 10.27-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4), 8 fichiers canoniques inchangés, source produit exacte `10ee33ff66d8f79757ab40291ea7f709951421bb`, prerelease=false, GitHub Latest. START exact-source a réussi 1876/1876 ; Windows, Windows 7 et macOS Intel/ARM, ainsi que Defender/intégrité Windows/Win7, ont réussi. Le publisher de promotion #47096686322 a réussi.
 
-**Current Test :** [Taxo 10.27-r5](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r5), source exacte `5555ec71fd1b08a01b68e0bc66e812448451933d`, 8 assets, prerelease=true ; publisher #47139184537 réussi. Stable/Latest reste 10.27-r4.
+**Current Test :** [Taxo 10.27-r6](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r6), source exacte `5bf5b40001dc24d09600c4b0af9085038494cc64`, 8 assets, prerelease=true ; publisher #47151689394 réussi. Stable/Latest reste 10.27-r4.
 
 **Stable précédente / rollback :** v10.27-r1 reste conservée sans modification.
+
+## Changements de r6
+
+Dans **Ordres → Participants / Véhicules**, l’aide de sélection et l’identité de la boîte de modification adaptent maintenant le retour à la ligne à la largeur réelle du conteneur. La régression Tk vérifie le sélecteur à 760×520 et la boîte de modification à 520×240, avec les actions principales toujours accessibles. Il s’agit uniquement d’un changement d’interface : DB/schéma, logique métier, stockage et formulaires officiels ukrainiens restent inchangés. L’Issue #556 reste ouverte pour l’acceptation manuelle DPI/navigation plus large.
 
 ## Changements de r5
 

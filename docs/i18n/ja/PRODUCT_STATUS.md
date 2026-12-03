@@ -1,6 +1,13 @@
 # Taxo 製品状態
 
-**Stable / Latest:** 10.27-r4、正確な source `10ee33ff66d8f79757ab40291ea7f709951421bb`、8 assets、GitHub Latest。**Current Test:** 10.27-r5、正確な source `5555ec71fd1b08a01b68e0bc66e812448451933d`、8 assets、prerelease=true、publisher #47139184537 SUCCESS。
+**Stable / Latest:** 10.27-r4、正確な source `10ee33ff66d8f79757ab40291ea7f709951421bb`、assets 8 個、GitHub Latest。**Current Test:** 10.27-r6、正確な source `5bf5b40001dc24d09600c4b0af9085038494cc64`、assets 8 個、prerelease=true、publisher #47151689394 SUCCESS。
+
+## 10.27-r6 — 狭いウィンドウの参加者 UI
+- 選択ヒントと編集 identity の折返しは実際の幅に追従します。
+- live Tk regression は picker 760×520 と edit dialog 520×240 を確認します。
+- 主要ボタンは表示され、ダイアログ境界内に残ります。
+- DB/schema/business/storage と公式ウクライナ語出力は変更されません。
+- Issue #556 はより広い手動 DPI/ナビゲーション受入用に OPEN のままです。
 
 ## 10.27-r5 — P-5 ファイル名の対象範囲
 - アクティブのみ: `Табель_П5_YYYY-MM_активні-працівники.*`;

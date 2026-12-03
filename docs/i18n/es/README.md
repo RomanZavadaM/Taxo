@@ -4,9 +4,10 @@ Este árbol contiene la documentación actual de Taxo en español. El ucraniano 
 
 ## Estado de versiones
 - **Stable / Latest:** 10.27-r4.
-- **Current Test:** 10.27-r5, fuente exacta `5555ec71fd1b08a01b68e0bc66e812448451933d`, 8 assets, prerelease=true.
-- r5 solo cambia el nombre sugerido del P-5 para distinguir activos y todos los empleados.
-- Issue #164 sigue abierto para la línea UX más amplia.
+- **Current Test:** 10.27-r6, fuente exacta `5bf5b40001dc24d09600c4b0af9085038494cc64`, 8 assets, prerelease=true; publisher #47151689394 SUCCESS.
+- r6 adapta el ajuste de texto de Órdenes → Participantes / Vehículos a ventanas estrechas y mantiene accesibles las acciones principales.
+- Issue #556 sigue abierto para la auditoría manual más amplia de DPI/navegación.
+- Test anterior: 10.27-r5.
 
 ## Guías
 - [Inicio rápido](guides/QUICK_START.md)

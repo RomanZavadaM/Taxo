@@ -2485,3 +2485,24 @@
 - Those 10 allowlists were extended to current `Version: 10.27-r6`; historical identities and test names remain unchanged.
 - Full exact-head CI is rerun now; merge remains blocked until START/Windows/Win7/macOS are all green.
 
+## 03.12.2026 — 10.27-r6 Current Test published
+
+- Bounded Issue #556 slice: dynamic wrap in order participant/vehicle picker and edit-dialog identity for narrow windows.
+- Product PR #793 merged as `92d6c7fa575ca40d771bb85f636ec21d7df530a1`; exact immutable product source `5bf5b40001dc24d09600c4b0af9085038494cc64`.
+- Exact product head: START **1888/1888 PASS**; Windows/Win7/macOS SUCCESS; security/integrity gates PASS.
+- Release-trigger #794 merged as `270fd2069c00868edba0147bc707e279cb1ff034`; publisher #47151689394 SUCCESS.
+- Live `v10.27-r6`: prerelease=true, draft=false, exact target `5bf5b40001dc24d09600c4b0af9085038494cc64`, exactly 8 canonical assets.
+- Stable/Latest remains `v10.27-r4`.
+- Issue #556 remains OPEN for the wider/manual DPI/navigation acceptance line.
+- Recovery r6 is OPEN until public/private/Drive repeated/final 10/10 closeout.
+
+## 03.12.2026 — 10.27-r6 public documentation synchronization complete
+
+- Live Current Test is `v10.27-r6`, exact immutable source `5bf5b40001dc24d09600c4b0af9085038494cc64`, 8 canonical assets, prerelease=true; publisher #47151689394 SUCCESS.
+- Exact product PR head passed START **1888/1888**, Windows, Windows 7 and macOS; platform/security boundaries remain unchanged.
+- r6 scope is UI-only: dynamic wrapping and primary-button reachability in **Накази → Учасники / ТЗ** at narrow window sizes; DB/schema/business/storage/output forms unchanged.
+- Current README/product/release/recovery/operations documentation is synchronized to r6.
+- Top-level and nested status documentation for uk/en/de/es/fr/ko/ja/zh-CN now reports r6 as Current Test.
+- Issue #556 remains OPEN for the broader manual DPI/navigation acceptance line.
+- Recovery r6 remains OPEN until private profile/history and a separate exactly-10 Drive checkpoint pass first/repeated/final 10/10 read-back.
+
