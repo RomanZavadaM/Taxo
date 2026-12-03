@@ -3,12 +3,13 @@
 Cet arbre contient la documentation actuelle de Taxo en français. L’ukrainien reste la langue canonique des données métier ; la localisation ne modifie que l’affichage.
 
 ## État des versions
-- **Stable / Latest :** 10.27-r1, source exacte `2aed24532792c5c94a6a235ab69961891f1e30da`.
-- **Current Test :** 10.27-r2, source exacte `689813d2faa67a8e46a6f1c25e696841d9fa2a4a`.
-- **10.27-r3 :** candidat de localisation en développement ; il ne devient pas Stable avant réussite complète des régressions, builds et contrôles de publication.
+- **Stable / Latest :** 10.27-r4, source exacte `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 assets inchangés, GitHub Latest.
+- **Current Test :** aucune prerelease séparée plus récente ; la prochaine révision libre est 10.27-r5.
+- **Stable précédente / rollback :** 10.27-r1.
+- r4 a été explicitement accepté par le propriétaire ; l’Issue #553 est fermée comme completed.
 
-## Langues dans 10.27-r3
-Ukrainien, anglais, allemand, espagnol, français, coréen, japonais et chinois simplifié. La langue est choisie dans le menu, enregistrée puis appliquée après redémarrage. Les valeurs métier persistées, données plan/réel et fichiers utilisateur ne sont pas traduits.
+## Langues dans Stable 10.27-r4
+Ukrainien, anglais, allemand, espagnol, français, coréen, japonais et chinois simplifié. La langue est choisie dans le menu, enregistrée puis appliquée après redémarrage. La localisation ne concerne que l’affichage : elle ne réécrit pas silencieusement les valeurs métier persistées, les données plan/réel, les données utilisateur libres ni les documents de sortie officiels ukrainiens.
 
 ## Guides
 - [Démarrage rapide](guides/QUICK_START.md)
