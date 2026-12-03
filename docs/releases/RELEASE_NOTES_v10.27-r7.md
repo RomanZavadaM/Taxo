@@ -34,3 +34,4 @@
 - final candidate tree is validated again after the last version/guard synchronization before merge. Exact-head validation is triggered after the last guard-sync batch.
 
 Issue #164 лишається OPEN для ширшої UX-лінії.
+- final validation includes synchronization of all 52 current-version guards reported by the first exact-head START run.
