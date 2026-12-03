@@ -2556,3 +2556,10 @@
 - Candidate identity synchronized to `10.27-r8`; Stable marker залишається `10.27-r4`.
 - Exact candidate validation starts now; current-version guards may require mechanical synchronization, tests must not be removed or weakened.
 
+## 03.12.2026 — 10.27-r8 final candidate validation
+
+- Candidate identity is fully synchronized to `10.27-r8`; Stable marker remains `10.27-r4`.
+- Control №340 default PDF filename contract is `Контроль_340_YYYY-MM_ПІБ.pdf`.
+- Final docs formatting audit fixed a literal escaped newline in REPORTS_GUIDE; no product behavior changed.
+- This commit intentionally triggers exact-head START/Windows/Win7/macOS validation. Merge/release only after the final head is green.
+
