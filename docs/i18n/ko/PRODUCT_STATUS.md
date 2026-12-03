@@ -1,6 +1,12 @@
 # Taxo 제품 상태
 
-**Stable / Latest:** 10.27-r4, 정확한 소스 `10ee33ff66d8f79757ab40291ea7f709951421bb`, asset 8개, GitHub Latest. **Current Test:** 10.27-r7, 정확한 소스 `f63c9fbf7530e562c60bd1cd9499aa4d531bb27f`, asset 8개, prerelease=true, publisher #47165097397 SUCCESS.
+**Stable / Latest:** 10.27-r4, 정확한 소스 `10ee33ff66d8f79757ab40291ea7f709951421bb`, asset 8개, GitHub Latest. **Current Test:** 10.27-r8, 정확한 소스 `a1f2eb2a045e44a86e55f0e6cb83077bcf0bbd48`, asset 8개, prerelease=true, publisher #47188508045 SUCCESS.
+
+## 10.27-r8 — Control №340 파일명
+- 제안 PDF 파일명: `Контроль_340_YYYY-MM_<이름>.pdf`;
+- 기존 `Аналіз_340_<이름>_YYYY_MM.pdf` 형식은 더 이상 제안되지 않습니다.
+- 계산, PDF 내용, 운전자/월 선택, DB/schema, plan/fact, storage/backup은 변경되지 않습니다.
+- Issue #164는 더 넓은 UX/보고서 파일명 작업을 위해 계속 열려 있습니다.
 
 ## 10.27-r7 — 차량 문서 상태 보고서 파일명
 - 파일명에 기준 날짜, 차량 범위, 상태 범위가 포함됩니다.
