@@ -4,10 +4,10 @@ Dieser Baum enthält die aktuelle deutsche Dokumentation für Taxo. Die kanonisc
 
 ## Aktueller Versionsstand
 - **Stable / Latest:** 10.27-r4.
-- **Current Test:** 10.27-r6, exakte Quelle `5bf5b40001dc24d09600c4b0af9085038494cc64`, 8 Assets, prerelease=true; Publisher #47151689394 SUCCESS.
-- r6 passt den Textumbruch in Orders → Teilnehmer / Fahrzeuge an schmale Fenster an und hält die Hauptaktionen erreichbar.
-- Issue #556 bleibt für den breiteren manuellen DPI-/Navigationsaudit offen.
-- Vorheriger Test: 10.27-r5.
+- **Current Test:** 10.27-r8, exakte Quelle `a1f2eb2a045e44a86e55f0e6cb83077bcf0bbd48`, 8 Assets, prerelease=true; Publisher #47188508045 SUCCESS.
+- r8 ändert nur den vorgeschlagenen PDF-Dateinamen für Kontrolle №340 auf `Контроль_340_YYYY-MM_<Name>.pdf`; Berechnungen und PDF-Inhalt bleiben unverändert.
+- Issue #164 bleibt für die breitere UX-/Berichtsnamen-Linie offen; Issue #556 bleibt für die manuelle DPI-/Navigationsabnahme offen.
+- Vorheriger Test: 10.27-r7.
 
 ## Anleitungen
 - [Schnellstart](guides/QUICK_START.md)
