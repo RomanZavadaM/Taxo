@@ -8,9 +8,13 @@ Taxo는 운송 사업자를 위한 데스크톱 시스템입니다. 직원과 �
 
 **Stable / Latest:** [Taxo 10.27-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4), 변경되지 않은 canonical asset 8개, 정확한 제품 소스 `10ee33ff66d8f79757ab40291ea7f709951421bb`, prerelease=false, GitHub Latest입니다. exact-source START 1876/1876, Windows, Windows 7, macOS Intel/ARM 및 Windows/Win7 Defender·무결성 검사를 통과했고 promotion publisher #47096686322도 성공했습니다.
 
-**Current Test:** [Taxo 10.27-r7](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r7), 정확한 소스 `f63c9fbf7530e562c60bd1cd9499aa4d531bb27f`, asset 8개, prerelease=true, publisher #47165097397 성공. Stable/Latest는 10.27-r4입니다.
+**Current Test:** [Taxo 10.27-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r8), 정확한 소스 `a1f2eb2a045e44a86e55f0e6cb83077bcf0bbd48`, asset 8개, prerelease=true, publisher #47188508045 성공. Stable/Latest는 10.27-r4입니다.
 
 **이전 Stable / rollback:** v10.27-r1은 변경 없이 보존됩니다.
+
+## r8 변경 사항
+
+**Control №340 / 한 운전자 균형**에서 제안되는 PDF 파일명이 기능명과 공통 UX 규칙에 맞게 변경되었습니다: `Контроль_340_YYYY-MM_<이름>.pdf` (기존 `Аналіз_340_<이름>_YYYY_MM.pdf`). 계산, PDF 내용, 운전자/월 선택, DB/schema, plan/fact, storage/backup, 공식 우크라이나어 출력 양식은 변경되지 않습니다. Issue #164는 더 넓은 UX/보고서 파일명 작업을 위해 계속 열려 있습니다.
 
 ## r7 변경 사항
 
