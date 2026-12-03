@@ -24,4 +24,4 @@ TCC vehicle assignments are many-to-many: one employee may be assigned to severa
 - current user/admin/system documentation in all project languages;
 - Stable marker remains 10.27-r1 until explicit owner approval.
 
-After r3 is fully released and recovered, development may return to small behavior-preserving architecture slices under Issue #290.
+After r4 recovery is fully closed, development may continue with the next bounded functional slice; Issue #290 remains the architectural constraint against moving new code back into main.py.
