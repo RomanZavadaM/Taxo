@@ -209,3 +209,13 @@ After final Drive refresh/read-back, next free code revision is **10.27-r2**. St
 - Issue #164 remains open for the wider UX program.
 - Recovery r5 remains OPEN until public/private/Drive repeated 10/10 closeout.
 
+## Recovery 10.27-r5 — CLOSED / COMPLETE
+- Current Test: `v10.27-r5`, exact immutable source `5555ec71fd1b08a01b68e0bc66e812448451933d`, 8 assets, prerelease=true.
+- Public docs/recovery foundation: `79d3ee4d921f06892d26e5b99ca3994b6052d4d6`.
+- Private profile close anchor: `74ea71c6de3fd15e126aa85b6ec5d318872a7952`.
+- Drive checkpoint: `37_CURRENT_DOCS_2026-12-03_10.27-r5_TEST` / `1pPJ0Z36Yp2wyfxnFOex0_BEWitdog9Xn`.
+- Exactly 10 standard recovery documents; first and repeated 10/10 read-back PASS.
+- Stable/Latest remains `v10.27-r4`.
+- Issue #164 remains OPEN for the broader UX program.
+- Next free product revision after final mirror: `10.27-r6`.
+
