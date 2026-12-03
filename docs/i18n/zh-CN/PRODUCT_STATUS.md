@@ -1,6 +1,12 @@
 # Taxo 产品状态
 
-**Stable / Latest：** 10.27-r4，精确产品源码 `10ee33ff66d8f79757ab40291ea7f709951421bb`，8 个未改变的规范发布文件，`prerelease=false`，GitHub Latest。START 1876/1876、Windows/Win7/macOS、Defender/完整性检查 PASS；promotion publisher #47096686322 成功。**Current Test：** 没有单独的更新 prerelease。上一 Stable / rollback：v10.27-r1。
+**Stable / Latest：** 10.27-r4，精确源码 `10ee33ff66d8f79757ab40291ea7f709951421bb`，8 个 assets，GitHub Latest。**Current Test：** 10.27-r5，精确源码 `5555ec71fd1b08a01b68e0bc66e812448451933d`，8 个 assets，prerelease=true，publisher #47139184537 SUCCESS。
+
+## 10.27-r5 — P-5 文件名范围
+- 仅活动员工：`Табель_П5_YYYY-MM_активні-працівники.*`；
+- 全部员工：`Табель_П5_YYYY-MM_усі-працівники.*`；
+- 只改变建议的文件名；P-5 内容、计划/实际、DB/storage/backup 不变；
+- Issue #164 继续用于更广泛的 UX 工作。
 
 ## 10.27-r4 — 参与人员编辑保护
 - 保存角色/备注前再次检查当前活动命令；
