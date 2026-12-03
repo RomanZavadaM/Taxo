@@ -241,5 +241,15 @@ After final Drive refresh/read-back, next free code revision is **10.27-r2**. St
 - Helper owner: `src/taxo/vehicle_document_report_filename.py`; UI calls it from `vehicle_documents_report_ui.py`; no new logic in `main.py`.
 - PDF/XLSX contents, filters, DB/schema/business/storage/backup and official Ukrainian forms are unchanged.
 - Issue #164 remains OPEN for the wider UX/report naming program.
-- Recovery r7 remains OPEN until public/private/Drive repeated/final 10/10 closeout.
+- Recovery r7 is **CLOSED / COMPLETE**: public foundation `faa86bcf68c3b9ed30b169499d0d6acf8f5ab5e5`; private anchor `8242fc9362bbd25d8652328fbd380a5f02dd80a8`; Drive `39_CURRENT_DOCS_2026-12-03_10.27-r7_TEST` / `1v4XaRakzWmKbJ6lIjKS-rybmZvS-WLuJ`; first and repeated 10/10 PASS.
+
+## Recovery 10.27-r7 — CLOSED / COMPLETE
+- Current Test: `v10.27-r7`, exact immutable source `f63c9fbf7530e562c60bd1cd9499aa4d531bb27f`, 8 assets, prerelease=true.
+- Public docs/recovery foundation: `faa86bcf68c3b9ed30b169499d0d6acf8f5ab5e5`.
+- Private recovery anchor: `8242fc9362bbd25d8652328fbd380a5f02dd80a8`.
+- Drive checkpoint: `39_CURRENT_DOCS_2026-12-03_10.27-r7_TEST` / `1v4XaRakzWmKbJ6lIjKS-rybmZvS-WLuJ`.
+- Exactly 10 standard documents; first and repeated 10/10 read-back PASS.
+- Stable/Latest remains `v10.27-r4`.
+- Issue #164 remains OPEN for broader UX/report naming; Issue #556 remains OPEN for broader/manual DPI/navigation acceptance.
+- Next free product revision after final mirror: `10.27-r8`.
 
