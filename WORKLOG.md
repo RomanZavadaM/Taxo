@@ -2384,3 +2384,14 @@
 - Recovery `10.27-r4 TEST` is CLOSED / COMPLETE. Final same-folder refresh after this public closeout is mirror verification only.
 - No Stable promotion and no post-r4 product code occurred in this closeout.
 
+## 03.12.2026 — v10.27-r4 promoted to Stable/Latest
+
+- Owner explicitly approved the existing `v10.27-r4` release for Stable/Latest.
+- Promotion PR #784 passed START/Windows/Win7/macOS and merged as `273dc268c8b40fee2362060bd96ede66644fc2e3`.
+- Publisher #47096686322 SUCCESS. Live release read-back: `v10.27-r4` is prerelease=false, draft=false, GitHub Latest; exact immutable target remains `10ee33ff66d8f79757ab40291ea7f709951421bb`.
+- The same 8 asset IDs and SHA-256 digests were preserved; no rebuild, tag move or product-source change.
+- `.release/stable-current = 10.27-r4`; `.release/full-current = 10.27-r4`.
+- Previous Stable / rollback is `v10.27-r1`.
+- Issue #553 closed as completed because the owner explicitly accepted r4 via Stable promotion.
+- Public README/current documentation synchronization in all 8 project languages follows; Stable recovery remains OPEN until private profile/history and a separate exactly-10 Drive checkpoint pass repeated 10/10 read-back.
+
