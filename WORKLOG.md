@@ -2528,3 +2528,12 @@
 - Report contents/filters, DB/schema/business/storage/backup and official Ukrainian output forms are unchanged.
 - Recovery r7 is OPEN until public/private/Drive repeated/final 10/10 closeout.
 
+## 03.12.2026 — 10.27-r7 public documentation synchronization ready
+
+- Live Current Test: `v10.27-r7`, exact immutable source `f63c9fbf7530e562c60bd1cd9499aa4d531bb27f`, 8 canonical assets, prerelease=true; publisher #47165097397 SUCCESS.
+- Final PR head `433542e47398319117b21047a2d5e0ceb9a6819b` passed START **1892/1892**, Windows, Win7 and macOS; merge source has identical product tree and its push matrix also passed.
+- r7 is a bounded Issue #164 UX slice: vehicle-document report filenames encode date + vehicle scope + status scope, preventing collisions across all four filter combinations; report contents/filters and DB/schema/business/storage remain unchanged.
+- Current README/product/release/recovery docs and uk/en/de/es/fr/ko/ja/zh-CN status trees are synchronized to r7.
+- The reports guide in all 8 project languages documents the new filename contract.
+- Recovery remains OPEN until private profile/history + separate exactly-10 Drive r7 TEST checkpoint pass first/repeated/final 10/10 read-back.
+
