@@ -110,14 +110,14 @@ class R7TachographCatalogSourceTests(unittest.TestCase):
             con.close()
 
     def test_candidate_identity_keeps_stable_r4(self):
-        self.assertEqual(main.APP_VERSION, "10.27-r5")
+        self.assertEqual(main.APP_VERSION, "10.27-r6")
         self.assertEqual(
             (ROOT / "VERSION.txt").read_text("utf-8"),
-            "Version: 10.27-r5\n",
+            "Version: 10.27-r6\n",
         )
         self.assertEqual(
             (ROOT / ".release" / "full-current").read_text("utf-8"),
-            "10.27-r5\n",
+            "10.27-r6\n",
         )
         self.assertEqual(
             (ROOT / ".release" / "stable-current").read_text("utf-8"),
