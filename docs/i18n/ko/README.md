@@ -4,10 +4,10 @@
 
 ## 현재 버전
 - **Stable / Latest:** 10.27-r4
-- **Current Test:** 10.27-r6, 정확한 소스 `5bf5b40001dc24d09600c4b0af9085038494cc64`, asset 8개, prerelease=true, publisher #47151689394 SUCCESS
-- r6는 명령 → 참여자 / 차량의 텍스트 줄바꿈을 좁은 창에 맞추고 주요 버튼 접근성을 유지합니다.
-- Issue #556은 더 넓은 수동 DPI/내비게이션 점검을 위해 열려 있습니다.
-- 이전 Test: 10.27-r5
+- **Current Test:** 10.27-r8, 정확한 소스 `a1f2eb2a045e44a86e55f0e6cb83077bcf0bbd48`, asset 8개, prerelease=true, publisher #47188508045 SUCCESS
+- r8는 Control №340의 제안 PDF 파일명만 `Контроль_340_YYYY-MM_<이름>.pdf`로 변경하며 계산과 PDF 내용은 바뀌지 않습니다.
+- Issue #164는 더 넓은 UX/보고서 파일명 작업을 위해 열려 있고, Issue #556은 수동 DPI/내비게이션 검수를 위해 열려 있습니다.
+- 이전 Test: 10.27-r7
 
 ## 가이드
 - [빠른 시작](guides/QUICK_START.md)
