@@ -217,7 +217,10 @@ class OrderEntityEditR2Tests(unittest.TestCase):
             subject="Інший наказ", body_text="Не змінювати перший наказ."
         )
         self.con.commit()
-        active = [dict(ops.get_order(self.con, self.oid))]
+        first_order = dict(ops.get_order(self.con, self.oid))
+        second_order = dict(ops.get_order(self.con, second_id))
+        self.con.commit()
+        active = [first_order]
         core = SimpleNamespace(
             tk=tk, ttk=ttk,
             db=self.connect,
@@ -254,7 +257,7 @@ class OrderEntityEditR2Tests(unittest.TestCase):
             entries[0].insert(0, "Не повинно зберегтися")
             entries[1].delete(0, "end")
             entries[1].insert(0, "Старий діалог")
-            active[0] = dict(ops.get_order(self.con, second_id))
+            active[0] = second_order
             buttons(dlg, "Зберегти зміни")[0].invoke()
             app.update()
 
