@@ -2404,3 +2404,12 @@
 - Issue #553 is CLOSED / completed after explicit owner acceptance.
 - Stable recovery remains OPEN only for private profile/history + separate exactly-10 Drive Stable checkpoint and repeated 10/10 read-back.
 
+## 03.12.2026 — Stable 10.27-r4 recovery CLOSED / COMPLETE
+
+- Public Stable docs/recovery foundation merged as `46b65366ab7213a41a065a6f00f365f65710273b`.
+- Private recovery anchor: `288704c0eeb27b745552e5c4603837aafbf4eec3`.
+- Drive checkpoint `36_CURRENT_DOCS_2026-12-03_10.27-r4_STABLE` / `1-5sVQtpDVX5-XGcg2f8AjuT2s8ocv4z0` contains exactly 10 standard documents.
+- Full first 10/10 read-back PASS. TAXO_PROFILE was refreshed from private `profile/taxo`; repeated full read-back also passed 10/10.
+- Stable recovery `10.27-r4` is CLOSED / COMPLETE. Final same-folder refresh after this public closeout is mirror verification only.
+- No 10.27-r5 product code occurred during closeout.
+

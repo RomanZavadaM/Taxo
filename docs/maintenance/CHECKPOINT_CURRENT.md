@@ -25,8 +25,13 @@
 - Private final Test mirror anchor: `a8a91c2991d38994c47be3ce60ef3b27cfeb7eef`.
 - Drive: `35_CURRENT_DOCS_2026-12-03_10.27-r4_TEST` / `1K17r2NQjjY8XN8TaBYPwEUuCXAfuI0Yk`; exactly 10 docs; final mirror 10/10 PASS.
 
-## Stable recovery r4 — OPEN
-Synchronize all current public README/docs to Stable r4, then private `profile/taxo`; create a separate Stable Drive checkpoint with exactly 10 standard documents; run full first and repeated 10/10 read-back; only then mark Stable recovery CLOSED / COMPLETE.
+## Stable recovery r4 — CLOSED / COMPLETE
+- Public Stable docs/recovery foundation: `46b65366ab7213a41a065a6f00f365f65710273b`.
+- Private recovery anchor: `288704c0eeb27b745552e5c4603837aafbf4eec3`.
+- Canonical Drive folder: `36_CURRENT_DOCS_2026-12-03_10.27-r4_STABLE` / `1-5sVQtpDVX5-XGcg2f8AjuT2s8ocv4z0`.
+- Folder contains exactly 10 standard recovery documents.
+- First full 10/10 read-back PASS; after TAXO_PROFILE refresh, repeated full 10/10 read-back PASS.
+- Stable/Latest remains `v10.27-r4`; previous Stable / rollback remains `v10.27-r1`.
 
 ## Next product work
-No 10.27-r5 code starts until Stable recovery r4 is closed. After closeout, perform fresh live backlog reconciliation and continue with one bounded functional slice; keep Issue #290 modularity rules in force.
+After final same-folder mirror verification of this closeout, perform fresh live backlog reconciliation and begin one bounded `10.27-r5` functional slice. Keep Issue #290 modularity rules in force.
