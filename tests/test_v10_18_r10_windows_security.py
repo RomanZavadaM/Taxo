@@ -11,7 +11,7 @@ class WindowsBinaryGateR10Tests(unittest.TestCase):
     def test_revision_identity_is_r10(self):
         version = (ROOT / "VERSION.txt").read_text(encoding="utf-8").strip()
         main_source = (ROOT / "main.py").read_text(encoding="utf-8")
-        self.assertEqual(version, "Version: 10.27-r5")
+        self.assertEqual(version, "Version: 10.27-r6")
         self.assertIn('APP_VERSION = "10.27-r6"', main_source)
 
     def test_modern_windows_spec_explicitly_disables_upx(self):
