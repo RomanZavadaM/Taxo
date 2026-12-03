@@ -6,15 +6,15 @@ Taxo est un système de bureau pour les entreprises de transport : personnel et 
 
 ## État actuel
 
-**Stable / Latest :** [Taxo 10.27-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r1), 8 fichiers canoniques, source produit exacte `2aed24532792c5c94a6a235ab69961891f1e30da`, prerelease=false, GitHub Latest. START exact-source a réussi 1839/1839 ; Windows, Windows 7 et macOS Intel/ARM, ainsi que Defender/intégrité Windows/Win7, ont réussi.
+**Stable / Latest :** [Taxo 10.27-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4), 8 fichiers canoniques inchangés, source produit exacte `10ee33ff66d8f79757ab40291ea7f709951421bb`, prerelease=false, GitHub Latest. START exact-source a réussi 1876/1876 ; Windows, Windows 7 et macOS Intel/ARM, ainsi que Defender/intégrité Windows/Win7, ont réussi. Le publisher de promotion #47096686322 a réussi.
 
-**Current Test :** [Taxo 10.27-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4), 8 fichiers canoniques, source produit exacte `10ee33ff66d8f79757ab40291ea7f709951421bb`, prerelease=true, draft=false. START 1876/1876, Windows, Windows 7, macOS Intel/ARM et Defender/intégrité Windows/Win7 ont réussi ; publisher #47074674630 a réussi. Stable/Latest reste v10.27-r1.
+**Current Test :** il n’existe pas de prerelease séparée plus récente après la promotion de r4 en Stable. La prochaine révision de code libre est **10.27-r5** et n’a pas encore été publiée.
 
-**Stable / Latest est maintenant v10.27-r1.** L’ancienne Stable v10.26-r4 reste un point de retour immuable.
+**Stable précédente / rollback :** v10.27-r1 reste conservée sans modification.
 
 ## Changements de r4
 
-r4 renforce **Ordres → Participants / Véhicules**. Avant d’enregistrer un rôle ou une note, Taxo vérifie de nouveau l’ordre actif. Si la sélection du registre a changé pendant que la boîte de modification restait ouverte, l’ancienne boîte refuse l’écriture, conserve la ligne d’origine et demande de rouvrir la modification. La régression existante couvre déjà ajout/recherche/modification/suppression/réouverture/preview/DOCX/PDF/JPG et backup→restore. L’Issue #553 reste ouverte jusqu’à l’acceptation manuelle du propriétaire.
+r4 renforce **Ordres → Participants / Véhicules**. Avant d’enregistrer un rôle ou une note, Taxo vérifie de nouveau l’ordre actif. Si la sélection du registre a changé pendant que la boîte de modification restait ouverte, l’ancienne boîte refuse l’écriture, conserve la ligne d’origine et demande de rouvrir la modification. La régression existante couvre déjà ajout/recherche/modification/suppression/réouverture/preview/DOCX/PDF/JPG et backup→restore. L’Issue #553 est fermée comme terminée après l’acceptation explicite du propriétaire et la promotion en Stable.
 
 ## Changements de r2
 
@@ -32,9 +32,9 @@ Taxo 10.27-r4 propose l’interface de l’application en **ukrainien, anglais, 
 
 L’ukrainien reste la langue canonique des valeurs métier enregistrées. La localisation concerne uniquement l’affichage : elle ne réécrit pas les valeurs SQLite, les données plan/réel ni les fichiers utilisateur. Les installateurs Windows et Windows 7 prennent en charge les mêmes huit langues. La documentation utilisateur et administrateur actuelle est maintenue dans toutes les langues du projet.
 
-## Téléchargement — Stable 10.27-r1
+## Téléchargement — Stable 10.27-r4
 
-[START ZIP](https://github.com/RomanZavadaM/Taxo/releases/download/v10.27-r1/Taxo_v10_27_candidate_r1_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.27-r1/SHA256SUMS_v10_27_r1.txt) · [Release complet](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r1)
+[START ZIP](https://github.com/RomanZavadaM/Taxo/releases/download/v10.27-r4/Taxo_v10_27_candidate_r4_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.27-r4/SHA256SUMS_v10_27_r4.txt) · [Release complet](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r1)
 
 ## Données et documentation
 
