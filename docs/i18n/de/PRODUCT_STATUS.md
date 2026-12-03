@@ -1,6 +1,12 @@
 # Taxo — Produktstatus
 
-**Stable / Latest:** 10.27-r4, exakte Quelle `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 Assets, GitHub Latest. **Current Test:** 10.27-r7, exakte Quelle `f63c9fbf7530e562c60bd1cd9499aa4d531bb27f`, 8 Assets, prerelease=true; Publisher #47165097397 SUCCESS.
+**Stable / Latest:** 10.27-r4, exakte Quelle `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 Assets, GitHub Latest. **Current Test:** 10.27-r8, exakte Quelle `a1f2eb2a045e44a86e55f0e6cb83077bcf0bbd48`, 8 Assets, prerelease=true; Publisher #47188508045 SUCCESS.
+
+## 10.27-r8 — Dateiname für Kontrolle №340
+- vorgeschlagener PDF-Dateiname: `Контроль_340_YYYY-MM_<Name>.pdf`;
+- der frühere Name `Аналіз_340_<Name>_YYYY_MM.pdf` wird nicht mehr vorgeschlagen;
+- Berechnungen, PDF-Inhalt, Fahrer-/Monatsauswahl, DB/Schema, Plan/Ist, Storage/Backup bleiben unverändert;
+- Issue #164 bleibt für die breitere UX-/Berichtsnamen-Linie offen.
 
 ## 10.27-r7 — Dateiname des Fahrzeugdokument-Statusberichts
 - der Dateiname enthält Berichtsdatum, Fahrzeugbereich und Statusbereich;
