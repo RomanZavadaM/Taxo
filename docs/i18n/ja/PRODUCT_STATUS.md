@@ -1,6 +1,12 @@
 # Taxo 製品状態
 
-**Stable / Latest:** 10.27-r4、正確な source `10ee33ff66d8f79757ab40291ea7f709951421bb`、assets 8 個、GitHub Latest。**Current Test:** 10.27-r6、正確な source `5bf5b40001dc24d09600c4b0af9085038494cc64`、assets 8 個、prerelease=true、publisher #47151689394 SUCCESS。
+**Stable / Latest:** 10.27-r4、正確な source `10ee33ff66d8f79757ab40291ea7f709951421bb`、assets 8 個、GitHub Latest。**Current Test:** 10.27-r7、正確な source `f63c9fbf7530e562c60bd1cd9499aa4d531bb27f`、assets 8 個、prerelease=true、publisher #47165097397 SUCCESS。
+
+## 10.27-r7 — 車両文書状態レポートのファイル名
+- ファイル名に基準日、車両範囲、状態範囲を含みます。
+- 稼働中/全車両 × 問題/すべての 4 組合せは異なる読みやすい PDF/XLSX 名になります。
+- レポート内容/フィルター、DB/schema/business/storage/backup は変更しません。
+- Issue #164 はより広い UX/レポート命名作業のため OPEN のままです。
 
 ## 10.27-r6 — 狭いウィンドウの参加者 UI
 - 選択ヒントと編集 identity の折返しは実際の幅に追従します。
