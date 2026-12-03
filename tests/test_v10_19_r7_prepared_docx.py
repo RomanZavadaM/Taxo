@@ -95,7 +95,7 @@ class PreparedDocumentDocxR7Tests(unittest.TestCase):
                 'APP_VERSION = "10.20-r4"',
                 'APP_VERSION = "10.20-r5"',
                 'APP_VERSION = "10.20-r6"',
-                'APP_VERSION = "10.27-r5"',
+                'APP_VERSION = "10.27-r6"',
             ))
         )
         start = (root / "START.bat").read_text("utf-8")
