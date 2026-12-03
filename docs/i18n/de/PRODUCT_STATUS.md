@@ -1,6 +1,6 @@
 # Taxo — Produktstatus
 
-**Stable / Latest:** 10.27-r4, exakte Quelle `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 Assets, GitHub Latest. **Current Test:** 10.27-r5, exakte Quelle `5555ec71fd1b08a01b68e0bc66e812448451933d`, 8 Assets, prerelease=true; Publisher #47139184537 SUCCESS.
+**Stable / Latest:** 10.27-r4, exakte Quelle `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 Assets, GitHub Latest. **Current Test:** 10.27-r6, exakte Quelle `5bf5b40001dc24d09600c4b0af9085038494cc64`, 8 Assets, prerelease=true; Publisher #47151689394 SUCCESS.
 
 ## 10.27-r6 — Teilnehmer-UI in schmalen Fenstern
 - Auswahlhinweis und Bearbeitungs-Identität passen den Textumbruch an die tatsächliche Breite an;
