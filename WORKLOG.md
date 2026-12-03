@@ -2469,3 +2469,12 @@
 - Final same-folder refresh after this public closeout is mirror verification only.
 - No next product revision started during recovery closeout.
 
+## 03.12.2026 — 10.27-r6 candidate identity finalized
+
+- Після fully CLOSED / COMPLETE recovery r5 продовжено Issue #556 одним вузьким UI slice.
+- `src/taxo/order_entities_ui.py`: picker hint і identity у edit-dialog динамічно підлаштовують wraplength під фактичну ширину контейнера.
+- Live Tk regression перевіряє picker на 760×520 і edit-dialog на 520×240; основні кнопки лишаються видимими в межах вікна.
+- Pre-version head `a46a4e361132ddf6844e85d4120450cd746822ce` пройшов START/Windows/Win7/macOS SUCCESS.
+- Усі current-version guards синхронізовані на `10.27-r6`; Stable/Latest лишається `v10.27-r4`.
+- DB/schema/business logic/storage/official forms не змінюються; нової логіки в `main.py` немає.
+
