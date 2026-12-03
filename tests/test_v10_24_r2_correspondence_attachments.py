@@ -30,10 +30,10 @@ class CorrespondenceAttachmentsR2Tests(unittest.TestCase):
         root = Path(__file__).resolve().parents[1]
         self.assertEqual(
             (root / "VERSION.txt").read_text("utf-8"),
-            "Version: 10.27-r5\n",
+            "Version: 10.27-r6\n",
         )
         self.assertIn(
-            'APP_VERSION = "10.27-r5"',
+            'APP_VERSION = "10.27-r6"',
             (root / "main.py").read_text("utf-8"),
         )
         start = (root / "START.bat").read_text("utf-8")
@@ -41,7 +41,7 @@ class CorrespondenceAttachmentsR2Tests(unittest.TestCase):
         self.assertIn("correspondence_attachments.py", start)
         self.assertEqual(
             (root / ".release" / "full-current").read_text("utf-8"),
-            "10.27-r5\n",
+            "10.27-r6\n",
         )
 
     def setUp(self):

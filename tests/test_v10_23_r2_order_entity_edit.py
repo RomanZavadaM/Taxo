@@ -173,6 +173,31 @@ class OrderEntityEditR2Tests(unittest.TestCase):
             dialogs = [child for child in win.winfo_children()
                        if isinstance(child, tk.Toplevel)]
             self.assertEqual(len(dialogs), 1)
+            dialogs[0].geometry("520x240+60+60")
+            app.update_idletasks()
+            app.update()
+            edit_labels = []
+            def find_labels(w):
+                for child in w.winfo_children():
+                    if isinstance(child, ttk.Label):
+                        edit_labels.append(child)
+                    find_labels(child)
+            find_labels(dialogs[0])
+            identity = next(
+                label for label in edit_labels
+                if "Іваненко Іван" in str(label.cget("text"))
+            )
+            self.assertLessEqual(int(identity.cget("wraplength")), 492)
+            save_button = buttons(dialogs[0], "Зберегти зміни")[0]
+            self.assertTrue(save_button.winfo_ismapped())
+            self.assertLessEqual(
+                save_button.winfo_rootx() + save_button.winfo_width(),
+                dialogs[0].winfo_rootx() + dialogs[0].winfo_width() + 2,
+            )
+            self.assertLessEqual(
+                save_button.winfo_rooty() + save_button.winfo_height(),
+                dialogs[0].winfo_rooty() + dialogs[0].winfo_height() + 2,
+            )
             entries = []
             def find_entries(w):
                 for child in w.winfo_children():
@@ -310,6 +335,25 @@ class OrderEntityEditR2Tests(unittest.TestCase):
             activate_widget(buttons(tab, "Додати працівників…")[0],"operations.entity_search_selection",container=app)
             app.update()
             dlg = next(w for w in app.winfo_children() if isinstance(w, tk.Toplevel))
+            dlg.geometry("760x520+40+40")
+            app.update_idletasks()
+            app.update()
+            picker_hint = next(
+                w for w in walk(dlg)
+                if isinstance(w, ttk.Label)
+                and "Виберіть один або кілька записів" in str(w.cget("text"))
+            )
+            self.assertLessEqual(int(picker_hint.cget("wraplength")), 732)
+            add_button = buttons(dlg, "Додати вибрані")[0]
+            self.assertTrue(add_button.winfo_ismapped())
+            self.assertLessEqual(
+                add_button.winfo_rootx() + add_button.winfo_width(),
+                dlg.winfo_rootx() + dlg.winfo_width() + 2,
+            )
+            self.assertLessEqual(
+                add_button.winfo_rooty() + add_button.winfo_height(),
+                dlg.winfo_rooty() + dlg.winfo_height() + 2,
+            )
             search = next(w for w in walk(dlg) if isinstance(w, ttk.Entry))
             lb = next(w for w in walk(dlg) if isinstance(w, tk.Listbox))
             search.insert(0, "Іваненко")
