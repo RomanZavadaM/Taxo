@@ -235,4 +235,3 @@ Case membership не копіює файли/скани/attachments, не змі
 
 
 
-> **Current Test 10.27-r2:** exact source `689813d2faa67a8e46a6f1c25e696841d9fa2a4a`, 8 assets, prerelease=true; START 1843/1843, Windows/Win7/macOS and Defender/integrity PASS. Stable/Latest remains 10.27-r1.
