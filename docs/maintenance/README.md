@@ -23,3 +23,8 @@ r10 виніс одометр/пробіг шляхівки з `main.py` у `way
 Issue #289 завершений. Source-owned документні домени r5–r9 і generated `Output` boundaries не змінені. r4 переведено у Stable за прямою командою власника 03.12.2026; r1 збережено як rollback. Issue #553 закрито як completed після owner acceptance.
 
 Історичні аудити не переписувати заднім числом; актуальний стан — у CHECKPOINT_CURRENT/PROJECT_STATE.
+
+## Docs-only CI policy
+
+Після maintenance #251 звичайні зміни `README/HANDOFF/STATE/WORKLOG/docs/**`, включно з release notes та release index, не запускають повне пакування START, Windows 7 або macOS. Обов'язковий Windows PR check лишається і для docs-only виконує lightweight перевірку документації. Зміни product code, tests, build/release/security inputs або самих workflow лишаються full-CI sensitive.
+
