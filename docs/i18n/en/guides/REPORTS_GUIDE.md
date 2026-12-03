@@ -21,3 +21,6 @@ Taxo can internally view supported PDF/image files. DOCX opens through the insta
 ## Vehicle document report filenames — 10.27-r7
 The suggested PDF/XLSX filename now includes the report date, vehicle scope (`in-operation` or `all-vehicles`) and status scope (`issues-and-warnings` or `all-statuses`). The report contents and filters are unchanged; the filename only prevents different filter combinations from colliding under the same suggested name.
 
+## Control №340 PDF filename — 10.27-r8
+For **Control №340 / one-driver balance**, the suggested PDF filename is now `Контроль_340_YYYY-MM_<name>.pdf` instead of `Аналіз_340_<name>_YYYY_MM.pdf`. Calculations, PDF contents and report data are unchanged; this only aligns the suggested filename with the visible function name and the current output-naming convention.
+
