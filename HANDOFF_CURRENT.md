@@ -15,5 +15,12 @@
 ## Stable recovery r4 — CLOSED / COMPLETE
 - Drive: `36_CURRENT_DOCS_2026-12-03_10.27-r4_STABLE` / `1-5sVQtpDVX5-XGcg2f8AjuT2s8ocv4z0`; exactly 10 docs; repeated + final mirror 10/10 PASS.
 
-## Recovery r5 TEST — OPEN
-Synchronize public docs → private `profile/taxo` → create/populate exactly 10 Drive docs → first 10/10 → final status marker → refresh changed copies + TAXO_PROFILE → repeated/final 10/10. Do not start another product revision before closeout.
+## Recovery r5 TEST — CLOSED / COMPLETE
+- Public docs/recovery foundation: `79d3ee4d921f06892d26e5b99ca3994b6052d4d6`.
+- Private profile close anchor: `74ea71c6de3fd15e126aa85b6ec5d318872a7952`.
+- Drive: `37_CURRENT_DOCS_2026-12-03_10.27-r5_TEST` / `1pPJ0Z36Yp2wyfxnFOex0_BEWitdog9Xn`.
+- Exactly 10 standard documents; first and repeated full read-back **10/10 PASS**.
+- Current Test remains `v10.27-r5`, exact source `5555ec71fd1b08a01b68e0bc66e812448451933d`, 8 assets; Stable/Latest remains `v10.27-r4`.
+
+## Next
+After final same-folder mirror verification of this closeout, perform a fresh live backlog audit. The next product revision must be **10.27-r6**; do not reuse r5. Keep Issue #290 modularity rules in force.
