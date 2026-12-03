@@ -1,18 +1,28 @@
 # Taxo — стан продукту
 
-**Актуально 02.12.2026:** Stable/Latest — **10.27-r1**; Current Test — **v10.27-r3**, exact product source `4a13bae3ef4790f01ae65e8da0717d7ea014aac7`, 8 canonical assets, prerelease=true; publisher #46969384618 SUCCESS.
+**Актуально 03.12.2026:** Stable/Latest — **10.27-r1**; Current Test — **v10.27-r4**, exact product source `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 canonical assets, prerelease=true; publisher #47074674630 SUCCESS.
 
 ## Версії
 
 - **Stable / Latest:** [10.27-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r1)
 - Stable exact product source: `2aed24532792c5c94a6a235ab69961891f1e30da`
 - Stable assets: 8 canonical assets; prerelease=false; GitHub Latest
-- **Current Test:** [v10.27-r3](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r3), exact source `4a13bae3ef4790f01ae65e8da0717d7ea014aac7`, 8 assets, prerelease=true, draft=false
-- r3 verification: START 1875/1875; Windows/Win7/macOS + Defender/integrity PASS; publisher #46969384618 SUCCESS
-- **Localization Issue #769:** product scope integrated; recovery closeout in progress
+- **Current Test:** [v10.27-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4), exact source `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 assets, prerelease=true, draft=false
+- r4 verification: START 1876/1876; Windows/Win7/macOS + Defender/integrity PASS; publisher #47074674630 SUCCESS
+- **Orders Issue #553:** r4 stale-edit guard integrated; issue remains OPEN pending manual owner acceptance
 - Previous Stable / rollback: [10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4)
 
 ## Поточний функціональний стан
+
+### Накази → Учасники / ТЗ — 10.27-r4
+- перед збереженням ролі/примітки повторно перевіряється активний наказ;
+- застарілий відкритий діалог не може записати зміни у попередній наказ після перемикання реєстру;
+- оригінальні роль/примітка лишаються незмінними, діалог лишається відкритим, користувач отримує явне повідомлення;
+- нове повідомлення display-localized для uk/en/de/es/fr/ko/ja/zh-CN;
+- fresh audit підтвердив наявне regression-покриття add/search/edit/remove/reopen/preview/DOCX/PDF/JPG/backup→restore;
+- БД/schema, plan/fact, frozen participant snapshot, storage contract та офіційні українські форми не змінені;
+- Issue #553 не закривається без ручного приймання власником.
+
 
 ### Повна локалізація — 10.27-r3
 - runtime UI підтримує українську, English, Deutsch, Español, Français, 한국어, 日本語, 简体中文;
