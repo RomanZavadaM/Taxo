@@ -2563,3 +2563,11 @@
 - Final docs formatting audit fixed a literal escaped newline in REPORTS_GUIDE; no product behavior changed.
 - This commit intentionally triggers exact-head START/Windows/Win7/macOS validation. Merge/release only after the final head is green.
 
+## 03.12.2026 — 10.27-r8 guard reconciliation complete
+
+- Final-head START failure on `96dd4ae687e14a3cb345cca7b3c6cf0c9d4ad28e` was identity-only: 74 legacy current-version guards still expected `10.27-r7`; r8 feature tests did not identify a business-logic failure.
+- The exact 74 failing test modules from the CI log were synchronized mechanically to current candidate `10.27-r8`; Stable marker expectations remain `10.27-r4`.
+- A stale `Starting Taxo 10.27-r5...` launch echo in START.bat was aligned to r8.
+- No feature assertion was removed or weakened; no DB/schema/business/storage change.
+- This commit triggers a fresh full exact-head START/Windows/Win7/macOS validation.
+
