@@ -1,15 +1,16 @@
 # Документація Taxo
 
-## Актуальний стан — 01.12.2026
+## Актуальний стан — 03.12.2026
 
-- **Stable / Latest:** [Taxo 10.27-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r1), exact product source `2aed24532792c5c94a6a235ab69961891f1e30da`, 8 canonical assets, prerelease=false, GitHub Latest.
-- **Current Test:** [10.27-r2](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r2), exact source `689813d2faa67a8e46a6f1c25e696841d9fa2a4a`, 8 assets, prerelease=true; START 1843/1843 + Windows/Win7/macOS + Defender/integrity PASS.
-- **Exact-source r1 CI:** START #46646174114 — 1839/1839 PASS; Windows #46646174016 — SUCCESS; Win7 #46646173968 — SUCCESS; macOS #46646173956 — SUCCESS; Defender/integrity PASS.
-- **Previous Stable / rollback:** 10.26-r4.
+- **Stable / Latest:** [Taxo 10.27-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4), exact product source `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 unchanged canonical assets, prerelease=false, GitHub Latest.
+- **Current Test:** окремої новішої тестової версії немає; наступна вільна кодова ревізія — 10.27-r5.
+- **Exact-source r4 CI:** START #47072541871 — 1876/1876 PASS; Windows #47072541751 — SUCCESS; Win7 #47072542166 — SUCCESS; macOS #47072541783 — SUCCESS; Defender/integrity PASS.
+- **Promotion:** PR #784 → `273dc268c8b40fee2362060bd96ede66644fc2e3`; publisher #47096686322 SUCCESS; existing 8 asset IDs/SHA-256 unchanged.
+- **Previous Stable / rollback:** 10.27-r1.
 
-r1 — architecture-only slice Issue #290: `waybill_date_range_label` і `waybill_time_label` винесено з `main.py` у `src/taxo/waybill_datetime.py`; `main.py` зменшився 15 617 → 15 597 рядків без зміни бізнес-поведінки. r10 odometer extraction лишається попереднім завершеним slice.
+r4 завершує прийнятий власником slice **Накази → Учасники / ТЗ**: stale edit dialog більше не може записати роль/примітку в попередній наказ після зміни active order. Issue #553 закрито як completed.
 
-Канонічна мова бізнес-значень і первинної документації — **українська**. Лінія **10.27-r3** додає display-only інтерфейс і Windows/Windows 7 installer для **uk/en/de/es/fr/ko/ja/zh-CN**. Переклад не змінює persisted SQLite values, plan/fact або файли користувача. Актуальна користувацька й адміністративна документація підтримується всіма мовами проєкту; мовний індекс: [docs/i18n](i18n/README.md).
+Канонічна мова бізнес-значень і первинної документації — **українська**. Stable 10.27-r4 має display-only runtime UI та Windows/Windows 7 installer для **uk/en/de/es/fr/ko/ja/zh-CN**. Переклад не змінює persisted SQLite values, plan/fact, довільні дані користувача або офіційні українські вихідні форми. Актуальна користувацька й адміністративна документація підтримується всіма мовами проєкту; мовний індекс: [docs/i18n](i18n/README.md).
 
 ## Користувацькі довідки
 - [Короткий старт](guides/QUICK_START.md)
@@ -32,6 +33,9 @@ r1 — architecture-only slice Issue #290: `waybill_date_range_label` і `waybil
 - [HANDOFF_CURRENT](../HANDOFF_CURRENT.md)
 - [PROJECT_STATE](../PROJECT_STATE.md)
 - [Release index](releases/RELEASE_INDEX.md)
+- [Release notes 10.27-r4 — Stable](releases/RELEASE_NOTES_v10.27-r4.md)
+- [Release notes 10.27-r3](releases/RELEASE_NOTES_v10.27-r3.md)
+- [Release notes 10.27-r2](releases/RELEASE_NOTES_v10.27-r2.md)
 - [Release notes 10.27-r1](releases/RELEASE_NOTES_v10.27-r1.md)
 - [Release notes 10.26-r10](releases/RELEASE_NOTES_v10.26-r10.md)
 - [Release notes 10.26-r9](releases/RELEASE_NOTES_v10.26-r9.md)
