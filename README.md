@@ -20,9 +20,15 @@
 
 ### Current Test
 
-**[Taxo 10.27-r3](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r3)** — Current Test / prerelease. Exact product source: `4a13bae3ef4790f01ae65e8da0717d7ea014aac7`; 8 canonical assets; START **1875/1875 PASS**; Windows, Windows 7, macOS Intel/ARM — SUCCESS; Windows/Win7 Defender та integrity — PASS; publisher #46969384618 — SUCCESS. Stable/Latest лишається **10.27-r1**.
+**[Taxo 10.27-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4)** — Current Test / prerelease. Exact product source: `10ee33ff66d8f79757ab40291ea7f709951421bb`; 8 canonical assets; START **1876/1876 PASS**; Windows, Windows 7, macOS Intel/ARM — SUCCESS; Windows/Win7 Defender та integrity — PASS; publisher #47074674630 — SUCCESS. Stable/Latest лишається **10.27-r1**.
 
-Основні посилання нижче ведуть на **Stable 10.27-r1**; Current Test r3 доступний на окремій сторінці релізу.
+Основні посилання нижче ведуть на **Stable 10.27-r1**; Current Test r4 доступний на окремій сторінці релізу.
+
+## Що змінилось у 10.27-r4
+
+r4 продовжує лінію **Накази → Учасники / ТЗ** без переписування вже готового механізму. Перед збереженням ролі або примітки Taxo тепер повторно перевіряє активний наказ. Якщо користувач відкрив редагування для одного наказу, а активний наказ у реєстрі змінився, старий діалог не записує зміни у попередній наказ: рядок лишається незмінним, діалог лишається відкритим і просить відкрити редагування повторно.
+
+Fresh audit підтвердив, що вже наявні тести покривають додавання працівників/ТЗ, накопичення вибору під час пошуку, редагування ролі/примітки, видалення, повторне відкриття, preview, DOCX/PDF/JPG та backup→restore. Issue #553 лишається відкритим до ручного приймання власником. r4 не змінює БД/schema, plan/fact, frozen snapshot учасників, storage contract або офіційні українські вихідні форми.
 
 ## Що змінилось у 10.27-r3
 
@@ -145,7 +151,7 @@ r6 зберігає read-only модель r5 для **кореспонденц�
 
 ## Мови
 
-- **Інтерфейс застосунку 10.27-r3:** українська, English, Deutsch, Español, Français, 한국어, 日本語, 简体中文. Українська лишається канонічною мовою бізнес-значень; переклад є display-only.
+- **Інтерфейс застосунку 10.27-r4:** українська, English, Deutsch, Español, Français, 한국어, 日本語, 简体中文. Українська лишається канонічною мовою бізнес-значень; переклад є display-only.
 - **Перемикач мови:** у меню застосунку; вибір зберігається у робочому сховищі й застосовується після перезапуску Taxo.
 - **Windows / Windows 7 installer:** ті самі 8 мов.
 - **Документація:** усі поточні користувацькі/адміністративні матеріали підтримуються всіма мовами проєкту.
