@@ -8,9 +8,13 @@ Taxo is a desktop system for transport companies: staff and vehicles, schedules 
 
 **Stable / Latest:** [Taxo 10.27-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4), 8 unchanged canonical assets, exact product source `10ee33ff66d8f79757ab40291ea7f709951421bb`, prerelease=false, GitHub Latest. Exact-source START passed 1876/1876; Windows, Windows 7 and macOS Intel/ARM passed, including Windows/Win7 Defender and integrity gates. Promotion publisher #47096686322 succeeded.
 
-**Current Test:** [Taxo 10.27-r5](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r5), exact source `5555ec71fd1b08a01b68e0bc66e812448451933d`, 8 assets, prerelease=true; publisher #47139184537 succeeded. Stable/Latest remains 10.27-r4.
+**Current Test:** [Taxo 10.27-r6](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r6), exact source `5bf5b40001dc24d09600c4b0af9085038494cc64`, 8 assets, prerelease=true; publisher #47151689394 succeeded. Stable/Latest remains 10.27-r4.
 
 **Previous Stable / rollback:** v10.27-r1 remains immutable.
+
+## What r6 changes
+
+In **Orders → Participants / Vehicles**, the selection hint and edit identity now wrap dynamically to the real container width. Live Tk regression verifies the picker at 760×520 and the edit dialog at 520×240, including that the primary action buttons remain reachable. This is UI-only: database/schema, business logic, storage and official Ukrainian output forms are unchanged. Issue #556 remains open for broader/manual DPI and navigation acceptance.
 
 ## What r5 changes
 
