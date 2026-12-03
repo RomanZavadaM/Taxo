@@ -2349,3 +2349,13 @@
 - All ten Drive documents are readable and semantically match their current public/private sources; version-bearing copies confirm r3 exact source and Stable r1. START_HERE remains version-neutral.
 - Recovery `10.27-r3 TEST` is CLOSED / COMPLETE. No Stable promotion and no post-r3 product code occurred in this closeout.
 
+## 03.12.2026 — 10.27-r4 candidate: active-order guard for order participants
+
+- Started from fully closed r3 recovery main `9f10ce0b356a8d5100325e66bc1c4f5a25c8d905`; Stable/Latest remains `v10.27-r1`.
+- Fresh Issue #553/#556 audit confirmed existing coverage for participant/vehicle add, search-selection persistence, role/note edit, remove, reopen, preview, DOCX/PDF/JPG and backup→restore.
+- Remaining defect: an already-open «Змінити роль / примітку» dialog could save into its original order after the register active order changed.
+- r4 adds an active-order check immediately before save. A stale dialog refuses the write, keeps the original participant row unchanged and asks the user to reopen editing.
+- Added live UI regression and 8-language display translation for the new message.
+- Candidate identity synchronized to `10.27-r4`; `.release/stable-current` remains `10.27-r1`.
+- Full START/Windows/Win7/macOS candidate CI is required before merge; no Stable promotion is implied.
+
