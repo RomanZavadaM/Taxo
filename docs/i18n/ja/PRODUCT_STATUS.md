@@ -1,6 +1,12 @@
 # Taxo 製品状態
 
-**Stable / Latest:** 10.27-r4、正確な product source `10ee33ff66d8f79757ab40291ea7f709951421bb`、変更されていない canonical assets 8 個、prerelease=false、GitHub Latest。START 1876/1876、Windows/Win7/macOS、Defender/integrity PASS、promotion publisher #47096686322 成功。**Current Test:** 別の新しい prerelease はありません。以前の Stable / rollback: v10.27-r1。
+**Stable / Latest:** 10.27-r4、正確な source `10ee33ff66d8f79757ab40291ea7f709951421bb`、8 assets、GitHub Latest。**Current Test:** 10.27-r5、正確な source `5555ec71fd1b08a01b68e0bc66e812448451933d`、8 assets、prerelease=true、publisher #47139184537 SUCCESS。
+
+## 10.27-r5 — P-5 ファイル名の対象範囲
+- アクティブのみ: `Табель_П5_YYYY-MM_активні-працівники.*`;
+- 全従業員: `Табель_П5_YYYY-MM_усі-працівники.*`;
+- 提案されるファイル名だけが変わり、P-5 内容、plan/fact、DB/storage/backup は変わりません;
+- Issue #164 は広い UX ラインのため OPEN のままです。
 
 ## 10.27-r4 — 参加者編集の保護
 - 役割/メモ保存直前にアクティブな命令を再確認します。

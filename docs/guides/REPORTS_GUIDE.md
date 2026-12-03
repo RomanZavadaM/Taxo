@@ -1,6 +1,6 @@
 # Звіти і друковані документи — Taxo Stable 10.27-r4
 
-**Актуально 03.12.2026:** Stable/Latest — **10.27-r4**, exact product source `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 unchanged assets, prerelease=false, GitHub Latest; exact-source START 1876/1876 + Windows/Win7/macOS + Defender/integrity PASS; promotion publisher #47096686322 SUCCESS. Окремого новішого Current Test немає; наступна вільна ревізія — **10.27-r5**.
+**Актуально 03.12.2026:** Stable/Latest — **10.27-r4**; Current Test — **10.27-r5**, exact product source `5555ec71fd1b08a01b68e0bc66e812448451933d`, 8 assets, prerelease=true, publisher #47139184537 SUCCESS.
 
 > **Stable 10.27-r4:** формули звітів і правила друкованих документів не змінено; r4 стосується лише захисту редагування учасника наказу.
 

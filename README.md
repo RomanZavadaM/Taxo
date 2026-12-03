@@ -18,11 +18,26 @@
 - Windows/Win7 Defender та post-scan integrity — PASS;
 - попередній Stable `10.27-r1` зберігається як rollback checkpoint.
 
-### Current Test
+### Current Test — 10.27-r5
 
-Окремої новішої тестової версії після переведення `10.27-r4` у Stable немає. Наступна вільна кодова ревізія — **10.27-r5**, вона ще не випущена.
+**[Taxo 10.27-r5](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r5)** — Test / prerelease.
 
-Усі основні посилання на встановлення нижче ведуть на **Stable 10.27-r4**.
+- exact immutable product source: `5555ec71fd1b08a01b68e0bc66e812448451933d`;
+- 8 canonical assets;
+- `prerelease=true`; Stable/Latest лишається **10.27-r4**;
+- product PR #789: START / Windows / Windows 7 / macOS — SUCCESS;
+- publisher #47139184537 — SUCCESS.
+
+Усі основні посилання на встановлення нижче й далі ведуть на **Stable 10.27-r4**.
+
+## Що змінилось у 10.27-r5
+
+У **Персонал → Звіти → Табель П-5** Taxo тепер пропонує різні імена файлів для двох різних вибірок:
+
+- `Табель_П5_YYYY-MM_активні-працівники.pdf/.xlsx`;
+- `Табель_П5_YYYY-MM_усі-працівники.pdf/.xlsx`.
+
+Це лише UX-зміна імені вихідного файла. Зміст П-5, plan/fact, БД/schema/storage, backup/restore і логіка прапорця «Тільки активні працівники» не змінені. Helper винесено в `src/taxo/personnel_p5_filename.py`, без нарощування `main.py`.
 
 ## Що змінилось у 10.27-r4
 

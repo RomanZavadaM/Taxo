@@ -1,6 +1,12 @@
 # Taxo — Produktstatus
 
-**Stable / Latest:** 10.27-r4, exakte Produktquelle `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 unveränderte kanonische Assets, prerelease=false, GitHub Latest. START 1876/1876, Windows/Win7/macOS sowie Defender/Integrität PASS; Promotion-Publisher #47096686322 erfolgreich. **Current Test:** kein separates neueres Prerelease. Vorherige Stable / Rollback: v10.27-r1.
+**Stable / Latest:** 10.27-r4, exakte Quelle `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 Assets, GitHub Latest. **Current Test:** 10.27-r5, exakte Quelle `5555ec71fd1b08a01b68e0bc66e812448451933d`, 8 Assets, prerelease=true; Publisher #47139184537 SUCCESS.
+
+## 10.27-r5 — P-5-Dateiname nach Personengruppe
+- nur aktive: `Табель_П5_YYYY-MM_активні-працівники.*`;
+- alle Beschäftigten: `Табель_П5_YYYY-MM_усі-працівники.*`;
+- nur der vorgeschlagene Dateiname ändert sich; P-5-Inhalt, Plan/Ist, DB/Storage/Backup bleiben unverändert;
+- Issue #164 bleibt für die breitere UX-Linie offen.
 
 ## 10.27-r4 — Schutz beim Bearbeiten von Teilnehmern
 - vor dem Speichern von Rolle/Notiz wird die aktive Anordnung erneut geprüft;

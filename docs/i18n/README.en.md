@@ -8,9 +8,13 @@ Taxo is a desktop system for transport companies: staff and vehicles, schedules 
 
 **Stable / Latest:** [Taxo 10.27-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4), 8 unchanged canonical assets, exact product source `10ee33ff66d8f79757ab40291ea7f709951421bb`, prerelease=false, GitHub Latest. Exact-source START passed 1876/1876; Windows, Windows 7 and macOS Intel/ARM passed, including Windows/Win7 Defender and integrity gates. Promotion publisher #47096686322 succeeded.
 
-**Current Test:** there is no newer separate prerelease after the r4 Stable promotion. The next free code revision is **10.27-r5** and has not been released.
+**Current Test:** [Taxo 10.27-r5](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r5), exact source `5555ec71fd1b08a01b68e0bc66e812448451933d`, 8 assets, prerelease=true; publisher #47139184537 succeeded. Stable/Latest remains 10.27-r4.
 
 **Previous Stable / rollback:** v10.27-r1 remains immutable.
+
+## What r5 changes
+
+In **Personnel → Reports → P-5 timesheet**, filenames now distinguish the two employee scopes: `Табель_П5_YYYY-MM_активні-працівники.*` and `Табель_П5_YYYY-MM_усі-працівники.*`. Only the suggested output filename changes; P-5 content, plan/fact, database, storage and backup behavior do not change. Issue #164 remains open for the broader UX line.
 
 ## What r4 changes
 
@@ -30,7 +34,7 @@ Ukrainian remains the canonical language of persisted business values. Localizat
 
 ## Downloads — Stable 10.27-r4
 
-[START ZIP](https://github.com/RomanZavadaM/Taxo/releases/download/v10.27-r4/Taxo_v10_27_candidate_r4_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.27-r4/SHA256SUMS_v10_27_r4.txt) · [Full release](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r1)
+[START ZIP](https://github.com/RomanZavadaM/Taxo/releases/download/v10.27-r4/Taxo_v10_27_candidate_r4_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.27-r4/SHA256SUMS_v10_27_r4.txt) · [Full release](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4)
 
 ## Data and documentation
 

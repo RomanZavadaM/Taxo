@@ -1,17 +1,14 @@
 # Taxo — стан продукту
 
-**Актуально 03.12.2026:** Stable/Latest — **v10.27-r4**, exact product source `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 canonical assets, prerelease=false, GitHub Latest; promotion publisher #47096686322 SUCCESS. Окремого новішого Current Test немає.
+**Актуально 03.12.2026:** Stable/Latest — **v10.27-r4**, exact source `10ee33ff66d8f79757ab40291ea7f709951421bb`; Current Test — **v10.27-r5**, exact source `5555ec71fd1b08a01b68e0bc66e812448451933d`, 8 assets, prerelease=true, publisher #47139184537 SUCCESS.
 
 ## Версії
-
 - **Stable / Latest:** [v10.27-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4)
-- Stable exact product source: `10ee33ff66d8f79757ab40291ea7f709951421bb`
-- Stable assets: 8 canonical assets; IDs/SHA-256 unchanged from verified Test; prerelease=false; GitHub Latest
-- Stable verification: START 1876/1876; Windows/Win7/macOS + Defender/integrity PASS
-- Promotion publisher: #47096686322 — SUCCESS
-- **Current Test:** окремої новішої тестової версії немає
-- **Orders Issue #553:** CLOSED / completed after explicit owner acceptance
-- Previous Stable / rollback: [v10.27-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r1)
+- **Current Test:** [v10.27-r5](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r5)
+- r5 exact source: `5555ec71fd1b08a01b68e0bc66e812448451933d`
+- r5 assets: 8 canonical assets; prerelease=true
+- **r5 scope:** filename of P-5 identifies YYYY-MM and active/all employee scope
+- **Previous Stable / rollback:** v10.27-r1
 
 ## Поточний функціональний стан
 
@@ -174,3 +171,11 @@ GitHub — канонічне джерело коду/releases/checksums. Роб
 - `attestation_period.py` owns parsing/formatting of activity-attestation period; main.py 15 597 → 15 579.
 - Stable remains 10.27-r1.
 - next after recovery: 10.27-r3 localization (Issue #769).
+
+## 10.27-r5 — P-5 filename scope
+- `Табель_П5_YYYY-MM_активні-працівники.pdf/.xlsx`;
+- `Табель_П5_YYYY-MM_усі-працівники.pdf/.xlsx`;
+- contents and formulas of P-5 unchanged;
+- plan/fact, DB/schema/storage/backup unchanged;
+- Issue #164 remains open for the broader UX line.
+

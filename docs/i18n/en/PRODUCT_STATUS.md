@@ -1,6 +1,12 @@
 # Taxo product status
 
-**Stable / Latest:** 10.27-r4, exact product source `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 unchanged canonical assets, prerelease=false, GitHub Latest. START 1876/1876, Windows/Win7/macOS and Defender/integrity passed; promotion publisher #47096686322 succeeded. **Current Test:** no newer separate prerelease. Previous Stable / rollback: v10.27-r1.
+**Stable / Latest:** 10.27-r4, exact source `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 assets, GitHub Latest. **Current Test:** 10.27-r5, exact source `5555ec71fd1b08a01b68e0bc66e812448451933d`, 8 assets, prerelease=true; publisher #47139184537 SUCCESS.
+
+## 10.27-r5 P-5 filename scope
+- active-only: `Табель_П5_YYYY-MM_активні-працівники.*`;
+- all employees: `Табель_П5_YYYY-MM_усі-працівники.*`;
+- only the suggested output filename changes; P-5 contents, plan/fact, DB/storage/backup stay unchanged;
+- Issue #164 remains open for the wider UX program.
 
 ## 10.27-r4 order participant guard
 - before saving a role/note, Taxo re-checks the active order;

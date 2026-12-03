@@ -1,6 +1,6 @@
 # PROJECT_STATE — Taxo
 
-**Підтверджено 03.12.2026: Stable/Latest = v10.27-r4, exact product source `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 canonical assets; окремого новішого Current Test немає.**
+**Підтверджено 03.12.2026: Stable/Latest = v10.27-r4; Current Test = v10.27-r5, exact product source `5555ec71fd1b08a01b68e0bc66e812448451933d`, 8 canonical assets, prerelease=true.**
 
 ## Поточний Stable
 - `v10.27-r4`
@@ -12,8 +12,12 @@
 - previous Stable / rollback: `v10.27-r1`, source `2aed24532792c5c94a6a235ab69961891f1e30da`
 - `.release/stable-current = 10.27-r4`; `.release/full-current = 10.27-r4`
 
-## Current Test
-Окремого новішого Test після promotion r4 немає. Наступна вільна кодова ревізія — **10.27-r5**; її ще не починали і не випускали.
+## Current Test — 10.27-r5
+- exact product source: `5555ec71fd1b08a01b68e0bc66e812448451933d`;
+- 8 canonical assets; prerelease=true;
+- product PR #789 merged as `a1032921903ad47d95474209e4810b6942b3aa9a`;
+- publisher #47139184537 SUCCESS;
+- scope: P-5 output filename includes YYYY-MM + employee scope; no report-content or plan/fact change.
 
 ## Unified document catalog — current source families
 - `paper`
@@ -197,4 +201,11 @@ After final Drive refresh/read-back, next free code revision is **10.27-r2**. St
 - Exactly 10 standard recovery documents; first and repeated 10/10 read-back PASS.
 - Previous Stable / rollback remains `v10.27-r1`.
 - No 10.27-r5 product code started during Stable recovery.
+
+## 10.27-r5 — P-5 filename scope / Current Test
+- «Табель П-5» now proposes `Табель_П5_YYYY-MM_активні-працівники.*` or `Табель_П5_YYYY-MM_усі-працівники.*`.
+- Helper owner: `src/taxo/personnel_p5_filename.py`; `personnel_v91.py` calls it; no new logic in `main.py`.
+- No DB/schema/storage/backup/plan-fact change.
+- Issue #164 remains open for the wider UX program.
+- Recovery r5 remains OPEN until public/private/Drive repeated 10/10 closeout.
 

@@ -3,13 +3,10 @@
 Dieser Baum enthält die aktuelle deutsche Dokumentation für Taxo. Die kanonische Sprache der Geschäftsdaten bleibt Ukrainisch; die Lokalisierung verändert nur die Anzeige.
 
 ## Aktueller Versionsstand
-- **Stable / Latest:** 10.27-r4, exakte Quelle `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 unveränderte Assets, GitHub Latest.
-- **Current Test:** kein separates neueres Prerelease; nächste freie Revision ist 10.27-r5.
-- **Vorherige Stable / Rollback:** 10.27-r1.
-- r4 wurde vom Eigentümer ausdrücklich abgenommen; Issue #553 ist als completed geschlossen.
-
-## Sprachen in Stable 10.27-r4
-Ukrainisch, Englisch, Deutsch, Spanisch, Französisch, Koreanisch, Japanisch und vereinfachtes Chinesisch. Die Sprache wird im Programmmenü gewählt, gespeichert und nach einem Neustart angewendet. Die Lokalisierung betrifft nur die Anzeige: gespeicherte Geschäftswerte, Plan/Ist-Daten, freie Benutzer-/Entitätsdaten und offizielle ukrainische Ausgabedokumente werden nicht stillschweigend umgeschrieben oder übersetzt.
+- **Stable / Latest:** 10.27-r4.
+- **Current Test:** 10.27-r5, exakte Quelle `5555ec71fd1b08a01b68e0bc66e812448451933d`, 8 Assets, prerelease=true.
+- r5 ändert nur den vorgeschlagenen P-5-Dateinamen, damit aktive und alle Beschäftigten unterscheidbar sind.
+- Issue #164 bleibt für die breitere UX-Linie offen.
 
 ## Anleitungen
 - [Schnellstart](guides/QUICK_START.md)

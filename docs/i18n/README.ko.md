@@ -8,9 +8,13 @@ Taxo는 운송 사업자를 위한 데스크톱 시스템입니다. 직원과 �
 
 **Stable / Latest:** [Taxo 10.27-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4), 변경되지 않은 canonical asset 8개, 정확한 제품 소스 `10ee33ff66d8f79757ab40291ea7f709951421bb`, prerelease=false, GitHub Latest입니다. exact-source START 1876/1876, Windows, Windows 7, macOS Intel/ARM 및 Windows/Win7 Defender·무결성 검사를 통과했고 promotion publisher #47096686322도 성공했습니다.
 
-**Current Test:** r4가 Stable로 승격된 뒤 별도의 더 최신 prerelease는 없습니다. 다음 사용 가능한 코드 리비전은 **10.27-r5**이며 아직 출시되지 않았습니다.
+**Current Test:** [Taxo 10.27-r5](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r5), 정확한 소스 `5555ec71fd1b08a01b68e0bc66e812448451933d`, asset 8개, prerelease=true, publisher #47139184537 성공. Stable/Latest는 10.27-r4입니다.
 
 **이전 Stable / rollback:** v10.27-r1은 변경 없이 보존됩니다.
+
+## r5 변경 사항
+
+**인사 → 보고서 → P-5 근태표**에서 두 직원 범위가 서로 다른 파일명을 사용합니다: `Табель_П5_YYYY-MM_активні-працівники.*`, `Табель_П5_YYYY-MM_усі-працівники.*`. 제안되는 출력 파일명만 바뀌며 P-5 내용, plan/fact, DB, storage, backup 동작은 바뀌지 않습니다. Issue #164는 더 넓은 UX 작업을 위해 열려 있습니다.
 
 ## r4 변경 사항
 
@@ -34,7 +38,7 @@ Taxo 10.27-r4는 애플리케이션 UI를 **우크라이나어, 영어, 독일�
 
 ## 다운로드 — Stable 10.27-r4
 
-[START ZIP](https://github.com/RomanZavadaM/Taxo/releases/download/v10.27-r4/Taxo_v10_27_candidate_r4_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.27-r4/SHA256SUMS_v10_27_r4.txt) · [전체 릴리스](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r1)
+[START ZIP](https://github.com/RomanZavadaM/Taxo/releases/download/v10.27-r4/Taxo_v10_27_candidate_r4_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.27-r4/SHA256SUMS_v10_27_r4.txt) · [전체 릴리스](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4)
 
 ## 데이터와 문서
 
