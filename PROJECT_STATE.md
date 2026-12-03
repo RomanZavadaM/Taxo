@@ -1,6 +1,6 @@
 # PROJECT_STATE — Taxo
 
-**Підтверджено 02.12.2026: Stable/Latest = v10.27-r1; Current Test = v10.27-r3, exact product source `4a13bae3ef4790f01ae65e8da0717d7ea014aac7`, 8 canonical assets.**
+**Підтверджено 03.12.2026: Stable/Latest = v10.27-r1; Current Test = v10.27-r4, exact product source `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 canonical assets.**
 
 ## Поточний Stable
 - `v10.27-r1`
@@ -9,10 +9,10 @@
 - prerelease=false; GitHub Latest після прямого рішення власника 01.12.2026
 - exact-source: START #46646174114 — 1839/1839 PASS; Windows #46646174016; Win7 #46646173968; macOS #46646173956 — SUCCESS; Defender/integrity PASS
 - previous Stable / rollback: `v10.26-r4`, source `956f7804a34218f7264561a3c1e07a7965965cf0`
-- `.release/stable-current = 10.27-r1`; `.release/full-current = 10.27-r3`
+- `.release/stable-current = 10.27-r1`; `.release/full-current = 10.27-r4`
 
 ## Current Test
-Current Test: **v10.27-r3**, exact source `4a13bae3ef4790f01ae65e8da0717d7ea014aac7`, prerelease=true, draft=false, 8 canonical assets. START #46957941240 — 1875/1875 PASS; Windows #46957941216; Win7 #46957941325; macOS #46957941162 — SUCCESS; Windows/Win7 Defender + integrity PASS. Publisher #46969384618 SUCCESS. Stable/Latest remains v10.27-r1.
+Current Test: **v10.27-r4**, exact source `10ee33ff66d8f79757ab40291ea7f709951421bb`, prerelease=true, draft=false, 8 canonical assets. START #47072541871 — 1876/1876 PASS; Windows #47072541751; Win7 #47072542166; macOS #47072541783 — SUCCESS; Windows/Win7 Defender + integrity PASS. Publisher #47074674630 SUCCESS. Stable/Latest remains v10.27-r1.
 
 ## Unified document catalog — current source families
 - `paper`
@@ -159,4 +159,16 @@ After final Drive refresh/read-back, next free code revision is **10.27-r2**. St
 - Exactly 10 standard recovery documents; first 10/10 and repeated 10/10 read-back PASS.
 - Stable/Latest remains `v10.27-r1`; no promotion was performed.
 - No post-r3 product code was started during this recovery closeout.
+
+## 10.27-r4 — order participant active-order guard / Current Test
+- Issue #553/#556 audit confirmed the existing end-to-end order participant/vehicle implementation already covers add, cumulative multi-select/search, role/note edit, remove, fresh reopen, preview sync, structured DOCX/PDF/JPG output and backup→restore.
+- Remaining defect fixed in r4: an already-open «Змінити роль / примітку» dialog now re-checks the active order immediately before save. If the register moved to another order, the stale dialog refuses the write, keeps the original role/note unchanged and asks the user to reopen editing.
+- New message is display-localized for all 8 runtime locales; persisted values are unchanged.
+- No DB/schema, plan/fact, frozen participant snapshot, storage contract or official-output change.
+- Product PR #780 merged as exact immutable source `10ee33ff66d8f79757ab40291ea7f709951421bb`.
+- Exact-source matrix: START #47072541871 — 1876/1876 PASS; Windows #47072541751; Win7 #47072542166; macOS #47072541783 — SUCCESS; Defender/integrity PASS.
+- Release-trigger PR #781 merged as `d32857b2b3fcf044d7a898b815893cac6db098e0`; publisher #47074674630 SUCCESS.
+- `v10.27-r4` published prerelease=true with exactly 8 canonical assets and exact tag target `10ee33ff…`.
+- Stable/Latest remains `v10.27-r1`. Issue #553 remains OPEN pending manual owner acceptance.
+- Recovery r4 is OPEN until public/private docs and a new exactly-10 Drive checkpoint are synchronized and repeatedly read back.
 

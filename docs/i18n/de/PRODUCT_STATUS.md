@@ -1,6 +1,13 @@
 # Taxo — Produktstatus
 
-**Stable / Latest:** 10.27-r1. **Current Test:** 10.27-r3, exakte Produktquelle `4a13bae3ef4790f01ae65e8da0717d7ea014aac7`, 8 kanonische Assets, prerelease=true; Publisher #46969384618 erfolgreich. Der Produktumfang von Issue #769 ist integriert; Recovery-Abschluss läuft.
+**Stable / Latest:** 10.27-r1. **Current Test:** 10.27-r4, exakte Produktquelle `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 kanonische Assets, prerelease=true; Publisher #47074674630 erfolgreich. Der r4-Schutz aus Issue #553 ist integriert; die manuelle Abnahme durch den Eigentümer bleibt erforderlich.
+
+## 10.27-r4 — Schutz bei Teilnehmerbearbeitung
+- vor dem Speichern von Rolle/Notiz prüft Taxo die aktive Anordnung erneut;
+- ein veralteter Bearbeitungsdialog kann nach einem Registerwechsel nicht in die vorherige Anordnung schreiben;
+- bestehende Tests für Hinzufügen/Suche/Bearbeiten/Entfernen/Wiederöffnen/Preview/DOCX/PDF/JPG/Backup→Restore bleiben bestehen;
+- keine Änderung an DB/Schema, Plan/Ist, Storage oder eingefrorenem Teilnehmer-Snapshot;
+- Stable bleibt 10.27-r1.
 
 ## Funktionsstand
 Taxo umfasst Personal/Fahrer, Arbeitszeitplanung und Ist-Daten, Routen/Fahrtenblätter, Anordnungen, Korrespondenz, Unterweisungen/Praktika, Fahrzeuge/Dokumentkontrolle, STOIR, analoge Tachographen, Berichte, Dokumentablage und Workspace-Sicherung/Wiederherstellung.
