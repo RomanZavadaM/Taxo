@@ -1,16 +1,24 @@
 # Taxo — стан продукту
 
-**Актуально 03.12.2026:** Stable/Latest — **v10.27-r4**, exact source `10ee33ff66d8f79757ab40291ea7f709951421bb`; Current Test — **v10.27-r5**, exact source `5555ec71fd1b08a01b68e0bc66e812448451933d`, 8 assets, prerelease=true, publisher #47139184537 SUCCESS.
+**Актуально 03.12.2026:** Stable/Latest — **v10.27-r4**, exact source `10ee33ff66d8f79757ab40291ea7f709951421bb`; Current Test — **v10.27-r6**, exact source `5bf5b40001dc24d09600c4b0af9085038494cc64`, 8 assets, prerelease=true, publisher #47151689394 SUCCESS.
 
 ## Версії
 - **Stable / Latest:** [v10.27-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4)
-- **Current Test:** [v10.27-r5](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r5)
-- r5 exact source: `5555ec71fd1b08a01b68e0bc66e812448451933d`
-- r5 assets: 8 canonical assets; prerelease=true
-- **r5 scope:** filename of P-5 identifies YYYY-MM and active/all employee scope
+- **Current Test:** [v10.27-r6](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r6)
+- r6 exact source: `5bf5b40001dc24d09600c4b0af9085038494cc64`
+- r6 assets: 8 canonical assets; prerelease=true
+- **r6 scope:** dynamic wrap / button reachability in «Накази → Учасники / ТЗ»
+- **Previous Test:** v10.27-r5
 - **Previous Stable / rollback:** v10.27-r1
 
 ## Поточний функціональний стан
+
+### Учасники / ТЗ у вузьких вікнах — 10.27-r6
+- picker hint і edit identity підлаштовують wraplength під фактичну ширину;
+- live Tk перевіряє 760×520 та 520×240 і доступність основних кнопок;
+- DB/schema/business/storage unchanged;
+- Issue #556 лишається OPEN для ширшого ручного DPI/навігаційного приймання.
+
 
 ### Накази → Учасники / ТЗ — 10.27-r4
 - перед збереженням ролі/примітки повторно перевіряється активний наказ;
