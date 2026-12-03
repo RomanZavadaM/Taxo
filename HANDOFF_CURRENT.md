@@ -13,12 +13,15 @@
 - Runtime localization remains display-only in uk/en/de/es/fr/ko/ja/zh-CN; persisted business values and official Ukrainian output forms are unchanged.
 - Issue #290 remains OPEN for gradual modularization.
 
-## Recovery r4 — OPEN
+## Recovery r4 — CLOSED / COMPLETE
 - Product PR #780 merged as exact product source `10ee33ff66d8f79757ab40291ea7f709951421bb`.
 - Release-trigger PR #781 merged as `d32857b2b3fcf044d7a898b815893cac6db098e0`.
+- Public recovery/docs PR #782 merged as `5c9848e192cfe77f7ac2001ac1a710c3bb332e40`.
 - Published release: `v10.27-r4`, 8 assets, prerelease=true; Stable/Latest remains `v10.27-r1`.
-- Public recovery docs are being synchronized.
-- Recovery is not CLOSED until private `profile/taxo` is synchronized, a new canonical Drive checkpoint contains exactly 10 standard documents, full 10/10 read-back passes, final public/private marker is synchronized, and repeated 10/10 read-back passes.
+- Private recovery anchor: `30afb85b4d0132e6497e1a642e7a782dc951cebd`.
+- Canonical Drive checkpoint: `35_CURRENT_DOCS_2026-12-03_10.27-r4_TEST` / `1K17r2NQjjY8XN8TaBYPwEUuCXAfuI0Yk`.
+- Drive contains exactly 10 standard documents; first full read-back **10/10 PASS** and repeated full read-back **10/10 PASS**.
+- Recovery `10.27-r4 TEST` is **CLOSED / COMPLETE**.
 
 ## Next
-Complete r4 recovery only: public docs → private profile/log → Drive exactly 10 docs → first 10/10 read-back → final status marker → refresh changed copies + TAXO_PROFILE → repeated 10/10 read-back. Do not start another code revision and do not move Stable without an explicit owner command.
+Do a fresh live reconciliation before any new code. Continue the bounded Issue #553 manual-acceptance line; do not rewrite the already-working participant/vehicle mechanism. Stable stays `v10.27-r1` unless the owner explicitly promotes another release, and Issue #290 remains the modularity constraint against moving new code back into `main.py`.

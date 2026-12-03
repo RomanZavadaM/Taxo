@@ -28,9 +28,13 @@
 - Live release read-back: `v10.27-r4`, exact target `10ee33ff…`, 8 assets, prerelease=true.
 - Stable/Latest remains `v10.27-r1`.
 
-## Recovery r4 — OPEN
-- Public documentation/recovery synchronization is in progress.
-- Next: synchronize private `profile/taxo` → create/populate a new canonical Drive checkpoint with exactly 10 standard documents → first 10/10 read-back → final status marker → refresh changed public copies + TAXO_PROFILE → repeated 10/10 read-back.
+## Recovery r4 — CLOSED / COMPLETE
+- Public recovery/docs PR #782 merged as `5c9848e192cfe77f7ac2001ac1a710c3bb332e40`.
+- Private recovery anchor: `30afb85b4d0132e6497e1a642e7a782dc951cebd`.
+- Canonical Drive folder: `35_CURRENT_DOCS_2026-12-03_10.27-r4_TEST` / `1K17r2NQjjY8XN8TaBYPwEUuCXAfuI0Yk`.
+- Folder contains exactly 10 standard recovery documents.
+- First full 10/10 read-back PASS; after TAXO_PROFILE refresh, repeated full 10/10 read-back PASS.
+- Stable/Latest remains `v10.27-r1`; Current Test remains `v10.27-r4`.
 
 ## Next product work
-No new code revision starts until r4 recovery is CLOSED / COMPLETE. Stable r1 does not move without explicit owner instruction.
+Perform a fresh live reconciliation, then continue the bounded Issue #553 acceptance line. Do not duplicate already implemented add/search/edit/remove/reopen/preview/DOCX/PDF/JPG/backup→restore behavior. Keep Issue #290 modularity rules in force and do not move new code back into `main.py`. Stable r1 does not move without explicit owner instruction.
