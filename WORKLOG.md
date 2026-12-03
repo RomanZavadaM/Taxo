@@ -2478,3 +2478,10 @@
 - Усі current-version guards синхронізовані на `10.27-r6`; Stable/Latest лишається `v10.27-r4`.
 - DB/schema/business logic/storage/official forms не змінюються; нової логіки в `main.py` немає.
 
+## 03.12.2026 — 10.27-r6 candidate CI guard correction
+
+- First versioned candidate START reached the full regression suite and found 10 legacy version-allowlist assertions that still stopped at `Version: 10.27-r5`.
+- No functional/UI regression failed.
+- Those 10 allowlists were extended to current `Version: 10.27-r6`; historical identities and test names remain unchanged.
+- Full exact-head CI is rerun now; merge remains blocked until START/Windows/Win7/macOS are all green.
+
