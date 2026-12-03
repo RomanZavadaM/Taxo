@@ -1,6 +1,12 @@
 # État du produit Taxo
 
-**Stable / Latest :** 10.27-r4, source produit exacte `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 assets canoniques inchangés, prerelease=false, GitHub Latest. START 1876/1876, Windows/Win7/macOS et Defender/intégrité PASS ; publisher de promotion #47096686322 réussi. **Current Test :** aucune prerelease séparée plus récente. Stable précédente / rollback : v10.27-r1.
+**Stable / Latest :** 10.27-r4, source exacte `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 assets, GitHub Latest. **Current Test :** 10.27-r5, source exacte `5555ec71fd1b08a01b68e0bc66e812448451933d`, 8 assets, prerelease=true ; publisher #47139184537 SUCCESS.
+
+## 10.27-r5 — nom P-5 selon le périmètre
+- actifs uniquement : `Табель_П5_YYYY-MM_активні-працівники.*` ;
+- tous les employés : `Табель_П5_YYYY-MM_усі-працівники.*` ;
+- seul le nom proposé change ; contenu P-5, plan/réel, DB/stockage/sauvegarde restent inchangés ;
+- l’Issue #164 reste ouverte pour la ligne UX plus large.
 
 ## 10.27-r4 — protection de la modification des participants
 - avant d’enregistrer rôle/note, Taxo vérifie de nouveau l’ordre actif ;
