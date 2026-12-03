@@ -1,8 +1,8 @@
-# Звіти і друковані документи — Taxo Stable 10.27-r1
+# Звіти і друковані документи — Taxo Stable 10.27-r4
 
-**Актуально 01.12.2026:** Stable/Latest — **10.27-r1**, exact product source `2aed24532792c5c94a6a235ab69961891f1e30da`, 8 assets, prerelease=false, GitHub Latest; exact-source START 1839/1839 + Windows/Win7/macOS + Defender/integrity PASS. Current Test — **10.27-r2**, exact source `689813d2faa67a8e46a6f1c25e696841d9fa2a4a`; наступна вільна ревізія після recovery — **10.27-r3**.
+**Актуально 03.12.2026:** Stable/Latest — **10.27-r4**, exact product source `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 unchanged assets, prerelease=false, GitHub Latest; exact-source START 1876/1876 + Windows/Win7/macOS + Defender/integrity PASS; promotion publisher #47096686322 SUCCESS. Окремого новішого Current Test немає; наступна вільна ревізія — **10.27-r5**.
 
-> **10.26-r10:** користувацька логіка цього розділу не змінювалася. r10 — architecture-only slice: одометр/пробіг шляхівки винесено з `main.py` у `waybill_odometer.py`; Stable r4 та функції r5–r9 збережені.
+> **Stable 10.27-r4:** формули звітів і правила друкованих документів не змінено; r4 стосується лише захисту редагування учасника наказу.
 
 > **Примітка r8:** r8 не змінює формули звітів, plan/fact або правила ТЦК. Він додає реальні документи факту ТО/ремонту до СТОІР та read-only каталогу. Шляхові листи, бланки підтвердження діяльності, звіти, відомості, графіки й інші generated `Output` форми лишаються результатом формування/друку і не стають окремим catalog source лише через наявність файла.
 
@@ -80,7 +80,7 @@
 - PDF для друку;
 - Excel для аналізу.
 
-## Відомість ТЦК — Stable 10.27-r1
+## Відомість ТЦК — Stable 10.27-r4
 
 Для ТЦК-відомості використовується окреме явне закріплення працівник↔ТЗ:
 - один працівник може бути закріплений за кількома ТЗ;

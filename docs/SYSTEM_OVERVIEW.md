@@ -1,20 +1,20 @@
-# Огляд системи Taxo — Stable 10.27-r1
+# Огляд системи Taxo — Stable 10.27-r4
 
-> **Актуально 01.12.2026:** Stable/Latest — **10.27-r1**, exact product source `2aed24532792c5c94a6a235ab69961891f1e30da`, 8 assets, prerelease=false, GitHub Latest; START 1839/1839 + Windows/Win7/macOS + Defender/integrity PASS. Попередній Stable `10.26-r4` збережено як rollback. Current Test — **10.27-r2**.
+> **Актуально 03.12.2026:** Stable/Latest — **10.27-r4**, exact product source `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 unchanged assets, prerelease=false, GitHub Latest; START 1876/1876 + Windows/Win7/macOS + Defender/integrity PASS; promotion publisher #47096686322 SUCCESS. Попередній Stable `10.27-r1` збережено як rollback. Окремого новішого Current Test немає.
 
 Taxo — настільна інформаційна система для обліку роботи водіїв, планування змін, оформлення супровідних документів, контролю робочого часу та вибіркової роботи з аналоговими тахокартами.
 
-
 ## Поточний Stable
 
-Stable/Latest — **10.27-r1**, exact product source `2aed24532792c5c94a6a235ab69961891f1e30da`, 8 assets, prerelease=false, GitHub Latest. Попередній Stable `10.26-r4` — rollback checkpoint. Current Test — **10.27-r2**. Наступний кандидат у роботі — **10.27-r3**, повна локалізація Issue #769.
+Stable/Latest — **10.27-r4**, exact product source `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 assets, prerelease=false, GitHub Latest. Попередній Stable `10.27-r1` — rollback checkpoint. Наступна вільна ревізія — **10.27-r5**.
 
-**Локалізація 10.27-r3:** runtime UI і Windows/Windows 7 installer — **uk/en/de/es/fr/ko/ja/zh-CN**. Українська лишається канонічною мовою persisted business values; переклад виконується на display-рівні. Вибір мови зберігається й застосовується після перезапуску. Офіційні українські вихідні форми автоматично не перекладаються.
-## Stable 10.27-r1 — архітектурний крок
+**Прийнята зміна r4:** у «Накази → Учасники / ТЗ» stale edit-dialog перед збереженням повторно перевіряє active order і не може записати роль/примітку в попередній наказ. Issue #553 закрито як completed після прямого owner acceptance.
 
-r1 — другий architecture-only slice Issue #290. `waybill_date_range_label` та `waybill_time_label` винесено в `src/taxo/waybill_datetime.py`; `main.py` зменшився 15 617 → 15 597 рядків. Старий API збережений через import/re-export; schema, plan/fact, storage і користувацька поведінка не змінені.
+**Локалізація Stable 10.27-r4:** runtime UI і Windows/Windows 7 installer — **uk/en/de/es/fr/ko/ja/zh-CN**. Українська лишається канонічною мовою persisted business values; переклад виконується на display-рівні. Вибір мови зберігається й застосовується після перезапуску. Довільні дані користувача та офіційні українські вихідні форми автоматично не перекладаються.
 
-Попередній r10 slice одометра/пробігу лишається окремим owner `src/taxo/waybill_odometer.py`. Issue #289 завершений; generated `Output` не стає source family лише через існування файла.
+## Попередні architecture-only slices
+
+r1: `waybill_date_range_label` та `waybill_time_label` винесено в `src/taxo/waybill_datetime.py`; r2: helpers періоду бланка підтвердження — у `src/taxo/attestation_period.py`. Старий API збережений через import/re-export; schema, plan/fact, storage і користувацька поведінка не змінені. Попередній r10 slice одометра/пробігу лишається owner `src/taxo/waybill_odometer.py`.
 
 ## Previous Test — 10.26-r9
 
@@ -235,4 +235,3 @@ Case membership не копіює файли/скани/attachments, не змі
 
 
 
-> **Current Test 10.27-r2:** exact source `689813d2faa67a8e46a6f1c25e696841d9fa2a4a`, 8 assets, prerelease=true; START 1843/1843, Windows/Win7/macOS and Defender/integrity PASS. Stable/Latest remains 10.27-r1.

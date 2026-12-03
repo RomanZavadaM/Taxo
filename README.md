@@ -6,29 +6,29 @@
 
 ## Поточний стан
 
-### Stable / Latest — 10.27-r1
+### Stable / Latest — 10.27-r4
 
-**[Taxo 10.27-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r1)** — затверджений власником Stable/Latest від 01.12.2026.
+**[Taxo 10.27-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4)** — затверджений власником Stable/Latest від 03.12.2026.
 
-- exact immutable product source: `2aed24532792c5c94a6a235ab69961891f1e30da`;
-- 8 canonical assets;
+- exact immutable product source: `10ee33ff66d8f79757ab40291ea7f709951421bb`;
+- 8 canonical assets, ті самі asset IDs/SHA-256, що були перевірені у Test;
 - `prerelease=false`, GitHub Latest;
-- START — **1839/1839 PASS**;
+- START — **1876/1876 PASS**;
 - Windows, Windows 7, macOS Intel/ARM — SUCCESS;
 - Windows/Win7 Defender та post-scan integrity — PASS;
-- попередній Stable `10.26-r4` зберігається як rollback checkpoint.
+- попередній Stable `10.27-r1` зберігається як rollback checkpoint.
 
 ### Current Test
 
-**[Taxo 10.27-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4)** — Current Test / prerelease. Exact product source: `10ee33ff66d8f79757ab40291ea7f709951421bb`; 8 canonical assets; START **1876/1876 PASS**; Windows, Windows 7, macOS Intel/ARM — SUCCESS; Windows/Win7 Defender та integrity — PASS; publisher #47074674630 — SUCCESS. Stable/Latest лишається **10.27-r1**.
+Окремої новішої тестової версії після переведення `10.27-r4` у Stable немає. Наступна вільна кодова ревізія — **10.27-r5**, вона ще не випущена.
 
-Основні посилання нижче ведуть на **Stable 10.27-r1**; Current Test r4 доступний на окремій сторінці релізу.
+Усі основні посилання на встановлення нижче ведуть на **Stable 10.27-r4**.
 
 ## Що змінилось у 10.27-r4
 
 r4 продовжує лінію **Накази → Учасники / ТЗ** без переписування вже готового механізму. Перед збереженням ролі або примітки Taxo тепер повторно перевіряє активний наказ. Якщо користувач відкрив редагування для одного наказу, а активний наказ у реєстрі змінився, старий діалог не записує зміни у попередній наказ: рядок лишається незмінним, діалог лишається відкритим і просить відкрити редагування повторно.
 
-Fresh audit підтвердив, що вже наявні тести покривають додавання працівників/ТЗ, накопичення вибору під час пошуку, редагування ролі/примітки, видалення, повторне відкриття, preview, DOCX/PDF/JPG та backup→restore. Issue #553 лишається відкритим до ручного приймання власником. r4 не змінює БД/schema, plan/fact, frozen snapshot учасників, storage contract або офіційні українські вихідні форми.
+Fresh audit підтвердив, що вже наявні тести покривають додавання працівників/ТЗ, накопичення вибору під час пошуку, редагування ролі/примітки, видалення, повторне відкриття, preview, DOCX/PDF/JPG та backup→restore. Issue #553 закрито як completed після прямого приймання власником і promotion r4 у Stable. r4 не змінює БД/schema, plan/fact, frozen snapshot учасників, storage contract або офіційні українські вихідні форми.
 
 ## Що змінилось у 10.27-r3
 
@@ -162,15 +162,15 @@ r6 зберігає read-only модель r5 для **кореспонденц�
 
 [Сторінка Test-релізу v10.26-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r8) — для перевірки документів факту ТО/ремонту у СТОІР та їх появи в єдиному read-only каталозі. Для щоденної Stable/Latest роботи лишається r4.
 
-## Завантаження Stable 10.27-r1
+## Завантаження Stable 10.27-r4
 
-**Windows 10/11 x64:** [інсталятор](https://github.com/RomanZavadaM/Taxo/releases/download/v10.27-r1/Taxo_v10_27_candidate_r1_Setup_Windows_x64.exe) · [portable](https://github.com/RomanZavadaM/Taxo/releases/download/v10.27-r1/Taxo_v10_27_candidate_r1_Windows_x64_Portable.zip)
+**Windows 10/11 x64:** [інсталятор](https://github.com/RomanZavadaM/Taxo/releases/download/v10.27-r4/Taxo_v10_27_candidate_r4_Setup_Windows_x64.exe) · [portable](https://github.com/RomanZavadaM/Taxo/releases/download/v10.27-r4/Taxo_v10_27_candidate_r4_Windows_x64_Portable.zip)
 
-**Windows 7 SP1 x64:** [інсталятор](https://github.com/RomanZavadaM/Taxo/releases/download/v10.27-r1/Taxo_v10_27_candidate_r1_Setup_Windows7_x64.exe) · [portable](https://github.com/RomanZavadaM/Taxo/releases/download/v10.27-r1/Taxo_v10_27_candidate_r1_Windows7_x64_Portable.zip)
+**Windows 7 SP1 x64:** [інсталятор](https://github.com/RomanZavadaM/Taxo/releases/download/v10.27-r4/Taxo_v10_27_candidate_r4_Setup_Windows7_x64.exe) · [portable](https://github.com/RomanZavadaM/Taxo/releases/download/v10.27-r4/Taxo_v10_27_candidate_r4_Windows7_x64_Portable.zip)
 
-**macOS:** [Apple Silicon](https://github.com/RomanZavadaM/Taxo/releases/download/v10.27-r1/Taxo_v10_27_candidate_r1_macOS_arm64_Portable.zip) · [Intel](https://github.com/RomanZavadaM/Taxo/releases/download/v10.27-r1/Taxo_v10_27_candidate_r1_macOS_x86_64_Portable.zip)
+**macOS:** [Apple Silicon](https://github.com/RomanZavadaM/Taxo/releases/download/v10.27-r4/Taxo_v10_27_candidate_r4_macOS_arm64_Portable.zip) · [Intel](https://github.com/RomanZavadaM/Taxo/releases/download/v10.27-r4/Taxo_v10_27_candidate_r4_macOS_x86_64_Portable.zip)
 
-**START / source:** [START ZIP](https://github.com/RomanZavadaM/Taxo/releases/download/v10.27-r1/Taxo_v10_27_candidate_r1_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.27-r1/SHA256SUMS_v10_27_r1.txt)
+**START / source:** [START ZIP](https://github.com/RomanZavadaM/Taxo/releases/download/v10.27-r4/Taxo_v10_27_candidate_r4_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.27-r4/SHA256SUMS_v10_27_r4.txt)
 
 ## Дані й оновлення
 

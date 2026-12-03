@@ -3,12 +3,13 @@
 Este árbol contiene la documentación actual de Taxo en español. El ucraniano sigue siendo el idioma canónico de los datos de negocio; la localización solo modifica la presentación.
 
 ## Estado de versiones
-- **Stable / Latest:** 10.27-r1, fuente exacta `2aed24532792c5c94a6a235ab69961891f1e30da`.
-- **Current Test:** 10.27-r2, fuente exacta `689813d2faa67a8e46a6f1c25e696841d9fa2a4a`.
-- **10.27-r3:** candidato de localización en desarrollo; no será Stable hasta superar todas las regresiones, compilaciones y controles de publicación.
+- **Stable / Latest:** 10.27-r4, fuente exacta `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 assets sin cambios, GitHub Latest.
+- **Current Test:** no hay un prerelease separado más reciente; la siguiente revisión libre es 10.27-r5.
+- **Stable anterior / rollback:** 10.27-r1.
+- r4 fue aceptado explícitamente por el propietario; Issue #553 está cerrado como completed.
 
-## Idiomas en 10.27-r3
-Ucraniano, inglés, alemán, español, francés, coreano, japonés y chino simplificado. El idioma se elige en el menú, se guarda y se aplica después de reiniciar. Los valores de negocio, datos plan/real y archivos del usuario no se traducen.
+## Idiomas en Stable 10.27-r4
+Ucraniano, inglés, alemán, español, francés, coreano, japonés y chino simplificado. El idioma se elige en el menú, se guarda y se aplica después de reiniciar. La localización solo afecta a la presentación: no reescribe silenciosamente valores de negocio persistidos, datos plan/real, datos libres del usuario ni documentos oficiales ucranianos de salida.
 
 ## Guías
 - [Inicio rápido](guides/QUICK_START.md)

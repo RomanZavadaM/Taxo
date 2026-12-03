@@ -3,12 +3,13 @@
 This tree is the current English documentation for Taxo. The canonical business-data language is Ukrainian; localization changes display text only.
 
 ## Current release state
-- **Stable / Latest:** 10.27-r1, exact source `2aed24532792c5c94a6a235ab69961891f1e30da`.
-- **Current Test:** 10.27-r2, exact source `689813d2faa67a8e46a6f1c25e696841d9fa2a4a`.
-- **10.27-r3:** localization candidate under development; it is not Stable until the complete regression/build/release gate passes.
+- **Stable / Latest:** 10.27-r4, exact source `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 unchanged assets, GitHub Latest.
+- **Current Test:** no newer separate prerelease; next free revision is 10.27-r5.
+- **Previous Stable / rollback:** 10.27-r1.
+- r4 was explicitly accepted by the owner; Issue #553 is closed as completed.
 
-## Languages in 10.27-r3
-Ukrainian, English, German, Spanish, French, Korean, Japanese and Simplified Chinese. The language selector is in the application menu. The selection is saved and applied after restart. Persisted business values, plan/fact data and user files are not translated.
+## Languages in Stable 10.27-r4
+Ukrainian, English, German, Spanish, French, Korean, Japanese and Simplified Chinese. The language selector is in the application menu; the choice is saved and applied after restart. Localization is display-only: persisted business values, plan/fact data, arbitrary user/entity data and official Ukrainian output documents are not silently rewritten or translated.
 
 ## Guides
 - [Quick start](guides/QUICK_START.md)

@@ -1,6 +1,6 @@
 # 快速开始 — Taxo
 
-日常工作请使用 Stable/Latest 10.27-r1。Current Test 10.27-r2 用于测试。10.27-r3 仍是本地化候选版本。
+日常工作请使用 **Stable/Latest 10.27-r4**。没有单独的更新 Current Test；下一可用修订为 10.27-r5。
 
 Windows 提供 Setup 和 Portable；Windows 7 SP1 x64 使用专用 Windows7_x64 包；macOS 提供 arm64/x86_64 包。START.bat 主要用于源码测试。不要直接在 ZIP 中运行 START.bat，应先完整解压。
 
@@ -8,7 +8,7 @@ Windows 提供 Setup 和 Portable；Windows 7 SP1 x64 使用专用 Windows7_x64 
 
 建议按以下顺序填写：企业 → 员工/驾驶员 → 车辆 → 路线 → 文档编号 → 排班 → 工作时间。在正式使用、大批量修改或升级之前建立备份。
 
-10.27-r3 在菜单中选择**语言**。选择会保存，在重新启动后生效，不修改工作数据。
+Stable 10.27-r4 支持乌克兰语、英语、德语、西班牙语、法语、韩语、日语和简体中文。在菜单中选择**语言**，选择会保存并在重新启动后生效。本地化只改变显示文本，不会改写工作数据或官方乌克兰语输出表单。
 
 SMB/NAS 必须遵守工作空间锁。OneDrive/Dropbox/Google Drive：先关闭第一台电脑的 Taxo，等待同步完成，再在第二台电脑打开。
 
