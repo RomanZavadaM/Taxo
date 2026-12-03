@@ -257,5 +257,15 @@ After final Drive refresh/read-back, next free code revision is **10.27-r2**. St
 - Unsafe filename characters in the driver name remain sanitized.
 - Calculations, PDF contents, driver/month selection, DB/schema, plan/fact, storage/backup and official forms are unchanged.
 - Product owner remains `src/taxo/work_analysis_ext.py`; no new logic in `main.py`.
-- Recovery r8 remains OPEN until public/private/Drive repeated/final 10/10 closeout.
+- Recovery r8 is **CLOSED / COMPLETE** after public/private sync and first/repeated Drive 10/10; final same-folder refresh after the public closeout marker is mirror verification only.
+
+## Recovery 10.27-r8 — CLOSED / COMPLETE
+- Current Test: `v10.27-r8`, exact immutable source `a1f2eb2a045e44a86e55f0e6cb83077bcf0bbd48`, 8 assets, prerelease=true.
+- Public docs/recovery foundation: `1ba795120eedcd535e176ddf0344887e15209036`.
+- Private recovery anchor: `175bb3ad89ddb4ee265eb2289c0827e23866588b`.
+- Drive checkpoint: `40_CURRENT_DOCS_2026-12-03_10.27-r8_TEST` / `1vlsGKuD-RHSnUE-SgO1iktUU2Lk7eKpp`.
+- Exactly 10 standard documents; first and repeated full read-back 10/10 PASS.
+- Stable/Latest remains `v10.27-r4`.
+- Issue #164 remains OPEN for broader UX/report naming; Issue #556 remains OPEN for broader/manual DPI/navigation acceptance.
+- Next free product revision after final mirror: `10.27-r9`.
 
