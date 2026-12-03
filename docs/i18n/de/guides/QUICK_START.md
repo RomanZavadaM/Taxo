@@ -1,7 +1,7 @@
 # Schnellstart — Taxo
 
 ## Paket wählen
-Für reguläre Arbeit: Stable/Latest 10.27-r1. Current Test 10.27-r2 dient zum Testen. 10.27-r3 ist noch Lokalisierungskandidat.
+Für reguläre Arbeit verwenden Sie **Stable/Latest 10.27-r4**. Es gibt kein separates neueres Current Test; die nächste freie Revision ist 10.27-r5.
 
 Windows bietet Setup und Portable; Windows 7 SP1 x64 nutzt das eigene Windows7_x64-Paket. macOS hat arm64/x86_64 Portable. START.bat ist hauptsächlich für Quelltests.
 
@@ -15,7 +15,7 @@ Befüllen Sie nacheinander: Unternehmensdaten, Mitarbeiter/Fahrer, Fahrzeuge, Ro
 Vor realem Einsatz und vor Massenänderungen/Updates eine Sicherung erstellen.
 
 ## Sprache
-In 10.27-r3 **Sprache** im Programmmenü wählen. Die Auswahl wird gespeichert und nach Neustart angewendet; Arbeitsdaten bleiben unverändert.
+Stable 10.27-r4 unterstützt Ukrainisch, Englisch, Deutsch, Spanisch, Französisch, Koreanisch, Japanisch und vereinfachtes Chinesisch. **Sprache** im Programmmenü wählen. Die Auswahl wird gespeichert und nach Neustart angewendet. Die Lokalisierung ändert nur die Anzeige und schreibt Arbeitsdaten oder offizielle ukrainische Ausgabedokumente nicht um.
 
 ## Gemeinsamer Speicher
 Bei SMB/NAS gelten die Workspace-Sperren. Bei OneDrive/Dropbox/Google Drive Taxo auf dem ersten PC schließen, Synchronisierung abwarten und erst dann auf dem zweiten PC öffnen.
