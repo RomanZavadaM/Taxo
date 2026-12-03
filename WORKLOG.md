@@ -2423,3 +2423,12 @@
 - Added `tests/test_ci_docs_only_scope.py` to prevent release docs from silently re-enabling heavy builds.
 - No Taxo product version, product source, schema, plan/fact, user data or Stable/Latest marker is changed by this maintenance slice.
 
+## 03.12.2026 — 10.27-r5 candidate: responsive order participant dialogs
+
+- Started only after Stable 10.27-r4 recovery reached CLOSED / COMPLETE and the Drive Stable checkpoint passed final 10/10 mirror verification.
+- Fresh #556 audit confirmed the main «Учасники / ТЗ» tab is already adaptive, but the add picker still used fixed text wrap 760 px and the role/note edit dialog fixed wrap 560 px despite minimum window sizes 760×520 and 520×240.
+- r5 makes only these two dialog hints responsive to their actual content width; action/data behavior is unchanged.
+- Existing live entity-search and entity-edit tests now force the documented minimum dialog sizes and verify the primary action remains mapped inside the window.
+- No DB/schema, plan/fact, storage, frozen participant snapshot, output-form or localization-value change.
+- Candidate identity is 10.27-r5; Stable/Latest remains 10.27-r4.
+
