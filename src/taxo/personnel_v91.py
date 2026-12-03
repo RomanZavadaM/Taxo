@@ -17,6 +17,7 @@ import re
 from datetime import date, datetime, timedelta
 from pathlib import Path
 from localization import tr as _tr
+from personnel_p5_filename import p5_report_filename
 
 from work_regime import (
     REGIME_FIVE_DAY,
@@ -3769,7 +3770,9 @@ def install(core, base_app):
                 use_plan=bool(decision)
 
             suffix=".xlsx" if kind=="xlsx" else ".pdf"
-            filename=f"Табель_П5_{year}_{month:02d}{suffix}"
+            filename=p5_report_filename(
+                year, month, self.personnel_report_active.get(), kind
+            )
             path=core.filedialog.asksaveasfilename(
                 parent=self,title="Зберегти табель П-5",initialdir=str(core.OUTPUT_DIR),
                 initialfile=filename,defaultextension=suffix,
