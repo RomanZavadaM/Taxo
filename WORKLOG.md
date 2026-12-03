@@ -2440,3 +2440,14 @@
 - Those guards were synchronized so current `APP_VERSION` / `VERSION.txt` / `.release/full-current` expectations are `10.27-r5`, while every `.release/stable-current` boundary remains `10.27-r4`.
 - No tests were removed or weakened; the next exact-head CI reruns the same full regression and platform/security gates.
 
+## 03.12.2026 — 10.27-r5 Current Test published
+
+- Bounded Issue #164 slice: P-5 filename now distinguishes active-only vs all-employees and includes YYYY-MM.
+- Product PR #789 merged as `a1032921903ad47d95474209e4810b6942b3aa9a`; exact product source `5555ec71fd1b08a01b68e0bc66e812448451933d`.
+- Exact PR-head START/Windows/Win7/macOS SUCCESS; no P-5 behavior regression.
+- Release-trigger #790 merged as `d675c836b4286029a6f846bc3fd960ff464d8b05`.
+- Publisher #47139184537 SUCCESS.
+- Live `v10.27-r5`: prerelease=true, draft=false, exact target `5555ec71fd1b08a01b68e0bc66e812448451933d`, exactly 8 canonical assets.
+- Stable/Latest remains `v10.27-r4`.
+- Recovery r5 is OPEN until public docs, private profile/history and separate exactly-10 Drive checkpoint pass repeated/final 10/10 read-back.
+
