@@ -8,9 +8,13 @@ Taxo 是面向运输企业的桌面系统：员工与车辆、排班与工作时
 
 **Stable / Latest：** [Taxo 10.27-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4)，8 个未改变的规范发布文件，精确产品源码 `10ee33ff66d8f79757ab40291ea7f709951421bb`，`prerelease=false`，GitHub Latest。精确源码 START 1876/1876 通过；Windows、Windows 7、macOS Intel/ARM 以及 Windows/Win7 Defender 与完整性检查均通过；promotion publisher #47096686322 成功。
 
-**Current Test：** r4 提升为 Stable 后，没有单独的更新 prerelease。下一可用代码修订为 **10.27-r5**，尚未发布。
+**Current Test：** [Taxo 10.27-r5](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r5)，精确源码 `5555ec71fd1b08a01b68e0bc66e812448451933d`，8 个 assets，prerelease=true，publisher #47139184537 成功。Stable/Latest 仍为 10.27-r4。
 
 **上一 Stable / rollback：** v10.27-r1 保持不变。
+
+## 10.27-r5 变化
+
+在 **人员 → 报表 → P-5 工时表**中，两种人员范围现在使用不同文件名：`Табель_П5_YYYY-MM_активні-працівники.*` 与 `Табель_П5_YYYY-MM_усі-працівники.*`。只改变建议的输出文件名；P-5 内容、计划/实际、数据库、存储和备份逻辑不变。Issue #164 继续用于更广泛的 UX 工作。
 
 ## 10.27-r4 变化
 
@@ -45,7 +49,7 @@ r2 不改变业务行为：`parse_attestation_period` 与 `format_attestation_pe
 
 ## 下载 — Stable 10.27-r4
 
-[START ZIP](https://github.com/RomanZavadaM/Taxo/releases/download/v10.27-r4/Taxo_v10_27_candidate_r4_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.27-r4/SHA256SUMS_v10_27_r4.txt) · [完整发布页](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r1)
+[START ZIP](https://github.com/RomanZavadaM/Taxo/releases/download/v10.27-r4/Taxo_v10_27_candidate_r4_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.27-r4/SHA256SUMS_v10_27_r4.txt) · [完整发布页](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4)
 
 ## 数据与文档
 
