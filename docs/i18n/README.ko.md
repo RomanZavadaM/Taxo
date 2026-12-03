@@ -8,9 +8,13 @@ Taxo는 운송 사업자를 위한 데스크톱 시스템입니다. 직원과 �
 
 **Stable / Latest:** [Taxo 10.27-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4), 변경되지 않은 canonical asset 8개, 정확한 제품 소스 `10ee33ff66d8f79757ab40291ea7f709951421bb`, prerelease=false, GitHub Latest입니다. exact-source START 1876/1876, Windows, Windows 7, macOS Intel/ARM 및 Windows/Win7 Defender·무결성 검사를 통과했고 promotion publisher #47096686322도 성공했습니다.
 
-**Current Test:** [Taxo 10.27-r6](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r6), 정확한 소스 `5bf5b40001dc24d09600c4b0af9085038494cc64`, asset 8개, prerelease=true, publisher #47151689394 성공. Stable/Latest는 10.27-r4입니다.
+**Current Test:** [Taxo 10.27-r7](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r7), 정확한 소스 `f63c9fbf7530e562c60bd1cd9499aa4d531bb27f`, asset 8개, prerelease=true, publisher #47165097397 성공. Stable/Latest는 10.27-r4입니다.
 
 **이전 Stable / rollback:** v10.27-r1은 변경 없이 보존됩니다.
+
+## r7 변경 사항
+
+**차량 문서 → 상태 보고서**에서 제안되는 PDF/XLSX 파일명에 기준 날짜, 차량 범위(운행 중/전체), 상태 범위(문제/전체)가 포함됩니다. 네 가지 필터 조합이 서로 다른 읽기 쉬운 이름을 사용하여 실수로 덮어쓰는 위험을 줄입니다. 보고서 내용/필터, DB/schema, 업무 규칙, storage/backup, 공식 우크라이나어 출력 양식은 바뀌지 않습니다. Issue #164는 더 넓은 UX/보고서 이름 작업을 위해 열려 있습니다.
 
 ## r6 변경 사항
 
