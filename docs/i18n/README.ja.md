@@ -8,9 +8,13 @@ Taxo は運送事業者向けのデスクトップシステムです。従業員
 
 **Stable / Latest:** [Taxo 10.27-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4)、変更されていない canonical assets 8 個、正確な product source `10ee33ff66d8f79757ab40291ea7f709951421bb`、prerelease=false、GitHub Latest です。exact-source START は 1876/1876、Windows、Windows 7、macOS Intel/ARM、Windows/Win7 Defender・integrity gate は成功し、promotion publisher #47096686322 も成功しました。
 
-**Current Test:** r4 の Stable 昇格後、別の新しい prerelease はありません。次に使用できるコード revision は **10.27-r5** で、まだ公開されていません。
+**Current Test:** [Taxo 10.27-r5](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r5)、正確な source `5555ec71fd1b08a01b68e0bc66e812448451933d`、8 assets、prerelease=true、publisher #47139184537 成功。Stable/Latest は 10.27-r4 のままです。
 
 **以前の Stable / rollback:** v10.27-r1 は変更せず保持されます。
+
+## r5 の変更内容
+
+**人員 → レポート → P-5 勤怠表**で、2 種類の対象範囲に別々のファイル名を使います: `Табель_П5_YYYY-MM_активні-працівники.*` と `Табель_П5_YYYY-MM_усі-працівники.*`。変更されるのは提案される出力ファイル名だけで、P-5 内容、plan/fact、DB、storage、backup は変わりません。Issue #164 は広い UX ラインのため OPEN のままです。
 
 ## r4 の変更内容
 
@@ -34,7 +38,7 @@ Taxo 10.27-r4 はアプリケーション UI を **ウクライナ語、英語�
 
 ## ダウンロード — Stable 10.27-r4
 
-[START ZIP](https://github.com/RomanZavadaM/Taxo/releases/download/v10.27-r4/Taxo_v10_27_candidate_r4_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.27-r4/SHA256SUMS_v10_27_r4.txt) · [完全なリリース](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r1)
+[START ZIP](https://github.com/RomanZavadaM/Taxo/releases/download/v10.27-r4/Taxo_v10_27_candidate_r4_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.27-r4/SHA256SUMS_v10_27_r4.txt) · [完全なリリース](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4)
 
 ## データと文書
 
