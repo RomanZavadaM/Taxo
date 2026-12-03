@@ -17,3 +17,7 @@ The report is date-sensitive and can use historical document revisions. Local do
 
 ## Printing
 Taxo can internally view supported PDF/image files. DOCX opens through the installed external application when appropriate. If a generated file is missing, regenerate it from the owning record rather than creating an unrelated copy.
+
+## Vehicle document report filenames — 10.27-r7
+The suggested PDF/XLSX filename now includes the report date, vehicle scope (`in-operation` or `all-vehicles`) and status scope (`issues-and-warnings` or `all-statuses`). The report contents and filters are unchanged; the filename only prevents different filter combinations from colliding under the same suggested name.
+
