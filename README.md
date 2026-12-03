@@ -25,7 +25,7 @@
 - exact immutable product source: `a1f2eb2a045e44a86e55f0e6cb83077bcf0bbd48`;
 - 8 canonical assets;
 - `prerelease=true`; Stable/Latest лишається **10.27-r4**;
-- exact-source START — **1897/1897 PASS**;
+- exact-source START — **1892/1892 PASS**;
 - Windows, Windows 7, macOS Intel/ARM — SUCCESS;
 - publisher #47188508045 — SUCCESS.
 
