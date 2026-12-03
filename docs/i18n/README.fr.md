@@ -8,9 +8,13 @@ Taxo est un système de bureau pour les entreprises de transport : personnel et 
 
 **Stable / Latest :** [Taxo 10.27-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4), 8 fichiers canoniques inchangés, source produit exacte `10ee33ff66d8f79757ab40291ea7f709951421bb`, prerelease=false, GitHub Latest. START exact-source a réussi 1876/1876 ; Windows, Windows 7 et macOS Intel/ARM, ainsi que Defender/intégrité Windows/Win7, ont réussi. Le publisher de promotion #47096686322 a réussi.
 
-**Current Test :** il n’existe pas de prerelease séparée plus récente après la promotion de r4 en Stable. La prochaine révision de code libre est **10.27-r5** et n’a pas encore été publiée.
+**Current Test :** [Taxo 10.27-r5](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r5), source exacte `5555ec71fd1b08a01b68e0bc66e812448451933d`, 8 assets, prerelease=true ; publisher #47139184537 réussi. Stable/Latest reste 10.27-r4.
 
 **Stable précédente / rollback :** v10.27-r1 reste conservée sans modification.
+
+## Changements de r5
+
+Dans **Personnel → Rapports → Tableau P-5**, les noms de fichiers distinguent désormais les deux sélections : `Табель_П5_YYYY-MM_активні-працівники.*` et `Табель_П5_YYYY-MM_усі-працівники.*`. Seul le nom de fichier proposé change ; le contenu P-5, plan/réel, base de données, stockage et sauvegarde restent inchangés. L’Issue #164 reste ouverte pour la ligne UX plus large.
 
 ## Changements de r4
 
@@ -34,7 +38,7 @@ L’ukrainien reste la langue canonique des valeurs métier enregistrées. La lo
 
 ## Téléchargement — Stable 10.27-r4
 
-[START ZIP](https://github.com/RomanZavadaM/Taxo/releases/download/v10.27-r4/Taxo_v10_27_candidate_r4_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.27-r4/SHA256SUMS_v10_27_r4.txt) · [Release complet](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r1)
+[START ZIP](https://github.com/RomanZavadaM/Taxo/releases/download/v10.27-r4/Taxo_v10_27_candidate_r4_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.27-r4/SHA256SUMS_v10_27_r4.txt) · [Release complet](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4)
 
 ## Données et documentation
 
