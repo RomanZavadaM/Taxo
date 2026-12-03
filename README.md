@@ -18,18 +18,24 @@
 - Windows/Win7 Defender та post-scan integrity — PASS;
 - попередній Stable `10.27-r1` зберігається як rollback checkpoint.
 
-### Current Test — 10.27-r6
+### Current Test — 10.27-r7
 
-**[Taxo 10.27-r6](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r6)** — Test / prerelease.
+**[Taxo 10.27-r7](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r7)** — Test / prerelease.
 
-- exact immutable product source: `5bf5b40001dc24d09600c4b0af9085038494cc64`;
+- exact immutable product source: `f63c9fbf7530e562c60bd1cd9499aa4d531bb27f`;
 - 8 canonical assets;
 - `prerelease=true`; Stable/Latest лишається **10.27-r4**;
-- START — **1888/1888 PASS**;
+- final PR-head START — **1892/1892 PASS**;
 - Windows, Windows 7, macOS Intel/ARM — SUCCESS;
-- publisher #47151689394 — SUCCESS.
+- publisher #47165097397 — SUCCESS.
 
 Усі основні посилання на встановлення нижче й далі ведуть на **Stable 10.27-r4**.
+
+## Що змінилось у 10.27-r7
+
+У звіті **«Стан документів транспортних засобів»** запропоноване ім’я PDF/XLSX тепер містить дату стану, коло ТЗ (`в-експлуатації` / `усі-авто`) і коло станів (`проблемні-та-попередження` / `усі-стани`). Чотири різні вибірки більше не пропонують однакове ім’я і не ризикують випадково перезаписати одна одну.
+
+Це filename-only UX slice Issue #164: зміст звіту, фільтри, БД/schema, business rules, storage/backup і офіційні українські форми не змінені. Helper винесено в `src/taxo/vehicle_document_report_filename.py`, без нової логіки в `main.py`.
 
 ## Що змінилось у 10.27-r6
 
