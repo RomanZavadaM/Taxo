@@ -223,5 +223,15 @@ After final Drive refresh/read-back, next free code revision is **10.27-r2**. St
 - «Додати вибрані» and «Зберегти зміни» remain mapped and inside dialog bounds in live Tk regression.
 - No DB/schema/business logic/storage/official-form change.
 - Issue #556 remains OPEN for wider/manual DPI/navigation acceptance.
-- Recovery r6 remains OPEN until public/private/Drive repeated 10/10 closeout.
+- Recovery r6 is **CLOSED / COMPLETE**: public docs foundation `ebe12b1cae342221bf5c73feef5e42e86f5759e6`; private anchor `2a8584a287a7526ccb5630e32356e935442a1a66`; Drive `38_CURRENT_DOCS_2026-12-03_10.27-r6_TEST` / `1bchkjihjLfkRxN4PEHGLBmiB7mgQj5fO`, exactly 10 docs, first and repeated 10/10 PASS.
+
+## Recovery 10.27-r6 — CLOSED / COMPLETE
+- Current Test: `v10.27-r6`, exact immutable source `5bf5b40001dc24d09600c4b0af9085038494cc64`, 8 assets, prerelease=true.
+- Public docs/recovery foundation: `ebe12b1cae342221bf5c73feef5e42e86f5759e6`.
+- Private recovery anchor: `2a8584a287a7526ccb5630e32356e935442a1a66`.
+- Drive checkpoint: `38_CURRENT_DOCS_2026-12-03_10.27-r6_TEST` / `1bchkjihjLfkRxN4PEHGLBmiB7mgQj5fO`.
+- Exactly 10 standard documents; first and repeated full read-back 10/10 PASS.
+- Stable/Latest remains `v10.27-r4`.
+- Issue #556 remains OPEN for wider/manual DPI/navigation acceptance.
+- Next free product revision after final mirror: `10.27-r7`.
 
