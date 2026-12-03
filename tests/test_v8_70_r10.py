@@ -57,7 +57,7 @@ class WorkAnalysisR10Tests(unittest.TestCase):
             "Завада/Роман",
             {"year": 2026, "month": 9},
         )
-        self.assertEqual(path.name, "Аналіз_340_Завада_Роман_2026_09.pdf")
+        self.assertEqual(path.name, "Контроль_340_2026-09_Завада_Роман.pdf")
 
 
 if __name__ == "__main__":

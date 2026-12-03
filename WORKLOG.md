@@ -2546,3 +2546,36 @@
 - Current Test remains `v10.27-r7`, exact source `f63c9fbf7530e562c60bd1cd9499aa4d531bb27f`, 8 assets; Stable/Latest remains `v10.27-r4`.
 - Final same-folder refresh after this public closeout is mirror verification only. No r8 product code started during recovery closeout.
 
+## 03.12.2026 — 10.27-r8 candidate identity started
+
+- Fresh backlog audit після fully CLOSED / COMPLETE r7 recovery залишив #164 як активну автоматизовану UX-лінію; #556 лишається ширшим manual DPI/navigation acceptance.
+- Виявлено конкретний filename gap у «Контроль №340 / баланс одного водія»: UI називає документ «Контроль №340», а default PDF був `Аналіз_340_<ПІБ>_YYYY_MM.pdf`.
+- Bounded r8 slice змінює лише suggested filename на `Контроль_340_YYYY-MM_<ПІБ>.pdf`.
+- Розрахунки, PDF content, DB/schema, plan/fact, storage/backup та official forms unchanged; нової логіки в `main.py` немає.
+- Pre-version head `df25430fa85f910e58db40a174f42827722c9a18` пройшов START/Windows/Win7/macOS SUCCESS після виправлення лише test-harness import.
+- Candidate identity synchronized to `10.27-r8`; Stable marker залишається `10.27-r4`.
+- Exact candidate validation starts now; current-version guards may require mechanical synchronization, tests must not be removed or weakened.
+
+## 03.12.2026 — 10.27-r8 final candidate validation
+
+- Candidate identity is fully synchronized to `10.27-r8`; Stable marker remains `10.27-r4`.
+- Control №340 default PDF filename contract is `Контроль_340_YYYY-MM_ПІБ.pdf`.
+- Final docs formatting audit fixed a literal escaped newline in REPORTS_GUIDE; no product behavior changed.
+- This commit intentionally triggers exact-head START/Windows/Win7/macOS validation. Merge/release only after the final head is green.
+
+## 03.12.2026 — 10.27-r8 guard reconciliation complete
+
+- Final-head START failure on `96dd4ae687e14a3cb345cca7b3c6cf0c9d4ad28e` was identity-only: 74 legacy current-version guards still expected `10.27-r7`; r8 feature tests did not identify a business-logic failure.
+- The exact 74 failing test modules from the CI log were synchronized mechanically to current candidate `10.27-r8`; Stable marker expectations remain `10.27-r4`.
+- A stale `Starting Taxo 10.27-r5...` launch echo in START.bat was aligned to r8.
+- No feature assertion was removed or weakened; no DB/schema/business/storage change.
+- This commit triggers a fresh full exact-head START/Windows/Win7/macOS validation.
+
+## 03.12.2026 — 10.27-r8 reconciled tree ready for release validation
+
+- Failed validation head `fe231193eac972423431e6a32581b0055fd1ce80` exposed only stale identity guards: 74 tests still expected r7, plus START had an old secondary `Starting Taxo 10.27-r5...` echo.
+- Exactly the 74 failing modules from the CI log were mechanically synchronized to candidate r8; Stable expectations remain r4.
+- START now has one consistent r8 identity.
+- Feature assertions, report calculation logic, PDF contents, DB/schema/plan-fact/storage contracts and Stable marker were not weakened or changed.
+- This commit is the final non-skip exact-head validation trigger after reconciliation.
+
