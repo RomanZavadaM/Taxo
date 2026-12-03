@@ -2485,3 +2485,14 @@
 - Those 10 allowlists were extended to current `Version: 10.27-r6`; historical identities and test names remain unchanged.
 - Full exact-head CI is rerun now; merge remains blocked until START/Windows/Win7/macOS are all green.
 
+## 03.12.2026 — 10.27-r6 Current Test published
+
+- Bounded Issue #556 slice: dynamic wrap in order participant/vehicle picker and edit-dialog identity for narrow windows.
+- Product PR #793 merged as `92d6c7fa575ca40d771bb85f636ec21d7df530a1`; exact immutable product source `5bf5b40001dc24d09600c4b0af9085038494cc64`.
+- Exact product head: START **1888/1888 PASS**; Windows/Win7/macOS SUCCESS; security/integrity gates PASS.
+- Release-trigger #794 merged as `270fd2069c00868edba0147bc707e279cb1ff034`; publisher #47151689394 SUCCESS.
+- Live `v10.27-r6`: prerelease=true, draft=false, exact target `5bf5b40001dc24d09600c4b0af9085038494cc64`, exactly 8 canonical assets.
+- Stable/Latest remains `v10.27-r4`.
+- Issue #556 remains OPEN for the wider/manual DPI/navigation acceptance line.
+- Recovery r6 is OPEN until public/private/Drive repeated/final 10/10 closeout.
+
