@@ -1,43 +1,36 @@
 # CHECKPOINT_CURRENT — Taxo
 
-**02.12.2026 — Stable/Latest v10.27-r1; Current Test v10.27-r3.**
+**03.12.2026 — Stable/Latest v10.27-r1; Current Test v10.27-r4.**
 
 ## Exact anchors
 - Stable: `v10.27-r1` / `2aed24532792c5c94a6a235ab69961891f1e30da` / 8 assets / prerelease=false / GitHub Latest.
-- Current Test: `v10.27-r3` / `4a13bae3ef4790f01ae65e8da0717d7ea014aac7` / 8 canonical assets / prerelease=true / draft=false.
-- START #46957941240 — **1875/1875 PASS**.
-- Windows #46957941216; Win7 #46957941325; macOS Intel/ARM #46957941162 — SUCCESS.
+- Current Test: `v10.27-r4` / `10ee33ff66d8f79757ab40291ea7f709951421bb` / 8 canonical assets / prerelease=true / draft=false.
+- START #47072541871 — **1876/1876 PASS**.
+- Windows #47072541751; Win7 #47072542166; macOS Intel/ARM #47072541783 — SUCCESS.
 - Windows/Win7 Defender + post-scan integrity — PASS.
-- Publisher #46969384618 — SUCCESS.
-- markers: stable `10.27-r1`; full `10.27-r3`.
+- Publisher #47074674630 — SUCCESS.
+- markers: stable `10.27-r1`; full `10.27-r4`.
 
-## Localization r3
-- Runtime UI: uk/en/de/es/fr/ko/ja/zh-CN.
-- Persistent language choice with restart application.
-- Windows and Windows 7 installer: the same 8 languages.
-- Current user/admin/product documentation: all 8 project languages.
-- Display-only boundary: database/schema/plan/fact/canonical business values/user files are not translated or rewritten.
-- Combobox display↔canonical adapter stores canonical values only.
-- Arbitrary user/entity values (names, vehicle labels, document titles) are not phrase-translated.
-- Official Ukrainian output documents remain Ukrainian unless a separate explicit output mode exists.
-- Cross-platform Unicode smoke and localization completeness gates are part of regression.
+## r4 functional slice
+- Active order is re-checked immediately before saving participant/vehicle role or note.
+- A stale edit dialog cannot modify the previously active order after the register selection changes.
+- The old row remains unchanged, the dialog stays open and the user is told to reopen editing.
+- New visible message is translated in all 8 runtime locales.
+- Existing #553 coverage for add/search/edit/remove/reopen/preview/DOCX/PDF/JPG/backup→restore remains intact.
+- No database/schema/plan-fact/storage/frozen-snapshot change.
+- Issue #553 remains OPEN for manual owner acceptance.
 
 ## Release path
-- Product PR #773 → `4a13bae3ef4790f01ae65e8da0717d7ea014aac7`.
-- Publisher initially hit GitHub artifact-storage HTTP 503; no release/tag was created by failed attempts.
-- Maintenance PR #776 → `c6df0135662f4bf745a408daf6395e3690a21c31`: exact-source parsing + per-artifact bounded retry.
-- Final trigger PR #777 → `0b0006ab80b1c8717afb8ee7343c6053c6325b59`.
-- `v10.27-r3` tag target read-back = exact product source `4a13bae…`.
+- Product PR #780 → `10ee33ff66d8f79757ab40291ea7f709951421bb`.
+- Exact-source START/Windows/Win7/macOS matrix passed on that SHA.
+- Release-trigger PR #781 → `d32857b2b3fcf044d7a898b815893cac6db098e0` with explicit exact product source.
+- Publisher #47074674630 — SUCCESS.
+- Live release read-back: `v10.27-r4`, exact target `10ee33ff…`, 8 assets, prerelease=true.
 - Stable/Latest remains `v10.27-r1`.
 
-## Recovery r3 — CLOSED / COMPLETE
-- Public recovery foundation PR #778 merged as `210b57791f4dad72fcef68d27d7d4b4f96d80107`; START/Windows/Win7/macOS checks passed.
-- Private recovery anchor: `4a109d9d8bc13d8605f3c96e1b284945ab7a895a`.
-- Canonical Drive folder: `34_CURRENT_DOCS_2026-12-02_10.27-r3_TEST` / `11WCWiHYiZDiOA7uOOLBgMdwMQydCNAEj`.
-- Folder contains exactly 10 standard recovery documents.
-- First full 10/10 read-back PASS; after private-profile refresh, repeated full 10/10 read-back PASS.
-- A second empty duplicate folder remains renamed `34_DUPLICATE_EMPTY_2026-12-02_10.27-r3_TEST`; it is not a recovery checkpoint.
-- Stable/Latest remains `v10.27-r1`; Current Test remains `v10.27-r3`.
+## Recovery r4 — OPEN
+- Public documentation/recovery synchronization is in progress.
+- Next: synchronize private `profile/taxo` → create/populate a new canonical Drive checkpoint with exactly 10 standard documents → first 10/10 read-back → final status marker → refresh changed public copies + TAXO_PROFILE → repeated 10/10 read-back.
 
 ## Next product work
-Perform a fresh live reconciliation, then select one bounded functional slice from the current backlog. Keep Issue #290 modularization rules in force and do not move new code back into `main.py`. Stable r1 does not move without explicit owner instruction.
+No new code revision starts until r4 recovery is CLOSED / COMPLETE. Stable r1 does not move without explicit owner instruction.
