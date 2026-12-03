@@ -8,9 +8,13 @@ Taxo 是面向运输企业的桌面系统：员工与车辆、排班与工作时
 
 **Stable / Latest：** [Taxo 10.27-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r1)，8 个规范发布文件，精确产品源码 `2aed24532792c5c94a6a235ab69961891f1e30da`，`prerelease=false`，GitHub Latest。精确源码 START 1839/1839 通过；Windows、Windows 7、macOS Intel/ARM 以及 Windows/Win7 Defender 与完整性检查均通过。
 
-**Current Test：** [Taxo 10.27-r3](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r3)，8 个规范发布文件，精确产品源码 `4a13bae3ef4790f01ae65e8da0717d7ea014aac7`，`prerelease=true`，`draft=false`。START 1875/1875、Windows、Windows 7、macOS Intel/ARM 以及 Windows/Win7 Defender/完整性检查均通过；publisher #46969384618 成功。Stable/Latest 仍为 v10.27-r1。
+**Current Test：** [Taxo 10.27-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4)，8 个规范发布文件，精确产品源码 `10ee33ff66d8f79757ab40291ea7f709951421bb`，`prerelease=true`，`draft=false`。START 1876/1876、Windows、Windows 7、macOS Intel/ARM 以及 Windows/Win7 Defender/完整性检查均通过；publisher #47074674630 成功。Stable/Latest 仍为 v10.27-r1。
 
 **10.27-r3 已作为 Current Test / prerelease 发布。** Stable/Latest 仍为 10.27-r1；r3 不会自动替代 Stable。
+
+## 10.27-r4 变化
+
+r4 加强了 **命令 → 参与人员 / 车辆** 的编辑保护。保存角色或备注前，Taxo 会再次检查当前活动命令。如果编辑窗口仍打开时登记表已切换到另一条命令，旧窗口会拒绝写入、保持原行不变，并提示重新打开编辑。现有 regression 已覆盖添加/搜索/编辑/删除/重新打开/preview/DOCX/PDF/JPG 和 backup→restore。Issue #553 在所有者手动验收前保持 OPEN。
 
 ## 10.27-r3 本地化
 
