@@ -1,6 +1,12 @@
 # Taxo 제품 상태
 
-**Stable / Latest:** 10.27-r4, 정확한 제품 소스 `10ee33ff66d8f79757ab40291ea7f709951421bb`, 변경되지 않은 canonical asset 8개, prerelease=false, GitHub Latest입니다. START 1876/1876, Windows/Win7/macOS 및 Defender/무결성 PASS, promotion publisher #47096686322 성공. **Current Test:** 별도의 더 최신 prerelease는 없습니다. 이전 Stable / rollback: v10.27-r1.
+**Stable / Latest:** 10.27-r4, 정확한 소스 `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 assets, GitHub Latest. **Current Test:** 10.27-r5, 정확한 소스 `5555ec71fd1b08a01b68e0bc66e812448451933d`, 8 assets, prerelease=true, publisher #47139184537 SUCCESS.
+
+## 10.27-r5 — P-5 파일명 범위
+- 활성 직원만: `Табель_П5_YYYY-MM_активні-працівники.*`;
+- 모든 직원: `Табель_П5_YYYY-MM_усі-працівники.*`;
+- 제안 파일명만 바뀌며 P-5 내용, plan/fact, DB/storage/backup은 그대로입니다;
+- Issue #164는 더 넓은 UX 작업을 위해 열려 있습니다.
 
 ## 10.27-r4 — 참여자 편집 보호
 - 역할/메모 저장 직전에 활성 명령을 다시 확인합니다.
