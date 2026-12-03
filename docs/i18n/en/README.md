@@ -4,9 +4,10 @@ This tree is the current English documentation for Taxo. The canonical business-
 
 ## Current release state
 - **Stable / Latest:** 10.27-r4.
-- **Current Test:** 10.27-r5, exact source `5555ec71fd1b08a01b68e0bc66e812448451933d`, 8 assets, prerelease=true.
-- r5 changes only the suggested P-5 filename so active-only and all-employees exports are distinguishable.
-- Issue #164 remains open for the broader UX line.
+- **Current Test:** 10.27-r6, exact source `5bf5b40001dc24d09600c4b0af9085038494cc64`, 8 assets, prerelease=true; publisher #47151689394 SUCCESS.
+- r6 makes the Orders → Participants / Vehicles picker/edit dialogs adapt their text wrapping to narrow windows while keeping primary buttons reachable.
+- Issue #556 remains open for the broader manual DPI/navigation audit.
+- Previous Test: 10.27-r5.
 
 ## Guides
 - [Quick start](guides/QUICK_START.md)
