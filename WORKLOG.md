@@ -2395,3 +2395,12 @@
 - Issue #553 closed as completed because the owner explicitly accepted r4 via Stable promotion.
 - Public README/current documentation synchronization in all 8 project languages follows; Stable recovery remains OPEN until private profile/history and a separate exactly-10 Drive checkpoint pass repeated 10/10 read-back.
 
+## 03.12.2026 — Stable r4 public documentation synchronization complete
+
+- Live Stable/Latest is `v10.27-r4`, exact immutable source `10ee33ff66d8f79757ab40291ea7f709951421bb`; publisher #47096686322 SUCCESS; existing 8 asset IDs/SHA-256 unchanged.
+- Current public README, product/system/storage/admin/user/operations/personnel/reports/tachograph/troubleshooting/quick-start/release/recovery documentation is synchronized to Stable r4.
+- Top-level and nested README, PRODUCT_STATUS and Quick Start trees are synchronized for uk/en/de/es/fr/ko/ja/zh-CN.
+- Historical release notes, architecture inventories and prior recovery records remain historical and were not rewritten as current state.
+- Issue #553 is CLOSED / completed after explicit owner acceptance.
+- Stable recovery remains OPEN only for private profile/history + separate exactly-10 Drive Stable checkpoint and repeated 10/10 read-back.
+
