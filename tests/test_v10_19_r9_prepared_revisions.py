@@ -101,7 +101,7 @@ class PreparedDocumentRevisionR9Tests(unittest.TestCase):
             or 'APP_VERSION = "10.20-r5"' in main_source
             or 'APP_VERSION = "10.20-r6"' in main_source
             or 'APP_VERSION = "10.21-r7"' in main_source
-            or 'APP_VERSION = "10.27-r5"' in main_source
+            or 'APP_VERSION = "10.27-r6"' in main_source
         )
         start_source = (root / "START.bat").read_text("utf-8")
         self.assertTrue(
