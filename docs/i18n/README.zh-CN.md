@@ -8,9 +8,13 @@ Taxo 是面向运输企业的桌面系统：员工与车辆、排班与工作时
 
 **Stable / Latest：** [Taxo 10.27-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4)，8 个未改变的规范发布文件，精确产品源码 `10ee33ff66d8f79757ab40291ea7f709951421bb`，`prerelease=false`，GitHub Latest。精确源码 START 1876/1876 通过；Windows、Windows 7、macOS Intel/ARM 以及 Windows/Win7 Defender 与完整性检查均通过；promotion publisher #47096686322 成功。
 
-**Current Test：** [Taxo 10.27-r6](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r6)，精确源码 `5bf5b40001dc24d09600c4b0af9085038494cc64`，8 个 assets，prerelease=true，publisher #47151689394 成功。Stable/Latest 仍为 10.27-r4。
+**Current Test：** [Taxo 10.27-r7](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r7)，精确源码 `f63c9fbf7530e562c60bd1cd9499aa4d531bb27f`，8 个 assets，prerelease=true，publisher #47165097397 成功。Stable/Latest 仍为 10.27-r4。
 
 **上一 Stable / rollback：** v10.27-r1 保持不变。
+
+## 10.27-r7 变化
+
+在 **车辆文档 → 状态报表** 中，建议的 PDF/XLSX 文件名现在包含状态日期、车辆范围（在运营/全部车辆）和状态范围（问题/全部状态）。四种筛选组合因此使用不同且可读的文件名，减少误覆盖其他选择结果的风险。报表内容/筛选、DB/schema、业务规则、storage/backup 和官方乌克兰语输出表单均不改变。Issue #164 继续保持 OPEN，用于更广泛的 UX/报表命名工作。
 
 ## 10.27-r6 变化
 
