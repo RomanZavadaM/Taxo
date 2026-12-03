@@ -1,17 +1,23 @@
 # Taxo — стан продукту
 
-**Актуально 03.12.2026:** Stable/Latest — **v10.27-r4**, exact source `10ee33ff66d8f79757ab40291ea7f709951421bb`; Current Test — **v10.27-r6**, exact source `5bf5b40001dc24d09600c4b0af9085038494cc64`, 8 assets, prerelease=true, publisher #47151689394 SUCCESS.
+**Актуально 03.12.2026:** Stable/Latest — **v10.27-r4**, exact source `10ee33ff66d8f79757ab40291ea7f709951421bb`; Current Test — **v10.27-r7**, exact source `f63c9fbf7530e562c60bd1cd9499aa4d531bb27f`, 8 assets, prerelease=true, publisher #47165097397 SUCCESS.
 
 ## Версії
 - **Stable / Latest:** [v10.27-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4)
-- **Current Test:** [v10.27-r6](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r6)
-- r6 exact source: `5bf5b40001dc24d09600c4b0af9085038494cc64`
-- r6 assets: 8 canonical assets; prerelease=true
-- **r6 scope:** dynamic wrap / button reachability in «Накази → Учасники / ТЗ»
+- **Current Test:** [v10.27-r7](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r7)
+- r7 exact source: `f63c9fbf7530e562c60bd1cd9499aa4d531bb27f`
+- r7 assets: 8 canonical assets; prerelease=true
+- **r7 scope:** vehicle-document report filename includes date + vehicle scope + status scope
 - **Previous Test:** v10.27-r5
 - **Previous Stable / rollback:** v10.27-r1
 
 ## Поточний функціональний стан
+
+### Назви звіту документів авто — 10.27-r7
+- для 4 комбінацій «в експлуатації/усі авто» × «проблемні/усі стани» формуються різні читабельні PDF/XLSX filename;
+- дата стану також входить до filename;
+- content/filter semantics не змінені;
+- Issue #164 лишається OPEN для ширшої UX-лінії.
 
 ### Учасники / ТЗ у вузьких вікнах — 10.27-r6
 - picker hint і edit identity підлаштовують wraplength під фактичну ширину;
