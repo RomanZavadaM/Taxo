@@ -1,23 +1,21 @@
 # PROJECT_STATE — Taxo
 
-**Підтверджено 03.12.2026: Stable/Latest = v10.27-r4; Current Test = v10.27-r5, exact product source `5555ec71fd1b08a01b68e0bc66e812448451933d`, 8 canonical assets, prerelease=true.**
+**Підтверджено 03.12.2026: Stable/Latest = v10.27-r4; Current Test = v10.27-r6, exact product source `5bf5b40001dc24d09600c4b0af9085038494cc64`, 8 canonical assets, prerelease=true.**
 
 ## Поточний Stable
 - `v10.27-r4`
 - exact immutable product source: `10ee33ff66d8f79757ab40291ea7f709951421bb`
-- 8 canonical assets
-- prerelease=false; GitHub Latest після прямого рішення власника 03.12.2026
-- exact-source: START #47072541871 — 1876/1876 PASS; Windows #47072541751; Win7 #47072542166; macOS #47072541783 — SUCCESS; Defender/integrity PASS
-- promotion publisher #47096686322 — SUCCESS; existing asset IDs/digests unchanged
-- previous Stable / rollback: `v10.27-r1`, source `2aed24532792c5c94a6a235ab69961891f1e30da`
-- `.release/stable-current = 10.27-r4`; `.release/full-current = 10.27-r4`
+- 8 canonical assets; prerelease=false; GitHub Latest
+- previous Stable / rollback: `v10.27-r1`
+- `.release/stable-current = 10.27-r4`
 
-## Current Test — 10.27-r5
-- exact product source: `5555ec71fd1b08a01b68e0bc66e812448451933d`;
+## Current Test — 10.27-r6
+- exact product source: `5bf5b40001dc24d09600c4b0af9085038494cc64`;
 - 8 canonical assets; prerelease=true;
-- product PR #789 merged as `a1032921903ad47d95474209e4810b6942b3aa9a`;
-- publisher #47139184537 SUCCESS;
-- scope: P-5 output filename includes YYYY-MM + employee scope; no report-content or plan/fact change.
+- product PR #793 → `92d6c7fa575ca40d771bb85f636ec21d7df530a1`;
+- START **1888/1888 PASS**; Windows/Win7/macOS SUCCESS;
+- release trigger #794 → `270fd2069c00868edba0147bc707e279cb1ff034`; publisher #47151689394 SUCCESS;
+- scope: dynamic wrapping in order participant/vehicle picker and edit dialog for narrow windows; no DB/schema/business/storage change.
 
 ## Unified document catalog — current source families
 - `paper`
@@ -218,4 +216,12 @@ After final Drive refresh/read-back, next free code revision is **10.27-r2**. St
 - Stable/Latest remains `v10.27-r4`.
 - Issue #164 remains OPEN for the broader UX program.
 - Next free product revision after final mirror: `10.27-r6`.
+
+## 10.27-r6 — narrow-window order participant UI / Current Test
+- Picker hint wrap follows actual container width; tested at 760×520.
+- Edit-dialog identity wrap follows actual container width; tested at 520×240.
+- «Додати вибрані» and «Зберегти зміни» remain mapped and inside dialog bounds in live Tk regression.
+- No DB/schema/business logic/storage/official-form change.
+- Issue #556 remains OPEN for wider/manual DPI/navigation acceptance.
+- Recovery r6 remains OPEN until public/private/Drive repeated 10/10 closeout.
 
