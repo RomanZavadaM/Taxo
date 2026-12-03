@@ -31,5 +31,6 @@
 - UI використовує helper замість одного generic filename;
 - START package guard вимагає новий helper;
 - pre-version START/Windows/Win7/macOS — SUCCESS.
+- final candidate tree is validated again after version/guard synchronization before merge.
 
 Issue #164 лишається OPEN для ширшої UX-лінії.
