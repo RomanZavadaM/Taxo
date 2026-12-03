@@ -1,5 +1,17 @@
 # HANDOFF_CURRENT — Taxo
 
+**03.12.2026 — власник прямо затвердив v10.27-r4 для Stable/Latest. Promotion підготовлено; live release read-back після merge ще не підтверджений.**
+
+- Ціль promotion: existing release `v10.27-r4`, exact immutable product source `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 existing canonical assets.
+- Exact-source proof already green: START #47072541871 — 1876/1876 PASS; Windows #47072541751; Win7 #47072542166; macOS #47072541783 — SUCCESS; Windows/Win7 Defender + integrity PASS.
+- Promotion використовує штатний `publish-current` через `.release/stable-current = 10.27-r4`; без rebuild, tag move або зміни product source.
+- Попередній Stable / rollback: `v10.27-r1`.
+- Після merge обов'язково перевірити prerelease=false, GitHub Latest, exact tag target і незмінні 8 assets; лише тоді синхронізувати всі README/docs/private/Drive.
+
+## Попередній checkpoint перед promotion
+
+# HANDOFF_CURRENT — Taxo
+
 **03.12.2026 — Stable/Latest = v10.27-r1; Current Test = v10.27-r4.**
 
 ## Підтверджена база

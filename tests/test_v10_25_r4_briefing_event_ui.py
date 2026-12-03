@@ -30,7 +30,7 @@ class BriefingEventR4PrepTests(unittest.TestCase):
         self.assertIn("Taxo 10.27-r4 - START", start)
         self.assertIn("briefing_event_ui.py", start)
         self.assertEqual((root / ".release" / "full-current").read_text("utf-8"), "10.27-r4\n")
-        self.assertEqual((root / ".release" / "stable-current").read_text("utf-8"), "10.27-r1\n")
+        self.assertEqual((root / ".release" / "stable-current").read_text("utf-8"), "10.27-r4\n")
 
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory(prefix="taxo_1025_r4_")

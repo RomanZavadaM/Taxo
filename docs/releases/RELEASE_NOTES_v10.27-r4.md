@@ -1,6 +1,6 @@
-# Taxo v10.27-r4 — order participant active-order guard
+# Taxo v10.27-r4 — Stable
 
-> Candidate / Current Test line. Stable/Latest remains **v10.27-r1** until explicit owner acceptance.
+> Стабільний випуск за прямим рішенням власника від 03.12.2026. Exact immutable product source `10ee33ff66d8f79757ab40291ea7f709951421bb`; 8 існуючих перевірених assets перевикористовуються без перебудови. Попередній Stable / rollback — `v10.27-r1`.
 
 ## Що виправлено
 
@@ -30,7 +30,7 @@
 - DOCX/PDF/JPG;
 - backup → restore.
 
-Issue #553 лишається відкритим до ручного приймання власником.
+Власник 03.12.2026 прямо затвердив `v10.27-r4` для Stable. Issue #553 після live promotion/read-back може бути закритий як прийнятий.
 
 ## Не змінюється
 
@@ -38,4 +38,5 @@ Issue #553 лишається відкритим до ручного прийм�
 - plan/fact;
 - frozen snapshot реквізитів учасників;
 - офіційні українські вихідні форми;
-- Stable/Latest `v10.27-r1`.
+- product source/tag/assets не перебудовуються під час promotion;
+- попередній Stable / rollback `v10.27-r1` зберігається незмінним.
