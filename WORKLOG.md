@@ -2451,3 +2451,11 @@
 - Stable/Latest remains `v10.27-r4`.
 - Recovery r5 is OPEN until public docs, private profile/history and separate exactly-10 Drive checkpoint pass repeated/final 10/10 read-back.
 
+## 03.12.2026 — 10.27-r5 public docs/recovery synchronization ready
+
+- Live Current Test: `v10.27-r5`, exact product source `5555ec71fd1b08a01b68e0bc66e812448451933d`, 8 canonical assets, prerelease=true; publisher #47139184537 SUCCESS.
+- Stable/Latest remains `v10.27-r4`.
+- Public current-state README, product/release/recovery indexes, P-5 personnel/report guides and uk/en/de/es/fr/ko/ja/zh-CN README/PRODUCT_STATUS trees are synchronized to the r5 Test state.
+- Historical r1-r4 release/recovery records remain historical and are not rewritten as current.
+- Recovery remains OPEN until private profile/history + separate exactly-10 Drive r5 TEST checkpoint pass first/repeated/final 10/10 read-back.
+
