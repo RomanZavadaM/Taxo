@@ -2537,3 +2537,12 @@
 - The reports guide in all 8 project languages documents the new filename contract.
 - Recovery remains OPEN until private profile/history + separate exactly-10 Drive r7 TEST checkpoint pass first/repeated/final 10/10 read-back.
 
+## 03.12.2026 — 10.27-r7 recovery CLOSED / COMPLETE
+
+- Public docs/recovery foundation: `faa86bcf68c3b9ed30b169499d0d6acf8f5ab5e5`.
+- Private recovery anchor: `8242fc9362bbd25d8652328fbd380a5f02dd80a8`.
+- Drive checkpoint `39_CURRENT_DOCS_2026-12-03_10.27-r7_TEST` / `1v4XaRakzWmKbJ6lIjKS-rybmZvS-WLuJ` contains exactly 10 standard documents.
+- First full 10/10 read-back PASS; after TAXO_PROFILE refresh, repeated full 10/10 read-back PASS.
+- Current Test remains `v10.27-r7`, exact source `f63c9fbf7530e562c60bd1cd9499aa4d531bb27f`, 8 assets; Stable/Latest remains `v10.27-r4`.
+- Final same-folder refresh after this public closeout is mirror verification only. No r8 product code started during recovery closeout.
+

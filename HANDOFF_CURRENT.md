@@ -23,5 +23,12 @@
 ## Recovery r6 TEST — CLOSED / COMPLETE
 - Drive: `38_CURRENT_DOCS_2026-12-03_10.27-r6_TEST` / `1bchkjihjLfkRxN4PEHGLBmiB7mgQj5fO`; exactly 10 docs; final mirror 10/10 PASS.
 
-## Recovery r7 TEST — OPEN
-Public current-state docs are being synchronized. Next: private `profile/taxo` → separate exactly-10 Drive checkpoint → first 10/10 → profile refresh → repeated 10/10 → final public/private closeout → final mirror. Stable r4 does not move without explicit owner instruction.
+## Recovery r7 TEST — CLOSED / COMPLETE
+- Public docs/recovery foundation: `faa86bcf68c3b9ed30b169499d0d6acf8f5ab5e5`.
+- Private recovery anchor: `8242fc9362bbd25d8652328fbd380a5f02dd80a8`.
+- Drive: `39_CURRENT_DOCS_2026-12-03_10.27-r7_TEST` / `1v4XaRakzWmKbJ6lIjKS-rybmZvS-WLuJ`.
+- Exactly 10 standard documents; first and repeated full read-back **10/10 PASS**.
+- Current Test remains `v10.27-r7`, exact source `f63c9fbf7530e562c60bd1cd9499aa4d531bb27f`, 8 assets; Stable/Latest remains `v10.27-r4`.
+
+## Next
+After final same-folder mirror verification of this closeout, perform a fresh live backlog audit. The next product revision must be **10.27-r8**; do not reuse r7. Keep Issue #290 modularity rules in force. Issue #164 and #556 remain open for bounded/manual UX work.
