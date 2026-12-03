@@ -16,8 +16,12 @@
 - New helper is outside `main.py`.
 - Issue #164 remains OPEN for wider UX cleanup.
 
-## Recovery r5 — OPEN
-Public docs → private profile/history → separate exactly-10 Drive TEST checkpoint → first 10/10 → final public/private marker → refresh + repeated/final 10/10.
+## Recovery r5 — CLOSED / COMPLETE
+- Public docs/recovery foundation: `79d3ee4d921f06892d26e5b99ca3994b6052d4d6`.
+- Private profile close anchor: `74ea71c6de3fd15e126aa85b6ec5d318872a7952`.
+- Canonical Drive folder: `37_CURRENT_DOCS_2026-12-03_10.27-r5_TEST` / `1pPJ0Z36Yp2wyfxnFOex0_BEWitdog9Xn`.
+- Exactly 10 documents; first and repeated full read-back 10/10 PASS.
+- Stable/Latest remains `v10.27-r4`; Current Test remains `v10.27-r5`.
 
 ## Next product work
-No next product revision until r5 recovery is CLOSED / COMPLETE.
+After final mirror verification, fresh backlog reconciliation first. Next revision is **10.27-r6**; do not reuse r5. Keep Issue #290 modularity rules in force.
