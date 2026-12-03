@@ -8,9 +8,13 @@ Taxo は運送事業者向けのデスクトップシステムです。従業員
 
 **Stable / Latest:** [Taxo 10.27-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4)、変更されていない canonical assets 8 個、正確な product source `10ee33ff66d8f79757ab40291ea7f709951421bb`、prerelease=false、GitHub Latest です。exact-source START は 1876/1876、Windows、Windows 7、macOS Intel/ARM、Windows/Win7 Defender・integrity gate は成功し、promotion publisher #47096686322 も成功しました。
 
-**Current Test:** [Taxo 10.27-r7](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r7)、正確な source `f63c9fbf7530e562c60bd1cd9499aa4d531bb27f`、8 assets、prerelease=true、publisher #47165097397 成功。Stable/Latest は 10.27-r4 のままです。
+**Current Test:** [Taxo 10.27-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r8)、正確な source `a1f2eb2a045e44a86e55f0e6cb83077bcf0bbd48`、8 assets、prerelease=true、publisher #47188508045 成功。Stable/Latest は 10.27-r4 のままです。
 
 **以前の Stable / rollback:** v10.27-r1 は変更せず保持されます。
+
+## r8 の変更内容
+
+**Control №340 / 1人の運転者バランス**で、提案される PDF ファイル名が機能名と共通 UX 規則に一致するようになりました: `Контроль_340_YYYY-MM_<氏名>.pdf`（従来は `Аналіз_340_<氏名>_YYYY_MM.pdf`）。計算、PDF 内容、運転者/月の選択、DB/schema、plan/fact、storage/backup、公式ウクライナ語出力様式は変更されません。Issue #164 はより広い UX/レポート名改善のため OPEN のままです。
 
 ## r7 の変更内容
 
