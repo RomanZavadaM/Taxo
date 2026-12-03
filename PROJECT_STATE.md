@@ -189,3 +189,12 @@ After final Drive refresh/read-back, next free code revision is **10.27-r2**. St
 - Existing 8 asset IDs and SHA-256 digests are unchanged; no rebuild or tag move.
 - Stable recovery remains OPEN until public docs, private profile/history and separate exactly-10 Drive Stable checkpoint are synchronized and repeatedly read back.
 
+## Stable recovery 10.27-r4 — CLOSED / COMPLETE
+- Stable/Latest remains `v10.27-r4`, exact immutable source `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 unchanged assets, GitHub Latest.
+- Public Stable docs/recovery foundation: `46b65366ab7213a41a065a6f00f365f65710273b`.
+- Private recovery anchor: `288704c0eeb27b745552e5c4603837aafbf4eec3`.
+- Drive checkpoint: `36_CURRENT_DOCS_2026-12-03_10.27-r4_STABLE` / `1-5sVQtpDVX5-XGcg2f8AjuT2s8ocv4z0`.
+- Exactly 10 standard recovery documents; first and repeated 10/10 read-back PASS.
+- Previous Stable / rollback remains `v10.27-r1`.
+- No 10.27-r5 product code started during Stable recovery.
+
