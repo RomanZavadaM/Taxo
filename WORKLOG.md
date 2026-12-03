@@ -2571,3 +2571,11 @@
 - No feature assertion was removed or weakened; no DB/schema/business/storage change.
 - This commit triggers a fresh full exact-head START/Windows/Win7/macOS validation.
 
+## 03.12.2026 — 10.27-r8 reconciled tree ready for release validation
+
+- Failed validation head `fe231193eac972423431e6a32581b0055fd1ce80` exposed only stale identity guards: 74 tests still expected r7, plus START had an old secondary `Starting Taxo 10.27-r5...` echo.
+- Exactly the 74 failing modules from the CI log were mechanically synchronized to candidate r8; Stable expectations remain r4.
+- START now has one consistent r8 identity.
+- Feature assertions, report calculation logic, PDF contents, DB/schema/plan-fact/storage contracts and Stable marker were not weakened or changed.
+- This commit is the final non-skip exact-head validation trigger after reconciliation.
+
