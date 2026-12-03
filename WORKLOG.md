@@ -2506,3 +2506,13 @@
 - Issue #556 remains OPEN for the broader manual DPI/navigation acceptance line.
 - Recovery r6 remains OPEN until private profile/history and a separate exactly-10 Drive checkpoint pass first/repeated/final 10/10 read-back.
 
+## 03.12.2026 — 10.27-r6 recovery CLOSED / COMPLETE
+
+- Public docs/recovery foundation: `ebe12b1cae342221bf5c73feef5e42e86f5759e6`.
+- Private recovery anchor: `2a8584a287a7526ccb5630e32356e935442a1a66`.
+- Drive checkpoint `38_CURRENT_DOCS_2026-12-03_10.27-r6_TEST` / `1bchkjihjLfkRxN4PEHGLBmiB7mgQj5fO` contains exactly 10 standard documents.
+- First full 10/10 read-back PASS; after TAXO_PROFILE refresh, repeated full 10/10 read-back PASS.
+- Current Test remains `v10.27-r6`, exact source `5bf5b40001dc24d09600c4b0af9085038494cc64`, 8 assets; Stable/Latest remains `v10.27-r4`.
+- Final same-folder refresh after this public closeout is mirror verification only.
+- No r7 product code occurred during recovery closeout.
+

@@ -19,5 +19,12 @@
 ## Recovery r5 TEST — CLOSED / COMPLETE
 - Drive: `37_CURRENT_DOCS_2026-12-03_10.27-r5_TEST` / `1pPJ0Z36Yp2wyfxnFOex0_BEWitdog9Xn`; exactly 10 docs; final mirror 10/10 PASS.
 
-## Recovery r6 TEST — OPEN
-Public docs are being synchronized. Next: private `profile/taxo` → separate exactly-10 Drive checkpoint → first 10/10 → final public/private marker → repeated/final 10/10. No r7 product code before closeout.
+## Recovery r6 TEST — CLOSED / COMPLETE
+- Public docs/recovery foundation: `ebe12b1cae342221bf5c73feef5e42e86f5759e6`.
+- Private recovery anchor: `2a8584a287a7526ccb5630e32356e935442a1a66`.
+- Drive: `38_CURRENT_DOCS_2026-12-03_10.27-r6_TEST` / `1bchkjihjLfkRxN4PEHGLBmiB7mgQj5fO`.
+- Exactly 10 standard documents; first and repeated full read-back **10/10 PASS**.
+- Current Test remains `v10.27-r6`, exact source `5bf5b40001dc24d09600c4b0af9085038494cc64`, 8 assets; Stable/Latest remains `v10.27-r4`.
+
+## Next
+After final same-folder mirror verification of this closeout, perform a fresh live backlog audit. The next product revision must be **10.27-r7**; do not reuse r6. Keep Issue #290 modularity rules in force. Issue #556 remains OPEN for broader/manual DPI/navigation acceptance.
