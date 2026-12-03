@@ -1,6 +1,6 @@
 # PROJECT_STATE — Taxo
 
-**Підтверджено 03.12.2026: Stable/Latest = v10.27-r4; Current Test = v10.27-r6, exact product source `5bf5b40001dc24d09600c4b0af9085038494cc64`, 8 canonical assets, prerelease=true.**
+**Підтверджено 03.12.2026: Stable/Latest = v10.27-r4; Current Test = v10.27-r7, exact product source `f63c9fbf7530e562c60bd1cd9499aa4d531bb27f`, 8 canonical assets, prerelease=true.**
 
 ## Поточний Stable
 - `v10.27-r4`
@@ -9,13 +9,14 @@
 - previous Stable / rollback: `v10.27-r1`
 - `.release/stable-current = 10.27-r4`
 
-## Current Test — 10.27-r6
-- exact product source: `5bf5b40001dc24d09600c4b0af9085038494cc64`;
+## Current Test — 10.27-r7
+- exact immutable source: `f63c9fbf7530e562c60bd1cd9499aa4d531bb27f`;
+- product PR #797 merge source and release target: `f63c9fbf7530e562c60bd1cd9499aa4d531bb27f`;
+- final PR head `433542e47398319117b21047a2d5e0ceb9a6819b` has identical tree `b58d4c2fcab22e4d6c7b38d247e8aa8e30bbe424`;
 - 8 canonical assets; prerelease=true;
-- product PR #793 → `92d6c7fa575ca40d771bb85f636ec21d7df530a1`;
-- START **1888/1888 PASS**; Windows/Win7/macOS SUCCESS;
-- release trigger #794 → `270fd2069c00868edba0147bc707e279cb1ff034`; publisher #47151689394 SUCCESS;
-- scope: dynamic wrapping in order participant/vehicle picker and edit dialog for narrow windows; no DB/schema/business/storage change.
+- final PR-head START **1892/1892 PASS**, Windows/Win7/macOS SUCCESS; merge-source push matrix also SUCCESS;
+- release trigger #798 → `bb9db295f87788ec6e1afa5b0b27d4b91fc3c80e`; publisher #47165097397 SUCCESS;
+- scope: vehicle-document status report filename now identifies report date, vehicle scope and status scope; report contents/filters unchanged.
 
 ## Unified document catalog — current source families
 - `paper`
@@ -234,4 +235,11 @@ After final Drive refresh/read-back, next free code revision is **10.27-r2**. St
 - Stable/Latest remains `v10.27-r4`.
 - Issue #556 remains OPEN for wider/manual DPI/navigation acceptance.
 - Next free product revision after final mirror: `10.27-r7`.
+
+## 10.27-r7 — vehicle document report filename scope / Current Test
+- Output filenames for «Стан документів транспортних засобів» distinguish all four combinations of active/all vehicles × issues/all statuses.
+- Helper owner: `src/taxo/vehicle_document_report_filename.py`; UI calls it from `vehicle_documents_report_ui.py`; no new logic in `main.py`.
+- PDF/XLSX contents, filters, DB/schema/business/storage/backup and official Ukrainian forms are unchanged.
+- Issue #164 remains OPEN for the wider UX/report naming program.
+- Recovery r7 remains OPEN until public/private/Drive repeated/final 10/10 closeout.
 
