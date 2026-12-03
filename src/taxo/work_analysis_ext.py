@@ -127,7 +127,7 @@ def extend_report_items(original_items, data, minutes_hhmm):
 def analysis_pdf_default_path(output_dir, driver_name, data):
     safe = "".join(c if c.isalnum() or c in " _-" else "_" for c in (driver_name or "Водій"))
     safe = safe.strip().replace(" ", "_") or "Водій"
-    return Path(output_dir) / f"Аналіз_340_{safe}_{data['year']}_{data['month']:02d}.pdf"
+    return Path(output_dir) / f"Контроль_340_{data['year']}-{data['month']:02d}_{safe}.pdf"
 
 
 def install(core):
