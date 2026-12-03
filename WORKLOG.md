@@ -2608,3 +2608,12 @@
 - Current Test remains `v10.27-r8`, exact source `a1f2eb2a045e44a86e55f0e6cb83077bcf0bbd48`, 8 assets; Stable/Latest remains `v10.27-r4`.
 - Final same-folder refresh after this public closeout is mirror verification only. No r9 product code started during recovery closeout.
 
+## 03.12.2026 — 10.27-r9 candidate: human-readable simple schedule fallback
+
+- After fully CLOSED / COMPLETE r8 recovery, Issue #164 continues with one bounded filename-only slice.
+- `src/taxo/personnel_month_schedule_r8.py`: when a selected employee has no name, suggested simple-schedule filename now uses `працівник-<personnel_no>`; if both name and personnel number are absent, it uses `працівник-<Taxo employee_id>` instead of technical `ID-...`.
+- Existing named-employee and multi-employee filename contracts are unchanged.
+- Added regressions for personnel-number and Taxo-ID fallback.
+- First r9 START reached all 1894 tests; feature tests passed. The only failures were legacy current-version guards still expecting r8. Those guards were synchronized to r9 without business-logic changes.
+- Stable/Latest remains `v10.27-r4`; no DB/schema/plan-fact/storage/output-content change; Issue #164 remains OPEN for wider UX/report naming.
+
