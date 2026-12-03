@@ -2,15 +2,11 @@
 
 ## Актуальний стан — 03.12.2026
 
-- **Stable / Latest:** [Taxo 10.27-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4), exact product source `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 unchanged canonical assets, prerelease=false, GitHub Latest.
-- **Current Test:** окремої новішої тестової версії немає; наступна вільна кодова ревізія — 10.27-r5.
-- **Exact-source r4 CI:** START #47072541871 — 1876/1876 PASS; Windows #47072541751 — SUCCESS; Win7 #47072542166 — SUCCESS; macOS #47072541783 — SUCCESS; Defender/integrity PASS.
-- **Promotion:** PR #784 → `273dc268c8b40fee2362060bd96ede66644fc2e3`; publisher #47096686322 SUCCESS; existing 8 asset IDs/SHA-256 unchanged.
-- **Previous Stable / rollback:** 10.27-r1.
-
-r4 завершує прийнятий власником slice **Накази → Учасники / ТЗ**: stale edit dialog більше не може записати роль/примітку в попередній наказ після зміни active order. Issue #553 закрито як completed.
-
-Канонічна мова бізнес-значень і первинної документації — **українська**. Stable 10.27-r4 має display-only runtime UI та Windows/Windows 7 installer для **uk/en/de/es/fr/ko/ja/zh-CN**. Переклад не змінює persisted SQLite values, plan/fact, довільні дані користувача або офіційні українські вихідні форми. Актуальна користувацька й адміністративна документація підтримується всіма мовами проєкту; мовний індекс: [docs/i18n](i18n/README.md).
+- **Stable / Latest:** 10.27-r4.
+- **Current Test:** 10.27-r5, exact source `5555ec71fd1b08a01b68e0bc66e812448451933d`, 8 assets, prerelease=true.
+- r5 змінює лише запропоноване ім'я файла П-5: період + active/all employee scope.
+- Stable localization boundary лишається uk/en/de/es/fr/ko/ja/zh-CN, display-only.
+- Історичні release notes/audits не переписуються як поточний стан.
 
 ## Користувацькі довідки
 - [Короткий старт](guides/QUICK_START.md)
