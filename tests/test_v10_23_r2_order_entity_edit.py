@@ -200,6 +200,81 @@ class OrderEntityEditR2Tests(unittest.TestCase):
         finally:
             app.destroy()
 
+    def test_live_edit_refuses_save_after_active_order_switch(self):
+        app = tk.Tk()
+        app.geometry("1200x800")
+        win = tk.Toplevel(app)
+        win.geometry("1120x710+30+30")
+        outer = ttk.Frame(win)
+        outer.pack(fill="both", expand=True)
+        tab = ttk.Frame(outer)
+        tab.pack(fill="both", expand=True)
+        order_tree = ttk.Treeview(outer)
+        messages = []
+        second_id = ops.create_order(
+            self.con, order_type=ops.TYPE_OCCUPATIONAL_SAFETY,
+            order_no="EDIT-2", order_date="19.11.2026",
+            subject="Інший наказ", body_text="Не змінювати перший наказ."
+        )
+        self.con.commit()
+        first_order = dict(ops.get_order(self.con, self.oid))
+        second_order = dict(ops.get_order(self.con, second_id))
+        self.con.commit()
+        active = [first_order]
+        core = SimpleNamespace(
+            tk=tk, ttk=ttk,
+            db=self.connect,
+            configure_toplevel=lambda *a, **k: None,
+            messagebox=SimpleNamespace(
+                showinfo=lambda *a, **k: messages.append((a, k)),
+                showerror=lambda *a, **k: self.fail("Unexpected edit error: %s" % (a,)),
+            ),
+        )
+        try:
+            refresh = order_entities_ui.install_order_entities_tab(
+                core, ops, win, tab, order_tree, lambda quiet=True: active[0],
+                lambda *_args: True,
+            )
+            refresh()
+            app.update()
+            table = next(
+                widget
+                for frame in tab.winfo_children() if isinstance(frame, ttk.Frame)
+                for widget in frame.winfo_children() if isinstance(widget, ttk.Treeview)
+            )
+            table.selection_set(str(self.link))
+            buttons(win, "Змінити роль / примітку…")[0].invoke()
+            app.update()
+            dlg = next(child for child in win.winfo_children() if isinstance(child, tk.Toplevel))
+            entries = []
+            def find_entries(w):
+                for child in w.winfo_children():
+                    if isinstance(child, ttk.Entry):
+                        entries.append(child)
+                    find_entries(child)
+            find_entries(dlg)
+            entries[0].delete(0, "end")
+            entries[0].insert(0, "Не повинно зберегтися")
+            entries[1].delete(0, "end")
+            entries[1].insert(0, "Старий діалог")
+            active[0] = second_order
+            buttons(dlg, "Зберегти зміни")[0].invoke()
+            app.update()
+
+            check = self.connect()
+            try:
+                item = ops.get_order_entity(check, self.link)
+                self.assertEqual(item["role"], "Учасник")
+                self.assertEqual(item["note"], "Стара примітка")
+            finally:
+                check.close()
+            self.assertTrue(
+                any("Активний наказ змінився" in str(args[1]) for args, _kwargs in messages)
+            )
+            self.assertTrue(dlg.winfo_exists())
+        finally:
+            app.destroy()
+
     @runtime_routes("operations.entity_search_selection")
     def test_live_search_keeps_selected_people_across_filters(self):
         app = tk.Tk()

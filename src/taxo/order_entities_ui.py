@@ -197,7 +197,7 @@ def install_order_entities_tab(core, ops, win, entities_tab, order_tree,
                 core.messagebox.showerror("Учасники / ТЗ","Виберіть хоча б один запис.",parent=dlg); return
             active=current_entity_order()
             if active is None or active["id"]!=order["id"] or not require_mutable_order(active,"Учасники / ТЗ"):
-                core.messagebox.showinfo("Учасники / ТЗ","Активний наказ змінився. Відкрийте вибір повторно.",parent=dlg)
+                core.messagebox.showinfo(_tr("Учасники / ТЗ"),_tr("Активний наказ змінився. Відкрийте вибір повторно."),parent=dlg)
                 return
             con3=core.db()
             try:
@@ -270,6 +270,16 @@ def install_order_entities_tab(core, ops, win, entities_tab, order_tree,
         bar.grid(row=3,column=0,columnspan=2,sticky="e",pady=(16,0))
 
         def save_edit():
+            active=current_entity_order()
+            if active is None or active["id"]!=order["id"] or not require_mutable_order(
+                active, "Редагування учасника наказу"
+            ):
+                core.messagebox.showinfo(
+                    _tr("Учасники / ТЗ"),
+                    _tr("Активний наказ змінився. Відкрийте редагування повторно."),
+                    parent=dlg,
+                )
+                return
             con=core.db()
             try:
                 changed=ops.update_order_entity_fields(
