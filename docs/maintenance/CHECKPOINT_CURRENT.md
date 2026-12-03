@@ -19,8 +19,12 @@
 ## Previous recovery r5 — CLOSED / COMPLETE
 - Drive: `37_CURRENT_DOCS_2026-12-03_10.27-r5_TEST` / `1pPJ0Z36Yp2wyfxnFOex0_BEWitdog9Xn`; exactly 10 documents; final mirror 10/10 PASS.
 
-## Recovery r6 — OPEN
-Synchronize public docs → private `profile/taxo` → create/populate a separate exactly-10 Drive r6 TEST checkpoint → first 10/10 → final status marker → refresh changed copies + TAXO_PROFILE → repeated/final 10/10.
+## Recovery r6 — CLOSED / COMPLETE
+- Public docs/recovery foundation: `ebe12b1cae342221bf5c73feef5e42e86f5759e6`.
+- Private recovery anchor: `2a8584a287a7526ccb5630e32356e935442a1a66`.
+- Canonical Drive folder: `38_CURRENT_DOCS_2026-12-03_10.27-r6_TEST` / `1bchkjihjLfkRxN4PEHGLBmiB7mgQj5fO`.
+- Exactly 10 documents; first and repeated full read-back 10/10 PASS.
+- Stable/Latest remains `v10.27-r4`; Current Test remains `v10.27-r6`.
 
 ## Next product work
-No r7 code until r6 recovery is CLOSED / COMPLETE. Then fresh live backlog reconciliation; Issue #164 is the best bounded automated next line, while #556 still needs owner/manual DPI acceptance.
+After final mirror verification, fresh live backlog reconciliation first. Next revision is **10.27-r7**; do not reuse r6. Issue #556 remains open for owner/manual DPI acceptance; Issue #164 remains a bounded automated UX line. Keep Issue #290 modularity rules in force.
