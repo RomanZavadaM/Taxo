@@ -8,9 +8,13 @@ Taxo ist ein Desktop-System für Transportunternehmen: Personal und Fahrzeuge, D
 
 **Stable / Latest:** [Taxo 10.27-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4), 8 unveränderte kanonische Dateien, exakte Produktquelle `10ee33ff66d8f79757ab40291ea7f709951421bb`, prerelease=false, GitHub Latest. Exact-Source START bestand 1876/1876; Windows, Windows 7 und macOS Intel/ARM sowie Defender/Integrität für Windows/Win7 waren erfolgreich. Promotion-Publisher #47096686322 war erfolgreich.
 
-**Current Test:** [Taxo 10.27-r7](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r7), exakte Quelle `f63c9fbf7530e562c60bd1cd9499aa4d531bb27f`, 8 Assets, prerelease=true; Publisher #47165097397 erfolgreich. Stable/Latest bleibt 10.27-r4.
+**Current Test:** [Taxo 10.27-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r8), exakte Quelle `a1f2eb2a045e44a86e55f0e6cb83077bcf0bbd48`, 8 Assets, prerelease=true; Publisher #47188508045 erfolgreich. Stable/Latest bleibt 10.27-r4.
 
 **Vorherige Stable / Rollback:** v10.27-r1 bleibt unverändert erhalten.
+
+## Änderungen in r8
+
+In **Kontrolle №340 / Bilanz eines Fahrers** entspricht der vorgeschlagene PDF-Dateiname jetzt dem Funktionsnamen und dem gemeinsamen UX-Standard: `Контроль_340_YYYY-MM_<Name>.pdf` statt `Аналіз_340_<Name>_YYYY_MM.pdf`. Berechnungen, PDF-Inhalt, Fahrer-/Monatsauswahl, DB/Schema, Plan/Ist, Storage/Backup und offizielle ukrainische Ausgaben bleiben unverändert. Issue #164 bleibt für die breitere UX-/Berichtsnamen-Linie offen.
 
 ## Änderungen in r7
 
