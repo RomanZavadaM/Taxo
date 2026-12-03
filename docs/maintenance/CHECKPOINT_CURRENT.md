@@ -30,10 +30,14 @@
 - `v10.27-r3` tag target read-back = exact product source `4a13bae…`.
 - Stable/Latest remains `v10.27-r1`.
 
-## Recovery r3 — OPEN
+## Recovery r3 — CLOSED / COMPLETE
+- Public recovery foundation PR #778 merged as `210b57791f4dad72fcef68d27d7d4b4f96d80107`; START/Windows/Win7/macOS checks passed.
+- Private recovery anchor: `4a109d9d8bc13d8605f3c96e1b284945ab7a895a`.
 - Canonical Drive folder: `34_CURRENT_DOCS_2026-12-02_10.27-r3_TEST` / `11WCWiHYiZDiOA7uOOLBgMdwMQydCNAEj`.
-- A second empty duplicate folder was renamed `34_DUPLICATE_EMPTY_2026-12-02_10.27-r3_TEST`; it is not a recovery checkpoint.
-- Next: merge public recovery docs → synchronize private `profile/taxo` → populate exactly 10 standard Drive docs → 10/10 read-back → final status marker → refresh changed copies + TAXO_PROFILE → repeated 10/10 read-back.
+- Folder contains exactly 10 standard recovery documents.
+- First full 10/10 read-back PASS; after private-profile refresh, repeated full 10/10 read-back PASS.
+- A second empty duplicate folder remains renamed `34_DUPLICATE_EMPTY_2026-12-02_10.27-r3_TEST`; it is not a recovery checkpoint.
+- Stable/Latest remains `v10.27-r1`; Current Test remains `v10.27-r3`.
 
 ## Next product work
-No new code revision starts until r3 recovery is CLOSED / COMPLETE. Stable r1 does not move without explicit owner instruction.
+Perform a fresh live reconciliation, then select one bounded functional slice from the current backlog. Keep Issue #290 modularization rules in force and do not move new code back into `main.py`. Stable r1 does not move without explicit owner instruction.
