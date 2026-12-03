@@ -2516,3 +2516,15 @@
 - Final same-folder refresh after this public closeout is mirror verification only.
 - No r7 product code occurred during recovery closeout.
 
+## 03.12.2026 — 10.27-r7 Current Test published
+
+- Bounded Issue #164 slice: vehicle-document status report filenames now encode date + vehicle scope + status scope, preventing collisions between the four filter combinations.
+- Product PR #797 final head `433542e47398319117b21047a2d5e0ceb9a6819b` passed START **1892/1892**, Windows, Win7 and macOS.
+- Product PR #797 merged as `f63c9fbf7530e562c60bd1cd9499aa4d531bb27f`; PR head and merge source share identical tree `b58d4c2fcab22e4d6c7b38d247e8aa8e30bbe424`.
+- Merge-source push START/Windows/Win7/macOS also SUCCESS; release target is therefore the verified merge source `f63c9fbf…`.
+- Release-trigger #798 merged as `bb9db295f87788ec6e1afa5b0b27d4b91fc3c80e`; publisher #47165097397 SUCCESS.
+- Live `v10.27-r7`: prerelease=true, draft=false, exact target `f63c9fbf7530e562c60bd1cd9499aa4d531bb27f`, exactly 8 canonical assets.
+- Stable/Latest remains `v10.27-r4`.
+- Report contents/filters, DB/schema/business/storage/backup and official Ukrainian output forms are unchanged.
+- Recovery r7 is OPEN until public/private/Drive repeated/final 10/10 closeout.
+
