@@ -1,6 +1,12 @@
 # Taxo 製品状態
 
-**Stable / Latest:** 10.27-r4、正確な source `10ee33ff66d8f79757ab40291ea7f709951421bb`、assets 8 個、GitHub Latest。**Current Test:** 10.27-r7、正確な source `f63c9fbf7530e562c60bd1cd9499aa4d531bb27f`、assets 8 個、prerelease=true、publisher #47165097397 SUCCESS。
+**Stable / Latest:** 10.27-r4、正確な source `10ee33ff66d8f79757ab40291ea7f709951421bb`、assets 8 個、GitHub Latest。**Current Test:** 10.27-r8、正確な source `a1f2eb2a045e44a86e55f0e6cb83077bcf0bbd48`、assets 8 個、prerelease=true、publisher #47188508045 SUCCESS。
+
+## 10.27-r8 — Control №340 のファイル名
+- 提案 PDF ファイル名: `Контроль_340_YYYY-MM_<氏名>.pdf`;
+- 従来の `Аналіз_340_<氏名>_YYYY_MM.pdf` は提案されません。
+- 計算、PDF 内容、運転者/月の選択、DB/schema、plan/fact、storage/backup は変更されません。
+- Issue #164 はより広い UX/レポート名改善のため OPEN のままです。
 
 ## 10.27-r7 — 車両文書状態レポートのファイル名
 - ファイル名に基準日、車両範囲、状態範囲を含みます。
