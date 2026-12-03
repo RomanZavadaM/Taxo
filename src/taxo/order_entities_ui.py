@@ -134,12 +134,16 @@ def install_order_entities_tab(core, ops, win, entities_tab, order_tree,
         except Exception: dlg.geometry("860x600")
         frm=core.ttk.Frame(dlg,padding=14); frm.pack(fill="both",expand=True)
         frm.columnconfigure(0,weight=1); frm.rowconfigure(2,weight=1)
-        core.ttk.Label(
+        picker_hint=core.ttk.Label(
             frm,
             text=("Виберіть один або кілька записів. Пошук працює за ПІБ/табельним №/ідентифікатором "
                   "або за держномером/VIN."),
-            style="Muted.TLabel",wraplength=760,justify="left",
-        ).grid(row=0,column=0,sticky="ew",pady=(0,6))
+            style="Muted.TLabel",wraplength=720,justify="left",
+        )
+        picker_hint.grid(row=0,column=0,sticky="ew",pady=(0,6))
+        def adjust_picker_wrap(event):
+            picker_hint.configure(wraplength=max(220,event.width-28))
+        frm.bind("<Configure>",adjust_picker_wrap,add="+")
         search_var=core.tk.StringVar(value="")
         search_entry=core.ttk.Entry(frm,textvariable=search_var)
         search_entry.grid(row=1,column=0,sticky="ew",pady=(0,6))
@@ -254,11 +258,15 @@ def install_order_entities_tab(core, ops, win, entities_tab, order_tree,
         form.pack(fill="both",expand=True)
         form.columnconfigure(1,weight=1)
         view=ops.order_entity_view(item)
-        core.ttk.Label(
+        identity_hint=core.ttk.Label(
             form,
             text="%s: %s" % (view["type_label"],view["display"]),
-            wraplength=560,justify="left",
-        ).grid(row=0,column=0,columnspan=2,sticky="w",pady=(0,12))
+            wraplength=480,justify="left",
+        )
+        identity_hint.grid(row=0,column=0,columnspan=2,sticky="ew",pady=(0,12))
+        def adjust_edit_wrap(event):
+            identity_hint.configure(wraplength=max(180,event.width-28))
+        form.bind("<Configure>",adjust_edit_wrap,add="+")
         role_var=core.tk.StringVar(value=str(item["role"] or ""))
         note_var=core.tk.StringVar(value=str(item["note"] or ""))
         core.ttk.Label(form,text="Роль / призначення").grid(row=1,column=0,sticky="w",padx=(0,8),pady=5)
