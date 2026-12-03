@@ -1,6 +1,13 @@
 # Taxo 产品状态
 
-**Stable / Latest：** 10.27-r4，精确源码 `10ee33ff66d8f79757ab40291ea7f709951421bb`，8 个 assets，GitHub Latest。**Current Test：** 10.27-r5，精确源码 `5555ec71fd1b08a01b68e0bc66e812448451933d`，8 个 assets，prerelease=true，publisher #47139184537 SUCCESS。
+**Stable / Latest：** 10.27-r4，精确源码 `10ee33ff66d8f79757ab40291ea7f709951421bb`，8 个 assets，GitHub Latest。**Current Test：** 10.27-r6，精确源码 `5bf5b40001dc24d09600c4b0af9085038494cc64`，8 个 assets，prerelease=true，publisher #47151689394 SUCCESS。
+
+## 10.27-r6 — 窄窗口参与人员界面
+- 选择提示和编辑 identity 根据实际容器宽度换行；
+- live Tk regression 检查 picker 760×520 和 edit dialog 520×240；
+- 主要操作按钮保持可见且位于对话框边界内；
+- DB/schema/business/storage 与官方乌克兰语输出表单不变；
+- Issue #556 继续保持 OPEN，用于更广泛的手动 DPI/导航验收。
 
 ## 10.27-r5 — P-5 文件名范围
 - 仅活动员工：`Табель_П5_YYYY-MM_активні-працівники.*`；
