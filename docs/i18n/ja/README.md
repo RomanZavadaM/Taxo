@@ -4,9 +4,10 @@
 
 ## 現在のバージョン
 - **Stable / Latest:** 10.27-r4
-- **Current Test:** 10.27-r5、正確な source `5555ec71fd1b08a01b68e0bc66e812448451933d`、8 assets、prerelease=true
-- r5 は P-5 の提案ファイル名だけを変更し、アクティブ/全従業員を区別します。
-- Issue #164 は広い UX ラインのため OPEN のままです。
+- **Current Test:** 10.27-r6、正確な source `5bf5b40001dc24d09600c4b0af9085038494cc64`、assets 8 個、prerelease=true、publisher #47151689394 SUCCESS
+- r6 は 命令 → 参加者 / 車両 のテキスト折返しを狭いウィンドウに適応し、主要ボタンを到達可能なまま保ちます。
+- Issue #556 はより広い手動 DPI/ナビゲーション確認のため OPEN です。
+- 以前の Test: 10.27-r5
 
 ## ガイド
 - [クイックスタート](guides/QUICK_START.md)
