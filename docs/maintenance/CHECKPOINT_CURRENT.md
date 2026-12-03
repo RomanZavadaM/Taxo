@@ -1,30 +1,27 @@
 # CHECKPOINT_CURRENT — Taxo
 
-**03.12.2026 — Stable/Latest v10.27-r4; Current Test v10.27-r6.**
+**03.12.2026 — Stable/Latest v10.27-r4; Current Test v10.27-r7.**
 
 ## Exact anchors
 - Stable: `v10.27-r4` / `10ee33ff66d8f79757ab40291ea7f709951421bb` / 8 assets / GitHub Latest.
-- Current Test: `v10.27-r6` / `5bf5b40001dc24d09600c4b0af9085038494cc64` / 8 assets / prerelease=true.
-- r6 product PR #793 → `92d6c7fa575ca40d771bb85f636ec21d7df530a1`; exact head START **1888/1888 PASS**, Windows/Win7/macOS SUCCESS.
-- Release trigger #794 → `270fd2069c00868edba0147bc707e279cb1ff034`; publisher #47151689394 SUCCESS.
-- markers: stable `10.27-r4`; full `10.27-r6`.
+- Current Test: `v10.27-r7` / `f63c9fbf7530e562c60bd1cd9499aa4d531bb27f` / 8 assets / prerelease=true.
+- Product PR #797 merged as `f63c9fbf7530e562c60bd1cd9499aa4d531bb27f`; PR-head `433542e47398319117b21047a2d5e0ceb9a6819b` has identical tree `b58d4c2fcab22e4d6c7b38d247e8aa8e30bbe424`.
+- PR exact head START **1892/1892 PASS**; Windows/Win7/macOS SUCCESS.
+- Merge-source push START/Windows/Win7/macOS SUCCESS; release target is this verified merge source.
+- Release trigger #798 → `bb9db295f87788ec6e1afa5b0b27d4b91fc3c80e`; publisher #47165097397 SUCCESS.
+- markers: stable `10.27-r4`; full `10.27-r7`.
 
-## r6 functional slice
-- «Учасники / ТЗ» picker hint dynamically wraps to real container width.
-- edit-dialog identity dynamically wraps to real container width.
-- live regression: 760×520 picker, 520×240 edit dialog, main action buttons visible/in-bounds.
-- DB/schema/business/storage/official forms unchanged.
-- Issue #556 remains OPEN for broader/manual DPI/navigation acceptance.
+## r7 functional slice
+- «Стан документів транспортних засобів» filename encodes report date + active/all vehicles + issues/all statuses.
+- All four filter combinations produce distinct readable PDF/XLSX names.
+- Report content/filter semantics, DB/schema/business/storage/backup and official Ukrainian forms are unchanged.
+- Helper owner: `src/taxo/vehicle_document_report_filename.py`; no new logic in `main.py`.
+- Issue #164 remains OPEN for broader UX/report naming.
 
-## Previous recovery r5 — CLOSED / COMPLETE
-- Drive: `37_CURRENT_DOCS_2026-12-03_10.27-r5_TEST` / `1pPJ0Z36Yp2wyfxnFOex0_BEWitdog9Xn`; exactly 10 documents; final mirror 10/10 PASS.
+## Previous recoveries
+- Stable r4: CLOSED / COMPLETE; Drive `36_CURRENT_DOCS_2026-12-03_10.27-r4_STABLE` / `1-5sVQtpDVX5-XGcg2f8AjuT2s8ocv4z0`; final 10/10 PASS.
+- r5 TEST: CLOSED / COMPLETE; Drive `37_CURRENT_DOCS_2026-12-03_10.27-r5_TEST` / `1pPJ0Z36Yp2wyfxnFOex0_BEWitdog9Xn`; final 10/10 PASS.
+- r6 TEST: CLOSED / COMPLETE; Drive `38_CURRENT_DOCS_2026-12-03_10.27-r6_TEST` / `1bchkjihjLfkRxN4PEHGLBmiB7mgQj5fO`; final 10/10 PASS.
 
-## Recovery r6 — CLOSED / COMPLETE
-- Public docs/recovery foundation: `ebe12b1cae342221bf5c73feef5e42e86f5759e6`.
-- Private recovery anchor: `2a8584a287a7526ccb5630e32356e935442a1a66`.
-- Canonical Drive folder: `38_CURRENT_DOCS_2026-12-03_10.27-r6_TEST` / `1bchkjihjLfkRxN4PEHGLBmiB7mgQj5fO`.
-- Exactly 10 documents; first and repeated full read-back 10/10 PASS.
-- Stable/Latest remains `v10.27-r4`; Current Test remains `v10.27-r6`.
-
-## Next product work
-After final mirror verification, fresh live backlog reconciliation first. Next revision is **10.27-r7**; do not reuse r6. Issue #556 remains open for owner/manual DPI acceptance; Issue #164 remains a bounded automated UX line. Keep Issue #290 modularity rules in force.
+## Recovery r7 TEST — OPEN
+Public status docs are being synchronized. Next: private `profile/taxo` → exactly-10 Drive r7 TEST checkpoint → first/repeated 10/10 → final public/private closeout → final mirror. Stable r4 does not move without explicit owner instruction.

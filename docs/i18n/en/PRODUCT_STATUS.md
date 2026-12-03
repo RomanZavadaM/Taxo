@@ -1,6 +1,12 @@
 # Taxo product status
 
-**Stable / Latest:** 10.27-r4, exact source `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 assets, GitHub Latest. **Current Test:** 10.27-r6, exact source `5bf5b40001dc24d09600c4b0af9085038494cc64`, 8 assets, prerelease=true; publisher #47151689394 SUCCESS.
+**Stable / Latest:** 10.27-r4, exact source `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 assets, GitHub Latest. **Current Test:** 10.27-r7, exact source `f63c9fbf7530e562c60bd1cd9499aa4d531bb27f`, 8 assets, prerelease=true; publisher #47165097397 SUCCESS.
+
+## 10.27-r7 vehicle-document report filename scope
+- filename includes report date, vehicle scope and status scope;
+- all four active/all × issues/all filter combinations have distinct readable PDF/XLSX names;
+- report contents/filters, DB/schema/business/storage/backup remain unchanged;
+- Issue #164 remains open for the wider UX/report-naming line.
 
 ## 10.27-r6 narrow-window participant UI
 - selection hint and edit identity wrap to the actual container width;

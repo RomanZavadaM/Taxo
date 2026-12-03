@@ -8,9 +8,13 @@ Taxo は運送事業者向けのデスクトップシステムです。従業員
 
 **Stable / Latest:** [Taxo 10.27-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4)、変更されていない canonical assets 8 個、正確な product source `10ee33ff66d8f79757ab40291ea7f709951421bb`、prerelease=false、GitHub Latest です。exact-source START は 1876/1876、Windows、Windows 7、macOS Intel/ARM、Windows/Win7 Defender・integrity gate は成功し、promotion publisher #47096686322 も成功しました。
 
-**Current Test:** [Taxo 10.27-r6](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r6)、正確な source `5bf5b40001dc24d09600c4b0af9085038494cc64`、8 assets、prerelease=true、publisher #47151689394 成功。Stable/Latest は 10.27-r4 のままです。
+**Current Test:** [Taxo 10.27-r7](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r7)、正確な source `f63c9fbf7530e562c60bd1cd9499aa4d531bb27f`、8 assets、prerelease=true、publisher #47165097397 成功。Stable/Latest は 10.27-r4 のままです。
 
 **以前の Stable / rollback:** v10.27-r1 は変更せず保持されます。
+
+## r7 の変更内容
+
+**車両文書 → 状態レポート**で、提案される PDF/XLSX ファイル名に基準日、車両範囲（稼働中/全車両）、状態範囲（問題/すべて）が含まれるようになりました。4 つのフィルター組み合わせは異なる読みやすい名前を使うため、別の選択結果を誤って上書きする危険を減らします。レポート内容/フィルター、DB/schema、業務ルール、storage/backup、公式ウクライナ語出力様式は変更しません。Issue #164 はより広い UX/レポート命名作業のため OPEN のままです。
 
 ## r6 の変更内容
 

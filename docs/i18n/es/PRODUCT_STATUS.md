@@ -1,6 +1,12 @@
 # Estado del producto Taxo
 
-**Stable / Latest:** 10.27-r4, fuente exacta `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 assets, GitHub Latest. **Current Test:** 10.27-r6, fuente exacta `5bf5b40001dc24d09600c4b0af9085038494cc64`, 8 assets, prerelease=true; publisher #47151689394 SUCCESS.
+**Stable / Latest:** 10.27-r4, fuente exacta `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 assets, GitHub Latest. **Current Test:** 10.27-r7, fuente exacta `f63c9fbf7530e562c60bd1cd9499aa4d531bb27f`, 8 assets, prerelease=true; publisher #47165097397 SUCCESS.
+
+## 10.27-r7 — nombre del informe de documentos del vehículo
+- el nombre incluye fecha del informe, alcance de vehículos y alcance de estados;
+- las cuatro combinaciones activo/todos × problemas/todos tienen nombres PDF/XLSX distintos y legibles;
+- contenido/filtros, DB/esquema/business/storage/backup no cambian;
+- Issue #164 sigue abierto para la línea UX/nombres de informes más amplia.
 
 ## 10.27-r6 — participantes en ventanas estrechas
 - la ayuda de selección y la identidad de edición ajustan el texto al ancho real;

@@ -1,6 +1,8 @@
 # Taxo v10.27-r7 — vehicle document report filename scope
 
-> Candidate / Current Test line. Stable/Latest remains **v10.27-r4** until a separate owner decision.
+> Current Test / prerelease. Stable/Latest remains **v10.27-r4** until a separate owner decision.
+>
+> Exact immutable release source: `f63c9fbf7530e562c60bd1cd9499aa4d531bb27f`; final PR head `433542e47398319117b21047a2d5e0ceb9a6819b` has the identical product tree and passed START 1892/1892 + Windows/Win7/macOS.
 
 ## Що виправлено
 
@@ -31,7 +33,8 @@
 - UI використовує helper замість одного generic filename;
 - START package guard вимагає новий helper;
 - pre-version START/Windows/Win7/macOS — SUCCESS.
-- final candidate tree is validated again after the last version/guard synchronization before merge. Exact-head validation is triggered after the last guard-sync batch.
+- final PR head START 1892/1892 + Windows/Win7/macOS — SUCCESS;
 
 Issue #164 лишається OPEN для ширшої UX-лінії.
-- final validation includes synchronization of all 52 current-version guards reported by the first exact-head START run.
+
+Перший exact-head START виявив 52 застарілі current-version guards; їх синхронізовано до r7 без послаблення тестів, після чого фінальна матриця стала зеленою.

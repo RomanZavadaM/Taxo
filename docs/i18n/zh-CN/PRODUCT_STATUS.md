@@ -1,6 +1,12 @@
 # Taxo 产品状态
 
-**Stable / Latest：** 10.27-r4，精确源码 `10ee33ff66d8f79757ab40291ea7f709951421bb`，8 个 assets，GitHub Latest。**Current Test：** 10.27-r6，精确源码 `5bf5b40001dc24d09600c4b0af9085038494cc64`，8 个 assets，prerelease=true，publisher #47151689394 SUCCESS。
+**Stable / Latest：** 10.27-r4，精确源码 `10ee33ff66d8f79757ab40291ea7f709951421bb`，8 个 assets，GitHub Latest。**Current Test：** 10.27-r7，精确源码 `f63c9fbf7530e562c60bd1cd9499aa4d531bb27f`，8 个 assets，prerelease=true，publisher #47165097397 SUCCESS。
+
+## 10.27-r7 — 车辆文档状态报表文件名
+- 文件名包含状态日期、车辆范围和状态范围；
+- 在运营/全部车辆 × 问题/全部状态四种组合使用不同且可读的 PDF/XLSX 名称；
+- 报表内容/筛选、DB/schema/business/storage/backup 均不改变；
+- Issue #164 继续保持 OPEN，用于更广泛的 UX/报表命名工作。
 
 ## 10.27-r6 — 窄窗口参与人员界面
 - 选择提示和编辑 identity 根据实际容器宽度换行；

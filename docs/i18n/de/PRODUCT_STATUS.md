@@ -1,6 +1,12 @@
 # Taxo — Produktstatus
 
-**Stable / Latest:** 10.27-r4, exakte Quelle `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 Assets, GitHub Latest. **Current Test:** 10.27-r6, exakte Quelle `5bf5b40001dc24d09600c4b0af9085038494cc64`, 8 Assets, prerelease=true; Publisher #47151689394 SUCCESS.
+**Stable / Latest:** 10.27-r4, exakte Quelle `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 Assets, GitHub Latest. **Current Test:** 10.27-r7, exakte Quelle `f63c9fbf7530e562c60bd1cd9499aa4d531bb27f`, 8 Assets, prerelease=true; Publisher #47165097397 SUCCESS.
+
+## 10.27-r7 — Dateiname des Fahrzeugdokument-Statusberichts
+- der Dateiname enthält Berichtsdatum, Fahrzeugbereich und Statusbereich;
+- alle vier Kombinationen aus aktiv/alle × Probleme/alle erhalten unterschiedliche lesbare PDF/XLSX-Namen;
+- Berichtsinhalte/Filter, DB/Schema/Business/Storage/Backup bleiben unverändert;
+- Issue #164 bleibt für die breitere UX-/Berichtsnamen-Linie offen.
 
 ## 10.27-r6 — Teilnehmer-UI in schmalen Fenstern
 - Auswahlhinweis und Bearbeitungs-Identität passen den Textumbruch an die tatsächliche Breite an;

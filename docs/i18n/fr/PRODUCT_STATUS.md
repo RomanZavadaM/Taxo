@@ -1,6 +1,12 @@
 # État du produit Taxo
 
-**Stable / Latest :** 10.27-r4, source exacte `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 assets, GitHub Latest. **Current Test :** 10.27-r6, source exacte `5bf5b40001dc24d09600c4b0af9085038494cc64`, 8 assets, prerelease=true ; publisher #47151689394 SUCCESS.
+**Stable / Latest :** 10.27-r4, source exacte `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 assets, GitHub Latest. **Current Test :** 10.27-r7, source exacte `f63c9fbf7530e562c60bd1cd9499aa4d531bb27f`, 8 assets, prerelease=true ; publisher #47165097397 SUCCESS.
+
+## 10.27-r7 — nom du rapport d’état des documents véhicule
+- le nom contient la date du rapport, le périmètre des véhicules et le périmètre des états ;
+- les quatre combinaisons actif/tous × problèmes/tous ont des noms PDF/XLSX distincts et lisibles ;
+- contenu/filtres, DB/schéma/business/storage/backup restent inchangés ;
+- l’Issue #164 reste ouverte pour la ligne UX/noms de rapports plus large.
 
 ## 10.27-r6 — participants dans les fenêtres étroites
 - l’aide de sélection et l’identité d’édition adaptent le retour à la ligne à la largeur réelle ;

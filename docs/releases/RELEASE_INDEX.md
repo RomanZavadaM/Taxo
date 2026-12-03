@@ -1,10 +1,11 @@
 # Випуски Taxo
 
-**Стан:** 03.12.2026: Stable/Latest v10.27-r4; Current Test v10.27-r6, exact source `5bf5b40001dc24d09600c4b0af9085038494cc64`, 8 assets, prerelease=true, publisher #47151689394 SUCCESS.
+**Стан:** 03.12.2026: Stable/Latest v10.27-r4; Current Test v10.27-r7, exact source `f63c9fbf7530e562c60bd1cd9499aa4d531bb27f`, 8 assets, prerelease=true, publisher #47165097397 SUCCESS.
 
 | Лінія | Версія | Призначення |
 |---|---|---|
-| Test / prerelease | [10.27-r6](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r6) | Issue #556 narrow-window slice: dynamic wrap in order participant/vehicle picker + edit dialog; exact source `5bf5b40001dc24d09600c4b0af9085038494cc64`; 8 assets; START 1888/1888 + platform/security PASS; publisher #47151689394. |
+| Test / prerelease | [10.27-r7](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r7) | Issue #164 filename-scope slice for vehicle document status report; exact source `f63c9fbf7530e562c60bd1cd9499aa4d531bb27f`; 8 assets; START 1892/1892 + platform/security PASS; publisher #47165097397. |
+| Попередня тестова | [10.27-r6](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r6) | Issue #556 narrow-window slice: dynamic wrap in order participant/vehicle picker + edit dialog; exact source `5bf5b40001dc24d09600c4b0af9085038494cc64`; 8 assets; START 1888/1888 + platform/security PASS; publisher #47151689394. |
 | Попередня тестова | [10.27-r5](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r5) | P-5 filename scope: YYYY-MM + active/all employees; exact source `5555ec71fd1b08a01b68e0bc66e812448451933d`; 8 assets; publisher #47139184537. |
 | Стабільна / Latest | [10.27-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4) | Owner-accepted Issue #553 stale edit-dialog guard; exact target `10ee33ff66d8f79757ab40291ea7f709951421bb`; 8 unchanged assets; START 1876/1876 + platform/security PASS; promotion publisher #47096686322; prerelease=false; GitHub Latest. |
 | Попередня тестова (тепер Stable) | [10.27-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4) | Issue #553/#556: stale participant edit dialog re-checks active order before saving role/note; old order cannot be modified after register switch; 8-language visible message; exact target `10ee33ff66d8f79757ab40291ea7f709951421bb`; 8 assets; START 1876/1876 + platform/security PASS; publisher #47074674630. Manual owner acceptance of #553 is still required. |

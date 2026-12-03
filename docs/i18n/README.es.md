@@ -8,9 +8,13 @@ Taxo es un sistema de escritorio para empresas de transporte: personal y vehícu
 
 **Stable / Latest:** [Taxo 10.27-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4), 8 archivos canónicos sin cambios, fuente exacta del producto `10ee33ff66d8f79757ab40291ea7f709951421bb`, prerelease=false, GitHub Latest. START exact-source pasó 1876/1876; Windows, Windows 7 y macOS Intel/ARM, además de Defender/integridad de Windows/Win7, pasaron. El publisher de promoción #47096686322 terminó correctamente.
 
-**Current Test:** [Taxo 10.27-r6](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r6), fuente exacta `5bf5b40001dc24d09600c4b0af9085038494cc64`, 8 assets, prerelease=true; publisher #47151689394 correcto. Stable/Latest sigue en 10.27-r4.
+**Current Test:** [Taxo 10.27-r7](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r7), fuente exacta `f63c9fbf7530e562c60bd1cd9499aa4d531bb27f`, 8 assets, prerelease=true; publisher #47165097397 correcto. Stable/Latest sigue en 10.27-r4.
 
 **Stable anterior / rollback:** v10.27-r1 se conserva sin cambios.
+
+## Cambios de r7
+
+En **Documentos de vehículos → Informe de estado**, el nombre PDF/XLSX propuesto incluye ahora la fecha, el alcance de vehículos (en servicio/todos) y el alcance de estados (problemas/todos). Las cuatro combinaciones de filtros tienen nombres distintos y legibles, evitando sobrescrituras accidentales. No cambian el contenido/filtros del informe, DB/esquema, reglas de negocio, almacenamiento/backup ni formularios oficiales ucranianos. Issue #164 sigue abierto para la línea UX/nombres de informes más amplia.
 
 ## Cambios de r6
 

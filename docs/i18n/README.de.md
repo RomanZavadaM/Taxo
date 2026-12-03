@@ -8,9 +8,13 @@ Taxo ist ein Desktop-System für Transportunternehmen: Personal und Fahrzeuge, D
 
 **Stable / Latest:** [Taxo 10.27-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4), 8 unveränderte kanonische Dateien, exakte Produktquelle `10ee33ff66d8f79757ab40291ea7f709951421bb`, prerelease=false, GitHub Latest. Exact-Source START bestand 1876/1876; Windows, Windows 7 und macOS Intel/ARM sowie Defender/Integrität für Windows/Win7 waren erfolgreich. Promotion-Publisher #47096686322 war erfolgreich.
 
-**Current Test:** [Taxo 10.27-r6](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r6), exakte Quelle `5bf5b40001dc24d09600c4b0af9085038494cc64`, 8 Assets, prerelease=true; Publisher #47151689394 erfolgreich. Stable/Latest bleibt 10.27-r4.
+**Current Test:** [Taxo 10.27-r7](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r7), exakte Quelle `f63c9fbf7530e562c60bd1cd9499aa4d531bb27f`, 8 Assets, prerelease=true; Publisher #47165097397 erfolgreich. Stable/Latest bleibt 10.27-r4.
 
 **Vorherige Stable / Rollback:** v10.27-r1 bleibt unverändert erhalten.
+
+## Änderungen in r7
+
+Im **Fahrzeugdokumente → Statusbericht** enthält der vorgeschlagene PDF/XLSX-Dateiname jetzt Berichtsdatum, Fahrzeugbereich (im Einsatz/alle) und Statusbereich (Probleme/alle). Die vier Filterkombinationen erhalten unterschiedliche lesbare Namen und können sich nicht mehr versehentlich überschreiben. Berichtsinhalte/Filter, DB/Schema, Geschäftsregeln, Storage/Backup und offizielle ukrainische Ausgaben bleiben unverändert. Issue #164 bleibt für die breitere UX-/Berichtsnamen-Linie offen.
 
 ## Änderungen in r6
 
