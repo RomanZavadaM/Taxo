@@ -6,15 +6,15 @@ Taxo 是面向运输企业的桌面系统：员工与车辆、排班与工作时
 
 ## 当前状态
 
-**Stable / Latest：** [Taxo 10.27-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r1)，8 个规范发布文件，精确产品源码 `2aed24532792c5c94a6a235ab69961891f1e30da`，`prerelease=false`，GitHub Latest。精确源码 START 1839/1839 通过；Windows、Windows 7、macOS Intel/ARM 以及 Windows/Win7 Defender 与完整性检查均通过。
+**Stable / Latest：** [Taxo 10.27-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4)，8 个未改变的规范发布文件，精确产品源码 `10ee33ff66d8f79757ab40291ea7f709951421bb`，`prerelease=false`，GitHub Latest。精确源码 START 1876/1876 通过；Windows、Windows 7、macOS Intel/ARM 以及 Windows/Win7 Defender 与完整性检查均通过；promotion publisher #47096686322 成功。
 
-**Current Test：** [Taxo 10.27-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4)，8 个规范发布文件，精确产品源码 `10ee33ff66d8f79757ab40291ea7f709951421bb`，`prerelease=true`，`draft=false`。START 1876/1876、Windows、Windows 7、macOS Intel/ARM 以及 Windows/Win7 Defender/完整性检查均通过；publisher #47074674630 成功。Stable/Latest 仍为 v10.27-r1。
+**Current Test：** r4 提升为 Stable 后，没有单独的更新 prerelease。下一可用代码修订为 **10.27-r5**，尚未发布。
 
-**10.27-r4 已作为 Current Test / prerelease 发布。** Stable/Latest 仍为 10.27-r1；r4 不会自动替代 Stable。
+**上一 Stable / rollback：** v10.27-r1 保持不变。
 
 ## 10.27-r4 变化
 
-r4 加强了 **命令 → 参与人员 / 车辆** 的编辑保护。保存角色或备注前，Taxo 会再次检查当前活动命令。如果编辑窗口仍打开时登记表已切换到另一条命令，旧窗口会拒绝写入、保持原行不变，并提示重新打开编辑。现有 regression 已覆盖添加/搜索/编辑/删除/重新打开/preview/DOCX/PDF/JPG 和 backup→restore。Issue #553 在所有者手动验收前保持 OPEN。
+r4 加强了 **命令 → 参与人员 / 车辆** 的编辑保护。保存角色或备注前，Taxo 会再次检查当前活动命令。如果编辑窗口仍打开时登记表已切换到另一条命令，旧窗口会拒绝写入、保持原行不变，并提示重新打开编辑。现有 regression 已覆盖添加/搜索/编辑/删除/重新打开/preview/DOCX/PDF/JPG 和 backup→restore。Issue #553 在所有者明确验收并将 r4 提升为 Stable 后已作为 completed 关闭。
 
 ## 10.27-r3 本地化
 
@@ -43,9 +43,9 @@ r2 不改变业务行为：`parse_attestation_period` 与 `format_attestation_pe
 - **行车记录仪：** 模拟纸盘、已核验时间区间和报告。
 - **备份：** 轻量备份和完整工作空间迁移。
 
-## 下载 — Stable 10.27-r1
+## 下载 — Stable 10.27-r4
 
-[START ZIP](https://github.com/RomanZavadaM/Taxo/releases/download/v10.27-r1/Taxo_v10_27_candidate_r1_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.27-r1/SHA256SUMS_v10_27_r1.txt) · [完整发布页](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r1)
+[START ZIP](https://github.com/RomanZavadaM/Taxo/releases/download/v10.27-r4/Taxo_v10_27_candidate_r4_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.27-r4/SHA256SUMS_v10_27_r4.txt) · [完整发布页](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r1)
 
 ## 数据与文档
 
