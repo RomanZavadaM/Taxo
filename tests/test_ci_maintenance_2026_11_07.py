@@ -47,7 +47,7 @@ class TestCiMaintenance20261107(unittest.TestCase):
         ):
             text = self._read(name)
             self.assertIn("- '!docs/**'", text, name)
-            self.assertIn("- 'docs/releases/**'", text, name)
+            self.assertNotIn("- 'docs/releases/**'", text, name)
             self.assertIn("- '!HANDOFF_CURRENT.md'", text, name)
             self.assertIn("- '!WORKLOG.md'", text, name)
 
@@ -58,17 +58,18 @@ class TestCiMaintenance20261107(unittest.TestCase):
                 "- '.github/workflows/**'",
                 "- 'scripts/**'",
                 "- 'requirements*.txt'",
-                "- 'docs/releases/**'",
+                "- 'tests/**'",
                 "- 'THIRD_PARTY_NOTICES.md'",
                 "- '.release/**'",
             ):
                 self.assertIn(path, text, f"{name}: {path}")
 
-    def test_windows_docs_fast_path_excludes_release_notes(self):
+    def test_windows_docs_fast_path_includes_release_notes(self):
         text = self._read("build-windows-v8.70.yml")
         self.assertIn("Detect ordinary documentation-only PR", text)
         self.assertIn("steps.scope.outputs.docs_only != 'true'", text)
-        self.assertIn("-not $file.StartsWith('docs/releases/')", text)
+        self.assertIn("$isDocsTree = $file.StartsWith('docs/')", text)
+        self.assertNotIn("-not $file.StartsWith('docs/releases/')", text)
         self.assertIn("Verify multilingual documentation", text)
 
 
