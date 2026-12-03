@@ -1,16 +1,17 @@
 # Taxo — стан продукту
 
-**Актуально 03.12.2026:** Stable/Latest — **10.27-r1**; Current Test — **v10.27-r4**, exact product source `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 canonical assets, prerelease=true; publisher #47074674630 SUCCESS.
+**Актуально 03.12.2026:** Stable/Latest — **v10.27-r4**, exact product source `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 canonical assets, prerelease=false, GitHub Latest; promotion publisher #47096686322 SUCCESS. Окремого новішого Current Test немає.
 
 ## Версії
 
-- **Stable / Latest:** [10.27-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r1)
-- Stable exact product source: `2aed24532792c5c94a6a235ab69961891f1e30da`
-- Stable assets: 8 canonical assets; prerelease=false; GitHub Latest
-- **Current Test:** [v10.27-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4), exact source `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 assets, prerelease=true, draft=false
-- r4 verification: START 1876/1876; Windows/Win7/macOS + Defender/integrity PASS; publisher #47074674630 SUCCESS
-- **Orders Issue #553:** r4 stale-edit guard integrated; issue remains OPEN pending manual owner acceptance
-- Previous Stable / rollback: [10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4)
+- **Stable / Latest:** [v10.27-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4)
+- Stable exact product source: `10ee33ff66d8f79757ab40291ea7f709951421bb`
+- Stable assets: 8 canonical assets; IDs/SHA-256 unchanged from verified Test; prerelease=false; GitHub Latest
+- Stable verification: START 1876/1876; Windows/Win7/macOS + Defender/integrity PASS
+- Promotion publisher: #47096686322 — SUCCESS
+- **Current Test:** окремої новішої тестової версії немає
+- **Orders Issue #553:** CLOSED / completed after explicit owner acceptance
+- Previous Stable / rollback: [v10.27-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r1)
 
 ## Поточний функціональний стан
 
@@ -21,7 +22,7 @@
 - нове повідомлення display-localized для uk/en/de/es/fr/ko/ja/zh-CN;
 - fresh audit підтвердив наявне regression-покриття add/search/edit/remove/reopen/preview/DOCX/PDF/JPG/backup→restore;
 - БД/schema, plan/fact, frozen participant snapshot, storage contract та офіційні українські форми не змінені;
-- Issue #553 не закривається без ручного приймання власником.
+- Issue #553 закрито як completed після прямого owner acceptance і promotion r4 у Stable.
 
 
 ### Повна локалізація — 10.27-r3
