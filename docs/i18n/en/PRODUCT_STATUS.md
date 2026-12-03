@@ -1,6 +1,12 @@
 # Taxo product status
 
-**Stable / Latest:** 10.27-r4, exact source `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 assets, GitHub Latest. **Current Test:** 10.27-r7, exact source `f63c9fbf7530e562c60bd1cd9499aa4d531bb27f`, 8 assets, prerelease=true; publisher #47165097397 SUCCESS.
+**Stable / Latest:** 10.27-r4, exact source `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 assets, GitHub Latest. **Current Test:** 10.27-r8, exact source `a1f2eb2a045e44a86e55f0e6cb83077bcf0bbd48`, 8 assets, prerelease=true; publisher #47188508045 SUCCESS.
+
+## 10.27-r8 Control №340 filename scope
+- suggested PDF filename is `Контроль_340_YYYY-MM_<name>.pdf`;
+- previous `Аналіз_340_<name>_YYYY_MM.pdf` naming is no longer suggested;
+- calculations, PDF contents, driver/month selection, DB/schema, plan/fact, storage/backup remain unchanged;
+- Issue #164 remains open for the wider UX/report-naming line.
 
 ## 10.27-r7 vehicle-document report filename scope
 - filename includes report date, vehicle scope and status scope;
