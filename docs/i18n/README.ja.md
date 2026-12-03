@@ -6,15 +6,15 @@ Taxo は運送事業者向けのデスクトップシステムです。従業員
 
 ## 現在の状態
 
-**Stable / Latest:** [Taxo 10.27-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r1)、canonical assets 8 個、正確な product source `2aed24532792c5c94a6a235ab69961891f1e30da`、prerelease=false、GitHub Latest。exact-source START は 1839/1839、Windows、Windows 7、macOS Intel/ARM、Windows/Win7 Defender・integrity gate は成功しました。
+**Stable / Latest:** [Taxo 10.27-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4)、変更されていない canonical assets 8 個、正確な product source `10ee33ff66d8f79757ab40291ea7f709951421bb`、prerelease=false、GitHub Latest です。exact-source START は 1876/1876、Windows、Windows 7、macOS Intel/ARM、Windows/Win7 Defender・integrity gate は成功し、promotion publisher #47096686322 も成功しました。
 
-**Current Test:** [Taxo 10.27-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4)、canonical assets 8 個、正確な product source `10ee33ff66d8f79757ab40291ea7f709951421bb`、prerelease=true、draft=false。START 1876/1876、Windows、Windows 7、macOS Intel/ARM、Windows/Win7 Defender・integrity gate は成功し、publisher #47074674630 も成功しました。Stable/Latest は v10.27-r1 のままです。
+**Current Test:** r4 の Stable 昇格後、別の新しい prerelease はありません。次に使用できるコード revision は **10.27-r5** で、まだ公開されていません。
 
-**Stable / Latest は現在 v10.27-r1 です。** 以前の Stable v10.26-r4 は不変のロールバック・チェックポイントとして保持されます。
+**以前の Stable / rollback:** v10.27-r1 は変更せず保持されます。
 
 ## r4 の変更内容
 
-r4 は **命令 → 参加者 / 車両** の編集を強化します。役割またはメモを保存する直前に、Taxo はアクティブな命令を再確認します。編集ダイアログを開いたままレジストリの選択が別の命令へ変わった場合、古いダイアログは書き込みを拒否し、元の行を保持して編集を開き直すよう案内します。既存 regression は追加/検索/編集/削除/再オープン/preview/DOCX/PDF/JPG/backup→restore をすでにカバーしています。Issue #553 は所有者の手動受入まで OPEN のままです。
+r4 は **命令 → 参加者 / 車両** の編集を強化します。役割またはメモを保存する直前に、Taxo はアクティブな命令を再確認します。編集ダイアログを開いたままレジストリの選択が別の命令へ変わった場合、古いダイアログは書き込みを拒否し、元の行を保持して編集を開き直すよう案内します。既存 regression は追加/検索/編集/削除/再オープン/preview/DOCX/PDF/JPG/backup→restore をすでにカバーしています。Issue #553 は所有者の明示的な受入と Stable 昇格後、completed として CLOSED になりました。
 
 ## r2 の変更内容
 
@@ -32,9 +32,9 @@ Taxo 10.27-r4 はアプリケーション UI を **ウクライナ語、英語�
 
 保存される業務値の正規言語は引き続きウクライナ語です。ローカライズは表示専用で、SQLite の値、計画/実績データ、ユーザーファイルを書き換えません。Windows / Windows 7 インストーラーも同じ 8 言語に対応します。現在のユーザー/管理者向けドキュメントは、すべてのプロジェクト言語で維持されます。
 
-## ダウンロード — Stable 10.27-r1
+## ダウンロード — Stable 10.27-r4
 
-[START ZIP](https://github.com/RomanZavadaM/Taxo/releases/download/v10.27-r1/Taxo_v10_27_candidate_r1_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.27-r1/SHA256SUMS_v10_27_r1.txt) · [完全なリリース](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r1)
+[START ZIP](https://github.com/RomanZavadaM/Taxo/releases/download/v10.27-r4/Taxo_v10_27_candidate_r4_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.27-r4/SHA256SUMS_v10_27_r4.txt) · [完全なリリース](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r1)
 
 ## データと文書
 
