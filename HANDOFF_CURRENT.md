@@ -18,5 +18,12 @@
 - Private final mirror anchor: `a8a91c2991d38994c47be3ce60ef3b27cfeb7eef`.
 - Drive: `35_CURRENT_DOCS_2026-12-03_10.27-r4_TEST` / `1K17r2NQjjY8XN8TaBYPwEUuCXAfuI0Yk`; exactly 10 docs; final mirror 10/10 PASS.
 
-## Stable recovery r4 — OPEN
-Public README/docs are being synchronized to the promoted Stable state. Next: merge this docs pass, synchronize private `profile/taxo`, create a separate Stable Drive checkpoint with exactly 10 documents, run first and repeated 10/10 read-back, then close Stable recovery. No r5 code starts before that closeout.
+## Stable recovery r4 — CLOSED / COMPLETE
+- Public Stable docs/recovery foundation: `46b65366ab7213a41a065a6f00f365f65710273b`.
+- Private recovery anchor: `288704c0eeb27b745552e5c4603837aafbf4eec3`.
+- Stable Drive checkpoint: `36_CURRENT_DOCS_2026-12-03_10.27-r4_STABLE` / `1-5sVQtpDVX5-XGcg2f8AjuT2s8ocv4z0`.
+- Exactly 10 standard documents; first full 10/10 and repeated full 10/10 read-back PASS.
+- Stable recovery `10.27-r4` is **CLOSED / COMPLETE**.
+
+## Next
+After final mirror verification of this closeout, next free product revision is `10.27-r5`. Perform a fresh live backlog reconciliation and take one bounded functional slice. Keep Issue #290 modularity rules in force; do not move new code back into `main.py`.
