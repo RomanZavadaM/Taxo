@@ -4,9 +4,10 @@ Dieser Baum enthält die aktuelle deutsche Dokumentation für Taxo. Die kanonisc
 
 ## Aktueller Versionsstand
 - **Stable / Latest:** 10.27-r4.
-- **Current Test:** 10.27-r5, exakte Quelle `5555ec71fd1b08a01b68e0bc66e812448451933d`, 8 Assets, prerelease=true.
-- r5 ändert nur den vorgeschlagenen P-5-Dateinamen, damit aktive und alle Beschäftigten unterscheidbar sind.
-- Issue #164 bleibt für die breitere UX-Linie offen.
+- **Current Test:** 10.27-r6, exakte Quelle `5bf5b40001dc24d09600c4b0af9085038494cc64`, 8 Assets, prerelease=true; Publisher #47151689394 SUCCESS.
+- r6 passt den Textumbruch in Orders → Teilnehmer / Fahrzeuge an schmale Fenster an und hält die Hauptaktionen erreichbar.
+- Issue #556 bleibt für den breiteren manuellen DPI-/Navigationsaudit offen.
+- Vorheriger Test: 10.27-r5.
 
 ## Anleitungen
 - [Schnellstart](guides/QUICK_START.md)
