@@ -1,6 +1,12 @@
 # Taxo 제품 상태
 
-**Stable / Latest:** 10.27-r4, 정확한 소스 `10ee33ff66d8f79757ab40291ea7f709951421bb`, asset 8개, GitHub Latest. **Current Test:** 10.27-r6, 정확한 소스 `5bf5b40001dc24d09600c4b0af9085038494cc64`, asset 8개, prerelease=true, publisher #47151689394 SUCCESS.
+**Stable / Latest:** 10.27-r4, 정확한 소스 `10ee33ff66d8f79757ab40291ea7f709951421bb`, asset 8개, GitHub Latest. **Current Test:** 10.27-r7, 정확한 소스 `f63c9fbf7530e562c60bd1cd9499aa4d531bb27f`, asset 8개, prerelease=true, publisher #47165097397 SUCCESS.
+
+## 10.27-r7 — 차량 문서 상태 보고서 파일명
+- 파일명에 기준 날짜, 차량 범위, 상태 범위가 포함됩니다.
+- 활성/전체 × 문제/전체 네 가지 조합은 서로 다른 읽기 쉬운 PDF/XLSX 이름을 사용합니다.
+- 보고서 내용/필터, DB/schema/business/storage/backup은 변경되지 않습니다.
+- Issue #164는 더 넓은 UX/보고서 이름 작업을 위해 열려 있습니다.
 
 ## 10.27-r6 — 좁은 창 참여자 UI
 - 선택 안내와 편집 identity의 줄바꿈이 실제 너비에 맞게 조정됩니다.
