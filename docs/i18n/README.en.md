@@ -6,15 +6,15 @@ Taxo is a desktop system for transport companies: staff and vehicles, schedules 
 
 ## Current status
 
-**Stable / Latest:** [Taxo 10.27-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r1), 8 canonical assets, exact product source `2aed24532792c5c94a6a235ab69961891f1e30da`, prerelease=false, GitHub Latest. Exact-source START passed 1839/1839; Windows, Windows 7 and macOS Intel/ARM passed, including Windows/Win7 Defender and integrity gates.
+**Stable / Latest:** [Taxo 10.27-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4), 8 unchanged canonical assets, exact product source `10ee33ff66d8f79757ab40291ea7f709951421bb`, prerelease=false, GitHub Latest. Exact-source START passed 1876/1876; Windows, Windows 7 and macOS Intel/ARM passed, including Windows/Win7 Defender and integrity gates. Promotion publisher #47096686322 succeeded.
 
-**Current Test:** [Taxo 10.27-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4), 8 canonical assets, exact product source `10ee33ff66d8f79757ab40291ea7f709951421bb`, prerelease=true, draft=false. START 1876/1876, Windows, Windows 7, macOS Intel/ARM and Windows/Win7 Defender/integrity passed; publisher #47074674630 succeeded. Stable/Latest remains v10.27-r1.
+**Current Test:** there is no newer separate prerelease after the r4 Stable promotion. The next free code revision is **10.27-r5** and has not been released.
 
-**Stable / Latest is now v10.27-r1.** Previous Stable v10.26-r4 remains an immutable rollback checkpoint.
+**Previous Stable / rollback:** v10.27-r1 remains immutable.
 
 ## What r4 changes
 
-r4 hardens **Orders → Participants / Vehicles**. Before saving a participant role or note, Taxo re-checks the active order. If the register selection changed while the edit dialog stayed open, the stale dialog refuses the write, preserves the original row and asks the user to reopen editing. Existing regression already covers add/search/edit/remove/reopen/preview/DOCX/PDF/JPG and backup→restore. Issue #553 remains open until manual owner acceptance.
+r4 hardens **Orders → Participants / Vehicles**. Before saving a participant role or note, Taxo re-checks the active order. If the register selection changed while the edit dialog stayed open, the stale dialog refuses the write, preserves the original row and asks the user to reopen editing. Existing regression already covers add/search/edit/remove/reopen/preview/DOCX/PDF/JPG and backup→restore. Issue #553 is closed as completed after explicit owner acceptance and the Stable promotion.
 
 ## What r1 changes
 
@@ -28,9 +28,9 @@ Taxo 10.27-r4 provides the application interface in **Ukrainian, English, German
 
 Ukrainian remains the canonical language of persisted business values. Localization is display-only: it does not rewrite SQLite values, plan/fact data or user files. The Windows and Windows 7 installers support the same eight languages. Current user and administrator documentation is maintained in all project languages.
 
-## Downloads — Stable 10.27-r1
+## Downloads — Stable 10.27-r4
 
-[START ZIP](https://github.com/RomanZavadaM/Taxo/releases/download/v10.27-r1/Taxo_v10_27_candidate_r1_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.27-r1/SHA256SUMS_v10_27_r1.txt) · [Full release](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r1)
+[START ZIP](https://github.com/RomanZavadaM/Taxo/releases/download/v10.27-r4/Taxo_v10_27_candidate_r4_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.27-r4/SHA256SUMS_v10_27_r4.txt) · [Full release](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r1)
 
 ## Data and documentation
 
