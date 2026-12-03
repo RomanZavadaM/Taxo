@@ -36,4 +36,5 @@
 - final PR head START 1892/1892 + Windows/Win7/macOS — SUCCESS;
 
 Issue #164 лишається OPEN для ширшої UX-лінії.
-- all 52 stale current-version guards reported by the first exact-head START run were synchronized before the final green matrix.
+
+Перший exact-head START виявив 52 застарілі current-version guards; їх синхронізовано до r7 без послаблення тестів, після чого фінальна матриця стала зеленою.
