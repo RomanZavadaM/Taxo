@@ -2433,3 +2433,10 @@
 - Додано regression `tests/test_v10_27_r5_p5_filename_scope.py`; candidate identity = `10.27-r5`, `.release/full-current = 10.27-r5`, Stable boundary лишається `.release/stable-current = 10.27-r4`.
 - PR #789 — product candidate. Цей запис навмисно без `[skip ci]`, щоб exact final head пройшов START/Windows/Win7/macOS перед merge/release.
 
+### 10.27-r5 — first CI correction
+
+- First exact-head START run #47132988948 reached the full regression suite and failed only on 57 legacy version-identity guards that still treated `10.27-r4` as the current candidate.
+- No P-5 behavior failure was reported.
+- Those guards were synchronized so current `APP_VERSION` / `VERSION.txt` / `.release/full-current` expectations are `10.27-r5`, while every `.release/stable-current` boundary remains `10.27-r4`.
+- No tests were removed or weakened; the next exact-head CI reruns the same full regression and platform/security gates.
+
