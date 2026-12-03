@@ -1,32 +1,30 @@
-# Короткий старт — Taxo Stable 10.27-r1
+# Короткий старт — Taxo Stable 10.27-r4
 
-> **Актуально 01.12.2026:** Stable/Latest — **10.27-r1**, exact product source `2aed24532792c5c94a6a235ab69961891f1e30da`, 8 assets, prerelease=false, GitHub Latest; exact-source START 1839/1839 + Windows/Win7/macOS + Defender/integrity PASS. Current Test — **10.27-r2**, exact source `689813d2faa67a8e46a6f1c25e696841d9fa2a4a`; наступна вільна ревізія після recovery — **10.27-r3**.
+> **Актуально 03.12.2026:** Stable/Latest — **10.27-r4**, exact product source `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 unchanged assets, prerelease=false, GitHub Latest; exact-source START 1876/1876 + Windows/Win7/macOS + Defender/integrity PASS; promotion publisher #47096686322 SUCCESS. Окремого новішого Current Test немає; наступна вільна ревізія — **10.27-r5**.
 >
-> UI Taxo зараз український; Windows installer — українська + English; перекладені README UA/EN/DE/ES/FR/KO/JA не означають локалізований UI.
+> Runtime UI та Windows/Windows 7 installer підтримують uk/en/de/es/fr/ko/ja/zh-CN; українська лишається канонічною мовою persisted business values, локалізація — display-only.
 
 ## Що зараз завантажувати / тестувати
 
-**Актуально 01.12.2026:** Stable/Latest — **10.27-r1**, exact product source `2aed24532792c5c94a6a235ab69961891f1e30da`, 8 assets, prerelease=false, GitHub Latest; exact-source START 1839/1839 + Windows/Win7/macOS + Defender/integrity PASS. Current Test — **10.27-r2**, exact source `689813d2faa67a8e46a6f1c25e696841d9fa2a4a`; наступна вільна ревізія після recovery — **10.27-r3**.
+**Актуально 03.12.2026:** Stable/Latest — **10.27-r4**, exact product source `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 unchanged assets, prerelease=false, GitHub Latest; exact-source START 1876/1876 + Windows/Win7/macOS + Defender/integrity PASS; promotion publisher #47096686322 SUCCESS. Окремого новішого Current Test немає; наступна вільна ревізія — **10.27-r5**.
 
-### Що перевірити у r10
+### Що прийнято у Stable r4
 
-r10 не додає нових користувацьких дій. Це architecture-only перевірка Issue #290:
-
-- запуск START/portable/installer має поводитися так само, як до structural extraction;
-- у шляхівках перевірте введення початкового/кінцевого одометра, планового пробігу та попереджень про неузгоджені значення;
-- збережіть/повторно відкрийте шляхівку й переконайтесь, що показники не змінилися;
-- функціонал документів r5–r9, включно з фото/документами заявки СТОІР, має лишитися без змін;
-- Stable для робочого використання лишається v10.26-r4.
+- у «Накази → Учасники / ТЗ» відкритий старий діалог редагування не може записати роль/примітку в попередній наказ після зміни active order;
+- додавання/пошук/редагування/видалення, повторне відкриття, preview, DOCX/PDF/JPG та backup→restore збережені;
+- локалізація runtime UI/installer — uk/en/de/es/fr/ko/ja/zh-CN;
+- БД/schema, plan/fact, storage та офіційні українські вихідні форми не змінені;
+- Issue #553 прийнято власником і закрито як completed.
 
 ## Варіанти запуску
 
 ### Windows — встановлена версія
-1. Завантажте **10.26-r4** з [GitHub Releases](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r1): `Taxo_v10_27_candidate_r1_Setup_Windows_x64.exe`.
+1. Завантажте **10.27-r4** з [GitHub Releases](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4): `Taxo_v10_27_candidate_r4_Setup_Windows_x64.exe`.
 2. Встановіть програму.
 3. Запустіть Taxo з ярлика.
 
 ### Windows — portable
-1. Завантажте `Taxo_v10_27_candidate_r1_Windows_x64_Portable.zip`.
+1. Завантажте `Taxo_v10_27_candidate_r4_Windows_x64_Portable.zip`.
 2. Розпакуйте в окрему папку.
 3. Запустіть `Taxo.exe`.
 
@@ -35,7 +33,7 @@ r10 не додає нових користувацьких дій. Це archite
 
 **Не запускайте `START.bat` прямо з відкритого ZIP.** Архіватор може тимчасово витягнути лише BAT-файл без `requirements.txt` та решти програми.
 
-1. Завантажте [START ZIP 10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/download/v10.27-r1/Taxo_v10_27_candidate_r1_START.zip) з GitHub Release.
+1. Завантажте [START ZIP 10.27-r4](https://github.com/RomanZavadaM/Taxo/releases/download/v10.27-r1/Taxo_v10_27_candidate_r4_START.zip) з GitHub Release.
 2. Виберіть **«Видобути все / Extract all»** або в 7-Zip — **«Extract to…»**.
 3. Відкрийте саме розпаковану папку.
 4. Переконайтеся, що поруч із `START.bat` є `requirements.txt` і `taxo_app.py`.
