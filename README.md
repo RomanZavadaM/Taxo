@@ -18,17 +18,24 @@
 - Windows/Win7 Defender та post-scan integrity — PASS;
 - попередній Stable `10.27-r1` зберігається як rollback checkpoint.
 
-### Current Test — 10.27-r5
+### Current Test — 10.27-r6
 
-**[Taxo 10.27-r5](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r5)** — Test / prerelease.
+**[Taxo 10.27-r6](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r6)** — Test / prerelease.
 
-- exact immutable product source: `5555ec71fd1b08a01b68e0bc66e812448451933d`;
+- exact immutable product source: `5bf5b40001dc24d09600c4b0af9085038494cc64`;
 - 8 canonical assets;
 - `prerelease=true`; Stable/Latest лишається **10.27-r4**;
-- product PR #789: START / Windows / Windows 7 / macOS — SUCCESS;
-- publisher #47139184537 — SUCCESS.
+- START — **1888/1888 PASS**;
+- Windows, Windows 7, macOS Intel/ARM — SUCCESS;
+- publisher #47151689394 — SUCCESS.
 
 Усі основні посилання на встановлення нижче й далі ведуть на **Stable 10.27-r4**.
+
+## Що змінилось у 10.27-r6
+
+У **Експлуатація → Накази → Учасники / ТЗ** підказка вибору та identity у вікні редагування тепер переносять текст відповідно до фактичної ширини контейнера. Live Tk regression перевіряє picker 760×520 і edit-dialog 520×240 та видимість основних кнопок.
+
+Це UI-only зміна: БД/schema, business logic, storage, add/search/edit/remove/reopen/preview/DOCX/PDF/JPG/backup→restore та офіційні українські форми не змінені. Issue #556 лишається відкритим для ширшого ручного DPI/навігаційного приймання.
 
 ## Що змінилось у 10.27-r5
 
