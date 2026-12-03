@@ -2,6 +2,13 @@
 
 **Stable / Latest:** 10.27-r4, exakte Quelle `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 Assets, GitHub Latest. **Current Test:** 10.27-r5, exakte Quelle `5555ec71fd1b08a01b68e0bc66e812448451933d`, 8 Assets, prerelease=true; Publisher #47139184537 SUCCESS.
 
+## 10.27-r6 — Teilnehmer-UI in schmalen Fenstern
+- Auswahlhinweis und Bearbeitungs-Identität passen den Textumbruch an die tatsächliche Breite an;
+- Live-Tk-Regression prüft Picker 760×520 und Bearbeitungsdialog 520×240;
+- Hauptaktionen bleiben sichtbar und innerhalb der Dialoggrenzen;
+- DB/Schema/Business/Storage und offizielle ukrainische Ausgaben bleiben unverändert;
+- Issue #556 bleibt für die breitere manuelle DPI-/Navigationsabnahme offen.
+
 ## 10.27-r5 — P-5-Dateiname nach Personengruppe
 - nur aktive: `Табель_П5_YYYY-MM_активні-працівники.*`;
 - alle Beschäftigten: `Табель_П5_YYYY-MM_усі-працівники.*`;
