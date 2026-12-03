@@ -170,5 +170,14 @@ After final Drive refresh/read-back, next free code revision is **10.27-r2**. St
 - Release-trigger PR #781 merged as `d32857b2b3fcf044d7a898b815893cac6db098e0`; publisher #47074674630 SUCCESS.
 - `v10.27-r4` published prerelease=true with exactly 8 canonical assets and exact tag target `10ee33ff…`.
 - Stable/Latest remains `v10.27-r1`. Issue #553 remains OPEN pending manual owner acceptance.
-- Recovery r4 is OPEN until public/private docs and a new exactly-10 Drive checkpoint are synchronized and repeatedly read back.
+- Recovery r4 is **CLOSED / COMPLETE**: public docs merge `5c9848e192cfe77f7ac2001ac1a710c3bb332e40`; private anchor `30afb85b4d0132e6497e1a642e7a782dc951cebd`; Drive `35_CURRENT_DOCS_2026-12-03_10.27-r4_TEST` / `1K17r2NQjjY8XN8TaBYPwEUuCXAfuI0Yk`, exactly 10 standard documents, first and repeated 10/10 read-back PASS.
+
+## Recovery 10.27-r4 — CLOSED / COMPLETE
+- Current Test remains `v10.27-r4`, exact immutable product source `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 canonical assets, prerelease=true.
+- Public recovery/docs merge: `5c9848e192cfe77f7ac2001ac1a710c3bb332e40`.
+- Private recovery anchor: `30afb85b4d0132e6497e1a642e7a782dc951cebd`.
+- Drive checkpoint: `35_CURRENT_DOCS_2026-12-03_10.27-r4_TEST` / `1K17r2NQjjY8XN8TaBYPwEUuCXAfuI0Yk`.
+- Exactly 10 standard recovery documents; first 10/10 and repeated 10/10 read-back PASS.
+- Stable/Latest remains `v10.27-r1`; no promotion was performed.
+- Issue #553 remains OPEN only because manual owner acceptance is still required.
 
