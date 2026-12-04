@@ -1,8 +1,15 @@
 # État du produit Taxo
 
-**Stable / Latest :** 10.27-r4, source exacte `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 assets, GitHub Latest. **Current Test :** 10.27-r7, source exacte `4529ee2b3e8fee2b8a402ec3036882e30dca0efa`, 8 assets, prerelease=true ; publisher #47288274106 SUCCESS.
+**Stable / Latest :** 10.27-r4, source exacte `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 assets, GitHub Latest. **Current Test :** 10.27-r7, source exacte `57a22e7a3456afb5763748b1daa9de6de986b0eb`, 8 assets, prerelease=true ; publisher #47354066832 SUCCESS.
 
-## 10.27-r9 — fallback du nom du planning mensuel simple
+## 10.27-r10 — nom de la copie DOCX modifiable
+- supprime `_edit` et `Taxo_document_edit.docx` visibles par l’utilisateur ;
+- source connue : `<nom>_копія-для-редагування.docx` ;
+- fallback : `Підготовлений_документ_копія-для-редагування.docx` ;
+- contenu DOCX, snapshot, catalogue/stockage, DB/schéma et plan/réel restent inchangés ;
+- Issue #164 reste ouverte.
+
+## 10.27-r10 — fallback du nom du planning mensuel simple
 - pour un seul employé sans nom, `ID-...` n’est plus proposé ;
 - avec matricule : `працівник-<matricule>` ;
 - sans nom ni matricule : `працівник-<Taxo-ID>` ;

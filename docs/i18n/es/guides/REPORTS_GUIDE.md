@@ -17,3 +17,6 @@ Para **Control №340 / balance de un conductor**, el nombre PDF sugerido ahora 
 
 ## Fallback del nombre del horario mensual simple — 10.27-r9
 Para un solo empleado sin nombre, Taxo ya no propone `ID-...` en el nombre PDF/XLSX. Usa `працівник-<número-de-personal>` si existe ese número; de lo contrario, `працівник-<Taxo-ID>`. Los nombres para empleados con nombre y selecciones múltiples, los datos y el contenido del documento no cambian.
+
+## Nombre de la copia DOCX editable — 10.27-r10
+Taxo propone `<nombre-original>_копія-для-редагування.docx`; sin ruta de origen usa `Підготовлений_документ_копія-для-редагування.docx`. El documento, snapshot, registro, catálogo y almacenamiento no cambian.

@@ -1,6 +1,13 @@
 # Estado del producto Taxo
 
-**Stable / Latest:** 10.27-r4, fuente exacta `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 assets, GitHub Latest. **Current Test:** 10.27-r9, fuente exacta `4529ee2b3e8fee2b8a402ec3036882e30dca0efa`, 8 assets, prerelease=true; publisher #47288274106 SUCCESS.
+**Stable / Latest:** 10.27-r4, fuente exacta `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 assets, GitHub Latest. **Current Test:** 10.27-r10, fuente exacta `57a22e7a3456afb5763748b1daa9de6de986b0eb`, 8 assets, prerelease=true; publisher #47354066832 SUCCESS.
+
+## 10.27-r10 — nombre de la copia DOCX editable
+- elimina `_edit` y `Taxo_document_edit.docx` visibles al usuario;
+- origen conocido: `<nombre>_копія-для-редагування.docx`;
+- fallback: `Підготовлений_документ_копія-для-редагування.docx`;
+- contenido DOCX, snapshot, catálogo/almacenamiento, DB/esquema y plan/real no cambian;
+- Issue #164 sigue abierto.
 
 ## 10.27-r9 — fallback del nombre del horario mensual simple
 - para un solo empleado sin nombre ya no se propone `ID-...`;
