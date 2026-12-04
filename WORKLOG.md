@@ -2645,3 +2645,13 @@
 - Final same-folder mirror read-back passed **10/10**; folder remains exactly 10 standard documents and all copies semantically match their current public/private sources.
 - Recovery `10.27-r9 TEST` is **CLOSED / COMPLETE**. Stable/Latest remains `v10.27-r4`; Current Test remains `v10.27-r9`, exact product source `4529ee2b3e8fee2b8a402ec3036882e30dca0efa`, 8 assets, prerelease=true.
 - Next: fresh live backlog audit, then one narrow r10 functional slice. No big-bang rewrite; keep new logic out of `main.py`.
+
+
+## 04.12.2026 — 10.27-r10 candidate: українська назва копії DOCX для редагування
+
+- Після fully CLOSED / COMPLETE recovery r9 fresh live backlog audit вибрав один bounded slice Issue #164.
+- До зміни candidate identity pre-version exact head `88fd5641092d7b86be84d951acc52400321307e1` пройшов START **1898/1898 PASS**, Windows, Windows 7 і macOS Intel/ARM; Defender/security gates PASS.
+- `src/taxo/document_copy_filename.py`: людський suggested filename для копії підготовленого DOCX; відомий оригінал → `<stem>_копія-для-редагування.docx`, fallback → `Підготовлений_документ_копія-для-редагування.docx`.
+- `document_catalog_ui.py` лише викликає малий helper; нову функціональну логіку в `main.py` не додано.
+- DB/schema, snapshot/catalog/storage, DOCX content, plan/fact та Stable/Latest не змінені.
+- Після green pre-version gate candidate identity механічно синхронізовано на `10.27-r10`; 104 legacy current-version guards оновлені без ослаблення feature assertions.

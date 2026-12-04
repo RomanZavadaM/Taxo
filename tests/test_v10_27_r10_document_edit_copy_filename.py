@@ -3,6 +3,8 @@
 from pathlib import Path
 import unittest
 
+import main
+
 from document_copy_filename import editable_docx_copy_filename
 
 
@@ -10,6 +12,21 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class EditableDocxCopyFilenameR10Tests(unittest.TestCase):
+    def test_candidate_identity_and_stable_boundary(self):
+        self.assertEqual(main.APP_VERSION, "10.27-r10")
+        self.assertEqual(
+            (ROOT / "VERSION.txt").read_text("utf-8"),
+            "Version: 10.27-r10\n",
+        )
+        self.assertEqual(
+            (ROOT / ".release" / "full-current").read_text("utf-8"),
+            "10.27-r10\n",
+        )
+        self.assertEqual(
+            (ROOT / ".release" / "stable-current").read_text("utf-8"),
+            "10.27-r4\n",
+        )
+
     def test_editable_copy_keeps_original_stem_and_uses_ukrainian_action(self):
         self.assertEqual(
             editable_docx_copy_filename(Path("Output/Наказ №30.docx")),
