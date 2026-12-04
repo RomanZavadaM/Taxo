@@ -1,5 +1,7 @@
 # Документація Taxo
 
+**Поточний стан:** Stable/Latest **10.28-r3**; Current Test **10.28-r4** (architecture-only Issue #290, duration values extraction; без зміни бізнес-поведінки).
+
 ## Актуальний стан — 04.12.2026
 
 - **Stable / Latest:** 10.28-r3, exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 assets, prerelease=false, GitHub Latest.
