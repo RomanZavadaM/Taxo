@@ -2,14 +2,14 @@
 
 此目录包含 Taxo 当前的简体中文文档。业务数据的规范语言仍为乌克兰语；本地化只改变显示文本。
 
-- r2 只改变 prepared PDF 的建议文件名：可读时间 + 修订号，不显示内部文档 ID；PDF 内容和存储规则不变。
+- r3 是 Issue #290 的纯架构调整：route schedule/time helpers 移至 `src/taxo/route_schedule.py`；`main.py` 15,580 → 15,473 行；行为、DB/schema 和 storage 均未改变。
 
 ## 当前版本状态
 - **Stable / Latest：** 10.27-r4。
-- **Current Test：** 10.28-r2，exact source `22b0a5c01f2945b8ce6716474295a01472d2b25a`，8 assets，prerelease=true；publisher #47385836304 SUCCESS。
+- **Current Test：** 10.28-r3，exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`，8 assets，prerelease=true；publisher #47402635644 SUCCESS；START 1912/1912 + Windows/Win7/macOS 与 Defender/integrity PASS。
 - r1 从已准备 DOCX 的建议文件名中移除内部 snapshot ID，并使用可读时间 + 编辑 revision。
 - Issue #164 继续用于更广泛的 UX/文件名工作；Issue #556 继续用于手动 DPI/导航验收。
-- 上一 Test：10.27-r10。
+- 上一 Test：10.28-r2。
 ## 使用指南
 - [快速开始](guides/QUICK_START.md)
 - [用户手册](guides/USER_MANUAL.md)
