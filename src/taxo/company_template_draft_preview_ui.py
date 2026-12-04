@@ -118,6 +118,8 @@ def open_company_template_draft_preview(parent, services, draft):
         "saving": False,
         "saved": False,
         "snapshot_id": "",
+        "snapshot_created_at": "",
+        "snapshot_edit_revision": 0,
         "exporting": False,
         "registering": False,
         "registered": False,
@@ -185,7 +187,8 @@ def open_company_template_draft_preview(parent, services, draft):
             filetypes=[("Word DOCX", "*.docx")],
             initialfile=suggested_docx_name(
                 draft.title,
-                state["snapshot_id"],
+                state["snapshot_created_at"],
+                state["snapshot_edit_revision"],
             ),
         )
         if not target_name:
@@ -255,6 +258,8 @@ def open_company_template_draft_preview(parent, services, draft):
                     if ok:
                         state["saved"] = True
                         state["snapshot_id"] = payload.snapshot_id
+                        state["snapshot_created_at"] = payload.created_at
+                        state["snapshot_edit_revision"] = payload.edit_revision
                         save_button.configure(state="disabled")
                         export_button.configure(state="normal")
                         register_button.configure(state="normal")
