@@ -1,6 +1,13 @@
 # Taxo 製品状態
 
-**Stable / Latest:** 10.27-r4、正確な source `10ee33ff66d8f79757ab40291ea7f709951421bb`、assets 8 個、GitHub Latest。**Current Test:** 10.27-r8、正確な source `a1f2eb2a045e44a86e55f0e6cb83077bcf0bbd48`、assets 8 個、prerelease=true、publisher #47188508045 SUCCESS。
+**Stable / Latest:** 10.27-r4、正確な source `10ee33ff66d8f79757ab40291ea7f709951421bb`、assets 8 個、GitHub Latest。**Current Test:** 10.27-r9、正確な source `4529ee2b3e8fee2b8a402ec3036882e30dca0efa`、assets 8 個、prerelease=true、publisher #47288274106 SUCCESS。
+
+## 10.27-r9 — 簡易月間勤務表のファイル名フォールバック
+- 氏名がない単一従業員には `ID-...` を提案しません。
+- 人事番号がある場合: `працівник-<人事番号>`。
+- 氏名も人事番号もない場合: `працівник-<Taxo-ID>`。
+- 氏名あり従業員、複数従業員、勤務表データ、PDF/XLSX 内容、DB/スキーマ、計画/実績、保存/バックアップは変更されません。
+- より広い UX/レポート命名作業のため Issue #164 は引き続き OPEN です。
 
 ## 10.27-r8 — Control №340 のファイル名
 - 提案 PDF ファイル名: `Контроль_340_YYYY-MM_<氏名>.pdf`;
