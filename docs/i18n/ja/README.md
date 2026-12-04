@@ -7,7 +7,7 @@
 - **Current Test:** 10.27-r9、正確な source `4529ee2b3e8fee2b8a402ec3036882e30dca0efa`、assets 8 個、prerelease=true、publisher #47288274106 SUCCESS
 - r8 は Control №340 の提案 PDF ファイル名だけを `Контроль_340_YYYY-MM_<氏名>.pdf` に変更し、計算と PDF 内容は変わりません。
 - Issue #164 はより広い UX/レポート名改善のため、Issue #556 は手動 DPI/ナビゲーション確認のため OPEN のままです。
-- 以前の Test: 10.27-r7
+- 以前の Test: 10.27-r8
 
 - r9 は氏名がない単一従業員の簡易月間勤務表のファイル名フォールバックだけを `працівник-<人事番号>` または `працівник-<Taxo-ID>` に変更します。データと文書内容は変わりません。
 
