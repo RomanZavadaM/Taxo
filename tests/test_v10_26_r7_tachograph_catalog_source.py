@@ -121,7 +121,7 @@ class R7TachographCatalogSourceTests(unittest.TestCase):
         )
         self.assertEqual(
             (ROOT / ".release" / "stable-current").read_text("utf-8"),
-            "10.27-r4\n",
+            "10.28-r3\n",
         )
 
     def test_catalog_reads_exact_owned_scan_without_writing_or_copying(self):
