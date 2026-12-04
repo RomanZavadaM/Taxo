@@ -1,5 +1,7 @@
 # Travail avec le personnel
 
+> **Current Test 10.28-r4 :** étape uniquement architecturale Issue #290 — les conversions de durée passent dans `src/taxo/duration_values.py` ; comportement, DB/schéma, plan/fact et storage restent inchangés. Stable/Latest reste **10.28-r3**.
+
 Saisissez chaque employé une seule fois. Données d’emploi et rôles spéciaux sont séparés ; les rôles ont des périodes pour préserver l’historique.
 
 Les XLSX officiels pris en charge sont détectés et prévisualisés. On peut comparer, compléter les champs vides ou accepter les changements sans conflit. Les valeurs externes vides n’effacent jamais automatiquement les données locales.
