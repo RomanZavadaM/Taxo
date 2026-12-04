@@ -1,5 +1,7 @@
 # Taxo 管理指南
 
+> **Current Test 10.28-r4：**Issue #290 纯架构步骤——时长转换移到 `src/taxo/duration_values.py`；用户行为、DB/schema、plan/fact、storage 不变。Stable/Latest 保持 **10.28-r3**。
+
 工作空间包含所有可变数据，并与程序文件分离。可以使用本地、SMB/NAS 或同步文件夹，但根据工作空间锁同一时间只能由一个 Taxo 实例占用。
 
 云同步文件夹不要在两台电脑上同时工作。
