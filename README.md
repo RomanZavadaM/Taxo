@@ -19,7 +19,7 @@
 - Stable promotion publisher #47406626938 — SUCCESS;
 - попередній Stable / rollback: **v10.27-r4**.
 
-Окремого новішого Current Test зараз немає. Recovery/closeout Stable 10.28-r3 — CLOSED / COMPLETE; наступна продуктова ревізія починається тільки після fresh live audit і одного bounded slice.
+Current Test зараз — **v10.28-r4**; Stable/Latest лишається **v10.28-r3**.
 
 ## Що змінилось у 10.28-r3
 
@@ -233,6 +233,10 @@ r6 зберігає read-only модель r5 для **кореспонденц�
 ## Попередній Test 10.26-r8
 
 [Сторінка Test-релізу v10.26-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r8) — для перевірки документів факту ТО/ремонту у СТОІР та їх появи в єдиному read-only каталозі. Для щоденної роботи використовуйте поточний Stable/Latest 10.28-r3.
+
+## Current Test 10.28-r4
+
+Для перевірки архітектурного r4 використовуйте [release v10.28-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r4). r4 не змінює користувацьку поведінку: перетворення тривалості часу винесені з `main.py` у `src/taxo/duration_values.py`; `main.py` 15 473 → 15 414. Stable для щоденної роботи лишається v10.28-r3.
 
 ## Завантаження Stable 10.28-r3
 
