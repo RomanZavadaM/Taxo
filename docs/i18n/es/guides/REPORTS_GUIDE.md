@@ -21,6 +21,9 @@ Para un solo empleado sin nombre, Taxo ya no propone `ID-...` en el nombre PDF/X
 ## Nombre de la copia DOCX editable — 10.27-r10
 Taxo propone `<nombre-original>_копія-для-редагування.docx`; sin ruta de origen usa `Підготовлений_документ_копія-для-редагування.docx`. El documento, snapshot, registro, catálogo y almacenamiento no cambian.
 
+## Arquitectura del horario de ruta — 10.28-r3
+10.28-r3 no cambia el contenido de los informes ni las reglas de impresión. El parser/serializer de puntos de ruta y los helpers de tiempo compartidos se movieron juntos de `main.py` a `src/taxo/route_schedule.py`, sin duplicar `time_to_minutes`. El API histórico `main.<name>` se mantiene. Los valores de ruta de la hoja de viaje, el cambio de medianoche, DB/esquema, plan/real, almacenamiento y formularios oficiales ucranianos no cambian.
+
 ## Nombre del DOCX preparado — 10.28-r2
 El nombre DOCX sugerido ahora es `<título>_YYYY-MM-DD_HH-MM-SS_редакція-N.docx` y ya no muestra el ID interno del snapshot. Para fecha antigua/no válida se usa `дата-невідома`. Snapshot, procedencia, registro, almacenamiento y contenido DOCX no cambian.
 
