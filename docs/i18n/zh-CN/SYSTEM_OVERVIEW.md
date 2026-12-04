@@ -22,3 +22,6 @@ Taxo 是面向运输企业的桌面信息系统，将人员、车辆、排班、
 
 ## 安全边界
 自动建议和识别结果必须由人员确认。国家登记数据、本地运营数据和已保存文件副本保持独立来源与所有权。
+
+## Stable 10.28-r3 — 架构边界
+route schedule/time helpers 现在归属 `src/taxo/route_schedule.py`；历史 `main.<name>` 访问通过 import/re-export 保留。r1/r2 的 prepared DOCX/PDF 建议文件名更易读且不再暴露内部 ID。DB/schema、plan/fact、workspace/storage、用户数据和官方乌克兰语输出表单均不改变。

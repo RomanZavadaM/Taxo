@@ -22,3 +22,6 @@ Taxo는 운송 사업자를 위한 데스크톱 정보 시스템입니다. 인�
 
 ## 안전 경계
 자동 제안/인식은 사람이 확인해야 합니다. 국가 등록 데이터, 로컬 운영 데이터, 저장 파일은 서로 다른 소유권을 유지합니다.
+
+## Stable 10.28-r3 — 아키텍처 경계
+route schedule/time helper는 이제 `src/taxo/route_schedule.py`에 속하며 기존 `main.<name>` 접근은 import/re-export로 유지됩니다. r1/r2의 prepared DOCX/PDF 제안 파일명은 읽기 쉬우며 내부 ID를 노출하지 않습니다. DB/schema, plan/fact, workspace/storage, 사용자 데이터, 공식 우크라이나어 출력 양식은 변경되지 않습니다.

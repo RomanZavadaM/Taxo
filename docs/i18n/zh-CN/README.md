@@ -5,8 +5,8 @@
 - r3 是 Issue #290 的纯架构调整：route schedule/time helpers 移至 `src/taxo/route_schedule.py`；`main.py` 15,580 → 15,473 行；行为、DB/schema 和 storage 均未改变。
 
 ## 当前版本状态
-- **Stable / Latest：** 10.27-r4。
-- **Current Test：** 10.28-r3，exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`，8 assets，prerelease=true；publisher #47402635644 SUCCESS；START 1912/1912 + Windows/Win7/macOS 与 Defender/integrity PASS。
+- **Stable / Latest：** 10.28-r3，exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`，8 个未变更 assets，prerelease=false，GitHub Latest；promotion #47406626938 SUCCESS。
+- **Current Test：** 没有更新的独立 Current Test；10.28-r3 即 Stable/Latest。
 - r1 从已准备 DOCX 的建议文件名中移除内部 snapshot ID，并使用可读时间 + 编辑 revision。
 - Issue #164 继续用于更广泛的 UX/文件名工作；Issue #556 继续用于手动 DPI/导航验收。
 - 上一 Test：10.28-r2。
