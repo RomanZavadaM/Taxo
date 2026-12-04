@@ -18,12 +18,13 @@
 - Data/content, DB/schema, plan/fact, storage/backup and official Ukrainian forms unchanged.
 - Issue #164 remains OPEN.
 
-## Recovery r9 TEST — FINAL MIRROR PENDING
+## Recovery r9 TEST — CLOSED / COMPLETE
 - Publication verified; Stable/Latest remains v10.27-r4.
 - Public docs foundation: PR #807 → `8d9d4616b4736a0f3c4df85ddedb1e363a78ec86`.
+- Final public checkpoint: PR #808 → `73b2a153d7a9338af700d9bc0cb3d6cee2b31c42`.
 - Private profile/history synchronized.
 - Drive: `41_CURRENT_DOCS_2026-12-04_10.27-r9_TEST` / `1j4FTX6PhD40Ci7PY58I-yMQs_HU98_tS`; exactly 10 standard documents.
 - First full 10/10 PASS.
 - TAXO_PROFILE refresh + repeated full 10/10 PASS.
-- Final mirror only remains: refresh final public recovery copies + TAXO_PROFILE and verify 10/10.
-- No r10 product work and no CLOSED / COMPLETE declaration before final mirror PASS.
+- Final same-folder mirror after PR #808: 10/10 PASS.
+- Recovery r9 TEST is CLOSED / COMPLETE. Next action is a fresh live backlog audit before any r10 code.
