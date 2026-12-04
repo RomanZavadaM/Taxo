@@ -2,9 +2,11 @@
 
 이 트리는 Taxo의 현재 한국어 문서입니다. 업무 데이터의 기준 언어는 우크라이나어이며, 현지화는 표시만 바꿉니다.
 
+- r2는 prepared PDF의 제안 파일명만 변경합니다: 읽기 쉬운 시간 + 리비전, 내부 문서 ID 없음. PDF 내용과 저장 방식은 변경되지 않습니다.
+
 ## 현재 릴리스 상태
 - **Stable / Latest:** 10.27-r4.
-- **Current Test:** 10.28-r1, exact source `170a7fa48aabf40c2707aca0d5c604034f62b1a8`, 8 assets, prerelease=true; publisher #47368111404 SUCCESS.
+- **Current Test:** 10.28-r2, exact source `22b0a5c01f2945b8ce6716474295a01472d2b25a`, 8 assets, prerelease=true; publisher #47385836304 SUCCESS.
 - r1은 준비된 DOCX 제안 파일명에서 내부 snapshot ID를 제거하고 읽기 쉬운 시간 + 편집 revision을 사용합니다.
 - Issue #164는 더 넓은 UX/파일명 작업을 위해 열려 있고, Issue #556은 수동 DPI/탐색 검증을 위해 열려 있습니다.
 - 이전 Test: 10.27-r10.
