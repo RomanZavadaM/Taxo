@@ -1,5 +1,7 @@
 # Taxo 用户手册
 
+> **Current Test 10.28-r4：**Issue #290 纯架构步骤——时长转换移到 `src/taxo/duration_values.py`；用户行为、DB/schema、plan/fact、storage 不变。Stable/Latest 保持 **10.28-r3**。
+
 适用于调度、工时、人事、车辆/路线和行车记录仪审核人员。
 
 ## 导航
