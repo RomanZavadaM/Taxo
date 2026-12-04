@@ -1,5 +1,7 @@
 # 故障排除
 
+> **Current Test 10.28-r4：**Issue #290 纯架构步骤——时长转换移到 `src/taxo/duration_values.py`；用户行为、DB/schema、plan/fact、storage 不变。Stable/Latest 保持 **10.28-r3**。
+
 **Taxo 无法启动：** 确认完整安装/解压；不要在 ZIP 内运行 START.bat。
 
 **工作空间无法打开：** 检查路径、写权限和锁。同步文件夹应等待同步完成并避免并行使用。
