@@ -14,3 +14,6 @@ Le nom proposé pour PDF/XLSX contient désormais la date du rapport, le périm�
 ## Nom PDF du Contrôle №340 — 10.27-r8
 Pour **Contrôle №340 / bilan d’un conducteur**, le nom PDF proposé est désormais `Контроль_340_YYYY-MM_<nom>.pdf` au lieu de `Аналіз_340_<nom>_YYYY_MM.pdf`. Les calculs, le contenu PDF et les données du rapport restent inchangés ; seul le nom proposé change.
 
+
+## Fallback du nom du planning mensuel simple — 10.27-r9
+Pour un seul employé sans nom, Taxo ne propose plus `ID-...` dans le nom PDF/XLSX. Il utilise `працівник-<matricule>` si un matricule existe, sinon `працівник-<Taxo-ID>`. Les noms des employés nommés et des sélections multiples, les données et le contenu du document restent inchangés.
