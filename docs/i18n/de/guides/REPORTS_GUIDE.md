@@ -18,3 +18,6 @@ Der vorgeschlagene PDF/XLSX-Dateiname enthält jetzt Berichtsdatum, Fahrzeugumfa
 ## PDF-Dateiname für Kontrolle №340 — 10.27-r8
 Für **Kontrolle №340 / Bilanz eines Fahrers** lautet der vorgeschlagene PDF-Dateiname jetzt `Контроль_340_YYYY-MM_<Name>.pdf` statt `Аналіз_340_<Name>_YYYY_MM.pdf`. Berechnungen, PDF-Inhalt und Berichtsdaten bleiben unverändert; geändert wird nur der vorgeschlagene Dateiname.
 
+
+## Dateinamen-Fallback des einfachen Monatsplans — 10.27-r9
+Bei einem einzelnen Mitarbeiter ohne Namen schlägt Taxo im PDF/XLSX-Dateinamen nicht mehr `ID-...` vor. Mit Personalnummer wird `працівник-<Personalnummer>`, sonst `працівник-<Taxo-ID>` verwendet. Dateinamen für benannte Mitarbeiter und Mehrfachauswahlen sowie Daten und Dokumentinhalt bleiben unverändert.
