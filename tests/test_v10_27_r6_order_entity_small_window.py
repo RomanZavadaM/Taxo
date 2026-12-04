@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""10.28-r2 — narrow-window guard for order participants / vehicles."""
+"""10.28-r3 — narrow-window guard for order participants / vehicles."""
 from pathlib import Path
 import unittest
 
@@ -10,9 +10,9 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class OrderEntitySmallWindowR6Tests(unittest.TestCase):
     def test_candidate_identity_and_stable_boundary(self):
-        self.assertEqual(main.APP_VERSION, "10.28-r2")
-        self.assertEqual((ROOT / "VERSION.txt").read_text("utf-8"), "Version: 10.28-r2\n")
-        self.assertEqual((ROOT / ".release" / "full-current").read_text("utf-8"), "10.28-r2\n")
+        self.assertEqual(main.APP_VERSION, "10.28-r3")
+        self.assertEqual((ROOT / "VERSION.txt").read_text("utf-8"), "Version: 10.28-r3\n")
+        self.assertEqual((ROOT / ".release" / "full-current").read_text("utf-8"), "10.28-r3\n")
         self.assertEqual((ROOT / ".release" / "stable-current").read_text("utf-8"), "10.27-r4\n")
 
     def test_ui_owner_contains_dynamic_wrap_guards(self):
