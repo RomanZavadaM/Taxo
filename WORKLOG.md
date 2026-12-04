@@ -2617,3 +2617,13 @@
 - First r9 START reached all 1894 tests; feature tests passed. The only failures were legacy current-version guards still expecting r8. Those guards were synchronized to r9 without business-logic changes.
 - Stable/Latest remains `v10.27-r4`; no DB/schema/plan-fact/storage/output-content change; Issue #164 remains OPEN for wider UX/report naming.
 
+
+
+## 04.12.2026 — 10.27-r9 Test published; recovery started
+
+- Product PR #805 merged as exact immutable source `4529ee2b3e8fee2b8a402ec3036882e30dca0efa`; START reached **1894/1894 PASS** and exact-source Windows/Win7/macOS matrix succeeded.
+- Release-trigger PR #806 initially hit a transient Microsoft Defender signature-update timeout on its Win7 check; rerun of the same exact head passed regression, build, Defender and post-scan integrity without product-code changes.
+- PR #806 merged as `4d050e525b5769396a1c97d3ece77c28bf6b9907`; publisher #47288274106 SUCCESS.
+- Live `v10.27-r9`: prerelease=true, draft=false, exact target `4529ee2b3e8fee2b8a402ec3036882e30dca0efa`, exactly 8 canonical assets. Stable/Latest remains `v10.27-r4`.
+- r9 slice: simple monthly schedule filename fallback for a single employee without ПІБ is human-readable: `працівник-<personnel_no>` or `працівник-<Taxo employee_id>`; named and multi-employee contracts unchanged.
+- Public multilingual docs/recovery synchronization started. Next: merge docs foundation, synchronize private profile/history, create separate exactly-10 Drive r9 TEST checkpoint and complete first/repeated/final 10/10 read-backs. No r10 before closeout.
