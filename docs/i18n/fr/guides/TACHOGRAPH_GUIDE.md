@@ -1,5 +1,7 @@
 # Tachygraphe
 
+> **Current Test 10.28-r4 :** étape uniquement architecturale Issue #290 — les conversions de durée passent dans `src/taxo/duration_values.py` ; comportement, DB/schéma, plan/fact et storage restent inchangés. Stable/Latest reste **10.28-r3**.
+
 Taxo prend en charge les scans de disques analogiques comme domaine source séparé.
 
 Flux : choisir conducteur/véhicule/date → ajouter/ouvrir scan → utiliser la reconnaissance comme candidat → vérifier/modifier les intervalles → confirmer → utiliser rapports/statistiques.
