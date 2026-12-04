@@ -1,6 +1,8 @@
 # 快速开始 — Taxo
 
-日常工作请使用 **Stable/Latest 10.28-r3**。目前没有更新的独立 Current Test。
+> **Current Test 10.28-r4：**Issue #290 纯架构步骤——时长转换移到 `src/taxo/duration_values.py`；用户行为、DB/schema、plan/fact、storage 不变。Stable/Latest 保持 **10.28-r3**。
+
+日常工作请使用 **Stable/Latest 10.28-r3**。Current Test 为 **10.28-r4**；Stable/Latest 保持 **10.28-r3**。
 
 Windows 提供 Setup 和 Portable；Windows 7 SP1 x64 使用专用 Windows7_x64 包；macOS 提供 arm64/x86_64 包。START.bat 主要用于源码测试。不要直接在 ZIP 中运行 START.bat，应先完整解压。
 
@@ -17,6 +19,6 @@ SMB/NAS 必须遵守工作空间锁。OneDrive/Dropbox/Google Drive：先关闭�
 ## Stable 10.28-r3 — 更新
 
 - Stable / Latest 为 **v10.28-r3**，exact product source 为 `18a3109524e5ca935d05e89f65baf6f9171d1747`，共有 8 个已验证 assets。
-- 相比 v10.28-r3，r1/r2 让已准备 DOCX/PDF 的建议文件名更易读并移除内部 ID；r3 仅做架构调整，将 route schedule/time helpers 移到 `src/taxo/route_schedule.py`。
+- 在 10.28 系列中，r1/r2 让已准备 DOCX/PDF 的建议文件名更易读并移除内部 ID；r3 仅做架构调整，将 route schedule/time helpers 移到 `src/taxo/route_schedule.py`。
 - r3 不改变 UI/业务行为、DB/schema、plan/fact、workspace/storage、用户数据或官方乌克兰语输出表单。
 - workspace 数据始终位于 release 之外。升级前请备份；本版本无需数据迁移。
