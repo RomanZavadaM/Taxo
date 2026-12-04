@@ -25,3 +25,7 @@ Las sugerencias automáticas y el reconocimiento deben verificarse por una perso
 
 ## Stable 10.28-r3 — límite de arquitectura
 Los helpers de horario de ruta/tiempo pertenecen ahora a `src/taxo/route_schedule.py`; el acceso histórico `main.<name>` se conserva mediante import/re-export. Los nombres sugeridos de DOCX/PDF de r1/r2 son legibles y no muestran IDs internos. DB/esquema, plan/fact, workspace/almacenamiento, datos de usuario y formularios oficiales ucranianos no cambian.
+
+
+## Current Test 10.28-r4
+r4 es un cambio solo de arquitectura de Issue #290. Las conversiones de duración ahora viven en `src/taxo/duration_values.py`; `main.py` baja de 15.473 a 15.414 líneas. UI/negocio, DB/esquema, plan/fact, storage/backup y formularios oficiales ucranianos no cambian. Stable/Latest sigue en 10.28-r3.
