@@ -2718,3 +2718,13 @@
 - Required same-folder final Drive mirror after public checkpoint PR #818 passed **10/10**; folder remains exactly 10 standard recovery documents.
 - Recovery `10.28-r1 TEST` is **CLOSED / COMPLETE**. Stable/Latest remains `v10.27-r4`; Current Test remains `v10.28-r1`, exact product source `170a7fa48aabf40c2707aca0d5c604034f62b1a8`, 8 assets, prerelease=true.
 - Next: fresh live backlog audit, then one narrow 10.28-r2 slice. No big-bang rewrite; keep new logic out of `main.py`.
+
+
+## 04.12.2026 — 10.28-r2 candidate: читабельне ім’я prepared PDF
+
+- Після CLOSED / COMPLETE recovery 10.28-r1 fresh live backlog audit продовжив Issue #164 одним bounded filename-only slice.
+- Початковий pre-version PR випадково синхронізував legacy identity guards на r2 до actual version bump, через що 100 тестів очікували r2 при фактичному r1. Branch був безпечно перебудований від live main, залишивши лише функціональний diff.
+- Чистий pre-version exact head `fe37ed5b077434aac3ae07196c972016b18a5f6d` пройшов START **1905/1905 PASS**, Windows, Windows 7, macOS Intel/ARM та Defender/security gates.
+- Функціональна зміна: suggested prepared PDF filename більше не містить внутрішні 8 символів document ID; використовується `<title>_YYYY-MM-DD_HH-MM-SS_редакція-N.pdf`, legacy timestamp fallback — `дата-невідома`.
+- PDF content, controlled revision, snapshot/provenance, catalog/store/index, DB/schema, plan/fact і Stable/Latest не змінені.
+- Після green pre-version gate candidate identity механічно синхронізовано на `10.28-r2`; legacy current-version guards повернуті без ослаблення feature assertions.

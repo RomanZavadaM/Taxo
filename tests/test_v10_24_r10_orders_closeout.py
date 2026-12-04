@@ -18,10 +18,10 @@ from v1073_features import export_order_pdf_with_appendices
 class OrdersCloseoutR10PrepTests(unittest.TestCase):
     def test_candidate_identity(self):
         root = Path(__file__).resolve().parents[1]
-        self.assertEqual((root / "VERSION.txt").read_text("utf-8"), "Version: 10.28-r1\n")
-        self.assertIn('APP_VERSION = "10.28-r1"', (root / "main.py").read_text("utf-8"))
-        self.assertIn("Taxo 10.28-r1 - START", (root / "START.bat").read_text("utf-8"))
-        self.assertEqual((root / ".release" / "full-current").read_text("utf-8"), "10.28-r1\n")
+        self.assertEqual((root / "VERSION.txt").read_text("utf-8"), "Version: 10.28-r2\n")
+        self.assertIn('APP_VERSION = "10.28-r2"', (root / "main.py").read_text("utf-8"))
+        self.assertIn("Taxo 10.28-r2 - START", (root / "START.bat").read_text("utf-8"))
+        self.assertEqual((root / ".release" / "full-current").read_text("utf-8"), "10.28-r2\n")
         self.assertEqual((root / ".release" / "stable-current").read_text("utf-8"), "10.27-r4\n")
 
     def setUp(self):

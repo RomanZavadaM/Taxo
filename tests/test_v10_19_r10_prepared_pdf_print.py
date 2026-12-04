@@ -86,7 +86,7 @@ class PreparedPdfPrintR10Tests(unittest.TestCase):
         root = Path(__file__).resolve().parents[1]
         self.assertIn(
             (root / "VERSION.txt").read_text("utf-8").strip(),
-            ("Version: 10.19-r10", "Version: 10.20-r1", "Version: 10.20-r2", "Version: 10.20-r3", "Version: 10.20-r4", "Version: 10.20-r5", "Version: 10.20-r6", "Version: 10.21-r7", "Version: 10.28-r1"),
+            ("Version: 10.19-r10", "Version: 10.20-r1", "Version: 10.20-r2", "Version: 10.20-r3", "Version: 10.20-r4", "Version: 10.20-r5", "Version: 10.20-r6", "Version: 10.21-r7", "Version: 10.28-r2"),
         )
         main_source = (root / "main.py").read_text("utf-8")
         self.assertTrue(
@@ -98,7 +98,7 @@ class PreparedPdfPrintR10Tests(unittest.TestCase):
             or 'APP_VERSION = "10.20-r5"' in main_source
             or 'APP_VERSION = "10.20-r6"' in main_source
             or 'APP_VERSION = "10.21-r7"' in main_source
-            or 'APP_VERSION = "10.28-r1"' in main_source
+            or 'APP_VERSION = "10.28-r2"' in main_source
         )
         start_source = (root / "START.bat").read_text("utf-8")
         self.assertTrue(
@@ -110,7 +110,7 @@ class PreparedPdfPrintR10Tests(unittest.TestCase):
             or "Taxo 10.20-r5" in start_source
             or "Taxo 10.20-r6" in start_source
             or "Taxo 10.21-r7" in start_source
-            or "Taxo 10.28-r1" in start_source
+            or "Taxo 10.28-r2" in start_source
         )
 
     def setUp(self):
@@ -226,14 +226,33 @@ class PreparedPdfPrintR10Tests(unittest.TestCase):
             )
         self.assertFalse(target.exists())
 
-    def test_pdf_name_contains_controlled_revision(self):
+    def test_pdf_name_is_human_readable_without_internal_id(self):
         name = suggested_prepared_pdf_name({
             "id": "abcdef1234567890",
             "title": "Інструкція / тест",
+            "created_at": "2026-12-04T15:09:18+02:00",
             "document_revision": 3,
         })
-        self.assertTrue(name.endswith("_r3_34567890.pdf"))
+        self.assertEqual(
+            name,
+            "Інструкція _ тест_2026-12-04_15-09-18_редакція-3.pdf",
+        )
+        self.assertNotIn("34567890", name)
+        self.assertNotIn("_r3_", name)
         self.assertNotIn("/", name)
+
+    def test_pdf_name_has_human_fallback_for_legacy_timestamp(self):
+        name = suggested_prepared_pdf_name({
+            "id": "abcdef1234567890",
+            "title": "Інструкція",
+            "created_at": "legacy",
+            "document_revision": 0,
+        })
+        self.assertEqual(
+            name,
+            "Інструкція_дата-невідома_редакція-1.pdf",
+        )
+        self.assertNotIn("34567890", name)
 
     def test_pdf_renderer_never_silently_drops_unsupported_images(self):
         _snapshot, _r1_path, r1 = self._registered_r1()
