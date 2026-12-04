@@ -2,14 +2,14 @@
 
 This tree is the current English documentation for Taxo. The canonical business-data language is Ukrainian; localization changes display text only.
 
-- r2 changes only the prepared-PDF suggested filename: readable timestamp + revision, no internal document ID; PDF content and storage stay unchanged.
+- r3 is an architecture-only Issue #290 slice: route-schedule/time helpers moved to `src/taxo/route_schedule.py`; `main.py` 15,580 → 15,473; behavior, DB/schema and storage are unchanged.
 
 ## Current release state
 - **Stable / Latest:** 10.27-r4.
-- **Current Test:** 10.28-r2, exact source `22b0a5c01f2945b8ce6716474295a01472d2b25a`, 8 assets, prerelease=true; publisher #47385836304 SUCCESS.
+- **Current Test:** 10.28-r3, exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 assets, prerelease=true; publisher #47402635644 SUCCESS; START 1912/1912 + Windows/Win7/macOS and Defender/integrity PASS.
 - r1 removes internal snapshot ID from the prepared-DOCX suggested filename and uses readable timestamp + edit revision.
 - Issue #164 remains open for the broader UX/report-naming program; Issue #556 remains open for manual DPI/navigation acceptance.
-- Previous Test: 10.27-r10.
+- Previous Test: 10.28-r2.
 ## Guides
 - [Quick start](guides/QUICK_START.md)
 - [User manual](guides/USER_MANUAL.md)
