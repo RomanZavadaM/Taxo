@@ -14,8 +14,12 @@
 - PDF content, controlled revision, snapshot/provenance, catalog/store/index/registration, DB/schema, plan/fact unchanged.
 - Issue #164 remains OPEN; #556 and #290 remain OPEN.
 
-## Recovery 10.28-r2 TEST — IN PROGRESS
-- Publication verified; Stable/Latest remains r4.
-- Public multilingual docs/recovery synchronization is the current step.
-- Next: private TAXO_PROFILE/DEVELOPMENT_LOG → separate Drive folder with exactly 10 standard recovery documents → first 10/10 → TAXO_PROFILE refresh → repeated 10/10 → final public closeout → final mirror 10/10.
-- Не починати 10.28-r3 до CLOSED / COMPLETE.
+## Recovery 10.28-r2 TEST — FINAL MIRROR PENDING
+- Public multilingual docs/recovery foundation PR #822 merged as `415862a474e867ed527d2a700f26f983dfa656d7`.
+- Private TAXO_PROFILE/DEVELOPMENT_LOG synchronized.
+- Drive checkpoint: `44_CURRENT_DOCS_2026-12-04_10.28-r2_TEST` / `1wxauEKo7mNp7Oi58IGXLEqF6cDO6uE9D`.
+- Exactly 10 standard recovery documents.
+- First full read-back: **10/10 PASS**.
+- TAXO_PROFILE refresh + repeated full read-back: **10/10 PASS**.
+- Final action: refresh these final public recovery copies + TAXO_PROFILE in the same folder and run final mirror 10/10.
+- До final mirror PASS **не починати 10.28-r3** і не вважати recovery CLOSED / COMPLETE.
