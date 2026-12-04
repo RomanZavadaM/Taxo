@@ -6,12 +6,15 @@ Taxo는 운송 사업자를 위한 데스크톱 시스템입니다. 직원과 �
 
 ## 현재 상태
 
-**Stable / Latest:** [Taxo 10.27-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4), 변경되지 않은 canonical asset 8개, 정확한 제품 소스 `10ee33ff66d8f79757ab40291ea7f709951421bb`, prerelease=false, GitHub Latest입니다. exact-source START 1876/1876, Windows, Windows 7, macOS Intel/ARM 및 Windows/Win7 Defender·무결성 검사를 통과했고 promotion publisher #47096686322도 성공했습니다.
+**Stable / Latest:** [Taxo 10.27-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4), exact source `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 assets, GitHub Latest.
 
-**Current Test:** [Taxo 10.27-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r9), 정확한 소스 `57a22e7a3456afb5763748b1daa9de6de986b0eb`, asset 8개, prerelease=true, publisher #47354066832 성공. Stable/Latest는 10.27-r4입니다.
+**Current Test:** [Taxo 10.28-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r1), exact source `170a7fa48aabf40c2707aca0d5c604034f62b1a8`, 8 assets, prerelease=true; publisher #47368111404 SUCCESS. Exact-source START 1904/1904, Windows/Windows 7/macOS Intel·ARM SUCCESS. Stable/Latest는 10.27-r4를 유지합니다.
 
-**이전 Stable / rollback:** v10.27-r1은 변경 없이 보존됩니다.
+**이전 Stable / rollback:** v10.27-r1은 변경하지 않습니다.
 
+## 10.28-r1 변경 사항
+
+준비된 DOCX를 내보낼 때 제안 파일명에 내부 `snapshot_id`의 마지막 8자가 더 이상 표시되지 않습니다. 새 형식은 `<제목>_YYYY-MM-DD_HH-MM-SS_редакція-N.docx`이며, 오래되었거나 잘못된 시간은 `дата-невідома`를 사용합니다. 두 내보내기 화면은 검증된 snapshot의 `created_at`과 `edit_revision`을 사용합니다. Snapshot/provenance, store/index/catalog, DB/schema 및 DOCX 내용은 변경되지 않습니다.
 ## 10.27-r10 변경 사항
 
 **문서 → 편집 가능한 DOCX 복사본 만들기**에서 Taxo는 더 이상 `_edit` 또는 `Taxo_document_edit.docx`를 제안하지 않습니다. 원본 파일을 알면 `<원본이름>_копія-для-редагування.docx`, 아니면 `Підготовлений_документ_копія-для-редагування.docx`를 사용합니다. DOCX 내용, snapshot, 카탈로그/저장소, DB/스키마, 계획/실적은 변경되지 않습니다.

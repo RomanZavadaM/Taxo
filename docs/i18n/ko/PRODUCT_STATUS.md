@@ -1,7 +1,14 @@
 # Taxo 제품 상태
 
-**Stable / Latest:** 10.27-r4, 정확한 소스 `10ee33ff66d8f79757ab40291ea7f709951421bb`, asset 8개, GitHub Latest. **Current Test:** 10.27-r10, 정확한 소스 `57a22e7a3456afb5763748b1daa9de6de986b0eb`, asset 8개, prerelease=true, publisher #47354066832 SUCCESS.
+**Stable / Latest:** 10.27-r4, exact source `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 assets, GitHub Latest. **Current Test:** 10.28-r1, exact source `170a7fa48aabf40c2707aca0d5c604034f62b1a8`, 8 assets, prerelease=true; publisher #47368111404 SUCCESS.
 
+## 10.28-r1 — 준비된 DOCX 파일명
+- 내부 `snapshot_id`가 제안 파일명에 더 이상 노출되지 않습니다.
+- 형식: `<제목>_YYYY-MM-DD_HH-MM-SS_редакція-N.docx`.
+- 오래되었거나 잘못된 시간: `дата-невідома`.
+- 내보내기 화면은 검증된 `created_at + edit_revision`을 사용합니다.
+- snapshot/provenance, store/index/catalog, DB/schema, DOCX 내용은 변경되지 않습니다.
+- Issue #164는 계속 열려 있습니다.
 ## 10.27-r10 — 편집 가능한 DOCX 복사본 파일명
 - 사용자에게 보이는 `_edit` 및 `Taxo_document_edit.docx` 제거;
 - 원본을 알면 `<이름>_копія-для-редагування.docx`;
