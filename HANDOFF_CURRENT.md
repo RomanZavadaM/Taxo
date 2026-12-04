@@ -13,8 +13,12 @@
 - 8 release asset IDs/SHA-256 unchanged across promotion; tag/product source were not moved.
 - Issue #164 remains OPEN; #556 and #290 remain OPEN.
 
-## Recovery 10.28-r3 STABLE — IN PROGRESS
-- Stable promotion and release read-back verified.
-- Public complete docs/user guides localization is in progress.
-- Next: private `TAXO_PROFILE.md` / `taxo-history/DEVELOPMENT_LOG.md` → new Stable Drive checkpoint with exactly 10 standard recovery documents → 10/10 read-backs → final public checkpoint/mirror → CLOSED / COMPLETE.
+## Recovery 10.28-r3 STABLE — FINAL MIRROR PENDING
+- Public Stable promotion and complete 105-file documentation sync are merged.
+- Private profile/history anchor: `58849995ddbc7e3da391726b44cbe365a827425d`.
+- Canonical Drive checkpoint: `46_CURRENT_DOCS_2026-12-04_10.28-r3_STABLE` / `128xqwFDI6zr80hFmxIb84HCiQZt9-_Qp`.
+- Folder contains exactly 10 standard recovery documents.
+- First full Drive read-back: **10/10 PASS**.
+- After refreshing TAXO_PROFILE in the same folder, repeated full read-back: **10/10 PASS**. A trailing Google Docs `.` artifact was detected as 9/10, removed, then the repeated check passed 10/10.
+- Next and only allowed action: after this public checkpoint merges, refresh the changed public recovery copies + TAXO_PROFILE in the same folder and run the required final 10/10 mirror. Only then mark CLOSED / COMPLETE.
 - Не починати 10.28-r4 до CLOSED / COMPLETE.

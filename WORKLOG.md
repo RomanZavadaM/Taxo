@@ -2787,3 +2787,14 @@
 - Release read-back: v10.28-r3 prerelease=false, draft=false, GitHub Latest; tag target unchanged `18a3109524e5ca935d05e89f65baf6f9171d1747`; all 8 asset IDs/SHA-256 unchanged.
 - Promotion initially exposed 23 historical tests hard-coded to stable marker 10.27-r4; only those release-boundary expectations were synchronized to 10.28-r3. Feature assertions/business code were not weakened or changed. Final promotion head passed START/Windows/Win7/macOS + Defender/integrity.
 - Public complete docs sync started: README/status/release/recovery + all user/admin guides in all project languages. No product code change in docs closeout.
+
+
+## 04.12.2026 — 10.28-r3 Stable recovery Drive checkpoint 46
+
+- Separate Stable checkpoint created: `46_CURRENT_DOCS_2026-12-04_10.28-r3_STABLE` / `128xqwFDI6zr80hFmxIb84HCiQZt9-_Qp`; TEST checkpoint #45 was left historical and unchanged.
+- Folder contains exactly 10 standard recovery documents.
+- First full Google Drive read-back: **10/10 PASS** against current public/private sources.
+- After TAXO_PROFILE was updated with checkpoint identity and refreshed in the same folder, repeated full read-back initially returned 9/10 because Google Docs left one separate trailing `.` paragraph.
+- The artifact was deleted; repeated full read-back then passed **10/10** and folder count remained 10.
+- Private profile/history anchor: `58849995ddbc7e3da391726b44cbe365a827425d`.
+- Next: merge final public recovery checkpoint, refresh changed recovery copies + TAXO_PROFILE into the same folder, run final 10/10 mirror, then mark recovery CLOSED / COMPLETE.

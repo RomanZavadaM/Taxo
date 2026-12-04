@@ -21,8 +21,12 @@
 - No UI/business behavior, DB/schema, plan/fact, storage/backup, user-data or official-output change.
 - Issue #290 remains OPEN for the wider modularity program.
 
-## Recovery 10.28-r3 STABLE — IN PROGRESS
-- Stable promotion verified live.
-- Public complete documentation synchronization is the current step.
-- Next: private profile/history → Stable Drive checkpoint with exactly 10 standard recovery documents → repeated 10/10 read-back → final public checkpoint → final same-folder mirror/read-back → CLOSED / COMPLETE.
-- Не починати 10.28-r4 до CLOSED / COMPLETE.
+## Recovery 10.28-r3 STABLE — FINAL MIRROR PENDING
+- Private anchor: `58849995ddbc7e3da391726b44cbe365a827425d`.
+- Drive: `46_CURRENT_DOCS_2026-12-04_10.28-r3_STABLE` / `128xqwFDI6zr80hFmxIb84HCiQZt9-_Qp`.
+- Exactly 10 standard recovery documents.
+- First read-back: **10/10 PASS**.
+- Repeated read-back after TAXO_PROFILE refresh: **10/10 PASS**; one trailing Google Docs `.` artifact was detected, removed and rechecked rather than ignored.
+- After this public checkpoint merges: same-folder final mirror/read-back of changed public recovery files + TAXO_PROFILE.
+- CLOSED / COMPLETE only after that final 10/10.
+- No 10.28-r4 before closeout.
