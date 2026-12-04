@@ -1,6 +1,13 @@
 # Taxo 제품 상태
 
-**Stable / Latest:** 10.27-r4, 정확한 소스 `10ee33ff66d8f79757ab40291ea7f709951421bb`, asset 8개, GitHub Latest. **Current Test:** 10.27-r9, 정확한 소스 `4529ee2b3e8fee2b8a402ec3036882e30dca0efa`, asset 8개, prerelease=true, publisher #47288274106 SUCCESS.
+**Stable / Latest:** 10.27-r4, 정확한 소스 `10ee33ff66d8f79757ab40291ea7f709951421bb`, asset 8개, GitHub Latest. **Current Test:** 10.27-r10, 정확한 소스 `57a22e7a3456afb5763748b1daa9de6de986b0eb`, asset 8개, prerelease=true, publisher #47354066832 SUCCESS.
+
+## 10.27-r10 — 편집 가능한 DOCX 복사본 파일명
+- 사용자에게 보이는 `_edit` 및 `Taxo_document_edit.docx` 제거;
+- 원본을 알면 `<이름>_копія-для-редагування.docx`;
+- fallback: `Підготовлений_документ_копія-для-редагування.docx`;
+- DOCX 내용, snapshot, 카탈로그/저장소, DB/스키마, 계획/실적은 변경되지 않음;
+- Issue #164는 계속 열려 있습니다.
 
 ## 10.27-r9 — 간단한 월간 일정 파일명 대체값
 - 이름이 없는 단일 직원에게 더 이상 `ID-...`를 제안하지 않습니다.
