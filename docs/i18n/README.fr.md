@@ -8,9 +8,13 @@ Taxo est un système de bureau pour les entreprises de transport : personnel et 
 
 **Stable / Latest :** [Taxo 10.27-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4), 8 fichiers canoniques inchangés, source produit exacte `10ee33ff66d8f79757ab40291ea7f709951421bb`, prerelease=false, GitHub Latest. START exact-source a réussi 1876/1876 ; Windows, Windows 7 et macOS Intel/ARM, ainsi que Defender/intégrité Windows/Win7, ont réussi. Le publisher de promotion #47096686322 a réussi.
 
-**Current Test :** [Taxo 10.27-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r8), source exacte `a1f2eb2a045e44a86e55f0e6cb83077bcf0bbd48`, 8 assets, prerelease=true ; publisher #47188508045 réussi. Stable/Latest reste 10.27-r4.
+**Current Test :** [Taxo 10.27-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r9), source exacte `4529ee2b3e8fee2b8a402ec3036882e30dca0efa`, 8 assets, prerelease=true ; publisher #47288274106 réussi. Stable/Latest reste 10.27-r4.
 
 **Stable précédente / rollback :** v10.27-r1 reste conservée sans modification.
+
+## Changements de 10.27-r9
+
+Dans **Personnel → Planning de travail simple**, le nom PDF/XLSX proposé pour un seul employé sans nom n’utilise plus le marqueur technique `ID-...`. Si un matricule existe, Taxo utilise `працівник-<matricule>`; si le nom et le matricule sont tous deux absents, il utilise `працівник-<Taxo-ID>`. Les noms pour les employés nommés et les sélections multiples restent inchangés. Les données du planning, le contenu PDF/XLSX, la DB/le schéma, plan/réel, stockage/sauvegarde et les formulaires ukrainiens officiels ne changent pas.
 
 ## Changements de r8
 
