@@ -7,7 +7,7 @@ Cet arbre contient la documentation actuelle de Taxo en français. L’ukrainien
 - **Current Test :** 10.27-r9, source exacte `4529ee2b3e8fee2b8a402ec3036882e30dca0efa`, 8 assets, prerelease=true ; publisher #47288274106 SUCCESS.
 - r8 modifie uniquement le nom PDF proposé du Contrôle №340 en `Контроль_340_YYYY-MM_<nom>.pdf` ; les calculs et le contenu PDF restent inchangés.
 - L’Issue #164 reste ouverte pour la ligne UX/noms de rapports ; l’Issue #556 reste ouverte pour l’acceptation manuelle DPI/navigation.
-- Test précédent : 10.27-r7.
+- Test précédent : 10.27-r8.
 
 - r9 modifie uniquement le fallback du nom de fichier du planning mensuel simple pour un employé sans nom : `працівник-<matricule>` ou `працівник-<Taxo-ID>`; les données et le contenu du document restent inchangés.
 
