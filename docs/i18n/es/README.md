@@ -1,12 +1,14 @@
 # Documentación de Taxo — Español
 
+r4 es un cambio solo de arquitectura de Issue #290: las conversiones de duración pasan a `src/taxo/duration_values.py`; `main.py` 15.473 → 15.414; no cambia el comportamiento visible.
+
 Este árbol contiene la documentación actual de Taxo en español. El ucraniano sigue siendo el idioma canónico de los datos de negocio; la localización solo modifica la presentación.
 
 - r3 es un cambio solo de arquitectura para Issue #290: los helpers de horario de ruta/tiempo se movieron a `src/taxo/route_schedule.py`; `main.py` 15.580 → 15.473; comportamiento, DB/esquema y almacenamiento no cambian.
 
 ## Estado actual de la versión
 - **Stable / Latest:** 10.28-r3, fuente exacta `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 assets sin cambios, prerelease=false, GitHub Latest; promoción #47406626938 SUCCESS.
-- **Current Test:** no hay un Current Test separado más reciente; 10.28-r3 es Stable/Latest.
+- **Current Test:** 10.28-r4, fuente exacta `2e08336a507d2599d666b3354870964e8a7f40df`, 8 assets, prerelease=true; START 1918/1918 + controles de plataforma/seguridad PASS. Stable sigue en 10.28-r3.
 - r1 elimina el ID interno del snapshot del nombre sugerido del DOCX preparado y usa fecha/hora legible + revisión.
 - Issue #164 sigue abierto; Issue #556 sigue abierto para aceptación manual DPI/navegación.
 - Test anterior: 10.28-r2.
