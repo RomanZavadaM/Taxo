@@ -85,10 +85,10 @@ class R9StoirRequestDocumentTests(unittest.TestCase):
         )
 
     def test_candidate_identity_keeps_stable_r4(self):
-        self.assertEqual(main.APP_VERSION, "10.27-r9")
+        self.assertEqual(main.APP_VERSION, "10.27-r10")
         self.assertEqual(
             (ROOT / "VERSION.txt").read_text("utf-8"),
-            "Version: 10.27-r9\n",
+            "Version: 10.27-r10\n",
         )
         self.assertEqual(
             (ROOT / ".release" / "stable-current").read_text("utf-8"),

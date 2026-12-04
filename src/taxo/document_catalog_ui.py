@@ -31,6 +31,7 @@ from prepared_document_pdf import (
     suggested_prepared_pdf_name,
 )
 from document_viewer import open_document
+from document_copy_filename import editable_docx_copy_filename
 from document_vault_ui import (
     open_document_vault,
     prepare_document_vault_view_copy,
@@ -1639,11 +1640,7 @@ def open_document_catalog(
         if not row or not row.get("prepared_snapshot_id"):
             return
         original = row.get("file_path")
-        initial = (
-            original.stem + "_edit.docx"
-            if isinstance(original, Path)
-            else "Taxo_document_edit.docx"
-        )
+        initial = editable_docx_copy_filename(original)
         target = core.filedialog.asksaveasfilename(
             parent=win,
             title="Створити копію DOCX для редагування",
