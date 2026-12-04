@@ -17,7 +17,6 @@ import tempfile
 import traceback
 from localization import tr as _tr
 from datetime import date, datetime, timedelta
-from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 import tkinter as tk
 from tkinter import ttk, messagebox, filedialog, simpledialog
@@ -124,6 +123,17 @@ from route_schedule import (
     route_schedule_to_text,
     time_to_minutes,
 )
+
+from duration_values import (
+    hours_value_hhmm,
+    hours_value_to_minutes,
+    minutes_decimal,
+    minutes_dual,
+    minutes_hhmm,
+    minutes_to_db_hours,
+    signed_hours_hhmm,
+)
+
 
 APP_VERSION = "10.28-r3"
 COPYRIGHT_OWNER = "Roman Zavada (Роман Завада)"
@@ -1672,75 +1682,6 @@ def interval_within(inner_start, inner_end, outer_start, outer_end):
         if os <= a and b <= oe:
             return True
     return False
-
-
-def hours_value_to_minutes(value):
-    """Єдина внутрішня міра тривалості — цілі хвилини.
-
-    Приймає:
-    - десяткові години: 2.5, 2,5, 2.42;
-    - формат ГГ:ХХ: 2:30, 8:55.
-    Старі значення 2.42 / 8.92 трактуються як десяткові години
-    і округлюються до найближчої хвилини.
-    """
-    if value is None:
-        return 0
-    s = str(value).strip().lower()
-    if not s:
-        return 0
-    if ":" in s:
-        try:
-            h, m = s.split(":", 1)
-            h = int(h.strip())
-            m = int(m.strip())
-            if h < 0 or not (0 <= m <= 59):
-                raise ValueError
-            return h * 60 + m
-        except Exception:
-            raise ValueError(f"Невірна тривалість: {value}")
-    s = s.replace(",", ".")
-    try:
-        dec = Decimal(s)
-        if dec < 0:
-            raise ValueError
-        return int((dec * Decimal(60)).quantize(Decimal("1"), rounding=ROUND_HALF_UP))
-    except Exception:
-        raise ValueError(f"Невірна тривалість: {value}")
-
-
-def minutes_to_db_hours(minutes):
-    return round(int(minutes) / 60.0, 6)
-
-
-def minutes_hhmm(minutes):
-    m = max(0, int(round(minutes)))
-    return f"{m // 60}:{m % 60:02d}"
-
-
-def minutes_decimal(minutes):
-    return round(int(round(minutes)) / 60.0, 2)
-
-
-def minutes_dual(minutes):
-    m = max(0, int(round(minutes)))
-    return f"{minutes_hhmm(m)} ({minutes_decimal(m):.2f} год)"
-
-
-def hours_value_hhmm(value):
-    try:
-        return minutes_hhmm(hours_value_to_minutes(value))
-    except Exception:
-        return str(value or "")
-
-
-def signed_hours_hhmm(value):
-    try:
-        minutes=int((Decimal(str(value).replace(",","."))*Decimal(60)).quantize(Decimal("1"),rounding=ROUND_HALF_UP))
-        sign="-" if minutes<0 else "+" if minutes>0 else ""
-        minutes=abs(minutes)
-        return f"{sign}{minutes//60}:{minutes%60:02d}"
-    except Exception:
-        return str(value or "")
 
 
 def _interval_overlap_minutes(start_dt, end_dt, target_date):
