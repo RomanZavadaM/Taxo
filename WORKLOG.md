@@ -2655,3 +2655,13 @@
 - `document_catalog_ui.py` лише викликає малий helper; нову функціональну логіку в `main.py` не додано.
 - DB/schema, snapshot/catalog/storage, DOCX content, plan/fact та Stable/Latest не змінені.
 - Після green pre-version gate candidate identity механічно синхронізовано на `10.27-r10`; 104 legacy current-version guards оновлені без ослаблення feature assertions.
+
+
+## 04.12.2026 — 10.27-r10 Test published; recovery started
+
+- Fresh backlog audit selected one bounded Issue #164 filename-only slice after r9 recovery CLOSED / COMPLETE.
+- Product PR #810 exact source `57a22e7a3456afb5763748b1daa9de6de986b0eb`: START 1899/1899 PASS; Windows, Win7, macOS Intel/ARM and Defender/security gates PASS.
+- Release-trigger PR #811 merged as `9ad963bf9b9f694efd4caaa36f097b7f1bbb204c`; publisher #47354066832 SUCCESS.
+- Live `v10.27-r10`: prerelease=true, draft=false, exact target `57a22e7a3456afb5763748b1daa9de6de986b0eb`, exactly 8 canonical assets. Stable/Latest remains `v10.27-r4`.
+- r10 removes user-facing `_edit` / `Taxo_document_edit.docx` from editable prepared-DOCX copy filenames, using Ukrainian `копія-для-редагування` naming. Storage/content and business data are unchanged.
+- Public multilingual docs/recovery synchronization started. No next revision before full recovery closeout.

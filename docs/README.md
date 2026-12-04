@@ -3,8 +3,8 @@
 ## Актуальний стан — 04.12.2026
 
 - **Stable / Latest:** 10.27-r4.
-- **Current Test:** 10.27-r9, exact source `4529ee2b3e8fee2b8a402ec3036882e30dca0efa`, 8 assets, prerelease=true.
-- r9 змінює лише filename fallback простого місячного графіка для працівника без ПІБ: `працівник-<табельний-номер>` або `працівник-<Taxo-ID>`; дані та вміст документів не змінені.
+- **Current Test:** 10.27-r10, exact source `57a22e7a3456afb5763748b1daa9de6de986b0eb`, 8 assets, prerelease=true.
+- r10 змінює лише suggested filename копії підготовленого DOCX для редагування: `<оригінал>_копія-для-редагування.docx` або fallback `Підготовлений_документ_копія-для-редагування.docx`; документ і storage не змінені.
 - Stable localization boundary лишається uk/en/de/es/fr/ko/ja/zh-CN, display-only.
 - Історичні release notes/audits не переписуються як поточний стан.
 
@@ -29,6 +29,7 @@
 - [HANDOFF_CURRENT](../HANDOFF_CURRENT.md)
 - [PROJECT_STATE](../PROJECT_STATE.md)
 - [Release index](releases/RELEASE_INDEX.md)
+- [Release notes 10.27-r10](releases/RELEASE_NOTES_v10.27-r10.md)
 - [Release notes 10.27-r9](releases/RELEASE_NOTES_v10.27-r9.md)
 - [Release notes 10.27-r8](releases/RELEASE_NOTES_v10.27-r8.md)
 - [Release notes 10.27-r7](releases/RELEASE_NOTES_v10.27-r7.md)

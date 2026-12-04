@@ -18,18 +18,29 @@
 - Windows/Win7 Defender та post-scan integrity — PASS;
 - попередній Stable `10.27-r1` зберігається як rollback checkpoint.
 
-### Current Test — 10.27-r9
+### Current Test — 10.27-r10
 
-**[Taxo 10.27-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r9)** — Test / prerelease.
+**[Taxo 10.27-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r10)** — Test / prerelease.
 
-- exact immutable product source: `4529ee2b3e8fee2b8a402ec3036882e30dca0efa`;
+- exact immutable product source: `57a22e7a3456afb5763748b1daa9de6de986b0eb`;
 - 8 canonical assets;
-- `prerelease=true`; Stable/Latest лишається **10.27-r4**;
-- exact-source START — **1894/1894 PASS**;
+- `prerelease=true`, `draft=false`; Stable/Latest лишається **10.27-r4**;
+- exact-source START — **1899/1899 PASS**;
 - Windows, Windows 7, macOS Intel/ARM — SUCCESS;
-- publisher #47288274106 — SUCCESS.
+- Windows/Win7 Defender та integrity gates — PASS;
+- publisher #47354066832 — SUCCESS.
 
 Усі основні посилання на встановлення нижче й далі ведуть на **Stable 10.27-r4**.
+
+## Що змінилось у 10.27-r10
+
+У **Документи → створити копію DOCX для редагування** Taxo більше не пропонує технічне англомовне `_edit` або fallback `Taxo_document_edit.docx`.
+
+Нова запропонована назва:
+- якщо відомий оригінальний файл: `<назва-оригіналу>_копія-для-редагування.docx`;
+- якщо шлях джерела недоступний: `Підготовлений_документ_копія-для-редагування.docx`.
+
+Це filename-only UX slice Issue #164. Сам DOCX, snapshot, каталог, storage/backup, DB/schema, plan/fact та офіційні українські форми не змінені. Логіка винесена у `src/taxo/document_copy_filename.py`; нової функціональної логіки у великому `main.py` немає.
 
 ## Що змінилось у 10.27-r9
 
