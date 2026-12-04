@@ -1,17 +1,26 @@
 # Taxo — стан продукту
 
-**Актуально 03.12.2026:** Stable/Latest — **v10.27-r4**, exact source `10ee33ff66d8f79757ab40291ea7f709951421bb`; Current Test — **v10.27-r8**, exact source `a1f2eb2a045e44a86e55f0e6cb83077bcf0bbd48`, 8 assets, prerelease=true, publisher #47188508045 SUCCESS.
+**Актуально 04.12.2026:** Stable/Latest — **v10.27-r4**, exact source `10ee33ff66d8f79757ab40291ea7f709951421bb`; Current Test — **v10.27-r9**, exact source `4529ee2b3e8fee2b8a402ec3036882e30dca0efa`, 8 assets, prerelease=true, publisher #47288274106 SUCCESS.
 
 ## Версії
 - **Stable / Latest:** [v10.27-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4)
-- **Current Test:** [v10.27-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r8)
-- r8 exact source: `a1f2eb2a045e44a86e55f0e6cb83077bcf0bbd48`
-- r8 assets: 8 canonical assets; prerelease=true
-- **r8 scope:** Control №340 PDF filename uses `Контроль_340_YYYY-MM_<ПІБ>.pdf`
-- **Previous Test:** v10.27-r5
+- **Current Test:** [v10.27-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r9)
+- r9 exact source: `4529ee2b3e8fee2b8a402ec3036882e30dca0efa`
+- r9 assets: 8 canonical assets; prerelease=true
+- **r9 scope:** simple monthly schedule fallback uses `працівник-<табельний-номер>` or `працівник-<Taxo-ID>`
+- **Previous Test:** v10.27-r8
 - **Previous Stable / rollback:** v10.27-r1
 
 ## Поточний функціональний стан
+
+### Простий місячний графік — 10.27-r9
+- для одного працівника без ПІБ filename більше не використовує `ID-...`;
+- за наявності табельного номера: `працівник-<табельний-номер>`;
+- без ПІБ і табельного номера: `працівник-<Taxo-ID>`;
+- імена для працівника з ПІБ та multi-employee contract не змінені;
+- дані графіка, PDF/XLSX content, DB/schema, plan/fact, storage/backup unchanged;
+- Issue #164 remains OPEN for the wider UX/report naming line.
+
 
 ### Контроль №340 — 10.27-r8
 - suggested PDF filename: `Контроль_340_YYYY-MM_<ПІБ>.pdf`;
