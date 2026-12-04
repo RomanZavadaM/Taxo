@@ -13,7 +13,7 @@
 - Recovery r4 TEST is IN PROGRESS; no r5 before closeout.
 
 
-**Підтверджено 04.12.2026: Stable/Latest = v10.28-r3, exact product source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 unchanged canonical assets, prerelease=false, GitHub Latest. Окремого новішого Current Test немає.**
+**Stable anchor:** v10.28-r3, exact product source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 canonical assets, prerelease=false, GitHub Latest. Current Test is documented above as v10.28-r4.
 
 ## Поточний Stable
 - `v10.28-r3`
