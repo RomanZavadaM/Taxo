@@ -1,5 +1,7 @@
 # Taxo-Benutzerhandbuch
 
+> **Current Test 10.28-r4:** reiner Architektur-Schritt Issue #290 — Dauerwert-Konvertierungen wurden nach `src/taxo/duration_values.py` verschoben; Benutzerverhalten, DB/Schema, Plan/Fakt und Storage bleiben unverändert. Stable/Latest bleibt **10.28-r3**.
+
 Für Disponenten, Arbeitszeit-/Personalmitarbeiter, Fahrzeug-/Routenverantwortliche und Tachograph-Prüfer.
 
 ## Navigation
