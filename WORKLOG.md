@@ -2819,3 +2819,15 @@
 - Pre-version exact head `27035616a618144f221750f7bae6c39b6355486b`: START 1918/1918 PASS; Windows/Win7/macOS Intel+ARM SUCCESS; Defender/integrity PASS.
 - Окремий living-doc audit PR #834 merged as `9430bd56d649a3bdb75babfb23def2dc77224c4e`.
 - Candidate 10.28-r4 створюється від цього свіжого main; Stable marker лишається 10.28-r3 до прямого рішення власника.
+
+
+### 2026-12-04 — 10.28-r4 Test published
+
+- Living-doc audit PR #834 merged as `9430bd56d649a3bdb75babfb23def2dc77224c4e` before product candidate; stale Ukrainian current-state wording was corrected without rewriting history.
+- Pre-version PR #833 exact head `27035616a618144f221750f7bae6c39b6355486b`: START 1918/1918; Windows/Win7/macOS Intel+ARM; Defender/integrity PASS. PR closed superseded after fresh main docs merge.
+- Candidate PR #835 fixed only 8 stale version-boundary expectations after first START exposed them; no business assertions were weakened.
+- Final green candidate head `9ee68f54620ba9d0a85122c704d80e28735e7bac`; product PR #835 merged as exact source `2e08336a507d2599d666b3354870964e8a7f40df`. Candidate/merge trees identical `28c39603a856096040b260b357a3ba27d5568fe8`.
+- Exact merged-source: START #47423273125 — **1918/1918 PASS**; Windows #47423273917; Win7 #47423272451; macOS #47423272629 — SUCCESS; Defender/integrity PASS.
+- Release-trigger PR #836 merged as `02c7f7af401ed3d749bb4575be36d48c350922e2`; publisher #47425411982 SUCCESS.
+- Live `v10.28-r4`: prerelease=true, draft=false, exact target `2e08336a507d2599d666b3354870964e8a7f40df`, exactly 8 canonical assets.
+- Stable/Latest remains `v10.28-r3`; recovery r4 TEST now starts. No r5 before closeout.
