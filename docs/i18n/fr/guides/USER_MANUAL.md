@@ -1,5 +1,7 @@
 # Manuel utilisateur Taxo
 
+> **Current Test 10.28-r4 :** étape uniquement architecturale Issue #290 — les conversions de durée passent dans `src/taxo/duration_values.py` ; comportement, DB/schéma, plan/fact et storage restent inchangés. Stable/Latest reste **10.28-r3**.
+
 Pour dispatch, temps de travail, RH, véhicules/itinéraires et contrôle tachygraphe.
 
 ## Navigation
