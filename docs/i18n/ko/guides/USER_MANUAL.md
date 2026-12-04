@@ -1,5 +1,7 @@
 # Taxo 사용자 설명서
 
+> **Current Test 10.28-r4:** Issue #290 아키텍처 전용 단계 — 시간 길이 변환을 `src/taxo/duration_values.py`로 이동했습니다. 사용자 동작, DB/schema, plan/fact, storage는 변경되지 않았습니다. Stable/Latest는 **10.28-r3**입니다.
+
 배차, 근로시간, 인사, 차량/노선, 운행기록계 담당자를 위한 설명서입니다.
 
 ## 탐색
