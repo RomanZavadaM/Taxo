@@ -226,14 +226,33 @@ class PreparedPdfPrintR10Tests(unittest.TestCase):
             )
         self.assertFalse(target.exists())
 
-    def test_pdf_name_contains_controlled_revision(self):
+    def test_pdf_name_is_human_readable_without_internal_id(self):
         name = suggested_prepared_pdf_name({
             "id": "abcdef1234567890",
             "title": "Інструкція / тест",
+            "created_at": "2026-12-04T15:09:18+02:00",
             "document_revision": 3,
         })
-        self.assertTrue(name.endswith("_r3_34567890.pdf"))
+        self.assertEqual(
+            name,
+            "Інструкція _ тест_2026-12-04_15-09-18_редакція-3.pdf",
+        )
+        self.assertNotIn("34567890", name)
+        self.assertNotIn("_r3_", name)
         self.assertNotIn("/", name)
+
+    def test_pdf_name_has_human_fallback_for_legacy_timestamp(self):
+        name = suggested_prepared_pdf_name({
+            "id": "abcdef1234567890",
+            "title": "Інструкція",
+            "created_at": "legacy",
+            "document_revision": 0,
+        })
+        self.assertEqual(
+            name,
+            "Інструкція_дата-невідома_редакція-1.pdf",
+        )
+        self.assertNotIn("34567890", name)
 
     def test_pdf_renderer_never_silently_drops_unsupported_images(self):
         _snapshot, _r1_path, r1 = self._registered_r1()
