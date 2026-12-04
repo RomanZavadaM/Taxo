@@ -2627,3 +2627,12 @@
 - Live `v10.27-r9`: prerelease=true, draft=false, exact target `4529ee2b3e8fee2b8a402ec3036882e30dca0efa`, exactly 8 canonical assets. Stable/Latest remains `v10.27-r4`.
 - r9 slice: simple monthly schedule filename fallback for a single employee without ПІБ is human-readable: `працівник-<personnel_no>` or `працівник-<Taxo employee_id>`; named and multi-employee contracts unchanged.
 - Public multilingual docs/recovery synchronization started. Next: merge docs foundation, synchronize private profile/history, create separate exactly-10 Drive r9 TEST checkpoint and complete first/repeated/final 10/10 read-backs. No r10 before closeout.
+
+
+## 04.12.2026 — 10.27-r9 recovery reached final-mirror checkpoint
+
+- Separate Drive checkpoint `41_CURRENT_DOCS_2026-12-04_10.27-r9_TEST` / `1j4FTX6PhD40Ci7PY58I-yMQs_HU98_tS` contains exactly 10 standard recovery documents.
+- First full read-back passed 10/10 against current public/private sources.
+- TAXO_PROFILE was refreshed from the private branch; repeated full read-back again passed 10/10.
+- This public marker records the verified closeout state before the required same-folder final mirror. Stable/Latest remains `v10.27-r4`; Current Test remains `v10.27-r9` exact source `4529ee2b3e8fee2b8a402ec3036882e30dca0efa`.
+- Final action only: refresh HANDOFF_CURRENT / PROJECT_STATE / WORKLOG / CHECKPOINT_CURRENT plus TAXO_PROFILE in the same Drive folder, then final mirror 10/10. No r10 before PASS.
