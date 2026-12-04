@@ -27,3 +27,6 @@ Taxo schlägt `<Originalname>_копія-для-редагування.docx` vor
 
 ## Dateiname des vorbereiteten DOCX — 10.28-r1
 Der vorgeschlagene DOCX-Dateiname ist jetzt `<Titel>_YYYY-MM-DD_HH-MM-SS_редакція-N.docx` und zeigt die interne Snapshot-ID nicht mehr an. Alte/ungültige Zeitwerte verwenden `дата-невідома`. Snapshot, Provenienz, Registrierung, Speicher und DOCX-Inhalt bleiben unverändert.
+
+## Dateiname des vorbereiteten PDF — 10.28-r2
+Für eine kontrollierte PDF-Kopie schlägt Taxo `<Titel>_YYYY-MM-DD_HH-MM-SS_редакція-N.pdf` vor; bei nicht lesbaren alten Zeitstempeln wird `дата-невідома` verwendet. Die interne Dokument-ID wird nicht mehr angezeigt. PDF-Inhalt und Provenienz bleiben unverändert.
