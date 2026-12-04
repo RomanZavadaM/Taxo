@@ -2,17 +2,12 @@
 
 Cet arbre contient la documentation actuelle de Taxo en français. L’ukrainien reste la langue canonique des données métier ; la localisation ne modifie que l’affichage.
 
-## État des versions
+## État actuel de la version
 - **Stable / Latest :** 10.27-r4.
-- **Current Test :** 10.27-r10, source exacte `57a22e7a3456afb5763748b1daa9de6de986b0eb`, 8 assets, prerelease=true ; publisher #47354066832 SUCCESS.
-- r8 modifie uniquement le nom PDF proposé du Contrôle №340 en `Контроль_340_YYYY-MM_<nom>.pdf` ; les calculs et le contenu PDF restent inchangés.
-- L’Issue #164 reste ouverte pour la ligne UX/noms de rapports ; l’Issue #556 reste ouverte pour l’acceptation manuelle DPI/navigation.
-- Test précédent : 10.27-r8.
-
-- r9 modifie uniquement le fallback du nom de fichier du planning mensuel simple pour un employé sans nom : `працівник-<matricule>` ou `працівник-<Taxo-ID>`; les données et le contenu du document restent inchangés.
-
-- r10 modifie uniquement le nom proposé d’une copie DOCX modifiable vers un nom ukrainien lisible avec `копія-для-редагування`; le contenu et le stockage restent inchangés.
-
+- **Current Test :** 10.28-r1, source exacte `170a7fa48aabf40c2707aca0d5c604034f62b1a8`, 8 assets, prerelease=true ; publisher #47368111404 SUCCESS.
+- r1 retire l’identifiant interne du snapshot du nom proposé du DOCX préparé et utilise un horodatage lisible + la révision.
+- Issue #164 reste ouverte ; Issue #556 reste ouverte pour la validation manuelle DPI/navigation.
+- Test précédent : 10.27-r10.
 ## Guides
 - [Démarrage rapide](guides/QUICK_START.md)
 - [Manuel utilisateur](guides/USER_MANUAL.md)

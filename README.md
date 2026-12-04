@@ -18,19 +18,29 @@
 - Windows/Win7 Defender та post-scan integrity — PASS;
 - попередній Stable `10.27-r1` зберігається як rollback checkpoint.
 
-### Current Test — 10.27-r10
+### Current Test — 10.28-r1
 
-**[Taxo 10.27-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r10)** — Test / prerelease.
+**[Taxo 10.28-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r1)** — Test / prerelease.
 
-- exact immutable product source: `57a22e7a3456afb5763748b1daa9de6de986b0eb`;
+- exact immutable product source: `170a7fa48aabf40c2707aca0d5c604034f62b1a8`;
 - 8 canonical assets;
 - `prerelease=true`, `draft=false`; Stable/Latest лишається **10.27-r4**;
-- exact-source START — **1899/1899 PASS**;
+- exact-source START — **1904/1904 PASS**;
 - Windows, Windows 7, macOS Intel/ARM — SUCCESS;
 - Windows/Win7 Defender та integrity gates — PASS;
-- publisher #47354066832 — SUCCESS.
+- publisher #47368111404 — SUCCESS.
 
 Усі основні посилання на встановлення нижче й далі ведуть на **Stable 10.27-r4**.
+
+## Що змінилось у 10.28-r1
+
+При експорті **підготовленого DOCX** запропоноване ім’я файла більше не містить останні 8 символів внутрішнього `snapshot_id`.
+
+Новий формат:
+- `<назва>_YYYY-MM-DD_HH-MM-SS_редакція-N.docx`;
+- якщо старий snapshot має відсутню або некоректну дату — `<назва>_дата-невідома_редакція-N.docx`.
+
+Обидва екрани експорту беруть `created_at` і `edit_revision` з перевіреного snapshot summary. Внутрішній snapshot ID/provenance у самому DOCX, snapshot/store/index/catalog/registration, DB/schema, plan/fact та вміст документа не змінені. Це filename-only UX slice Issue #164.
 
 ## Що змінилось у 10.27-r10
 

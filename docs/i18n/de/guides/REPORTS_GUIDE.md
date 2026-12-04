@@ -24,3 +24,6 @@ Bei einem einzelnen Mitarbeiter ohne Namen schlägt Taxo im PDF/XLSX-Dateinamen 
 
 ## Dateiname der bearbeitbaren DOCX-Kopie — 10.27-r10
 Taxo schlägt `<Originalname>_копія-для-редагування.docx` vor; ohne Quellpfad `Підготовлений_документ_копія-для-редагування.docx`. Dokument, Snapshot, Registrierung, Katalog und Speicher bleiben unverändert.
+
+## Dateiname des vorbereiteten DOCX — 10.28-r1
+Der vorgeschlagene DOCX-Dateiname ist jetzt `<Titel>_YYYY-MM-DD_HH-MM-SS_редакція-N.docx` und zeigt die interne Snapshot-ID nicht mehr an. Alte/ungültige Zeitwerte verwenden `дата-невідома`. Snapshot, Provenienz, Registrierung, Speicher und DOCX-Inhalt bleiben unverändert.

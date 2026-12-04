@@ -2,17 +2,12 @@
 
 Dieser Baum enthält die aktuelle deutsche Dokumentation für Taxo. Die kanonische Sprache der Geschäftsdaten bleibt Ukrainisch; die Lokalisierung verändert nur die Anzeige.
 
-## Aktueller Versionsstand
+## Aktueller Release-Stand
 - **Stable / Latest:** 10.27-r4.
-- **Current Test:** 10.27-r10, exakte Quelle `57a22e7a3456afb5763748b1daa9de6de986b0eb`, 8 Assets, prerelease=true; Publisher #47354066832 SUCCESS.
-- r8 ändert nur den vorgeschlagenen PDF-Dateinamen für Kontrolle №340 auf `Контроль_340_YYYY-MM_<Name>.pdf`; Berechnungen und PDF-Inhalt bleiben unverändert.
-- Issue #164 bleibt für die breitere UX-/Berichtsnamen-Linie offen; Issue #556 bleibt für die manuelle DPI-/Navigationsabnahme offen.
-- Vorheriger Test: 10.27-r8.
-
-- r9 ändert nur den Dateinamen-Fallback des einfachen Monatsplans für einen einzelnen Mitarbeiter ohne Namen: `працівник-<Personalnummer>` oder `працівник-<Taxo-ID>`; Daten und Dokumentinhalt bleiben unverändert.
-
-- r10 ändert nur den vorgeschlagenen Dateinamen einer bearbeitbaren DOCX-Kopie auf einen lesbaren ukrainischen Namen mit `копія-для-редагування`; Inhalt und Speicher bleiben unverändert.
-
+- **Current Test:** 10.28-r1, exakte Quelle `170a7fa48aabf40c2707aca0d5c604034f62b1a8`, 8 Assets, prerelease=true; Publisher #47368111404 SUCCESS.
+- r1 entfernt die interne Snapshot-ID aus dem vorgeschlagenen DOCX-Dateinamen und verwendet Zeitstempel + Bearbeitungsrevision.
+- Issue #164 bleibt offen; Issue #556 bleibt für manuelle DPI-/Navigationsprüfung offen.
+- Vorheriger Test: 10.27-r10.
 ## Anleitungen
 - [Schnellstart](guides/QUICK_START.md)
 - [Benutzerhandbuch](guides/USER_MANUAL.md)

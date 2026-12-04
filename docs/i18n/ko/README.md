@@ -2,17 +2,12 @@
 
 이 트리는 Taxo의 현재 한국어 문서입니다. 업무 데이터의 기준 언어는 우크라이나어이며, 현지화는 표시만 바꿉니다.
 
-## 현재 버전
-- **Stable / Latest:** 10.27-r4
-- **Current Test:** 10.27-r10, 정확한 소스 `57a22e7a3456afb5763748b1daa9de6de986b0eb`, asset 8개, prerelease=true, publisher #47354066832 SUCCESS
-- r8는 Control №340의 제안 PDF 파일명만 `Контроль_340_YYYY-MM_<이름>.pdf`로 변경하며 계산과 PDF 내용은 바뀌지 않습니다.
-- Issue #164는 더 넓은 UX/보고서 파일명 작업을 위해 열려 있고, Issue #556은 수동 DPI/내비게이션 검수를 위해 열려 있습니다.
-- 이전 Test: 10.27-r8
-
-- r9는 이름이 없는 단일 직원의 간단한 월간 일정 파일명 대체값만 `працівник-<인사번호>` 또는 `працівник-<Taxo-ID>`로 바꿉니다. 데이터와 문서 내용은 변경되지 않습니다.
-
-- r10은 편집 가능한 준비 DOCX 복사본의 제안 파일명만 읽기 쉬운 우크라이나어 `копія-для-редагування` 이름으로 바꿉니다. 문서 내용과 저장소는 변경되지 않습니다.
-
+## 현재 릴리스 상태
+- **Stable / Latest:** 10.27-r4.
+- **Current Test:** 10.28-r1, exact source `170a7fa48aabf40c2707aca0d5c604034f62b1a8`, 8 assets, prerelease=true; publisher #47368111404 SUCCESS.
+- r1은 준비된 DOCX 제안 파일명에서 내부 snapshot ID를 제거하고 읽기 쉬운 시간 + 편집 revision을 사용합니다.
+- Issue #164는 더 넓은 UX/파일명 작업을 위해 열려 있고, Issue #556은 수동 DPI/탐색 검증을 위해 열려 있습니다.
+- 이전 Test: 10.27-r10.
 ## 가이드
 - [빠른 시작](guides/QUICK_START.md)
 - [사용자 설명서](guides/USER_MANUAL.md)

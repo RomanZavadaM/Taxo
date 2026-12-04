@@ -30,3 +30,6 @@ For one employee with a blank name, Taxo no longer suggests technical `ID-...` i
 
 ## Editable prepared-DOCX copy filename — 10.27-r10
 Taxo suggests `<original-name>_копія-для-редагування.docx`; if the source path is unavailable, `Підготовлений_документ_копія-для-редагування.docx`. The document, snapshot, registration, catalog and storage are unchanged.
+
+## Prepared DOCX filename — 10.28-r1
+The suggested DOCX filename is now `<title>_YYYY-MM-DD_HH-MM-SS_редакція-N.docx` and no longer exposes the internal snapshot ID. Legacy/invalid time uses `дата-невідома`. Snapshot, provenance, registration, storage and DOCX contents are unchanged.

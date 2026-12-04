@@ -1,7 +1,14 @@
-# Taxo 製品状態
+# Taxo 製品ステータス
 
-**Stable / Latest:** 10.27-r4、正確な source `10ee33ff66d8f79757ab40291ea7f709951421bb`、assets 8 個、GitHub Latest。**Current Test:** 10.27-r10、正確な source `57a22e7a3456afb5763748b1daa9de6de986b0eb`、assets 8 個、prerelease=true、publisher #47354066832 SUCCESS。
+**Stable / Latest:** 10.27-r4、exact source `10ee33ff66d8f79757ab40291ea7f709951421bb`、8 assets、GitHub Latest。**Current Test:** 10.28-r1、exact source `170a7fa48aabf40c2707aca0d5c604034f62b1a8`、8 assets、prerelease=true、publisher #47368111404 SUCCESS。
 
+## 10.28-r1 — 準備済み DOCX のファイル名
+- 内部 `snapshot_id` を提案ファイル名に表示しません。
+- 形式: `<タイトル>_YYYY-MM-DD_HH-MM-SS_редакція-N.docx`。
+- 古い/不正な時刻: `дата-невідома`。
+- エクスポート画面は検証済み `created_at + edit_revision` を使用します。
+- snapshot/provenance、store/index/catalog、DB/schema、DOCX 内容は変更されません。
+- Issue #164 は OPEN のままです。
 ## 10.27-r10 — 編集用 DOCX コピーのファイル名
 - ユーザー向けの `_edit` と `Taxo_document_edit.docx` を削除;
 - 元ファイル既知: `<名前>_копія-для-редагування.docx`;

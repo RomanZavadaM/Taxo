@@ -1,7 +1,14 @@
 # Taxo — Produktstatus
 
-**Stable / Latest:** 10.27-r4, exakte Quelle `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 Assets, GitHub Latest. **Current Test:** 10.27-r10, exakte Quelle `57a22e7a3456afb5763748b1daa9de6de986b0eb`, 8 Assets, prerelease=true; Publisher #47354066832 SUCCESS.
+**Stable / Latest:** 10.27-r4, exakte Quelle `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 Assets, GitHub Latest. **Current Test:** 10.28-r1, exakte Quelle `170a7fa48aabf40c2707aca0d5c604034f62b1a8`, 8 Assets, prerelease=true; Publisher #47368111404 SUCCESS.
 
+## 10.28-r1 — Dateiname des vorbereiteten DOCX
+- interne `snapshot_id` erscheint nicht mehr im vorgeschlagenen Dateinamen;
+- Format: `<Titel>_YYYY-MM-DD_HH-MM-SS_редакція-N.docx`;
+- alte/ungültige Zeitwerte: `дата-невідома`;
+- Exportansichten verwenden geprüfte `created_at + edit_revision`;
+- Snapshot/Provenienz, Store/Index/Katalog, DB/Schema und DOCX-Inhalt bleiben unverändert;
+- Issue #164 bleibt offen.
 ## 10.27-r10 — Dateiname der bearbeitbaren DOCX-Kopie
 - `_edit` und `Taxo_document_edit.docx` werden nicht mehr angezeigt;
 - bekannte Quelle: `<Name>_копія-для-редагування.docx`;

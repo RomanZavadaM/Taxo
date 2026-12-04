@@ -6,12 +6,15 @@ Taxo 是面向运输企业的桌面系统：员工与车辆、排班与工作时
 
 ## 当前状态
 
-**Stable / Latest：** [Taxo 10.27-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4)，8 个未改变的规范发布文件，精确产品源码 `10ee33ff66d8f79757ab40291ea7f709951421bb`，`prerelease=false`，GitHub Latest。精确源码 START 1876/1876 通过；Windows、Windows 7、macOS Intel/ARM 以及 Windows/Win7 Defender 与完整性检查均通过；promotion publisher #47096686322 成功。
+**Stable / Latest：** [Taxo 10.27-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4)，exact source `10ee33ff66d8f79757ab40291ea7f709951421bb`，8 assets，GitHub Latest。
 
-**Current Test：** [Taxo 10.27-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r9)，精确源码 `57a22e7a3456afb5763748b1daa9de6de986b0eb`，8 个 assets，prerelease=true，publisher #47354066832 成功。Stable/Latest 仍为 10.27-r4。
+**Current Test：** [Taxo 10.28-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r1)，exact source `170a7fa48aabf40c2707aca0d5c604034f62b1a8`，8 assets，prerelease=true；publisher #47368111404 SUCCESS。Exact-source START 1904/1904，Windows / Windows 7 / macOS Intel 与 ARM 均成功。Stable/Latest 保持 10.27-r4。
 
 **上一 Stable / rollback：** v10.27-r1 保持不变。
 
+## 10.28-r1 的变化
+
+导出已准备 DOCX 时，建议文件名不再显示内部 `snapshot_id` 的最后 8 个字符。新格式：`<标题>_YYYY-MM-DD_HH-MM-SS_редакція-N.docx`；旧的或无效时间使用 `дата-невідома`。两个导出界面都使用已验证 snapshot 的 `created_at` 和 `edit_revision`。Snapshot/provenance、store/index/catalog、DB/schema 与 DOCX 内容均不改变。
 ## 10.27-r10 的变化
 
 在 **文档 → 创建可编辑 DOCX 副本** 中，Taxo 不再建议 `_edit` 或 `Taxo_document_edit.docx`。已知源文件时使用 `<原名称>_копія-для-редагування.docx`；否则使用 `Підготовлений_документ_копія-для-редагування.docx`。DOCX 内容、snapshot、目录/存储、数据库/模式以及计划/实际均不改变。

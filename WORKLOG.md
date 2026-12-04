@@ -2692,3 +2692,13 @@
 - `prepared_document_docx.suggested_docx_name` більше не додає останні 8 символів internal snapshot_id. Новий suggested filename: `<title>_YYYY-MM-DD_HH-MM-SS_редакція-N.docx`; legacy/unparseable time має людський fallback `дата-невідома`.
 - Обидва екрани експорту передають verified snapshot `created_at` та `edit_revision`; snapshot ID/provenance всередині документа, storage/catalog, DB/schema та DOCX content не змінені.
 - Після green pre-version gate candidate identity механічно синхронізовано на `10.28-r1`; 105 legacy current-version guards оновлені без ослаблення feature assertions.
+
+
+## 04.12.2026 — 10.28-r1 Test published; recovery started
+
+- After 10.27-r10 recovery CLOSED / COMPLETE, fresh backlog audit selected one bounded Issue #164 filename-only slice.
+- Product PR #815 exact source `170a7fa48aabf40c2707aca0d5c604034f62b1a8`: exact-source START 1904/1904 PASS; Windows, Win7, macOS Intel/ARM and Defender/security gates PASS.
+- Release-trigger PR #816 merged as `654572ca4e2d9e16454a60ae2b91bcd751659669`; publisher #47368111404 SUCCESS.
+- Live `v10.28-r1`: prerelease=true, draft=false, exact target `170a7fa48aabf40c2707aca0d5c604034f62b1a8`, exactly 8 canonical assets. Stable/Latest remains `v10.27-r4`.
+- r1 removes internal snapshot ID from user-facing prepared-DOCX filenames and uses readable timestamp + edit revision; snapshot/provenance/content/storage remain unchanged.
+- Public multilingual docs/recovery synchronization started. No 10.28-r2 before full recovery closeout.

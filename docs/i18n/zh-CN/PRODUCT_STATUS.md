@@ -1,7 +1,14 @@
 # Taxo 产品状态
 
-**Stable / Latest：** 10.27-r4，精确源码 `10ee33ff66d8f79757ab40291ea7f709951421bb`，8 个 assets，GitHub Latest。**Current Test：** 10.27-r10，精确源码 `57a22e7a3456afb5763748b1daa9de6de986b0eb`，8 个 assets，prerelease=true，publisher #47354066832 SUCCESS。
+**Stable / Latest：** 10.27-r4，exact source `10ee33ff66d8f79757ab40291ea7f709951421bb`，8 assets，GitHub Latest。**Current Test：** 10.28-r1，exact source `170a7fa48aabf40c2707aca0d5c604034f62b1a8`，8 assets，prerelease=true；publisher #47368111404 SUCCESS。
 
+## 10.28-r1 — 已准备 DOCX 文件名
+- 内部 `snapshot_id` 不再显示在建议文件名中；
+- 格式：`<标题>_YYYY-MM-DD_HH-MM-SS_редакція-N.docx`；
+- 旧的/无效时间使用 `дата-невідома`；
+- 导出界面使用已验证的 `created_at + edit_revision`；
+- snapshot/provenance、store/index/catalog、DB/schema 与 DOCX 内容均不改变；
+- Issue #164 继续保持开放。
 ## 10.27-r10 — 可编辑 DOCX 副本文件名
 - 移除用户可见的 `_edit` 与 `Taxo_document_edit.docx`；
 - 已知源文件：`<名称>_копія-для-редагування.docx`；

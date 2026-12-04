@@ -2,17 +2,12 @@
 
 このツリーは Taxo の現在の日本語ドキュメントです。業務データの正規言語はウクライナ語のままで、ローカライズは表示だけを変更します。
 
-## 現在のバージョン
-- **Stable / Latest:** 10.27-r4
-- **Current Test:** 10.27-r10、正確な source `57a22e7a3456afb5763748b1daa9de6de986b0eb`、assets 8 個、prerelease=true、publisher #47354066832 SUCCESS
-- r8 は Control №340 の提案 PDF ファイル名だけを `Контроль_340_YYYY-MM_<氏名>.pdf` に変更し、計算と PDF 内容は変わりません。
-- Issue #164 はより広い UX/レポート名改善のため、Issue #556 は手動 DPI/ナビゲーション確認のため OPEN のままです。
-- 以前の Test: 10.27-r8
-
-- r9 は氏名がない単一従業員の簡易月間勤務表のファイル名フォールバックだけを `працівник-<人事番号>` または `працівник-<Taxo-ID>` に変更します。データと文書内容は変わりません。
-
-- r10 は編集可能な準備済み DOCX コピーの提案ファイル名だけを、読みやすいウクライナ語 `копія-для-редагування` 名に変更します。文書内容と保存は変わりません。
-
+## 現在のリリース状態
+- **Stable / Latest:** 10.27-r4.
+- **Current Test:** 10.28-r1、exact source `170a7fa48aabf40c2707aca0d5c604034f62b1a8`、8 assets、prerelease=true、publisher #47368111404 SUCCESS。
+- r1 は準備済み DOCX の提案ファイル名から内部 snapshot ID を除き、読みやすい時刻 + 編集 revision を使用します。
+- Issue #164 は広い UX/ファイル名作業のため OPEN、Issue #556 は手動 DPI/ナビゲーション確認のため OPEN です。
+- 以前の Test: 10.27-r10.
 ## ガイド
 - [クイックスタート](guides/QUICK_START.md)
 - [ユーザーマニュアル](guides/USER_MANUAL.md)

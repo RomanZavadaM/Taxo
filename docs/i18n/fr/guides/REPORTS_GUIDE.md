@@ -20,3 +20,6 @@ Pour un seul employé sans nom, Taxo ne propose plus `ID-...` dans le nom PDF/XL
 
 ## Nom de la copie DOCX modifiable — 10.27-r10
 Taxo propose `<nom-original>_копія-для-редагування.docx`; sans chemin source, `Підготовлений_документ_копія-для-редагування.docx`. Le document, le snapshot, l’enregistrement, le catalogue et le stockage restent inchangés.
+
+## Nom du DOCX préparé — 10.28-r1
+Le nom DOCX proposé est désormais `<titre>_YYYY-MM-DD_HH-MM-SS_редакція-N.docx` et n’expose plus l’identifiant interne du snapshot. Pour une date ancienne/invalide, `дата-невідома` est utilisé. Snapshot, provenance, enregistrement, stockage et contenu DOCX restent inchangés.
