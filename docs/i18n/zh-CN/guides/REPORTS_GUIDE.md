@@ -26,5 +26,8 @@ PDF/XLSX 建议文件名现在包含报表日期、车辆范围（运营中/全�
 ## 可编辑 DOCX 副本文件名 — 10.27-r10
 Taxo 建议 `<原名称>_копія-для-редагування.docx`；如果源路径不可用，则使用 `Підготовлений_документ_копія-для-редагування.docx`。文档、snapshot、登记、目录和存储均不改变。
 
-## 已准备 DOCX 文件名 — 10.28-r1
+## 已准备 DOCX 文件名 — 10.28-r2
 建议 DOCX 文件名现在为 `<标题>_YYYY-MM-DD_HH-MM-SS_редакція-N.docx`，不再显示内部 snapshot ID。旧的/无效时间使用 `дата-невідома`。Snapshot、provenance、注册、存储和 DOCX 内容均不改变。
+
+## Prepared PDF 文件名 — 10.28-r2
+对于受控 prepared-document PDF 副本，Taxo 建议使用 `<标题>_YYYY-MM-DD_HH-MM-SS_редакція-N.pdf`。旧时间无法读取时使用 `дата-невідома`。内部文档 ID 不再显示，PDF 内容和 provenance 不变。
