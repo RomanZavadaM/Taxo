@@ -2739,3 +2739,12 @@
 - Live `v10.28-r2`: prerelease=true, draft=false, exact target `22b0a5c01f2945b8ce6716474295a01472d2b25a`, exactly 8 canonical assets. Stable/Latest remains `v10.27-r4`.
 - r2 removes the internal ID fragment from prepared PDF suggested filenames and uses timestamp + `редакція-N`; content/storage/business data unchanged.
 - Public multilingual recovery synchronization started. No r3 before CLOSED / COMPLETE.
+
+
+## 04.12.2026 — 10.28-r2 recovery reached final-mirror checkpoint
+
+- Separate Drive checkpoint `44_CURRENT_DOCS_2026-12-04_10.28-r2_TEST` / `1wxauEKo7mNp7Oi58IGXLEqF6cDO6uE9D` contains exactly 10 standard recovery documents.
+- First full read-back passed 10/10 against current public/private sources.
+- TAXO_PROFILE was refreshed from the private branch; repeated full read-back again passed 10/10.
+- This public marker records the verified closeout state before the required same-folder final mirror. Stable/Latest remains `v10.27-r4`; Current Test remains `v10.28-r2` exact source `22b0a5c01f2945b8ce6716474295a01472d2b25a`.
+- Final action only: refresh HANDOFF_CURRENT / PROJECT_STATE / WORKLOG / CHECKPOINT_CURRENT plus TAXO_PROFILE in the same Drive folder, then final mirror 10/10. No r3 before PASS.
