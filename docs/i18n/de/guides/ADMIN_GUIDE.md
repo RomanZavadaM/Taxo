@@ -1,5 +1,7 @@
 # Taxo — Administration
 
+> **Current Test 10.28-r4:** reiner Architektur-Schritt Issue #290 — Dauerwert-Konvertierungen wurden nach `src/taxo/duration_values.py` verschoben; Benutzerverhalten, DB/Schema, Plan/Fakt und Storage bleiben unverändert. Stable/Latest bleibt **10.28-r3**.
+
 ## Workspace
 Der Workspace enthält alle veränderlichen Daten und bleibt getrennt von Programmdateien. Lokal, SMB/NAS oder synchronisiert ist möglich; gemäß Workspace-Lock darf nur eine Taxo-Instanz gleichzeitig Eigentümer sein.
 
