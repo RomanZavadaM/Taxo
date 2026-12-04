@@ -7,7 +7,7 @@ Este árbol contiene la documentación actual de Taxo en español. El ucraniano 
 - **Current Test:** 10.27-r9, fuente exacta `4529ee2b3e8fee2b8a402ec3036882e30dca0efa`, 8 assets, prerelease=true; publisher #47288274106 SUCCESS.
 - r8 solo cambia el nombre PDF sugerido de Control №340 a `Контроль_340_YYYY-MM_<nombre>.pdf`; los cálculos y el contenido PDF no cambian.
 - Issue #164 sigue abierto para la línea UX/nombres de informes; Issue #556 sigue abierto para la aceptación manual de DPI/navegación.
-- Test anterior: 10.27-r7.
+- Test anterior: 10.27-r8.
 
 - r9 solo cambia el fallback del nombre de archivo del horario mensual simple para un empleado sin nombre: `працівник-<número-de-personal>` o `працівник-<Taxo-ID>`; los datos y el contenido del documento no cambian.
 
