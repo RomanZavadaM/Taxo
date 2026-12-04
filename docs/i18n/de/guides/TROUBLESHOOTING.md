@@ -1,5 +1,7 @@
 # Fehlerbehebung
 
+> **Current Test 10.28-r4:** reiner Architektur-Schritt Issue #290 — Dauerwert-Konvertierungen wurden nach `src/taxo/duration_values.py` verschoben; Benutzerverhalten, DB/Schema, Plan/Fakt und Storage bleiben unverändert. Stable/Latest bleibt **10.28-r3**.
+
 **Taxo startet nicht:** vollständiges Paket entpacken/installieren; START.bat nicht aus ZIP starten.
 
 **Workspace nicht verfügbar:** Pfad, Schreibrechte und Workspace-Lock prüfen. Bei synchronisierten Ordnern Synchronisierung abwarten und Parallelbetrieb vermeiden.
