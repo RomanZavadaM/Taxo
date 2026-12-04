@@ -2,14 +2,14 @@
 
 Cet arbre contient la documentation actuelle de Taxo en français. L’ukrainien reste la langue canonique des données métier ; la localisation ne modifie que l’affichage.
 
-- r2 modifie uniquement le nom proposé du PDF préparé : horodatage lisible + révision, sans ID interne ; contenu et stockage inchangés.
+- r3 est une tranche uniquement architecturale de l’Issue #290 : les helpers de planification de route/temps ont été déplacés vers `src/taxo/route_schedule.py` ; `main.py` 15 580 → 15 473 ; comportement, DB/schéma et stockage inchangés.
 
 ## État actuel de la version
 - **Stable / Latest :** 10.27-r4.
-- **Current Test :** 10.28-r2, source exacte `22b0a5c01f2945b8ce6716474295a01472d2b25a`, 8 assets, prerelease=true ; publisher #47385836304 SUCCESS.
+- **Current Test :** 10.28-r3, source exacte `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 assets, prerelease=true ; publisher #47402635644 SUCCESS ; START 1912/1912 + Windows/Win7/macOS et Defender/intégrité PASS.
 - r1 retire l’identifiant interne du snapshot du nom proposé du DOCX préparé et utilise un horodatage lisible + la révision.
 - Issue #164 reste ouverte ; Issue #556 reste ouverte pour la validation manuelle DPI/navigation.
-- Test précédent : 10.27-r10.
+- Test précédent : 10.28-r2.
 ## Guides
 - [Démarrage rapide](guides/QUICK_START.md)
 - [Manuel utilisateur](guides/USER_MANUAL.md)
