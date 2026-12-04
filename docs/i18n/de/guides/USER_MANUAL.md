@@ -1,5 +1,9 @@
 # Taxo-Benutzerhandbuch
 
+<!-- TAXO_RELEASE_STATE_START -->
+> **Release-Stand — 04.12.2026:** Stable/Latest ist **v10.28-r3**. Current Test ist **v10.28-r4**, exakte Produktquelle `2e08336a507d2599d666b3354870964e8a7f40df`, 8 Assets; START 1918/1918, Windows/Windows 7/macOS Intel+ARM sowie Defender/Integrität sind PASS. r4 ist ausschließlich Architektur: Dauerwert-Helfer wurden nach `src/taxo/duration_values.py` verschoben; Benutzerverhalten, DB/Schema, Plan/Fakt, Storage/Backup, Benutzerdaten und offizielle ukrainische Ausgabedokumente bleiben unverändert.
+<!-- TAXO_RELEASE_STATE_END -->
+
 Für Disponenten, Arbeitszeit-/Personalmitarbeiter, Fahrzeug-/Routenverantwortliche und Tachograph-Prüfer.
 
 ## Navigation
