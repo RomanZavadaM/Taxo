@@ -11,7 +11,7 @@
 ## Що зараз завантажувати / тестувати
 > **Актуально 04.12.2026:** Stable/Latest — **10.28-r3**, exact product source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 unchanged assets, prerelease=false, GitHub Latest; START 1912/1912 + Windows/Win7/macOS + Defender/integrity PASS; promotion publisher #47406626938 SUCCESS. Current Test — v10.28-r4; Stable/Latest — v10.28-r3.
 
-### Що прийнято у Stable r4
+### Що було прийнято у Stable 10.27-r4
 
 - у «Накази → Учасники / ТЗ» відкритий старий діалог редагування не може записати роль/примітку в попередній наказ після зміни active order;
 - додавання/пошук/редагування/видалення, повторне відкриття, preview, DOCX/PDF/JPG та backup→restore збережені;
