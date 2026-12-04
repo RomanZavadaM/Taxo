@@ -96,14 +96,14 @@ class R8StoirEventDocumentTests(unittest.TestCase):
         )
 
     def test_candidate_identity_keeps_stable_r4(self):
-        self.assertEqual(main.APP_VERSION, "10.28-r3")
+        self.assertEqual(main.APP_VERSION, "10.28-r4")
         self.assertEqual(
             (ROOT / "VERSION.txt").read_text("utf-8"),
-            "Version: 10.28-r3\n",
+            "Version: 10.28-r4\n",
         )
         self.assertEqual(
             (ROOT / ".release" / "stable-current").read_text("utf-8"),
-            "10.28-r3\n",
+            "10.28-r4\n",
         )
 
     def test_file_is_taxo_owned_and_integrity_checked(self):
