@@ -108,7 +108,7 @@ r3 додає повну display-only локалізацію Taxo: runtime UI, �
 
 Канонічні бізнес-значення у SQLite/settings не перекладаються: Combobox показує локалізований текст, але повертає старе canonical value. ПІБ, назви ТЗ, назви документів та інші довільні дані користувача не проходять через фразовий переклад. Офіційні українські вихідні форми не перекладаються автоматично. Regression містить localization completeness та Unicode smoke для Korean/Japanese/Simplified Chinese на Windows, Win7 і macOS.
 
-## Попередній Current Test 10.27-r2
+## Історичний Test 10.27-r2
 
 r2 не змінював бізнес-правила. `parse_attestation_period` і `format_attestation_period` винесено з `main.py` у `src/taxo/attestation_period.py`. Старі `main.<function>` збережені через import/re-export. `main.py` зменшився **15 597 → 15 579** рядків.
 
