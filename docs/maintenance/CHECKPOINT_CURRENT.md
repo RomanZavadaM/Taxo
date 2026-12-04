@@ -1,32 +1,25 @@
 # CHECKPOINT_CURRENT — Taxo
 
-**04.12.2026 — Stable/Latest v10.28-r3; окремого новішого Current Test немає.**
+**04.12.2026 — Stable/Latest v10.28-r3; Current Test v10.28-r4.**
 
 ## Exact anchors
-- Stable: `v10.28-r3` / `18a3109524e5ca935d05e89f65baf6f9171d1747` / 8 unchanged assets / prerelease=false / GitHub Latest.
-- Previous Stable / rollback: `v10.27-r4` / `10ee33ff66d8f79757ab40291ea7f709951421bb`.
-- Product PR #825 → exact immutable release target `18a3109524e5ca935d05e89f65baf6f9171d1747`.
-- Exact-source START **1912/1912 PASS**; Windows/Win7/macOS Intel/ARM SUCCESS; Windows/Win7 Defender + post-scan integrity PASS.
-- Full Test publisher #47402635644 SUCCESS.
-- Stable promotion PR #829 → `628720b4567133e53ea97a3f184a0cf1fbc8c617`; publisher #47406626938 SUCCESS.
-- markers: stable `10.28-r3`; full `10.28-r3`.
-- Existing 8 asset IDs/SHA-256 reused; no rebuild/tag move/revision reuse.
+- Stable: `v10.28-r3` / `18a3109524e5ca935d05e89f65baf6f9171d1747` / 8 assets / prerelease=false / GitHub Latest.
+- Current Test: `v10.28-r4` / `2e08336a507d2599d666b3354870964e8a7f40df` / 8 assets / prerelease=true.
+- Product PR #835 → exact immutable product source `2e08336a507d2599d666b3354870964e8a7f40df`.
+- Green candidate tree and merged product tree identical: `28c39603a856096040b260b357a3ba27d5568fe8`.
+- Exact-source START #47423273125 — **1918/1918 PASS**.
+- Windows #47423273917; Win7 #47423272451; macOS Intel+ARM #47423272629 — SUCCESS.
+- Windows/Win7 Defender + post-scan integrity PASS.
+- Release-trigger PR #836 → `02c7f7af401ed3d749bb4575be36d48c350922e2`; publisher #47425411982 SUCCESS.
+- markers: stable `10.28-r3`; full `10.28-r4`.
 
-## r3 architecture slice
-- Issue #290 behavior-preserving extraction.
-- `time_to_minutes`, `parse_hhmm`, `ROUTE_POINT_TYPES`, `parse_route_schedule_text`, `route_schedule_to_text` now belong to `src/taxo/route_schedule.py`.
-- Historical `main.<name>` access is preserved by import/re-export.
-- `main.py`: 15 580 → **15 473** lines; no-growth guard = 15 473.
-- New module has no Tk dependency and no import of `main`.
+## r4 architecture slice
+- `hours_value_to_minutes`, `minutes_to_db_hours`, `minutes_hhmm`, `minutes_decimal`, `minutes_dual`, `hours_value_hhmm`, `signed_hours_hhmm` now belong to `src/taxo/duration_values.py`.
+- Historical `main.<name>` access preserved by import/re-export.
+- `main.py`: 15 473 → **15 414**; no-growth guard = 15 414.
 - No UI/business behavior, DB/schema, plan/fact, storage/backup, user-data or official-output change.
-- Issue #290 remains OPEN for the wider modularity program.
 
-## Recovery 10.28-r3 STABLE — CLOSED / COMPLETE
-- Public final checkpoint: PR #831 → `b4ad5aaf2079e0f82fee16b68d65e1d5273bb37a`.
-- Private anchor: `44cc4c34dea0b99ba5ec219eef338a60a676e981`.
-- Drive: `46_CURRENT_DOCS_2026-12-04_10.28-r3_STABLE` / `128xqwFDI6zr80hFmxIb84HCiQZt9-_Qp`.
-- Exactly 10 standard recovery documents.
-- First / repeated / required final read-backs: **10/10 PASS**.
-- Stable/Latest = `v10.28-r3`; product source/tag/8 assets unchanged.
-- CLOSED / COMPLETE.
-- Next: fresh live backlog audit before any 10.28-r4 code.
+## Recovery 10.28-r4 TEST — IN PROGRESS
+- Public multilingual docs synchronization is in progress.
+- Private profile/history and a new separate exactly-10 Drive TEST checkpoint are still required.
+- No 10.28-r5 product code before CLOSED / COMPLETE.
