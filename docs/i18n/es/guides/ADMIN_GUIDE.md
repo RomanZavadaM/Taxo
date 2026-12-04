@@ -1,5 +1,7 @@
 # Administración de Taxo
 
+> **Current Test 10.28-r4:** cambio solo de arquitectura Issue #290 — las conversiones de duración pasan a `src/taxo/duration_values.py`; comportamiento, DB/esquema, plan/fact y storage no cambian. Stable/Latest sigue en **10.28-r3**.
+
 El workspace contiene todos los datos mutables y debe estar separado del programa. Puede ser local, SMB/NAS o sincronizado; solo una instancia debe poseerlo según el bloqueo.
 
 En carpetas cloud no trabaje simultáneamente desde dos equipos.
