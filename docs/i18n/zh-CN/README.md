@@ -1,5 +1,7 @@
 # Taxo 文档 — 简体中文
 
+r4 是 Issue #290 的纯架构步骤：时长转换已移到 `src/taxo/duration_values.py`；`main.py` 从 15,473 行降到 15,414 行；用户可见行为不变。
+
 此目录包含 Taxo 当前的简体中文文档。业务数据的规范语言仍为乌克兰语；本地化只改变显示文本。
 
 - r3 是 Issue #290 的纯架构调整：route schedule/time helpers 移至 `src/taxo/route_schedule.py`；`main.py` 15,580 → 15,473 行；行为、DB/schema 和 storage 均未改变。
