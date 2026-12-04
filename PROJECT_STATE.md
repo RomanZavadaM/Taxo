@@ -80,6 +80,15 @@ r6 exact navigation remains for correspondence/employee/vehicle documents. r7 ta
 - APPLY only after explicit confirmation;
 - no automatic APPLY, duplicate merge or physical source-file resort.
 
+## Recovery 10.28-r4 TEST — CLOSED / COMPLETE
+- Public multilingual docs sync: PR #838 → `41e5d5d98727c5464a9c1f89053e8b6f4a1aa7ca`.
+- Private recovery readiness anchor: `038b6dabd1cbd41d8bc9ad831c9b3f399555fd3a`.
+- Drive checkpoint: `47_CURRENT_DOCS_2026-12-04_10.28-r4_TEST` / `1GKJgN-_8jv5dGNjX83tU9Sz6O2rfuRpn`.
+- Exactly 10 standard recovery documents; first full read-back **10/10 PASS**.
+- Stable/Latest remains v10.28-r3; Current Test remains v10.28-r4.
+- No product source/tag/asset movement during recovery.
+- No 10.28-r5 code was started before closure.
+
 ## Historical anchors
 - Taxo 10.3 / `v10.3` — immutable rollback source `7d2044d2cad00acdd7d6fccdad2ffc037dc2bf60`.
 - Stable r4 exact source `956f7804a34218f7264561a3c1e07a7965965cf0`.
