@@ -2757,3 +2757,13 @@
 - Required final same-folder mirror read-back passed **10/10**; folder remains exactly 10 standard recovery documents and all copies semantically match their current public/private sources.
 - Recovery `10.28-r2 TEST` is **CLOSED / COMPLETE**. Stable/Latest remains `v10.27-r4`; Current Test remains `v10.28-r2`, exact product source `22b0a5c01f2945b8ce6716474295a01472d2b25a`, 8 assets, prerelease=true.
 - Next: fresh live backlog audit before one narrow 10.28-r3 slice. No big-bang rewrite; keep new logic out of `main.py`.
+
+
+## 04.12.2026 — 10.28-r3 candidate: route schedule parser винесено з main.py
+
+- Після CLOSED / COMPLETE recovery 10.28-r2 виконано fresh live backlog audit; нового чесного вузького filename-gap у поточних Save As шляхах не знайдено, тому Issue #164 штучно не розтягувався.
+- Для Issue #290 обрано один behavior-preserving architecture slice: `time_to_minutes`, `parse_hhmm`, `ROUTE_POINT_TYPES`, `parse_route_schedule_text`, `route_schedule_to_text` винесено у чистий `src/taxo/route_schedule.py`.
+- Старі `main.<name>` лишаються доступні через import/re-export; Tk, DB/schema, plan/fact, storage, файли користувача та UI/business behavior не змінені.
+- `main.py`: 15 580 → 15 473 рядки; новий модуль не імпортує Tk або `main`.
+- Чистий pre-version exact head `310b4320113a30d4c4e19b38adda027ae2f3eee6` пройшов START **1909/1909 PASS**, Windows, Windows 7, macOS Intel/ARM; Defender/integrity PASS.
+- Лише після повністю green pre-version gate candidate identity механічно синхронізовано на `10.28-r3`; Stable/Latest лишається `v10.27-r4`.
