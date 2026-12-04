@@ -8,9 +8,13 @@ Taxo is a desktop system for transport companies: staff and vehicles, schedules 
 
 **Stable / Latest:** [Taxo 10.27-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4), 8 unchanged canonical assets, exact product source `10ee33ff66d8f79757ab40291ea7f709951421bb`, prerelease=false, GitHub Latest. Exact-source START passed 1876/1876; Windows, Windows 7 and macOS Intel/ARM passed, including Windows/Win7 Defender and integrity gates. Promotion publisher #47096686322 succeeded.
 
-**Current Test:** [Taxo 10.27-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r8), exact source `a1f2eb2a045e44a86e55f0e6cb83077bcf0bbd48`, 8 assets, prerelease=true; publisher #47188508045 succeeded. Stable/Latest remains 10.27-r4.
+**Current Test:** [Taxo 10.27-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r9), exact source `4529ee2b3e8fee2b8a402ec3036882e30dca0efa`, 8 assets, prerelease=true; publisher #47288274106 succeeded. Stable/Latest remains 10.27-r4.
 
 **Previous Stable / rollback:** v10.27-r1 remains immutable.
+
+## What r9 changes
+
+In **Personnel → Simple work schedule**, a single employee with no name no longer gets the technical `ID-...` token in the suggested PDF/XLSX filename. If a personnel number exists, Taxo uses `працівник-<personnel-number>`; if both the name and personnel number are blank, it uses `працівник-<Taxo-ID>`. Named employees and multi-employee filename contracts are unchanged. Schedule data, PDF/XLSX contents, DB/schema, plan/fact, storage/backup and official Ukrainian output forms are unchanged.
 
 ## What r8 changes
 
