@@ -1,8 +1,15 @@
 # Taxo 제품 상태
 
-**Stable / Latest:** 10.27-r4, exact source `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 assets, GitHub Latest. **Current Test:** 10.28-r1, exact source `170a7fa48aabf40c2707aca0d5c604034f62b1a8`, 8 assets, prerelease=true; publisher #47368111404 SUCCESS.
+**Stable / Latest:** 10.27-r4, exact source `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 assets, GitHub Latest. **Current Test:** 10.28-r2, exact source `22b0a5c01f2945b8ce6716474295a01472d2b25a`, 8 assets, prerelease=true; publisher #47385836304 SUCCESS.
 
-## 10.28-r1 — 준비된 DOCX 파일명
+## 10.28-r2 — prepared PDF 파일명
+- 제안 파일명에 내부 문서 ID suffix가 없습니다.
+- 형식: `<제목>_YYYY-MM-DD_HH-MM-SS_редакція-N.pdf`.
+- 오래되었거나 잘못된 시간: `дата-невідома`.
+- PDF 내용, provenance, catalog/store/index, DB/schema, plan/fact는 변경되지 않습니다.
+- 더 넓은 파일명 UX 작업을 위해 Issue #164는 계속 열려 있습니다.
+
+## 10.28-r2 — 준비된 DOCX 파일명
 - 내부 `snapshot_id`가 제안 파일명에 더 이상 노출되지 않습니다.
 - 형식: `<제목>_YYYY-MM-DD_HH-MM-SS_редакція-N.docx`.
 - 오래되었거나 잘못된 시간: `дата-невідома`.
