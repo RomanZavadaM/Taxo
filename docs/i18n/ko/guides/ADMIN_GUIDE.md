@@ -1,5 +1,7 @@
 # Taxo 관리 가이드
 
+> **Current Test 10.28-r4:** Issue #290 아키텍처 전용 단계 — 시간 길이 변환을 `src/taxo/duration_values.py`로 이동했습니다. 사용자 동작, DB/schema, plan/fact, storage는 변경되지 않았습니다. Stable/Latest는 **10.28-r3**입니다.
+
 작업공간은 모든 변경 데이터를 포함하며 프로그램 파일과 분리합니다. 로컬, SMB/NAS, 동기화 폴더를 사용할 수 있지만 잠금 규칙에 따라 동시에 하나의 Taxo만 소유해야 합니다.
 
 클라우드 동기화 폴더를 두 컴퓨터에서 동시에 사용하지 않습니다.
