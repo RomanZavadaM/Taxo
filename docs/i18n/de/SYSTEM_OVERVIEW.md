@@ -1,5 +1,9 @@
 # Taxo — Systemübersicht
 
+<!-- TAXO_RELEASE_STATE_START -->
+> **Release-Stand — 04.12.2026:** Stable/Latest ist **v10.28-r3**. Current Test ist **v10.28-r4**, exakte Produktquelle `2e08336a507d2599d666b3354870964e8a7f40df`, 8 Assets; START 1918/1918, Windows/Windows 7/macOS Intel+ARM sowie Defender/Integrität sind PASS. r4 ist ausschließlich Architektur: Dauerwert-Helfer wurden nach `src/taxo/duration_values.py` verschoben; Benutzerverhalten, DB/Schema, Plan/Fakt, Storage/Backup, Benutzerdaten und offizielle ukrainische Ausgabedokumente bleiben unverändert.
+<!-- TAXO_RELEASE_STATE_END -->
+
 Taxo ist ein Desktop-Informationssystem für Verkehrsunternehmen. Es verbindet Personal, Fahrzeuge, Dienstpläne, Arbeitszeit, Fahrtenblätter, Anordnungen, Korrespondenz, Unterweisungen, Dokumente, Wartung, Tachographen, Berichte und Sicherungen in einem Arbeitsbereich.
 
 ## Hauptmodule
@@ -25,3 +29,7 @@ Taxo unterstützt Erfassung und Dokumentvorbereitung; automatische Vorschläge u
 
 ## Stable 10.28-r3 — Architekturgrenze
 Routenplan-/Zeit-Helper gehören jetzt zu `src/taxo/route_schedule.py`; der historische Zugriff über `main.<name>` bleibt durch Import/Re-Export erhalten. Die vorgeschlagenen DOCX/PDF-Dateinamen aus r1/r2 sind lesbar und zeigen keine internen IDs. DB/Schema, Plan/Fakt, Workspace/Storage, Benutzerdaten und offizielle ukrainische Ausgaben bleiben unverändert.
+
+
+## Current Test 10.28-r4 — Architekturgrenze
+Dauerwert-Konvertierungen gehören jetzt zu `src/taxo/duration_values.py`; historischer `main.<name>`-Zugriff bleibt erhalten. `main.py` hat 15.414 Zeilen. UI/Geschäftsverhalten und Daten-/Storage-Verträge sind unverändert.

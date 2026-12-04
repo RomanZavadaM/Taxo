@@ -1,6 +1,17 @@
 # Taxo 製品ステータス
 
+<!-- TAXO_RELEASE_STATE_START -->
+> **リリース状態 — 2026-12-04:** Stable/Latest は **v10.28-r3** です。Current Test は **v10.28-r4**、exact product source `2e08336a507d2599d666b3354870964e8a7f40df`、8 assets で、START 1918/1918、Windows/Windows 7/macOS Intel+ARM、Defender/integrity はすべて PASS です。r4 はアーキテクチャのみの変更で、duration-value helper を `src/taxo/duration_values.py` に移しました。ユーザー動作、DB/schema、plan/fact、storage/backup、ユーザーデータ、公式ウクライナ語出力は変更していません。
+<!-- TAXO_RELEASE_STATE_END -->
+
 **Stable / Latest:** 10.28-r3、exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`、変更なしの 8 assets、prerelease=false、GitHub Latest。promotion #47406626938 SUCCESS。**Current Test:** より新しいものはありません。
+
+## 10.28-r4 — duration-value アーキテクチャ
+- 7 個の duration helper を `main.py` から `src/taxo/duration_values.py` へ移動しました。
+- 既存の `main.<name>` アクセスは import/re-export で維持します。
+- `main.py`: 15,473 → **15,414** 行。
+- UI/業務動作、DB/schema、plan/fact、storage/backup、ユーザーデータ、公式ウクライナ語出力は変更していません。
+- Stable/Latest は v10.28-r3、r4 は Current Test です。
 
 ## 10.28-r3 — ルートスケジュールのアーキテクチャ
 - `time_to_minutes`、`parse_hhmm`、`ROUTE_POINT_TYPES`、`parse_route_schedule_text`、`route_schedule_to_text` をまとめて `src/taxo/route_schedule.py` へ移動しました。

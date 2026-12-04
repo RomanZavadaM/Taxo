@@ -1,6 +1,10 @@
 # 快速开始 — Taxo
 
-日常工作请使用 **Stable/Latest 10.28-r3**。目前没有更新的独立 Current Test。
+<!-- TAXO_RELEASE_STATE_START -->
+> **版本状态 — 2026-12-04：** Stable/Latest 为 **v10.28-r3**。Current Test 为 **v10.28-r4**，exact product source `2e08336a507d2599d666b3354870964e8a7f40df`，共 8 个 assets；START 1918/1918、Windows/Windows 7/macOS Intel+ARM、Defender/integrity 均 PASS。r4 仅为架构调整：duration-value helper 移到 `src/taxo/duration_values.py`；用户行为、DB/schema、plan/fact、storage/backup、用户数据和官方乌克兰语输出均未改变。
+<!-- TAXO_RELEASE_STATE_END -->
+
+日常工作请使用 **Stable/Latest 10.28-r3**。Current Test 为 v10.28-r4，Stable/Latest 仍为 v10.28-r3。
 
 Windows 提供 Setup 和 Portable；Windows 7 SP1 x64 使用专用 Windows7_x64 包；macOS 提供 arm64/x86_64 包。START.bat 主要用于源码测试。不要直接在 ZIP 中运行 START.bat，应先完整解压。
 

@@ -1,5 +1,9 @@
 # 운행기록계 가이드
 
+<!-- TAXO_RELEASE_STATE_START -->
+> **릴리스 상태 — 2026-12-04:** Stable/Latest는 **v10.28-r3**입니다. Current Test는 **v10.28-r4**, exact product source `2e08336a507d2599d666b3354870964e8a7f40df`, 8 assets이며 START 1918/1918, Windows/Windows 7/macOS Intel+ARM, Defender/integrity가 모두 PASS입니다. r4는 아키텍처 전용 변경으로 duration-value helper를 `src/taxo/duration_values.py`로 이동했으며 사용자 동작, DB/schema, plan/fact, storage/backup, 사용자 데이터와 공식 우크라이나어 출력은 변경하지 않습니다.
+<!-- TAXO_RELEASE_STATE_END -->
+
 Taxo는 아날로그 차트 스캔을 별도 원본 도메인으로 지원합니다.
 
 절차: 운전자/차량/날짜 선택 → 스캔 추가/열기 → 자동 인식은 후보로만 사용 → 구간 검토/수정 → 확인 → 보고서/통계 사용.

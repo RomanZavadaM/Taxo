@@ -1,5 +1,9 @@
 # Taxo / Driver Worktime
 
+<!-- TAXO_RELEASE_STATE_START -->
+> **릴리스 상태 — 2026-12-04:** Stable/Latest는 **v10.28-r3**, Current Test는 **v10.28-r4**이며 exact source는 `2e08336a507d2599d666b3354870964e8a7f40df`, assets는 8개입니다. START 1918/1918 및 모든 플랫폼/보안 검증이 PASS입니다. r4는 duration-value helper를 `src/taxo/duration_values.py`로 옮기는 아키텍처 전용 변경입니다.
+<!-- TAXO_RELEASE_STATE_END -->
+
 🇺🇦 [Українська](../../README.md) · 🇬🇧 [English](README.en.md) · 🇩🇪 [Deutsch](README.de.md) · 🇪🇸 [Español](README.es.md) · 🇫🇷 [Français](README.fr.md) · 🇰🇷 [한국어](README.ko.md) · 🇯🇵 [日本語](README.ja.md) · 🇨🇳 [简体中文](README.zh-CN.md)
 
 Taxo는 운송 사업자를 위한 데스크톱 시스템입니다. 직원과 차량, 근무표와 근로시간, 운행 문서, 명령서, 문서, 서신, 정비, 보고서, TCC 차량 명세서 및 백업을 다룹니다.

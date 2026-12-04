@@ -1,5 +1,9 @@
 # Taxo システム概要
 
+<!-- TAXO_RELEASE_STATE_START -->
+> **リリース状態 — 2026-12-04:** Stable/Latest は **v10.28-r3** です。Current Test は **v10.28-r4**、exact product source `2e08336a507d2599d666b3354870964e8a7f40df`、8 assets で、START 1918/1918、Windows/Windows 7/macOS Intel+ARM、Defender/integrity はすべて PASS です。r4 はアーキテクチャのみの変更で、duration-value helper を `src/taxo/duration_values.py` に移しました。ユーザー動作、DB/schema、plan/fact、storage/backup、ユーザーデータ、公式ウクライナ語出力は変更していません。
+<!-- TAXO_RELEASE_STATE_END -->
+
 Taxo は運送事業者向けデスクトップ情報システムです。人員、車両、スケジュール、労働時間、運行票、命令、文書通信、安全教育、文書、整備、タコグラフ、レポート、バックアップを一つのワークスペースで扱います。
 
 ## 主なモジュール
@@ -25,3 +29,7 @@ Taxo は運送事業者向けデスクトップ情報システムです。人員
 
 ## Stable 10.28-r3 — アーキテクチャ境界
 route schedule/time helper は `src/taxo/route_schedule.py` に属し、従来の `main.<name>` アクセスは import/re-export で維持されます。r1/r2 の prepared DOCX/PDF 提案ファイル名は読みやすく、内部 ID を表示しません。DB/schema、plan/fact、workspace/storage、ユーザーデータ、公式ウクライナ語出力フォームは変更されません。
+
+
+## Current Test 10.28-r4 — アーキテクチャ境界
+Duration-value 変換 helper は `src/taxo/duration_values.py` に属し、従来の `main.<name>` アクセスは維持されます。`main.py` は 15,414 行です。UI/業務動作およびデータ/保存契約は変更していません。

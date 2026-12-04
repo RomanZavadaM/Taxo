@@ -1,5 +1,9 @@
 # レポートと印刷
 
+<!-- TAXO_RELEASE_STATE_START -->
+> **リリース状態 — 2026-12-04:** Stable/Latest は **v10.28-r3** です。Current Test は **v10.28-r4**、exact product source `2e08336a507d2599d666b3354870964e8a7f40df`、8 assets で、START 1918/1918、Windows/Windows 7/macOS Intel+ARM、Defender/integrity はすべて PASS です。r4 はアーキテクチャのみの変更で、duration-value helper を `src/taxo/duration_values.py` に移しました。ユーザー動作、DB/schema、plan/fact、storage/backup、ユーザーデータ、公式ウクライナ語出力は変更していません。
+<!-- TAXO_RELEASE_STATE_END -->
+
 Taxo は勤務表、スケジュール、人員、運転者の作業/休息管理、60日記録、運行票、活動証明、車両文書状態などを PDF/Excel で生成します。
 
 存在しない実績を作りません。PDF は印刷向け、Excel は提供される場合の管理された編集/分析向けです。公式利用前に確認します。紙署名とスキャンは別事実です。生成 Output は自動的にソース文書になりません。

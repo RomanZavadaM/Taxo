@@ -1,6 +1,20 @@
 # PROJECT_STATE — Taxo
 
-**Підтверджено 04.12.2026: Stable/Latest = v10.28-r3, exact product source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 unchanged canonical assets, prerelease=false, GitHub Latest. Окремого новішого Current Test немає.**
+**Підтверджено 04.12.2026: Stable/Latest = v10.28-r3; Current Test = v10.28-r4.**
+
+## Current Test 10.28-r4
+- exact immutable product source: `2e08336a507d2599d666b3354870964e8a7f40df`
+- 8 canonical assets; prerelease=true
+- START **1918/1918 PASS**
+- Windows / Windows 7 / macOS Intel+ARM — SUCCESS
+- Windows / Win7 Defender + post-scan integrity — PASS
+- publisher #47425411982 — SUCCESS
+- `.release/full-current = 10.28-r4`
+- `.release/stable-current = 10.28-r3`
+- Issue #290 behavior-preserving extraction: `hours_value_to_minutes`, `minutes_to_db_hours`, `minutes_hhmm`, `minutes_decimal`, `minutes_dual`, `hours_value_hhmm`, `signed_hours_hhmm` → `src/taxo/duration_values.py`.
+- Historical `main.<name>` access remains by import/re-export.
+- `main.py`: 15 473 → **15 414**; no-growth guard 15 414.
+- No r4 UI/business, DB/schema, plan/fact, storage/backup, user-data or official-output change.
 
 ## Поточний Stable
 - `v10.28-r3`
@@ -104,7 +118,7 @@ r6 exact navigation remains for correspondence/employee/vehicle documents. r7 ta
 - No 10.27-r2 code was started in this closeout.
 
 ## Next
-After final Drive refresh/read-back, next free code revision is **10.27-r2**. Start with fresh live reconciliation and one new small Issue #290 behavior-preserving extraction; do not big-bang refactor or mix in new business behavior.
+Historical note: that next-step statement belonged to the 10.27-r1 checkpoint and is no longer current.
 
 
 ## Stable promotion 10.27-r1 — 01.12.2026

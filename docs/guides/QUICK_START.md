@@ -1,11 +1,15 @@
 # Короткий старт — Taxo Stable 10.28-r3
 
-> **Актуально 04.12.2026:** Stable/Latest — **10.28-r3**, exact product source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 unchanged assets, prerelease=false, GitHub Latest; START 1912/1912 + Windows/Win7/macOS + Defender/integrity PASS; promotion publisher #47406626938 SUCCESS. Окремого новішого Current Test немає.
+<!-- TAXO_RELEASE_STATE_START -->
+> **Стан релізів — 04.12.2026:** Stable/Latest — **v10.28-r3**. Current Test — **v10.28-r4**, exact product source `2e08336a507d2599d666b3354870964e8a7f40df`, 8 assets; START 1918/1918, Windows/Windows 7/macOS Intel+ARM та Defender/integrity — PASS. r4 — лише архітектурне винесення duration-value helpers у `src/taxo/duration_values.py`; поведінка користувача, DB/schema, plan/fact, storage/backup, робочі дані й офіційні українські форми не змінені.
+<!-- TAXO_RELEASE_STATE_END -->
+
+> **Актуально 04.12.2026:** Stable/Latest — **10.28-r3**, exact product source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 unchanged assets, prerelease=false, GitHub Latest; START 1912/1912 + Windows/Win7/macOS + Defender/integrity PASS; promotion publisher #47406626938 SUCCESS. Current Test — v10.28-r4; Stable/Latest — v10.28-r3.
 >
 > Runtime UI та Windows/Windows 7 installer підтримують uk/en/de/es/fr/ko/ja/zh-CN; українська лишається канонічною мовою persisted business values, локалізація — display-only.
 
 ## Що зараз завантажувати / тестувати
-> **Актуально 04.12.2026:** Stable/Latest — **10.28-r3**, exact product source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 unchanged assets, prerelease=false, GitHub Latest; START 1912/1912 + Windows/Win7/macOS + Defender/integrity PASS; promotion publisher #47406626938 SUCCESS. Окремого новішого Current Test немає.
+> **Актуально 04.12.2026:** Stable/Latest — **10.28-r3**, exact product source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 unchanged assets, prerelease=false, GitHub Latest; START 1912/1912 + Windows/Win7/macOS + Defender/integrity PASS; promotion publisher #47406626938 SUCCESS. Current Test — v10.28-r4; Stable/Latest — v10.28-r3.
 
 ### Що прийнято у Stable r4
 
@@ -14,6 +18,12 @@
 - локалізація runtime UI/installer — uk/en/de/es/fr/ko/ja/zh-CN;
 - БД/schema, plan/fact, storage та офіційні українські вихідні форми не змінені;
 - Issue #553 прийнято власником і закрито як completed.
+
+## Current Test 10.28-r4
+
+- Test release: [v10.28-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r4), exact source `2e08336a507d2599d666b3354870964e8a7f40df`, 8 assets.
+- START 1918/1918, Windows/Win7/macOS Intel+ARM, Defender/integrity — PASS.
+- r4 не потребує міграції даних і не змінює бізнес-правила.
 
 ## Варіанти запуску
 

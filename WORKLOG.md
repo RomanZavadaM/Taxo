@@ -2819,3 +2819,14 @@
 - Pre-version exact head `27035616a618144f221750f7bae6c39b6355486b`: START 1918/1918 PASS; Windows/Win7/macOS Intel+ARM SUCCESS; Defender/integrity PASS.
 - Окремий living-doc audit PR #834 merged as `9430bd56d649a3bdb75babfb23def2dc77224c4e`.
 - Candidate 10.28-r4 створюється від цього свіжого main; Stable marker лишається 10.28-r3 до прямого рішення власника.
+
+
+### 2026-12-04 — 10.28-r4 Test published; docs/recovery closeout started
+
+- Product PR #835 merged as exact source `2e08336a507d2599d666b3354870964e8a7f40df`; candidate and merged trees are identical.
+- Exact-source START #47423273125 — 1918/1918 PASS.
+- Windows #47423273917 / Win7 #47423272451 / macOS #47423272629 — SUCCESS; Windows/Win7 Defender + post-scan integrity PASS.
+- `v10.28-r4` published by #47425411982 as prerelease=true with exactly 8 canonical assets and exact tag target `2e08336a507d2599d666b3354870964e8a7f40df`.
+- Stable/Latest remains `v10.28-r3`; stable marker was not moved.
+- Input-stream interruption occurred after publisher trigger; live reconciliation confirmed the release already existed and duplicate PR #837 was closed without merge.
+- Full multilingual living-doc sync and separate TEST recovery checkpoint are now in progress.

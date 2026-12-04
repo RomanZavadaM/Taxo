@@ -1,6 +1,17 @@
 # Taxo — état du produit
 
+<!-- TAXO_RELEASE_STATE_START -->
+> **État des versions — 04.12.2026 :** Stable/Latest est **v10.28-r3**. Current Test est **v10.28-r4**, source produit exacte `2e08336a507d2599d666b3354870964e8a7f40df`, 8 assets ; START 1918/1918, Windows/Windows 7/macOS Intel+ARM et Defender/intégrité sont PASS. r4 est uniquement architectural : les helpers de durée ont été déplacés vers `src/taxo/duration_values.py` ; comportement utilisateur, DB/schéma, plan/fact, storage/backup, données utilisateur et sorties ukrainiennes officielles sont inchangés.
+<!-- TAXO_RELEASE_STATE_END -->
+
 **Stable / Latest :** 10.28-r3, source exacte `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 assets inchangés, prerelease=false, GitHub Latest ; promotion #47406626938 SUCCESS. **Current Test :** aucun plus récent.
+
+## 10.28-r4 — architecture des durées
+- Sept helpers de durée ont été déplacés de `main.py` vers `src/taxo/duration_values.py`.
+- L’accès historique `main.<name>` reste disponible par import/re-export.
+- `main.py` : 15 473 → **15 414** lignes.
+- Aucun changement UI/métier, DB/schéma, plan/fact, storage/backup, données utilisateur ou sorties ukrainiennes officielles.
+- Stable/Latest reste v10.28-r3 ; r4 est Current Test.
 
 ## 10.28-r3 — architecture du planning de route
 - `time_to_minutes`, `parse_hhmm`, `ROUTE_POINT_TYPES`, `parse_route_schedule_text` et `route_schedule_to_text` ont été déplacés ensemble vers `src/taxo/route_schedule.py` ;

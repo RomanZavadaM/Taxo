@@ -1,5 +1,9 @@
 # 보고서 및 인쇄
 
+<!-- TAXO_RELEASE_STATE_START -->
+> **릴리스 상태 — 2026-12-04:** Stable/Latest는 **v10.28-r3**입니다. Current Test는 **v10.28-r4**, exact product source `2e08336a507d2599d666b3354870964e8a7f40df`, 8 assets이며 START 1918/1918, Windows/Windows 7/macOS Intel+ARM, Defender/integrity가 모두 PASS입니다. r4는 아키텍처 전용 변경으로 duration-value helper를 `src/taxo/duration_values.py`로 이동했으며 사용자 동작, DB/schema, plan/fact, storage/backup, 사용자 데이터와 공식 우크라이나어 출력은 변경하지 않습니다.
+<!-- TAXO_RELEASE_STATE_END -->
+
 Taxo는 근태, 일정, 인사, 운전자 근무/휴식, 60일 기록, 운행 문서, 활동 증명, 차량 문서 상태 등에서 PDF/Excel을 생성합니다.
 
 없는 실적을 만들어내지 않습니다. PDF는 인쇄 중심, Excel은 제공되는 경우 통제된 편집/분석용입니다. 공식 사용 전 미리봅니다. 종이 서명과 스캔은 별도입니다. 생성된 Output은 자동으로 원본 문서가 되지 않습니다.

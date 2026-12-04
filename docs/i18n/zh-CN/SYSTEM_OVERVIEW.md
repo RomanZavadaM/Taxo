@@ -1,5 +1,9 @@
 # Taxo 系统概览
 
+<!-- TAXO_RELEASE_STATE_START -->
+> **版本状态 — 2026-12-04：** Stable/Latest 为 **v10.28-r3**。Current Test 为 **v10.28-r4**，exact product source `2e08336a507d2599d666b3354870964e8a7f40df`，共 8 个 assets；START 1918/1918、Windows/Windows 7/macOS Intel+ARM、Defender/integrity 均 PASS。r4 仅为架构调整：duration-value helper 移到 `src/taxo/duration_values.py`；用户行为、DB/schema、plan/fact、storage/backup、用户数据和官方乌克兰语输出均未改变。
+<!-- TAXO_RELEASE_STATE_END -->
+
 Taxo 是面向运输企业的桌面信息系统，将人员、车辆、排班、工作时间、路单、命令、往来函件、培训、文档、维护维修、行车记录仪、报表和备份放在同一工作空间中。
 
 ## 主要模块
@@ -25,3 +29,7 @@ Taxo 是面向运输企业的桌面信息系统，将人员、车辆、排班、
 
 ## Stable 10.28-r3 — 架构边界
 route schedule/time helpers 现在归属 `src/taxo/route_schedule.py`；历史 `main.<name>` 访问通过 import/re-export 保留。r1/r2 的 prepared DOCX/PDF 建议文件名更易读且不再暴露内部 ID。DB/schema、plan/fact、workspace/storage、用户数据和官方乌克兰语输出表单均不改变。
+
+
+## Current Test 10.28-r4 — 架构边界
+Duration-value 转换 helper 现在属于 `src/taxo/duration_values.py`；旧的 `main.<name>` 访问保留。`main.py` 为 15,414 行。UI/业务行为以及数据/存储契约不变。

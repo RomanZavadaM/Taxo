@@ -1,5 +1,9 @@
 # 故障排除
 
+<!-- TAXO_RELEASE_STATE_START -->
+> **版本状态 — 2026-12-04：** Stable/Latest 为 **v10.28-r3**。Current Test 为 **v10.28-r4**，exact product source `2e08336a507d2599d666b3354870964e8a7f40df`，共 8 个 assets；START 1918/1918、Windows/Windows 7/macOS Intel+ARM、Defender/integrity 均 PASS。r4 仅为架构调整：duration-value helper 移到 `src/taxo/duration_values.py`；用户行为、DB/schema、plan/fact、storage/backup、用户数据和官方乌克兰语输出均未改变。
+<!-- TAXO_RELEASE_STATE_END -->
+
 **Taxo 无法启动：** 确认完整安装/解压；不要在 ZIP 内运行 START.bat。
 
 **工作空间无法打开：** 检查路径、写权限和锁。同步文件夹应等待同步完成并避免并行使用。

@@ -1,6 +1,17 @@
 # Taxo 제품 상태
 
+<!-- TAXO_RELEASE_STATE_START -->
+> **릴리스 상태 — 2026-12-04:** Stable/Latest는 **v10.28-r3**입니다. Current Test는 **v10.28-r4**, exact product source `2e08336a507d2599d666b3354870964e8a7f40df`, 8 assets이며 START 1918/1918, Windows/Windows 7/macOS Intel+ARM, Defender/integrity가 모두 PASS입니다. r4는 아키텍처 전용 변경으로 duration-value helper를 `src/taxo/duration_values.py`로 이동했으며 사용자 동작, DB/schema, plan/fact, storage/backup, 사용자 데이터와 공식 우크라이나어 출력은 변경하지 않습니다.
+<!-- TAXO_RELEASE_STATE_END -->
+
 **Stable / Latest:** 10.28-r3, exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 변경 없는 8 assets, prerelease=false, GitHub Latest; promotion #47406626938 SUCCESS. **Current Test:** 더 최신 버전 없음.
+
+## 10.28-r4 — duration-value 아키텍처
+- 7개의 duration helper를 `main.py`에서 `src/taxo/duration_values.py`로 이동했습니다.
+- 기존 `main.<name>` 접근은 import/re-export로 유지됩니다.
+- `main.py`: 15,473 → **15,414**줄.
+- UI/업무 동작, DB/schema, plan/fact, storage/backup, 사용자 데이터, 공식 우크라이나어 출력은 변경되지 않습니다.
+- Stable/Latest는 v10.28-r3, r4는 Current Test입니다.
 
 ## 10.28-r3 — 경로 일정 아키텍처
 - `time_to_minutes`, `parse_hhmm`, `ROUTE_POINT_TYPES`, `parse_route_schedule_text`, `route_schedule_to_text`를 함께 `src/taxo/route_schedule.py`로 이동했습니다.
