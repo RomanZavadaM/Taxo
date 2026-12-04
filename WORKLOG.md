@@ -2636,3 +2636,12 @@
 - TAXO_PROFILE was refreshed from the private branch; repeated full read-back again passed 10/10.
 - This public marker records the verified closeout state before the required same-folder final mirror. Stable/Latest remains `v10.27-r4`; Current Test remains `v10.27-r9` exact source `4529ee2b3e8fee2b8a402ec3036882e30dca0efa`.
 - Final action only: refresh HANDOFF_CURRENT / PROJECT_STATE / WORKLOG / CHECKPOINT_CURRENT plus TAXO_PROFILE in the same Drive folder, then final mirror 10/10. No r10 before PASS.
+
+
+## 04.12.2026 — 10.27-r9 recovery CLOSED / COMPLETE
+
+- Final public recovery checkpoint PR #808 merged as `73b2a153d7a9338af700d9bc0cb3d6cee2b31c42` after docs-only validation SUCCESS.
+- HANDOFF_CURRENT / PROJECT_STATE / WORKLOG / CHECKPOINT_CURRENT plus TAXO_PROFILE were refreshed in Drive checkpoint `41_CURRENT_DOCS_2026-12-04_10.27-r9_TEST`.
+- Final same-folder mirror read-back passed **10/10**; folder remains exactly 10 standard documents and all copies semantically match their current public/private sources.
+- Recovery `10.27-r9 TEST` is **CLOSED / COMPLETE**. Stable/Latest remains `v10.27-r4`; Current Test remains `v10.27-r9`, exact product source `4529ee2b3e8fee2b8a402ec3036882e30dca0efa`, 8 assets, prerelease=true.
+- Next: fresh live backlog audit, then one narrow r10 functional slice. No big-bang rewrite; keep new logic out of `main.py`.
