@@ -1,5 +1,7 @@
 # Tachograph
 
+> **Current Test 10.28-r4:** reiner Architektur-Schritt Issue #290 — Dauerwert-Konvertierungen wurden nach `src/taxo/duration_values.py` verschoben; Benutzerverhalten, DB/Schema, Plan/Fakt und Storage bleiben unverändert. Stable/Latest bleibt **10.28-r3**.
+
 Taxo unterstützt Scans analoger Tachograph-Schaublätter als eigene Quellendomäne.
 
 Ablauf: Fahrer/Fahrzeug/Datum wählen → Scan hinzufügen/öffnen → Erkennung nur als Kandidat verwenden → Intervalle prüfen/bearbeiten → bestätigte Intervalle speichern → Berichte/Statistik verwenden.
