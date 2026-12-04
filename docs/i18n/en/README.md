@@ -4,10 +4,10 @@ This tree is the current English documentation for Taxo. The canonical business-
 
 ## Current release state
 - **Stable / Latest:** 10.27-r4.
-- **Current Test:** 10.27-r8, exact source `a1f2eb2a045e44a86e55f0e6cb83077bcf0bbd48`, 8 assets, prerelease=true; publisher #47188508045 SUCCESS.
-- r8 changes only the suggested Control №340 PDF filename to `Контроль_340_YYYY-MM_<name>.pdf`; calculations and PDF contents stay unchanged.
+- **Current Test:** 10.27-r9, exact source `4529ee2b3e8fee2b8a402ec3036882e30dca0efa`, 8 assets, prerelease=true; publisher #47288274106 SUCCESS.
+- r9 changes only the simple monthly schedule filename fallback for a single employee without a name: `працівник-<personnel-number>` or `працівник-<Taxo-ID>`; document data and contents stay unchanged.
 - Issue #164 remains open for the broader UX/report-naming program; Issue #556 remains open for manual DPI/navigation acceptance.
-- Previous Test: 10.27-r7.
+- Previous Test: 10.27-r8.
 
 ## Guides
 - [Quick start](guides/QUICK_START.md)
