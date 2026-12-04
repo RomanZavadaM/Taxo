@@ -1,5 +1,9 @@
 # Taxo administration guide
 
+<!-- TAXO_RELEASE_STATE_START -->
+> **Release state — 2026-12-04:** Stable/Latest is **v10.28-r3**. Current Test is **v10.28-r4**, exact product source `2e08336a507d2599d666b3354870964e8a7f40df`, 8 assets; START 1918/1918, Windows/Windows 7/macOS Intel+ARM and Defender/integrity all PASS. r4 is architecture-only: duration-value helpers moved to `src/taxo/duration_values.py`; user behavior, DB/schema, plan/fact, storage/backup, user data and official Ukrainian output forms are unchanged.
+<!-- TAXO_RELEASE_STATE_END -->
+
 ## Workspace
 The workspace is the root of all mutable data. Keep it separate from program files. It may be local, SMB/NAS or a synchronized folder, but only one Taxo instance may own it at a time according to the workspace lock.
 
