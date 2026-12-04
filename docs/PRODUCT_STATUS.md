@@ -1,17 +1,26 @@
 # Taxo — стан продукту
 
-**Актуально 04.12.2026:** Stable/Latest — **v10.27-r4**, exact source `10ee33ff66d8f79757ab40291ea7f709951421bb`; Current Test — **v10.27-r10**, exact source `57a22e7a3456afb5763748b1daa9de6de986b0eb`, 8 assets, prerelease=true, publisher #47354066832 SUCCESS.
+**Актуально 04.12.2026:** Stable/Latest — **v10.27-r4**, exact source `10ee33ff66d8f79757ab40291ea7f709951421bb`; Current Test — **v10.28-r1**, exact source `170a7fa48aabf40c2707aca0d5c604034f62b1a8`, 8 assets, prerelease=true, publisher #47368111404 SUCCESS.
 
 ## Версії
 - **Stable / Latest:** [v10.27-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4)
-- **Current Test:** [v10.27-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r10)
-- r10 exact source: `57a22e7a3456afb5763748b1daa9de6de986b0eb`
-- r10 assets: 8 canonical assets; prerelease=true
-- **r10 scope:** editable prepared-DOCX copy filename uses `<stem>_копія-для-редагування.docx` or human-readable Ukrainian fallback
-- **Previous Test:** v10.27-r9
+- **Current Test:** [v10.28-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r1)
+- r1 exact source: `170a7fa48aabf40c2707aca0d5c604034f62b1a8`
+- r1 assets: 8 canonical assets; prerelease=true
+- **r1 scope:** prepared DOCX filename uses readable timestamp + edit revision and no longer exposes snapshot ID
+- **Previous Test:** v10.27-r10
 - **Previous Stable / rollback:** v10.27-r1
 
 ## Поточний функціональний стан
+
+### Підготовлений DOCX — 10.28-r1
+- suggested filename більше не містить internal `snapshot_id`;
+- формат: `<назва>_YYYY-MM-DD_HH-MM-SS_редакція-N.docx`;
+- legacy/invalid time fallback: `дата-невідома`;
+- export screens use verified snapshot `created_at + edit_revision`;
+- snapshot/provenance, store/index/catalog, DB/schema, plan/fact and DOCX content unchanged;
+- Issue #164 remains OPEN for the wider filename/UX line.
+
 
 ### Копія DOCX для редагування — 10.27-r10
 - технічне `_edit` та fallback `Taxo_document_edit.docx` прибрані з suggested filename;
