@@ -1,6 +1,13 @@
 # Taxo 제품 상태
 
-**Stable / Latest:** 10.27-r4, 정확한 소스 `10ee33ff66d8f79757ab40291ea7f709951421bb`, asset 8개, GitHub Latest. **Current Test:** 10.27-r8, 정확한 소스 `a1f2eb2a045e44a86e55f0e6cb83077bcf0bbd48`, asset 8개, prerelease=true, publisher #47188508045 SUCCESS.
+**Stable / Latest:** 10.27-r4, 정확한 소스 `10ee33ff66d8f79757ab40291ea7f709951421bb`, asset 8개, GitHub Latest. **Current Test:** 10.27-r9, 정확한 소스 `4529ee2b3e8fee2b8a402ec3036882e30dca0efa`, asset 8개, prerelease=true, publisher #47288274106 SUCCESS.
+
+## 10.27-r9 — 간단한 월간 일정 파일명 대체값
+- 이름이 없는 단일 직원에게 더 이상 `ID-...`를 제안하지 않습니다.
+- 인사 번호가 있으면 `працівник-<인사번호>`.
+- 이름과 인사 번호가 모두 없으면 `працівник-<Taxo-ID>`.
+- 이름이 있는 직원, 여러 직원 선택, 일정 데이터, PDF/XLSX 내용, DB/스키마, 계획/실적, 저장/백업은 변경되지 않습니다.
+- 더 넓은 UX/보고서 파일명 작업을 위해 Issue #164는 계속 열려 있습니다.
 
 ## 10.27-r8 — Control №340 파일명
 - 제안 PDF 파일명: `Контроль_340_YYYY-MM_<이름>.pdf`;
