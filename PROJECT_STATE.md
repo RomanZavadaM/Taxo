@@ -290,3 +290,12 @@ After final Drive refresh/read-back, next free code revision is **10.27-r2**. St
 - filename-only Issue #164 slice: editable prepared-DOCX copy suggested name is Ukrainian and human-readable;
 - DB/schema, snapshot/catalog/storage, DOCX content, plan/fact unchanged;
 - Recovery r10 TEST IN PROGRESS; no next revision before closeout.
+
+
+## Recovery r10 TEST — final mirror pending (04.12.2026)
+- Current Test release: `v10.27-r10`, exact product source `57a22e7a3456afb5763748b1daa9de6de986b0eb`, 8 assets, prerelease=true; Stable/Latest remains `v10.27-r4`.
+- Public docs/recovery foundation PR #812 merged as `234867628b74355a2fef6697a78a9d6bcd91404f`.
+- Drive checkpoint `42_CURRENT_DOCS_2026-12-04_10.27-r10_TEST` / `1kUeRo3SQx5mLPMsvGhfiimUf9PcrYP3j` contains exactly 10 standard documents.
+- First full read-back 10/10 PASS; after TAXO_PROFILE refresh repeated full read-back 10/10 PASS.
+- Remaining closeout action: refresh final public recovery copies + TAXO_PROFILE in the same Drive folder and run final mirror 10/10.
+- Recovery is not CLOSED / COMPLETE and no next product revision may start before final mirror PASS.

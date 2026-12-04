@@ -13,8 +13,12 @@
 - DB/schema, DOCX content, snapshot, catalog/storage, plan/fact and official Ukrainian forms unchanged.
 - Issue #164 remains OPEN; #556 and #290 remain OPEN.
 
-## Recovery r10 TEST — IN PROGRESS
-- Publication verified; Stable/Latest remains r4.
-- Public multilingual documentation synchronization is the current step.
-- Next: private profile/history → separate exactly-10 Drive checkpoint → first/repeated/final 10/10 read-backs.
-- Не починати наступну версійну лінію до CLOSED / COMPLETE.
+## Recovery r10 TEST — FINAL MIRROR PENDING
+- Public multilingual docs/recovery foundation PR #812 merged as `234867628b74355a2fef6697a78a9d6bcd91404f`.
+- Private TAXO_PROFILE/DEVELOPMENT_LOG synchronized.
+- Drive checkpoint: `42_CURRENT_DOCS_2026-12-04_10.27-r10_TEST` / `1kUeRo3SQx5mLPMsvGhfiimUf9PcrYP3j`.
+- Exactly 10 standard recovery documents.
+- First full read-back: **10/10 PASS**.
+- TAXO_PROFILE refresh + repeated full read-back: **10/10 PASS**.
+- Final action: refresh these final public recovery copies + TAXO_PROFILE in the same folder and run final mirror 10/10.
+- До final mirror PASS не починати наступну продуктову ревізію і не вважати recovery CLOSED / COMPLETE.
