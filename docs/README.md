@@ -1,10 +1,10 @@
 # Документація Taxo
 
-## Актуальний стан — 03.12.2026
+## Актуальний стан — 04.12.2026
 
 - **Stable / Latest:** 10.27-r4.
-- **Current Test:** 10.27-r8, exact source `a1f2eb2a045e44a86e55f0e6cb83077bcf0bbd48`, 8 assets, prerelease=true.
-- r8 змінює лише запропоноване ім’я PDF «Контроль №340»: `Контроль_340_YYYY-MM_<ПІБ>.pdf`; розрахунки і вміст PDF збережені.
+- **Current Test:** 10.27-r9, exact source `4529ee2b3e8fee2b8a402ec3036882e30dca0efa`, 8 assets, prerelease=true.
+- r9 змінює лише filename fallback простого місячного графіка для працівника без ПІБ: `працівник-<табельний-номер>` або `працівник-<Taxo-ID>`; дані та вміст документів не змінені.
 - Stable localization boundary лишається uk/en/de/es/fr/ko/ja/zh-CN, display-only.
 - Історичні release notes/audits не переписуються як поточний стан.
 
@@ -29,6 +29,7 @@
 - [HANDOFF_CURRENT](../HANDOFF_CURRENT.md)
 - [PROJECT_STATE](../PROJECT_STATE.md)
 - [Release index](releases/RELEASE_INDEX.md)
+- [Release notes 10.27-r9](releases/RELEASE_NOTES_v10.27-r9.md)
 - [Release notes 10.27-r8](releases/RELEASE_NOTES_v10.27-r8.md)
 - [Release notes 10.27-r7](releases/RELEASE_NOTES_v10.27-r7.md)
 - [Release notes 10.27-r4 — Stable](releases/RELEASE_NOTES_v10.27-r4.md)
