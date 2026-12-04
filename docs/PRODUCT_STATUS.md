@@ -223,12 +223,12 @@
 GitHub — канонічне джерело коду/releases/checksums. Робочі дані підприємства не входять у release. Google Drive у процесі розробки використовується як незалежний резерв документації/recovery, а не коду.
 
 ## Далі
-Поточний пріоритет — завершити 10.27-r3 localization Issue #769: повний UI/installer/docs, Unicode smoke, regression і immutable Test release. Після повного r3 recovery можна повернутися до наступного малого architecture slice Issue #290. Issue #289 завершений.
+Issue #769 (повна локалізація) завершений і входить у Stable 10.28-r3. Issue #289 (єдиний каталог документів) також завершений. Активні довгі лінії: #290 — поступова модульність без big-bang rewrite, #164 — ширший UX/назви, #556 — ручне UI/DPI/навігаційне приймання. Наступну продуктову ревізію обирати лише одним bounded slice після fresh live audit.
 
 [Release index](releases/RELEASE_INDEX.md) · [Release notes r10](releases/RELEASE_NOTES_v10.26-r10.md) · [Release notes r9](releases/RELEASE_NOTES_v10.26-r9.md) · [Release notes r8](releases/RELEASE_NOTES_v10.26-r8.md) · [Release notes r7](releases/RELEASE_NOTES_v10.26-r7.md) · [Release notes r6](releases/RELEASE_NOTES_v10.26-r6.md) · [User manual](guides/USER_MANUAL.md) · [Stable audit r4](maintenance/STABLE_CLOSEOUT_10_26_R4_2026-11-30.md)
 
 
-## Current Test 10.27-r2 — 01.12.2026
+## Історичний Test 10.27-r2 — 01.12.2026
 - exact source `689813d2faa67a8e46a6f1c25e696841d9fa2a4a`; 8 canonical assets; prerelease=true.
 - START #46703479214 — 1843/1843 PASS; Windows #46703478995; Win7 #46703478956; macOS #46703479192 — SUCCESS; Windows/Win7 Defender + integrity PASS; publisher #46706005312 SUCCESS.
 - `attestation_period.py` owns parsing/formatting of activity-attestation period; main.py 15 597 → 15 579.

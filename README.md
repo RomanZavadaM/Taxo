@@ -19,7 +19,7 @@
 - Stable promotion publisher #47406626938 — SUCCESS;
 - попередній Stable / rollback: **v10.27-r4**.
 
-Окремого новішого Current Test зараз немає. Наступний кодовий крок починається тільки після повного recovery/closeout Stable 10.28-r3.
+Окремого новішого Current Test зараз немає. Recovery/closeout Stable 10.28-r3 — CLOSED / COMPLETE; наступна продуктова ревізія починається тільки після fresh live audit і одного bounded slice.
 
 ## Що змінилось у 10.28-r3
 
@@ -108,7 +108,7 @@ r3 додає повну display-only локалізацію Taxo: runtime UI, �
 
 Канонічні бізнес-значення у SQLite/settings не перекладаються: Combobox показує локалізований текст, але повертає старе canonical value. ПІБ, назви ТЗ, назви документів та інші довільні дані користувача не проходять через фразовий переклад. Офіційні українські вихідні форми не перекладаються автоматично. Regression містить localization completeness та Unicode smoke для Korean/Japanese/Simplified Chinese на Windows, Win7 і macOS.
 
-## Попередній Current Test 10.27-r2
+## Історичний Test 10.27-r2
 
 r2 не змінював бізнес-правила. `parse_attestation_period` і `format_attestation_period` винесено з `main.py` у `src/taxo/attestation_period.py`. Старі `main.<function>` збережені через import/re-export. `main.py` зменшився **15 597 → 15 579** рядків.
 
@@ -223,7 +223,7 @@ r6 зберігає read-only модель r5 для **кореспонденц�
 
 ## Мови
 
-- **Інтерфейс застосунку 10.27-r4:** українська, English, Deutsch, Español, Français, 한국어, 日本語, 简体中文. Українська лишається канонічною мовою бізнес-значень; переклад є display-only.
+- **Інтерфейс застосунку Stable 10.28-r3:** українська, English, Deutsch, Español, Français, 한국어, 日本語, 简体中文. Українська лишається канонічною мовою бізнес-значень; переклад є display-only.
 - **Перемикач мови:** у меню застосунку; вибір зберігається у робочому сховищі й застосовується після перезапуску Taxo.
 - **Windows / Windows 7 installer:** ті самі 8 мов.
 - **Документація:** усі поточні користувацькі/адміністративні матеріали підтримуються всіма мовами проєкту.
