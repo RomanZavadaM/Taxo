@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""10.28-r2 pre-version — prepared DOCX filenames do not expose snapshot IDs."""
+"""10.28-r3 pre-version — prepared DOCX filenames do not expose snapshot IDs."""
 from pathlib import Path
 import unittest
 
@@ -13,14 +13,14 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class PreparedDocxFilenameR1Tests(unittest.TestCase):
     def test_candidate_identity_and_stable_boundary(self):
-        self.assertEqual(main.APP_VERSION, "10.28-r2")
+        self.assertEqual(main.APP_VERSION, "10.28-r3")
         self.assertEqual(
             (ROOT / "VERSION.txt").read_text("utf-8"),
-            "Version: 10.28-r2\n",
+            "Version: 10.28-r3\n",
         )
         self.assertEqual(
             (ROOT / ".release" / "full-current").read_text("utf-8"),
-            "10.28-r2\n",
+            "10.28-r3\n",
         )
         self.assertEqual(
             (ROOT / ".release" / "stable-current").read_text("utf-8"),
