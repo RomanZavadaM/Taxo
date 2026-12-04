@@ -1,5 +1,7 @@
 # 人员管理
 
+> **Current Test 10.28-r4：**Issue #290 纯架构步骤——时长转换移到 `src/taxo/duration_values.py`；用户行为、DB/schema、plan/fact、storage 不变。Stable/Latest 保持 **10.28-r3**。
+
 员工只录入一次。基础任职数据与特殊角色分离，角色带日期范围以保留历史。
 
 支持的官方 XLSX 会自动识别，并在应用前显示预览。可以只对比、补全空字段或接受无冲突变更。外部空值永远不会自动删除本地数据。
