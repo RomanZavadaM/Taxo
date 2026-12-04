@@ -8,9 +8,13 @@ Taxo est un système de bureau pour les entreprises de transport : personnel et 
 
 **Stable / Latest :** [Taxo 10.27-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4), 8 fichiers canoniques inchangés, source produit exacte `10ee33ff66d8f79757ab40291ea7f709951421bb`, prerelease=false, GitHub Latest. START exact-source a réussi 1876/1876 ; Windows, Windows 7 et macOS Intel/ARM, ainsi que Defender/intégrité Windows/Win7, ont réussi. Le publisher de promotion #47096686322 a réussi.
 
-**Current Test :** [Taxo 10.27-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r9), source exacte `4529ee2b3e8fee2b8a402ec3036882e30dca0efa`, 8 assets, prerelease=true ; publisher #47288274106 réussi. Stable/Latest reste 10.27-r4.
+**Current Test :** [Taxo 10.27-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r9), source exacte `57a22e7a3456afb5763748b1daa9de6de986b0eb`, 8 assets, prerelease=true ; publisher #47354066832 réussi. Stable/Latest reste 10.27-r4.
 
 **Stable précédente / rollback :** v10.27-r1 reste conservée sans modification.
+
+## Changements de 10.27-r10
+
+Dans **Documents → créer une copie DOCX modifiable**, Taxo ne propose plus `_edit` ni `Taxo_document_edit.docx`. Source connue : `<nom-original>_копія-для-редагування.docx`; fallback : `Підготовлений_документ_копія-для-редагування.docx`. Le contenu DOCX, le snapshot, le catalogue/stockage, la DB/le schéma et plan/réel restent inchangés.
 
 ## Changements de 10.27-r9
 

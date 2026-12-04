@@ -1,6 +1,13 @@
 # Taxo 製品状態
 
-**Stable / Latest:** 10.27-r4、正確な source `10ee33ff66d8f79757ab40291ea7f709951421bb`、assets 8 個、GitHub Latest。**Current Test:** 10.27-r9、正確な source `4529ee2b3e8fee2b8a402ec3036882e30dca0efa`、assets 8 個、prerelease=true、publisher #47288274106 SUCCESS。
+**Stable / Latest:** 10.27-r4、正確な source `10ee33ff66d8f79757ab40291ea7f709951421bb`、assets 8 個、GitHub Latest。**Current Test:** 10.27-r10、正確な source `57a22e7a3456afb5763748b1daa9de6de986b0eb`、assets 8 個、prerelease=true、publisher #47354066832 SUCCESS。
+
+## 10.27-r10 — 編集用 DOCX コピーのファイル名
+- ユーザー向けの `_edit` と `Taxo_document_edit.docx` を削除;
+- 元ファイル既知: `<名前>_копія-для-редагування.docx`;
+- fallback: `Підготовлений_документ_копія-для-редагування.docx`;
+- DOCX 内容、snapshot、カタログ/保存、DB/スキーマ、計画/実績は変更なし;
+- Issue #164 は引き続き OPEN です。
 
 ## 10.27-r9 — 簡易月間勤務表のファイル名フォールバック
 - 氏名がない単一従業員には `ID-...` を提案しません。

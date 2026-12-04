@@ -21,3 +21,6 @@ Für **Kontrolle №340 / Bilanz eines Fahrers** lautet der vorgeschlagene PDF-D
 
 ## Dateinamen-Fallback des einfachen Monatsplans — 10.27-r9
 Bei einem einzelnen Mitarbeiter ohne Namen schlägt Taxo im PDF/XLSX-Dateinamen nicht mehr `ID-...` vor. Mit Personalnummer wird `працівник-<Personalnummer>`, sonst `працівник-<Taxo-ID>` verwendet. Dateinamen für benannte Mitarbeiter und Mehrfachauswahlen sowie Daten und Dokumentinhalt bleiben unverändert.
+
+## Dateiname der bearbeitbaren DOCX-Kopie — 10.27-r10
+Taxo schlägt `<Originalname>_копія-для-редагування.docx` vor; ohne Quellpfad `Підготовлений_документ_копія-для-редагування.docx`. Dokument, Snapshot, Registrierung, Katalog und Speicher bleiben unverändert.

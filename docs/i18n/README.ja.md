@@ -8,9 +8,13 @@ Taxo は運送事業者向けのデスクトップシステムです。従業員
 
 **Stable / Latest:** [Taxo 10.27-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4)、変更されていない canonical assets 8 個、正確な product source `10ee33ff66d8f79757ab40291ea7f709951421bb`、prerelease=false、GitHub Latest です。exact-source START は 1876/1876、Windows、Windows 7、macOS Intel/ARM、Windows/Win7 Defender・integrity gate は成功し、promotion publisher #47096686322 も成功しました。
 
-**Current Test:** [Taxo 10.27-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r9)、正確な source `4529ee2b3e8fee2b8a402ec3036882e30dca0efa`、8 assets、prerelease=true、publisher #47288274106 成功。Stable/Latest は 10.27-r4 のままです。
+**Current Test:** [Taxo 10.27-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r9)、正確な source `57a22e7a3456afb5763748b1daa9de6de986b0eb`、8 assets、prerelease=true、publisher #47354066832 成功。Stable/Latest は 10.27-r4 のままです。
 
 **以前の Stable / rollback:** v10.27-r1 は変更せず保持されます。
+
+## 10.27-r10 の変更点
+
+**文書 → 編集用 DOCX コピーを作成**で、Taxo は `_edit` または `Taxo_document_edit.docx` を提案しなくなりました。元ファイルが分かる場合は `<元の名前>_копія-для-редагування.docx`、不明な場合は `Підготовлений_документ_копія-для-редагування.docx` を使用します。DOCX 内容、snapshot、カタログ/保存、DB/スキーマ、計画/実績は変更されません。
 
 ## 10.27-r9 の変更点
 

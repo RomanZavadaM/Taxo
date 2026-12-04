@@ -4,12 +4,14 @@
 
 ## 当前版本
 - **Stable / Latest：** 10.27-r4
-- **Current Test：** 10.27-r9，精确源码 `4529ee2b3e8fee2b8a402ec3036882e30dca0efa`，8 个 assets，prerelease=true，publisher #47288274106 SUCCESS
+- **Current Test：** 10.27-r10，精确源码 `57a22e7a3456afb5763748b1daa9de6de986b0eb`，8 个 assets，prerelease=true，publisher #47354066832 SUCCESS
 - r8 仅将 Control №340 的建议 PDF 文件名改为 `Контроль_340_YYYY-MM_<姓名>.pdf`，计算和 PDF 内容不变。
 - Issue #164 继续用于更广泛的 UX/报告命名工作，Issue #556 继续用于手动 DPI/导航验收。
 - 上一 Test：10.27-r8
 
 - r9 只改变姓名为空的单个员工在简单月度工作计划中的文件名回退值：`працівник-<人员编号>` 或 `працівник-<Taxo-ID>`；数据和文档内容不变。
+
+- r10 只改变准备好的可编辑 DOCX 副本的建议文件名，改为可读的乌克兰语 `копія-для-редагування` 名称；文档内容和存储均不改变。
 
 ## 使用指南
 - [快速开始](guides/QUICK_START.md)

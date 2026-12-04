@@ -8,9 +8,13 @@ Taxo 是面向运输企业的桌面系统：员工与车辆、排班与工作时
 
 **Stable / Latest：** [Taxo 10.27-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4)，8 个未改变的规范发布文件，精确产品源码 `10ee33ff66d8f79757ab40291ea7f709951421bb`，`prerelease=false`，GitHub Latest。精确源码 START 1876/1876 通过；Windows、Windows 7、macOS Intel/ARM 以及 Windows/Win7 Defender 与完整性检查均通过；promotion publisher #47096686322 成功。
 
-**Current Test：** [Taxo 10.27-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r9)，精确源码 `4529ee2b3e8fee2b8a402ec3036882e30dca0efa`，8 个 assets，prerelease=true，publisher #47288274106 成功。Stable/Latest 仍为 10.27-r4。
+**Current Test：** [Taxo 10.27-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r9)，精确源码 `57a22e7a3456afb5763748b1daa9de6de986b0eb`，8 个 assets，prerelease=true，publisher #47354066832 成功。Stable/Latest 仍为 10.27-r4。
 
 **上一 Stable / rollback：** v10.27-r1 保持不变。
+
+## 10.27-r10 的变化
+
+在 **文档 → 创建可编辑 DOCX 副本** 中，Taxo 不再建议 `_edit` 或 `Taxo_document_edit.docx`。已知源文件时使用 `<原名称>_копія-для-редагування.docx`；否则使用 `Підготовлений_документ_копія-для-редагування.docx`。DOCX 内容、snapshot、目录/存储、数据库/模式以及计划/实际均不改变。
 
 ## 10.27-r9 的变化
 

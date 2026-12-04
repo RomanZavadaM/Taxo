@@ -1,17 +1,25 @@
 # Taxo — стан продукту
 
-**Актуально 04.12.2026:** Stable/Latest — **v10.27-r4**, exact source `10ee33ff66d8f79757ab40291ea7f709951421bb`; Current Test — **v10.27-r9**, exact source `4529ee2b3e8fee2b8a402ec3036882e30dca0efa`, 8 assets, prerelease=true, publisher #47288274106 SUCCESS.
+**Актуально 04.12.2026:** Stable/Latest — **v10.27-r4**, exact source `10ee33ff66d8f79757ab40291ea7f709951421bb`; Current Test — **v10.27-r10**, exact source `57a22e7a3456afb5763748b1daa9de6de986b0eb`, 8 assets, prerelease=true, publisher #47354066832 SUCCESS.
 
 ## Версії
 - **Stable / Latest:** [v10.27-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4)
-- **Current Test:** [v10.27-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r9)
-- r9 exact source: `4529ee2b3e8fee2b8a402ec3036882e30dca0efa`
-- r9 assets: 8 canonical assets; prerelease=true
-- **r9 scope:** simple monthly schedule fallback uses `працівник-<табельний-номер>` or `працівник-<Taxo-ID>`
-- **Previous Test:** v10.27-r8
+- **Current Test:** [v10.27-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r10)
+- r10 exact source: `57a22e7a3456afb5763748b1daa9de6de986b0eb`
+- r10 assets: 8 canonical assets; prerelease=true
+- **r10 scope:** editable prepared-DOCX copy filename uses `<stem>_копія-для-редагування.docx` or human-readable Ukrainian fallback
+- **Previous Test:** v10.27-r9
 - **Previous Stable / rollback:** v10.27-r1
 
 ## Поточний функціональний стан
+
+### Копія DOCX для редагування — 10.27-r10
+- технічне `_edit` та fallback `Taxo_document_edit.docx` прибрані з suggested filename;
+- відомий файл → `<stem>_копія-для-редагування.docx`;
+- fallback → `Підготовлений_документ_копія-для-редагування.docx`;
+- DOCX content, snapshot, catalog/storage, DB/schema, plan/fact unchanged;
+- Issue #164 remains OPEN for the wider filename/UX line.
+
 
 ### Простий місячний графік — 10.27-r9
 - для одного працівника без ПІБ filename більше не використовує `ID-...`;

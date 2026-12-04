@@ -4,10 +4,12 @@ This tree is the current English documentation for Taxo. The canonical business-
 
 ## Current release state
 - **Stable / Latest:** 10.27-r4.
-- **Current Test:** 10.27-r9, exact source `4529ee2b3e8fee2b8a402ec3036882e30dca0efa`, 8 assets, prerelease=true; publisher #47288274106 SUCCESS.
+- **Current Test:** 10.27-r10, exact source `57a22e7a3456afb5763748b1daa9de6de986b0eb`, 8 assets, prerelease=true; publisher #47354066832 SUCCESS.
 - r9 changes only the simple monthly schedule filename fallback for a single employee without a name: `працівник-<personnel-number>` or `працівник-<Taxo-ID>`; document data and contents stay unchanged.
 - Issue #164 remains open for the broader UX/report-naming program; Issue #556 remains open for manual DPI/navigation acceptance.
 - Previous Test: 10.27-r8.
+
+- r10 changes only the suggested filename for an editable prepared-DOCX copy to a human-readable Ukrainian `копія-для-редагування` name; document content and storage are unchanged.
 
 ## Guides
 - [Quick start](guides/QUICK_START.md)

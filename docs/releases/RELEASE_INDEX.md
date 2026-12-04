@@ -1,9 +1,10 @@
 # Випуски Taxo
 
-**Стан:** 04.12.2026: Stable/Latest v10.27-r4; Current Test v10.27-r9, exact source `4529ee2b3e8fee2b8a402ec3036882e30dca0efa`, 8 assets, prerelease=true; publisher #47288274106 SUCCESS.
+**Стан:** 04.12.2026: Stable/Latest v10.27-r4; Current Test v10.27-r10, exact source `57a22e7a3456afb5763748b1daa9de6de986b0eb`, 8 assets, prerelease=true; publisher #47354066832 SUCCESS.
 
 | Лінія | Версія | Призначення |
 |---|---|---|
+| Test / prerelease | [10.27-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r10) | Issue #164 filename-only slice: editable prepared-DOCX copy uses Ukrainian `копія-для-редагування`; exact target `57a22e7a3456afb5763748b1daa9de6de986b0eb`; 8 assets; START 1899/1899 + platform/security PASS; publisher #47354066832. |
 | Test / prerelease | [10.27-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r9) | Issue #164 filename fallback slice for simple monthly schedule: `працівник-<табельний-номер>` or `працівник-<Taxo-ID>` when ПІБ is blank; exact target `4529ee2b3e8fee2b8a402ec3036882e30dca0efa`; 8 assets; START 1894/1894 + platform/security PASS; publisher #47288274106. |
 | Test / prerelease | [10.27-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r8) | Контроль №340: suggested PDF filename `Контроль_340_YYYY-MM_<ПІБ>.pdf`; exact target `a1f2eb2a045e44a86e55f0e6cb83077bcf0bbd48`; 8 assets; publisher #47188508045. |
 | Test / prerelease | [10.27-r7](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r7) | Issue #164 filename-scope slice for vehicle document status report; exact source `f63c9fbf7530e562c60bd1cd9499aa4d531bb27f`; 8 assets; START 1892/1892 + platform/security PASS; publisher #47165097397. |

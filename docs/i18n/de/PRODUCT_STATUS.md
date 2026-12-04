@@ -1,6 +1,13 @@
 # Taxo — Produktstatus
 
-**Stable / Latest:** 10.27-r4, exakte Quelle `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 Assets, GitHub Latest. **Current Test:** 10.27-r9, exakte Quelle `4529ee2b3e8fee2b8a402ec3036882e30dca0efa`, 8 Assets, prerelease=true; Publisher #47288274106 SUCCESS.
+**Stable / Latest:** 10.27-r4, exakte Quelle `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 Assets, GitHub Latest. **Current Test:** 10.27-r10, exakte Quelle `57a22e7a3456afb5763748b1daa9de6de986b0eb`, 8 Assets, prerelease=true; Publisher #47354066832 SUCCESS.
+
+## 10.27-r10 — Dateiname der bearbeitbaren DOCX-Kopie
+- `_edit` und `Taxo_document_edit.docx` werden nicht mehr angezeigt;
+- bekannte Quelle: `<Name>_копія-для-редагування.docx`;
+- Fallback: `Підготовлений_документ_копія-для-редагування.docx`;
+- DOCX-Inhalt, Snapshot, Katalog/Speicher, DB/Schema und Plan/Ist bleiben unverändert;
+- Issue #164 bleibt offen.
 
 ## 10.27-r9 — Dateinamen-Fallback des einfachen Monatsplans
 - Bei einem einzelnen Mitarbeiter ohne Namen wird `ID-...` nicht mehr vorgeschlagen.

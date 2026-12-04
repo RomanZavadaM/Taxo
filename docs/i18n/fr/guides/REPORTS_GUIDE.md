@@ -17,3 +17,6 @@ Pour **Contrôle №340 / bilan d’un conducteur**, le nom PDF proposé est dé
 
 ## Fallback du nom du planning mensuel simple — 10.27-r9
 Pour un seul employé sans nom, Taxo ne propose plus `ID-...` dans le nom PDF/XLSX. Il utilise `працівник-<matricule>` si un matricule existe, sinon `працівник-<Taxo-ID>`. Les noms des employés nommés et des sélections multiples, les données et le contenu du document restent inchangés.
+
+## Nom de la copie DOCX modifiable — 10.27-r10
+Taxo propose `<nom-original>_копія-для-редагування.docx`; sans chemin source, `Підготовлений_документ_копія-для-редагування.docx`. Le document, le snapshot, l’enregistrement, le catalogue et le stockage restent inchangés.

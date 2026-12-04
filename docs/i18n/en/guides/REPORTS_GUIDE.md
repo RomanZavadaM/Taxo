@@ -27,3 +27,6 @@ For **Control №340 / one-driver balance**, the suggested PDF filename is now `
 
 ## Simple monthly schedule filename fallback — 10.27-r9
 For one employee with a blank name, Taxo no longer suggests technical `ID-...` in the PDF/XLSX filename. It uses `працівник-<personnel-number>` when a personnel number exists, otherwise `працівник-<Taxo-ID>`. Named employees and multi-employee filenames are unchanged; schedule data and document contents do not change.
+
+## Editable prepared-DOCX copy filename — 10.27-r10
+Taxo suggests `<original-name>_копія-для-редагування.docx`; if the source path is unavailable, `Підготовлений_документ_копія-для-редагування.docx`. The document, snapshot, registration, catalog and storage are unchanged.

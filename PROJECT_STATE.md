@@ -1,6 +1,6 @@
 # PROJECT_STATE — Taxo
 
-**Підтверджено 04.12.2026: Stable/Latest = v10.27-r4; Current Test = v10.27-r9, exact product source `4529ee2b3e8fee2b8a402ec3036882e30dca0efa`, 8 canonical assets, prerelease=true.**
+**Підтверджено 04.12.2026: Stable/Latest = v10.27-r4; Current Test = v10.27-r10, exact product source `57a22e7a3456afb5763748b1daa9de6de986b0eb`, 8 canonical assets, prerelease=true.**
 
 ## Поточний Stable
 - `v10.27-r4`
@@ -280,3 +280,13 @@ After final Drive refresh/read-back, next free code revision is **10.27-r2**. St
 - First full read-back 10/10 PASS; after TAXO_PROFILE refresh repeated full read-back 10/10 PASS.
 - Final same-folder mirror after PR #808: 10/10 PASS.
 - Recovery `10.27-r9 TEST` is CLOSED / COMPLETE. Fresh live backlog audit is required before the next r10 slice.
+
+
+## Current Test — 10.27-r10
+- exact immutable source: `57a22e7a3456afb5763748b1daa9de6de986b0eb`;
+- product PR #810; release trigger PR #811 → `9ad963bf9b9f694efd4caaa36f097b7f1bbb204c`;
+- 8 canonical assets; prerelease=true; publisher #47354066832 SUCCESS;
+- START 1899/1899, Windows, Win7, macOS Intel/ARM and security gates PASS;
+- filename-only Issue #164 slice: editable prepared-DOCX copy suggested name is Ukrainian and human-readable;
+- DB/schema, snapshot/catalog/storage, DOCX content, plan/fact unchanged;
+- Recovery r10 TEST IN PROGRESS; no next revision before closeout.
