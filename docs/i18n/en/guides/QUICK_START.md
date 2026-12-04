@@ -1,7 +1,7 @@
 # Quick start — Taxo
 
 ## Choose a package
-For ordinary work use **Stable/Latest 10.27-r4**. There is no newer separate Current Test; the next free revision is 10.27-r5.
+For ordinary work use **Stable/Latest 10.28-r3**. There is no newer separate Current Test.
 
 Windows has installed and portable packages; Windows 7 SP1 x64 uses the dedicated Windows7_x64 package. macOS has arm64 and x86_64 portable packages. START.bat is mainly for source testing and requires the documented Python environment.
 
@@ -22,10 +22,17 @@ Fill in, in order:
 Create a backup before real use and before mass corrections or upgrades.
 
 ## Language
-Stable 10.27-r4 supports Ukrainian, English, German, Spanish, French, Korean, Japanese and Simplified Chinese. Choose **Language** from the application menu. The choice is saved and takes effect after restart. Localization changes display text only and does not rewrite working data or official Ukrainian output forms.
+Stable 10.28-r3 supports Ukrainian, English, German, Spanish, French, Korean, Japanese and Simplified Chinese. Choose **Language** from the application menu. The choice is saved and takes effect after restart. Localization changes display text only and does not rewrite working data or official Ukrainian output forms.
 
 ## Shared storage
 For SMB/NAS use the existing exclusive-workspace rules. For OneDrive/Dropbox/Google Drive, close Taxo on the first computer, wait for sync to finish, then open it on the second computer.
 
 ## After update
 Verify startup, personnel/roles, one schedule/timesheet record, one vehicle document, one document from the catalog and a backup/restore test before relying on the updated installation.
+
+## Stable 10.28-r3 — update
+
+- Stable / Latest is **v10.28-r3**, exact product source `18a3109524e5ca935d05e89f65baf6f9171d1747`, with 8 verified assets.
+- Compared with v10.27-r4, r1/r2 make prepared DOCX/PDF suggested filenames readable and remove internal IDs; r3 is architecture-only and moves route-schedule/time helpers to `src/taxo/route_schedule.py`.
+- r3 does not change UI/business behavior, DB/schema, plan/fact, workspace/storage, user data or official Ukrainian output forms.
+- Workspace data stays outside the release. Make a backup before an upgrade; this release does not require a data migration.

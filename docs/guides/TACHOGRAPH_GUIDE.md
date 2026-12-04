@@ -1,8 +1,7 @@
-# Робота з тахографом — Taxo Stable 10.27-r4
+# Робота з тахографом — Taxo Stable 10.28-r3
+> **Актуально 04.12.2026:** Stable/Latest — **10.28-r3**, exact product source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 unchanged assets, prerelease=false, GitHub Latest; START 1912/1912 + Windows/Win7/macOS + Defender/integrity PASS; promotion publisher #47406626938 SUCCESS. Окремого новішого Current Test немає.
 
-**Актуально 03.12.2026:** Stable/Latest — **10.27-r4**, exact product source `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 unchanged assets, prerelease=false, GitHub Latest; exact-source START 1876/1876 + Windows/Win7/macOS + Defender/integrity PASS; promotion publisher #47096686322 SUCCESS. Окремого новішого Current Test немає; наступна вільна ревізія — **10.27-r5**.
-
-> **Stable 10.27-r4:** тахографічна логіка не змінювалася; r4 стосується лише захисту редагування учасника наказу.
+> **Stable 10.28-r3:** тахографічна логіка не змінювалася; r4 стосується лише захисту редагування учасника наказу.
 
 > **10.26-r8:** r8 не змінює роботу тахографа. Функція, додана в 10.26-r7, лишається чинною: тахографічні скани тепер також видно в єдиному каталозі «Документи». Каталог не копіює scan: він читає `Data/TachographScans` за stable `discs.id`. «Відкрити вибране» відкриває файл, а «Перейти до джерела» відкриває цей exact запис у вкладці «Тахограф» без запуску автоматичного розпізнавання. Для повної резервної копії scan bytes має бути ввімкнена штатна опція тахографічних сканів.
 
@@ -55,3 +54,10 @@
 ## Історична сумісність 10.18-r3
 
 У випуску 10.18-r3 алгоритми розпізнавання та робочі дані тахокарт не змінювалися. Розпізнані інтервали як і раніше потребують ручної перевірки. Перед оновленням збережіть резервну копію.
+
+## Stable 10.28-r3 — що важливо після оновлення
+
+- Stable/Latest — **v10.28-r3**, exact product source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 перевірених assets.
+- Порівняно з v10.27-r4, r1/r2 дають читабельні suggested filename підготовлених DOCX/PDF без внутрішніх ID; r3 лише переносить route schedule/time helpers у `src/taxo/route_schedule.py`.
+- r3 не змінює UI/business behavior, DB/schema, plan/fact, workspace/storage, файли користувача чи офіційні українські вихідні форми.
+- Дані workspace лишаються поза release. Перед оновленням зробіть backup; міграція даних для 10.28-r3 не потрібна.
