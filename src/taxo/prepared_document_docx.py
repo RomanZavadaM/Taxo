@@ -10,6 +10,7 @@ from __future__ import annotations
 import os
 import re
 import uuid
+from datetime import datetime
 from pathlib import Path
 
 from docx import Document
@@ -46,15 +47,31 @@ def _text(value: object, label: str = "текст") -> str:
     return value
 
 
-def suggested_docx_name(title: str, snapshot_id: str) -> str:
-    """Return a portable filename suggestion; never a path."""
+def suggested_docx_name(
+    title: str,
+    created_at: str,
+    edit_revision: int,
+) -> str:
+    """Return a human-readable portable filename suggestion; never a path."""
     value = _BAD_FILENAME.sub("_", str(title or "")).strip(" .")
     value = re.sub(r"\s+", " ", value) or "Підготовлений документ"
     if value.upper() in _RESERVED_NAMES:
         value = "_" + value
     value = value[:110].rstrip(" .") or "Підготовлений документ"
-    suffix = str(snapshot_id or "")[-8:] or "snapshot"
-    return "%s_%s.docx" % (value, suffix)
+
+    try:
+        stamp = datetime.fromisoformat(
+            str(created_at or "").replace("Z", "+00:00")
+        ).strftime("%Y-%m-%d_%H-%M-%S")
+    except (TypeError, ValueError):
+        stamp = "дата-невідома"
+
+    revision = (
+        str(edit_revision)
+        if type(edit_revision) is int and edit_revision > 0
+        else "невідома"
+    )
+    return "%s_%s_редакція-%s.docx" % (value, stamp, revision)
 
 
 def _provenance(snapshot: PreparedDocumentSnapshot) -> str:

@@ -376,7 +376,9 @@ def open_prepared_documents(parent, services):
             defaultextension=".docx",
             filetypes=[("Word DOCX", "*.docx")],
             initialfile=suggested_docx_name(
-                item.title, snapshot_id
+                item.title,
+                item.created_at,
+                item.edit_revision,
             ),
         )
         if not target:

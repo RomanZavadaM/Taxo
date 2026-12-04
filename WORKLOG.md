@@ -2683,3 +2683,12 @@
 - Required final same-folder mirror read-back passed **10/10**; folder remains exactly 10 standard documents and all copies semantically matched their current public/private sources at the closeout checkpoint.
 - Recovery `10.27-r10 TEST` is **CLOSED / COMPLETE**. Stable/Latest remains `v10.27-r4`; Current Test remains `v10.27-r10`, exact product source `57a22e7a3456afb5763748b1daa9de6de986b0eb`, 8 assets, prerelease=true.
 - Next: fresh live backlog audit, then one narrow product slice. No big-bang rewrite; keep new logic out of `main.py`.
+
+
+## 04.12.2026 — 10.28-r1 candidate: читабельне ім’я підготовленого DOCX
+
+- Після fully CLOSED / COMPLETE recovery 10.27-r10 fresh live backlog audit вибрав один bounded slice Issue #164.
+- До зміни candidate identity pre-version exact head `30c414bc9abed9f0d2870ef4248007604a932749` пройшов START **1903/1903 PASS**, Windows, Windows 7 і macOS Intel/ARM; Defender/security gates PASS.
+- `prepared_document_docx.suggested_docx_name` більше не додає останні 8 символів internal snapshot_id. Новий suggested filename: `<title>_YYYY-MM-DD_HH-MM-SS_редакція-N.docx`; legacy/unparseable time має людський fallback `дата-невідома`.
+- Обидва екрани експорту передають verified snapshot `created_at` та `edit_revision`; snapshot ID/provenance всередині документа, storage/catalog, DB/schema та DOCX content не змінені.
+- Після green pre-version gate candidate identity механічно синхронізовано на `10.28-r1`; 105 legacy current-version guards оновлені без ослаблення feature assertions.
