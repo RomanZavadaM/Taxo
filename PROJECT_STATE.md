@@ -1,5 +1,18 @@
 # PROJECT_STATE — Taxo
 
+**Підтверджено 04.12.2026:** Stable/Latest = v10.28-r3; Current Test = v10.28-r4 exact source `2e08336a507d2599d666b3354870964e8a7f40df`, 8 canonical assets, prerelease=true. Stable marker remains r3.
+
+## Current Test 10.28-r4
+- Issue #290 behavior-preserving extraction: `hours_value_to_minutes`, `minutes_to_db_hours`, `minutes_hhmm`, `minutes_decimal`, `minutes_dual`, `hours_value_hhmm`, `signed_hours_hhmm` → `src/taxo/duration_values.py`.
+- Historical `main.<name>` access remains by import/re-export.
+- `main.py`: 15 473 → **15 414** lines; no-growth guard = 15 414.
+- Module has no Tk dependency and no import of `main`.
+- UI/business behavior, DB/schema, plan/fact, storage/backup, user data and official Ukrainian output forms are unchanged.
+- Exact-source START **1918/1918 PASS**; Windows/Win7/macOS Intel+ARM SUCCESS; Defender/integrity PASS.
+- Publisher #47425411982 SUCCESS; 8 canonical assets.
+- Recovery r4 TEST is IN PROGRESS; no r5 before closeout.
+
+
 **Підтверджено 04.12.2026: Stable/Latest = v10.28-r3, exact product source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 unchanged canonical assets, prerelease=false, GitHub Latest. Окремого новішого Current Test немає.**
 
 ## Поточний Stable
