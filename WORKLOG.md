@@ -2778,3 +2778,12 @@
 - GitHub Latest remains Stable `v10.27-r4`; no promotion was performed.
 - Recovery closeout opened: public multilingual docs → private profile/history → Drive checkpoint №45 exactly 10 docs + repeated read-backs → final public marker → final/post-close Drive mirror.
 - No 10.28-r4 product code before CLOSED / COMPLETE.
+
+## 04.12.2026 — 10.28-r3 promoted to Stable/Latest
+
+- Owner explicitly approved v10.28-r3 for Stable.
+- Live Test release already existed on exact immutable product source `18a3109524e5ca935d05e89f65baf6f9171d1747` with 8 canonical assets and publisher #47402635644 SUCCESS.
+- Promotion PR #829 merged as `628720b4567133e53ea97a3f184a0cf1fbc8c617`; publisher #47406626938 SUCCESS.
+- Release read-back: v10.28-r3 prerelease=false, draft=false, GitHub Latest; tag target unchanged `18a3109524e5ca935d05e89f65baf6f9171d1747`; all 8 asset IDs/SHA-256 unchanged.
+- Promotion initially exposed 23 historical tests hard-coded to stable marker 10.27-r4; only those release-boundary expectations were synchronized to 10.28-r3. Feature assertions/business code were not weakened or changed. Final promotion head passed START/Windows/Win7/macOS + Defender/integrity.
+- Public complete docs sync started: README/status/release/recovery + all user/admin guides in all project languages. No product code change in docs closeout.

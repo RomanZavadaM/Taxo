@@ -1,10 +1,10 @@
 # Випуски Taxo
 
-**Стан:** 04.12.2026: Stable/Latest v10.27-r4; Current Test v10.28-r3, exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 assets, prerelease=true; publisher #47402635644 SUCCESS.
+**Стан:** 04.12.2026: Stable/Latest v10.28-r3, exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 unchanged assets, prerelease=false, GitHub Latest; promotion publisher #47406626938 SUCCESS. Окремого новішого Current Test немає.
 
 | Лінія | Версія | Призначення |
 |---|---|---|
-| Test / prerelease | [10.28-r3](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r3) | Architecture-only Issue #290: route schedule/time helpers moved to `src/taxo/route_schedule.py`; legacy `main.<name>` preserved; `main.py` 15 580 → 15 473; exact target `18a3109524e5ca935d05e89f65baf6f9171d1747`; 8 assets; START 1912/1912 + platform/security PASS; publisher #47402635644. |
+| Стабільна / Latest | [10.28-r3](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r3) | Stable cumulative r1+r2+r3: readable prepared DOCX/PDF filenames without internal IDs + architecture-only route schedule/time extraction to `src/taxo/route_schedule.py`; exact target `18a3109524e5ca935d05e89f65baf6f9171d1747`; 8 unchanged assets; START 1912/1912 + platform/security PASS; Test publisher #47402635644; promotion #47406626938; prerelease=false; GitHub Latest. |
 | Test / prerelease | [10.28-r2](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r2) | Issue #164 filename-only slice: prepared PDF uses timestamp + `редакція-N`, no internal ID; exact target `22b0a5c01f2945b8ce6716474295a01472d2b25a`; 8 assets; START 1905/1905 + platform/security PASS; publisher #47385836304 attempt 2. |
 | Test / prerelease | [10.28-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r1) | Issue #164 filename-only slice: prepared DOCX suggested name removes internal snapshot ID and uses timestamp + edit revision; exact target `170a7fa48aabf40c2707aca0d5c604034f62b1a8`; 8 assets; START 1904/1904 + platform/security PASS; publisher #47368111404. |
 | Test / prerelease | [10.27-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r10) | Issue #164 filename-only slice: editable prepared-DOCX copy uses Ukrainian `копія-для-редагування`; exact target `57a22e7a3456afb5763748b1daa9de6de986b0eb`; 8 assets; START 1899/1899 + platform/security PASS; publisher #47354066832. |
