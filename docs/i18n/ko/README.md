@@ -4,10 +4,12 @@
 
 ## 현재 버전
 - **Stable / Latest:** 10.27-r4
-- **Current Test:** 10.27-r8, 정확한 소스 `a1f2eb2a045e44a86e55f0e6cb83077bcf0bbd48`, asset 8개, prerelease=true, publisher #47188508045 SUCCESS
+- **Current Test:** 10.27-r9, 정확한 소스 `4529ee2b3e8fee2b8a402ec3036882e30dca0efa`, asset 8개, prerelease=true, publisher #47288274106 SUCCESS
 - r8는 Control №340의 제안 PDF 파일명만 `Контроль_340_YYYY-MM_<이름>.pdf`로 변경하며 계산과 PDF 내용은 바뀌지 않습니다.
 - Issue #164는 더 넓은 UX/보고서 파일명 작업을 위해 열려 있고, Issue #556은 수동 DPI/내비게이션 검수를 위해 열려 있습니다.
-- 이전 Test: 10.27-r7
+- 이전 Test: 10.27-r8
+
+- r9는 이름이 없는 단일 직원의 간단한 월간 일정 파일명 대체값만 `працівник-<인사번호>` 또는 `працівник-<Taxo-ID>`로 바꿉니다. 데이터와 문서 내용은 변경되지 않습니다.
 
 ## 가이드
 - [빠른 시작](guides/QUICK_START.md)

@@ -1,6 +1,13 @@
 # Estado del producto Taxo
 
-**Stable / Latest:** 10.27-r4, fuente exacta `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 assets, GitHub Latest. **Current Test:** 10.27-r8, fuente exacta `a1f2eb2a045e44a86e55f0e6cb83077bcf0bbd48`, 8 assets, prerelease=true; publisher #47188508045 SUCCESS.
+**Stable / Latest:** 10.27-r4, fuente exacta `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 assets, GitHub Latest. **Current Test:** 10.27-r9, fuente exacta `4529ee2b3e8fee2b8a402ec3036882e30dca0efa`, 8 assets, prerelease=true; publisher #47288274106 SUCCESS.
+
+## 10.27-r9 — fallback del nombre del horario mensual simple
+- para un solo empleado sin nombre ya no se propone `ID-...`;
+- con número de personal: `працівник-<número-de-personal>`;
+- sin nombre ni número de personal: `працівник-<Taxo-ID>`;
+- no cambian los nombres de empleados con nombre ni las selecciones múltiples, los datos, PDF/XLSX, DB/esquema, plan/real o almacenamiento/copias;
+- Issue #164 sigue abierto para la línea UX/nombres de informes más amplia.
 
 ## 10.27-r8 — nombre de Control №340
 - nombre PDF sugerido: `Контроль_340_YYYY-MM_<nombre>.pdf`;

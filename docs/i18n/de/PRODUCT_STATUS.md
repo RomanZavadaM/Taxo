@@ -1,6 +1,13 @@
 # Taxo — Produktstatus
 
-**Stable / Latest:** 10.27-r4, exakte Quelle `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 Assets, GitHub Latest. **Current Test:** 10.27-r8, exakte Quelle `a1f2eb2a045e44a86e55f0e6cb83077bcf0bbd48`, 8 Assets, prerelease=true; Publisher #47188508045 SUCCESS.
+**Stable / Latest:** 10.27-r4, exakte Quelle `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 Assets, GitHub Latest. **Current Test:** 10.27-r9, exakte Quelle `4529ee2b3e8fee2b8a402ec3036882e30dca0efa`, 8 Assets, prerelease=true; Publisher #47288274106 SUCCESS.
+
+## 10.27-r9 — Dateinamen-Fallback des einfachen Monatsplans
+- Bei einem einzelnen Mitarbeiter ohne Namen wird `ID-...` nicht mehr vorgeschlagen.
+- Mit Personalnummer: `працівник-<Personalnummer>`.
+- Ohne Name und Personalnummer: `працівник-<Taxo-ID>`.
+- Benannte Mitarbeiter, Mehrfachauswahl, Plandaten, PDF/XLSX-Inhalte, DB/Schema, Plan/Ist und Speicher/Backup bleiben unverändert.
+- Issue #164 bleibt für die breitere UX-/Berichtsnamenslinie offen.
 
 ## 10.27-r8 — Dateiname für Kontrolle №340
 - vorgeschlagener PDF-Dateiname: `Контроль_340_YYYY-MM_<Name>.pdf`;

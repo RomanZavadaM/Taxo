@@ -1,6 +1,13 @@
 # Taxo 产品状态
 
-**Stable / Latest：** 10.27-r4，精确源码 `10ee33ff66d8f79757ab40291ea7f709951421bb`，8 个 assets，GitHub Latest。**Current Test：** 10.27-r7，精确源码 `a1f2eb2a045e44a86e55f0e6cb83077bcf0bbd48`，8 个 assets，prerelease=true，publisher #47188508045 SUCCESS。
+**Stable / Latest：** 10.27-r4，精确源码 `10ee33ff66d8f79757ab40291ea7f709951421bb`，8 个 assets，GitHub Latest。**Current Test：** 10.27-r9，精确源码 `4529ee2b3e8fee2b8a402ec3036882e30dca0efa`，8 个 assets，prerelease=true，publisher #47288274106 SUCCESS。
+
+## 10.27-r9 — 简单月度工作计划文件名回退
+- 单个员工姓名为空时，不再建议 `ID-...`。
+- 有人员编号：`працівник-<人员编号>`。
+- 姓名和人员编号都为空：`працівник-<Taxo-ID>`。
+- 有姓名员工、多员工选择、计划数据、PDF/XLSX 内容、数据库/模式、计划/实际、存储/备份均不变。
+- Issue #164 继续保持开放，用于更广泛的 UX/报告命名工作。
 
 ## 10.27-r8 — Control №340 文件名
 - 建议 PDF 文件名：`Контроль_340_YYYY-MM_<姓名>.pdf`；

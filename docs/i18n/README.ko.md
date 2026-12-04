@@ -8,9 +8,13 @@ Taxo는 운송 사업자를 위한 데스크톱 시스템입니다. 직원과 �
 
 **Stable / Latest:** [Taxo 10.27-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4), 변경되지 않은 canonical asset 8개, 정확한 제품 소스 `10ee33ff66d8f79757ab40291ea7f709951421bb`, prerelease=false, GitHub Latest입니다. exact-source START 1876/1876, Windows, Windows 7, macOS Intel/ARM 및 Windows/Win7 Defender·무결성 검사를 통과했고 promotion publisher #47096686322도 성공했습니다.
 
-**Current Test:** [Taxo 10.27-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r8), 정확한 소스 `a1f2eb2a045e44a86e55f0e6cb83077bcf0bbd48`, asset 8개, prerelease=true, publisher #47188508045 성공. Stable/Latest는 10.27-r4입니다.
+**Current Test:** [Taxo 10.27-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r9), 정확한 소스 `4529ee2b3e8fee2b8a402ec3036882e30dca0efa`, asset 8개, prerelease=true, publisher #47288274106 성공. Stable/Latest는 10.27-r4입니다.
 
 **이전 Stable / rollback:** v10.27-r1은 변경 없이 보존됩니다.
+
+## 10.27-r9 변경 사항
+
+**인사 → 간단한 근무 일정**에서 이름이 비어 있는 단일 직원의 PDF/XLSX 제안 파일명에 더 이상 기술적인 `ID-...`가 사용되지 않습니다. 인사 번호가 있으면 `працівник-<인사번호>`, 이름과 인사 번호가 모두 없으면 `працівник-<Taxo-ID>`를 사용합니다. 이름이 있는 직원과 여러 직원 선택의 파일명 규칙은 그대로입니다. 일정 데이터, PDF/XLSX 내용, DB/스키마, 계획/실적, 저장/백업 및 공식 우크라이나어 출력 양식은 변경되지 않습니다.
 
 ## r8 변경 사항
 

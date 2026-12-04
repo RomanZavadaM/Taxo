@@ -1,6 +1,6 @@
 # PROJECT_STATE — Taxo
 
-**Підтверджено 03.12.2026: Stable/Latest = v10.27-r4; Current Test = v10.27-r8, exact product source `a1f2eb2a045e44a86e55f0e6cb83077bcf0bbd48`, 8 canonical assets, prerelease=true.**
+**Підтверджено 04.12.2026: Stable/Latest = v10.27-r4; Current Test = v10.27-r9, exact product source `4529ee2b3e8fee2b8a402ec3036882e30dca0efa`, 8 canonical assets, prerelease=true.**
 
 ## Поточний Stable
 - `v10.27-r4`
@@ -9,13 +9,14 @@
 - previous Stable / rollback: `v10.27-r1`
 - `.release/stable-current = 10.27-r4`
 
-## Current Test — 10.27-r8
-- exact immutable source: `a1f2eb2a045e44a86e55f0e6cb83077bcf0bbd48`;
-- product PR #801 merged as this exact release target;
-- 8 canonical assets; prerelease=true; publisher #47188508045 SUCCESS;
-- exact-source START/Windows/Win7/macOS SUCCESS;
-- release trigger #802 → `b4c0ee8a2d2d5aa19ef70ac1761ebb5b0646f07d`;
-- scope: Control №340 suggested PDF filename is `Контроль_340_YYYY-MM_<ПІБ>.pdf`; calculation and PDF contents unchanged.
+## Current Test — 10.27-r9
+- exact immutable source: `4529ee2b3e8fee2b8a402ec3036882e30dca0efa`;
+- product PR #805 merged as this exact release target;
+- 8 canonical assets; prerelease=true; publisher #47288274106 SUCCESS;
+- exact-source START **1894/1894**, Windows, Win7 and macOS SUCCESS; Defender/integrity PASS;
+- release trigger PR #806 merged as `4d050e525b5769396a1c97d3ece77c28bf6b9907`;
+- scope: simple monthly schedule single-employee filename fallback uses `працівник-<personnel_no>` or `працівник-<Taxo employee_id>` when ПІБ is blank; named and multi-employee contracts unchanged;
+- DB/schema, plan/fact, storage/backup and output contents unchanged; no new logic in `main.py`.
 
 ## Unified document catalog — current source families
 - `paper`

@@ -1,25 +1,22 @@
 # HANDOFF_CURRENT — Taxo
 
-**03.12.2026 — Stable/Latest = v10.27-r4; Current Test = v10.27-r8.**
+**04.12.2026 — Stable/Latest = v10.27-r4; Current Test = v10.27-r9.**
 
 ## Підтверджена база
 - Stable/Latest: `v10.27-r4`, exact source `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 assets, prerelease=false, GitHub Latest.
-- Current Test: `v10.27-r8`, exact immutable product source `a1f2eb2a045e44a86e55f0e6cb83077bcf0bbd48`, 8 assets, prerelease=true, draft=false.
-- Product PR #801 merged as exact release target `a1f2eb2a045e44a86e55f0e6cb83077bcf0bbd48`.
-- Exact-source START #47184439040 — **1892/1892 PASS**; Windows/Win7/macOS SUCCESS.
-- Release-trigger PR #802 merged as `b4c0ee8a2d2d5aa19ef70ac1761ebb5b0646f07d`; publisher #47188508045 SUCCESS.
-- `.release/stable-current = 10.27-r4`; `.release/full-current = 10.27-r8`.
-- r8 scope: «Контроль №340» suggested PDF filename is `Контроль_340_YYYY-MM_<ПІБ>.pdf`; calculations and PDF contents unchanged.
-- Issue #164 remains OPEN for wider UX/report naming.
-- Issue #556 remains OPEN for broader/manual DPI/navigation acceptance.
-- Issue #290 remains the modularity boundary.
+- Current Test: `v10.27-r9`, exact immutable product source `4529ee2b3e8fee2b8a402ec3036882e30dca0efa`, 8 assets, prerelease=true, draft=false.
+- Product PR #805 merged as exact release target `4529ee2b3e8fee2b8a402ec3036882e30dca0efa`.
+- Exact-source START — **1894/1894 PASS**; Windows/Win7/macOS SUCCESS; Defender/integrity PASS.
+- Release-trigger PR #806 merged as `4d050e525b5769396a1c97d3ece77c28bf6b9907`; publisher #47288274106 SUCCESS.
+- `.release/stable-current = 10.27-r4`; `.release/full-current = 10.27-r9`.
+- r9 scope: простий місячний графік для одного працівника без ПІБ використовує `працівник-<табельний-номер>` або `працівник-<Taxo-ID>` замість технічного `ID-...`.
+- Named employee і multi-employee filename contracts не змінені; DB/schema, plan/fact, storage/backup і contents документів не змінені.
+- Issue #164 remains OPEN for wider UX/report naming; #556 remains OPEN; #290 remains modularity boundary.
 
-## Recovery r8 TEST — CLOSED / COMPLETE
-- Public docs/recovery foundation: `1ba795120eedcd535e176ddf0344887e15209036`.
-- Private recovery anchor: `175bb3ad89ddb4ee265eb2289c0827e23866588b`.
-- Drive: `40_CURRENT_DOCS_2026-12-03_10.27-r8_TEST` / `1vlsGKuD-RHSnUE-SgO1iktUU2Lk7eKpp`.
-- Exactly 10 standard documents; first and repeated full read-back **10/10 PASS**.
-- Final same-folder refresh after this public marker is mirror verification only.
+## Recovery r9 TEST — IN PROGRESS
+- Public multilingual docs/recovery synchronization is being completed after confirmed publication.
+- Next required checkpoint: private TAXO_PROFILE/DEVELOPMENT_LOG → separate Drive folder with exactly 10 standard recovery documents → first 10/10 → TAXO_PROFILE refresh → repeated 10/10 → final public closeout → final mirror 10/10.
+- До повного CLOSED / COMPLETE **не починати 10.27-r10**.
 
 ## Next
-After final mirror verification, perform a fresh live backlog audit. The next product revision must be **10.27-r9**; do not reuse r8. Stable r4 does not move without explicit owner instruction.
+Finish r9 recovery only. Stable r4 does not move without explicit owner instruction.

@@ -2,14 +2,15 @@
 
 **Stable / Latest:** [10.27-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4), exact product source `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 unchanged canonical assets, prerelease=false, GitHub Latest.
 
-**Current main / Current Test source:** 10.27-r8; exact immutable product/release source `a1f2eb2a045e44a86e55f0e6cb83077bcf0bbd48`; START 1892/1892 + Windows/Win7/macOS PASS. Stable/Latest remains 10.27-r4.
+**Current main / Current Test source:** 10.27-r9; exact immutable product/release source `4529ee2b3e8fee2b8a402ec3036882e30dca0efa`; START 1894/1894 + Windows/Win7/macOS PASS. Stable/Latest remains 10.27-r4.
 
-**Current Test release:** [10.27-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r8), exact source `a1f2eb2a045e44a86e55f0e6cb83077bcf0bbd48`, 8 assets, prerelease=true; publisher #47188508045 SUCCESS.
+**Current Test release:** [10.27-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r9), exact source `4529ee2b3e8fee2b8a402ec3036882e30dca0efa`, 8 assets, prerelease=true; publisher #47288274106 SUCCESS.
 
 **Previous Stable / rollback:** [10.27-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r1), exact source `2aed24532792c5c94a6a235ab69961891f1e30da`.
 
 **Older rollback:** [10.26-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r4).
 
+- [Примітки 10.27-r9](RELEASE_NOTES_v10.27-r9.md)
 - [Примітки 10.27-r8](RELEASE_NOTES_v10.27-r8.md)
 - [Примітки 10.27-r7](RELEASE_NOTES_v10.27-r7.md)
 - [Примітки 10.27-r6](RELEASE_NOTES_v10.27-r6.md)

@@ -18,18 +18,24 @@
 - Windows/Win7 Defender та post-scan integrity — PASS;
 - попередній Stable `10.27-r1` зберігається як rollback checkpoint.
 
-### Current Test — 10.27-r8
+### Current Test — 10.27-r9
 
-**[Taxo 10.27-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r8)** — Test / prerelease.
+**[Taxo 10.27-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r9)** — Test / prerelease.
 
-- exact immutable product source: `a1f2eb2a045e44a86e55f0e6cb83077bcf0bbd48`;
+- exact immutable product source: `4529ee2b3e8fee2b8a402ec3036882e30dca0efa`;
 - 8 canonical assets;
 - `prerelease=true`; Stable/Latest лишається **10.27-r4**;
-- exact-source START — **1892/1892 PASS**;
+- exact-source START — **1894/1894 PASS**;
 - Windows, Windows 7, macOS Intel/ARM — SUCCESS;
-- publisher #47188508045 — SUCCESS.
+- publisher #47288274106 — SUCCESS.
 
 Усі основні посилання на встановлення нижче й далі ведуть на **Stable 10.27-r4**.
+
+## Що змінилось у 10.27-r9
+
+У **Персонал → Простий графік роботи** для одного працівника без ПІБ запропоноване ім’я PDF/XLSX більше не використовує технічне `ID-...`: якщо є табельний номер — використовується `працівник-<табельний-номер>`, а якщо немає і ПІБ, і табельного номера — `працівник-<Taxo-ID>`.
+
+Це filename-only UX slice Issue #164. Для працівника з ПІБ і для групових файлів чинні назви не змінені; дані графіка, PDF/XLSX-вміст, DB/schema, plan/fact, storage/backup та офіційні українські форми не змінені. Логіка лишається у `src/taxo/personnel_month_schedule_r8.py`; нової логіки у `main.py` немає.
 
 ## Що змінилось у 10.27-r8
 

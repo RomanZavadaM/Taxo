@@ -8,9 +8,13 @@ Taxo 是面向运输企业的桌面系统：员工与车辆、排班与工作时
 
 **Stable / Latest：** [Taxo 10.27-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4)，8 个未改变的规范发布文件，精确产品源码 `10ee33ff66d8f79757ab40291ea7f709951421bb`，`prerelease=false`，GitHub Latest。精确源码 START 1876/1876 通过；Windows、Windows 7、macOS Intel/ARM 以及 Windows/Win7 Defender 与完整性检查均通过；promotion publisher #47096686322 成功。
 
-**Current Test：** [Taxo 10.27-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r8)，精确源码 `a1f2eb2a045e44a86e55f0e6cb83077bcf0bbd48`，8 个 assets，prerelease=true，publisher #47188508045 成功。Stable/Latest 仍为 10.27-r4。
+**Current Test：** [Taxo 10.27-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r9)，精确源码 `4529ee2b3e8fee2b8a402ec3036882e30dca0efa`，8 个 assets，prerelease=true，publisher #47288274106 成功。Stable/Latest 仍为 10.27-r4。
 
 **上一 Stable / rollback：** v10.27-r1 保持不变。
+
+## 10.27-r9 的变化
+
+在 **人员 → 简单工作计划** 中，单个员工姓名为空时，建议的 PDF/XLSX 文件名不再使用技术性的 `ID-...`。如果有人员编号，则使用 `працівник-<人员编号>`；如果姓名和人员编号都为空，则使用 `працівник-<Taxo-ID>`。有姓名的员工和多员工文件名规则保持不变。计划数据、PDF/XLSX 内容、数据库/模式、计划/实际、存储/备份以及乌克兰语官方输出表单均不改变。
 
 ## 10.27-r8 变化
 

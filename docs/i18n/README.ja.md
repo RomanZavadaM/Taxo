@@ -8,9 +8,13 @@ Taxo は運送事業者向けのデスクトップシステムです。従業員
 
 **Stable / Latest:** [Taxo 10.27-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4)、変更されていない canonical assets 8 個、正確な product source `10ee33ff66d8f79757ab40291ea7f709951421bb`、prerelease=false、GitHub Latest です。exact-source START は 1876/1876、Windows、Windows 7、macOS Intel/ARM、Windows/Win7 Defender・integrity gate は成功し、promotion publisher #47096686322 も成功しました。
 
-**Current Test:** [Taxo 10.27-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r8)、正確な source `a1f2eb2a045e44a86e55f0e6cb83077bcf0bbd48`、8 assets、prerelease=true、publisher #47188508045 成功。Stable/Latest は 10.27-r4 のままです。
+**Current Test:** [Taxo 10.27-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r9)、正確な source `4529ee2b3e8fee2b8a402ec3036882e30dca0efa`、8 assets、prerelease=true、publisher #47288274106 成功。Stable/Latest は 10.27-r4 のままです。
 
 **以前の Stable / rollback:** v10.27-r1 は変更せず保持されます。
+
+## 10.27-r9 の変更点
+
+**人事 → 簡易勤務表**で、氏名が空の単一従業員に提案される PDF/XLSX ファイル名から技術的な `ID-...` を廃止しました。人事番号がある場合は `працівник-<人事番号>`、氏名も人事番号もない場合は `працівник-<Taxo-ID>` を使用します。氏名がある従業員と複数従業員のファイル名規則は変更されません。勤務表データ、PDF/XLSX 内容、DB/スキーマ、計画/実績、保存/バックアップ、公式ウクライナ語出力フォームも変更されません。
 
 ## r8 の変更内容
 
