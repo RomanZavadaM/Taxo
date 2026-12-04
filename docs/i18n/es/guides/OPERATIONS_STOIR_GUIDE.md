@@ -1,5 +1,7 @@
 # Operaciones y STOIR
 
+> **Current Test 10.28-r4:** cambio solo de arquitectura Issue #290 — las conversiones de duración pasan a `src/taxo/duration_values.py`; comportamiento, DB/esquema, plan/fact y storage no cambian. Stable/Latest sigue en **10.28-r3**.
+
 Operaciones cubre rutas, pares conductor–vehículo, hojas de ruta, órdenes y documentos preparados.
 
 Las órdenes pueden contener varios empleados/vehículos y pares explícitos; participantes se editan. El papel firmado es la fuente primaria cuando el proceso de empresa así lo define.
