@@ -1,5 +1,7 @@
 # Troubleshooting
 
+> **Current Test 10.28-r4:** architecture-only Issue #290 — duration-value conversions moved to `src/taxo/duration_values.py`; user behavior, DB/schema, plan/fact and storage are unchanged. Stable/Latest remains **10.28-r3**.
+
 ## Taxo does not start
 Make sure the full package was extracted/installed. For START.bat, do not run from inside a ZIP and verify that requirements and `taxo_app.py` are beside it.
 
