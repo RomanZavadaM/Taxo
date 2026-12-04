@@ -1,14 +1,16 @@
 # CHECKPOINT_CURRENT — Taxo
 
-**04.12.2026 — Stable/Latest v10.27-r4; Current Test v10.28-r3.**
+**04.12.2026 — Stable/Latest v10.28-r3; окремого новішого Current Test немає.**
 
 ## Exact anchors
-- Stable: `v10.27-r4` / `10ee33ff66d8f79757ab40291ea7f709951421bb` / 8 assets / GitHub Latest.
-- Current Test: `v10.28-r3` / `18a3109524e5ca935d05e89f65baf6f9171d1747` / 8 assets / prerelease=true / draft=false.
+- Stable: `v10.28-r3` / `18a3109524e5ca935d05e89f65baf6f9171d1747` / 8 unchanged assets / prerelease=false / GitHub Latest.
+- Previous Stable / rollback: `v10.27-r4` / `10ee33ff66d8f79757ab40291ea7f709951421bb`.
 - Product PR #825 → exact immutable release target `18a3109524e5ca935d05e89f65baf6f9171d1747`.
 - Exact-source START **1912/1912 PASS**; Windows/Win7/macOS Intel/ARM SUCCESS; Windows/Win7 Defender + post-scan integrity PASS.
-- Release trigger #826 → `8d79a97e5ac0ffb81d7af3afaa80dcf455768555`; publisher #47402635644 SUCCESS.
-- markers: stable `10.27-r4`; full `10.28-r3`.
+- Full Test publisher #47402635644 SUCCESS.
+- Stable promotion PR #829 → `628720b4567133e53ea97a3f184a0cf1fbc8c617`; publisher #47406626938 SUCCESS.
+- markers: stable `10.28-r3`; full `10.28-r3`.
+- Existing 8 asset IDs/SHA-256 reused; no rebuild/tag move/revision reuse.
 
 ## r3 architecture slice
 - Issue #290 behavior-preserving extraction.
@@ -19,8 +21,8 @@
 - No UI/business behavior, DB/schema, plan/fact, storage/backup, user-data or official-output change.
 - Issue #290 remains OPEN for the wider modularity program.
 
-## Recovery 10.28-r3 TEST — IN PROGRESS
-- Publication verified; Stable/Latest remains v10.27-r4.
-- Public multilingual docs synchronization is in progress.
-- Next: private profile/history and separate Drive checkpoint №45 with exactly 10 standard recovery documents, first/repeated/final read-backs.
-- No 10.28-r4 code before recovery is CLOSED / COMPLETE.
+## Recovery 10.28-r3 STABLE — IN PROGRESS
+- Stable promotion verified live.
+- Public complete documentation synchronization is the current step.
+- Next: private profile/history → Stable Drive checkpoint with exactly 10 standard recovery documents → repeated 10/10 read-back → final public checkpoint → final same-folder mirror/read-back → CLOSED / COMPLETE.
+- Не починати 10.28-r4 до CLOSED / COMPLETE.

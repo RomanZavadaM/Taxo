@@ -1,22 +1,24 @@
 # PROJECT_STATE — Taxo
 
-**Підтверджено 04.12.2026: Stable/Latest = v10.27-r4; Current Test = v10.28-r3, exact product source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 canonical assets, prerelease=true.**
+**Підтверджено 04.12.2026: Stable/Latest = v10.28-r3, exact product source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 unchanged canonical assets, prerelease=false, GitHub Latest. Окремого новішого Current Test немає.**
 
 ## Поточний Stable
-- `v10.27-r4`
-- exact immutable product source: `10ee33ff66d8f79757ab40291ea7f709951421bb`
-- 8 canonical assets; prerelease=false; GitHub Latest
-- previous Stable / rollback: `v10.27-r1`
-- `.release/stable-current = 10.27-r4`
+- `v10.28-r3`
+- exact immutable product source: `18a3109524e5ca935d05e89f65baf6f9171d1747`
+- 8 canonical assets; IDs/SHA-256 reused from verified Test
+- START **1912/1912 PASS**
+- Windows / Windows 7 / macOS Intel+ARM — SUCCESS
+- Defender/integrity PASS
+- promotion PR #829 → `628720b4567133e53ea97a3f184a0cf1fbc8c617`; publisher #47406626938 SUCCESS
+- previous Stable / rollback: `v10.27-r4`
+- `.release/stable-current = 10.28-r3`
+- `.release/full-current = 10.28-r3`
 
-## Current Test — 10.27-r9
-- exact immutable source: `4529ee2b3e8fee2b8a402ec3036882e30dca0efa`;
-- product PR #805 merged as this exact release target;
-- 8 canonical assets; prerelease=true; publisher #47288274106 SUCCESS;
-- exact-source START **1894/1894**, Windows, Win7 and macOS SUCCESS; Defender/integrity PASS;
-- release trigger PR #806 merged as `4d050e525b5769396a1c97d3ece77c28bf6b9907`;
-- scope: simple monthly schedule single-employee filename fallback uses `працівник-<personnel_no>` or `працівник-<Taxo employee_id>` when ПІБ is blank; named and multi-employee contracts unchanged;
-- DB/schema, plan/fact, storage/backup and output contents unchanged; no new logic in `main.py`.
+## Stable 10.28-r3 scope
+- r1: prepared DOCX suggested filename no longer exposes internal snapshot ID.
+- r2: prepared PDF suggested filename no longer exposes internal document ID.
+- r3: behavior-preserving Issue #290 extraction of shared route schedule/time helpers to `src/taxo/route_schedule.py`; `main.py` 15 580 → 15 473.
+- No r3 UI/business behavior, DB/schema, plan/fact, storage/backup, user-data or official-output change.
 
 ## Unified document catalog — current source families
 - `paper`

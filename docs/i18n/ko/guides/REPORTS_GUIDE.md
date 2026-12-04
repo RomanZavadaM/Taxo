@@ -29,3 +29,10 @@ Taxo는 `<원본이름>_копія-для-редагування.docx`를 제안
 
 ## Prepared PDF 파일명 — 10.28-r2
 관리된 prepared-document PDF 사본에는 `<제목>_YYYY-MM-DD_HH-MM-SS_редакція-N.pdf`가 제안됩니다. 오래된 시간 값을 읽을 수 없으면 `дата-невідома`를 사용합니다. 내부 문서 ID는 더 이상 표시되지 않으며 PDF 내용과 provenance는 변경되지 않습니다.
+
+## Stable 10.28-r3 — 업데이트
+
+- Stable / Latest는 **v10.28-r3**, exact product source는 `18a3109524e5ca935d05e89f65baf6f9171d1747`, 검증된 asset은 8개입니다.
+- v10.27-r4 대비 r1/r2는 준비된 DOCX/PDF의 제안 파일명에서 내부 ID를 제거하고 읽기 쉽게 만들며, r3은 아키텍처 전용으로 route schedule/time helper를 `src/taxo/route_schedule.py`로 이동합니다.
+- r3은 UI/업무 동작, DB/schema, plan/fact, workspace/storage, 사용자 데이터, 공식 우크라이나어 출력 양식을 변경하지 않습니다.
+- workspace 데이터는 release와 분리되어 있습니다. 업데이트 전 backup을 만들고, 데이터 마이그레이션은 필요하지 않습니다.

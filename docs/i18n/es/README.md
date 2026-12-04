@@ -5,8 +5,8 @@ Este árbol contiene la documentación actual de Taxo en español. El ucraniano 
 - r3 es un cambio solo de arquitectura para Issue #290: los helpers de horario de ruta/tiempo se movieron a `src/taxo/route_schedule.py`; `main.py` 15.580 → 15.473; comportamiento, DB/esquema y almacenamiento no cambian.
 
 ## Estado actual de la versión
-- **Stable / Latest:** 10.27-r4.
-- **Current Test:** 10.28-r3, fuente exacta `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 assets, prerelease=true; publisher #47402635644 SUCCESS; START 1912/1912 + Windows/Win7/macOS y Defender/integridad PASS.
+- **Stable / Latest:** 10.28-r3, fuente exacta `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 assets sin cambios, prerelease=false, GitHub Latest; promoción #47406626938 SUCCESS.
+- **Current Test:** no hay un Current Test separado más reciente; 10.28-r3 es Stable/Latest.
 - r1 elimina el ID interno del snapshot del nombre sugerido del DOCX preparado y usa fecha/hora legible + revisión.
 - Issue #164 sigue abierto; Issue #556 sigue abierto para aceptación manual DPI/navegación.
 - Test anterior: 10.28-r2.

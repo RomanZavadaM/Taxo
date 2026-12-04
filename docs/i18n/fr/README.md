@@ -5,8 +5,8 @@ Cet arbre contient la documentation actuelle de Taxo en français. L’ukrainien
 - r3 est une tranche uniquement architecturale de l’Issue #290 : les helpers de planification de route/temps ont été déplacés vers `src/taxo/route_schedule.py` ; `main.py` 15 580 → 15 473 ; comportement, DB/schéma et stockage inchangés.
 
 ## État actuel de la version
-- **Stable / Latest :** 10.27-r4.
-- **Current Test :** 10.28-r3, source exacte `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 assets, prerelease=true ; publisher #47402635644 SUCCESS ; START 1912/1912 + Windows/Win7/macOS et Defender/intégrité PASS.
+- **Stable / Latest :** 10.28-r3, source exacte `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 assets inchangés, prerelease=false, GitHub Latest ; promotion #47406626938 SUCCESS.
+- **Current Test :** aucun Current Test séparé plus récent ; 10.28-r3 est Stable/Latest.
 - r1 retire l’identifiant interne du snapshot du nom proposé du DOCX préparé et utilise un horodatage lisible + la révision.
 - Issue #164 reste ouverte ; Issue #556 reste ouverte pour la validation manuelle DPI/navigation.
 - Test précédent : 10.28-r2.

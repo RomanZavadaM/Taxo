@@ -5,8 +5,8 @@
 - r3 は Issue #290 のアーキテクチャのみの変更です。ルートスケジュール/時間ヘルパーを `src/taxo/route_schedule.py` に移し、`main.py` は 15,580 → 15,473 行になりました。動作、DB/schema、storage は変更していません。
 
 ## 現在のリリース状態
-- **Stable / Latest:** 10.27-r4.
-- **Current Test:** 10.28-r3、exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`、8 assets、prerelease=true。publisher #47402635644 SUCCESS。START 1912/1912 + Windows/Win7/macOS、Defender/integrity PASS。
+- **Stable / Latest:** 10.28-r3、exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`、変更なしの 8 assets、prerelease=false、GitHub Latest。promotion #47406626938 SUCCESS。
+- **Current Test:** より新しい別の Current Test はありません。10.28-r3 が Stable/Latest です。
 - r1 は準備済み DOCX の提案ファイル名から内部 snapshot ID を除き、読みやすい時刻 + 編集 revision を使用します。
 - Issue #164 は広い UX/ファイル名作業のため OPEN、Issue #556 は手動 DPI/ナビゲーション確認のため OPEN です。
 - 以前の Test: 10.28-r2.

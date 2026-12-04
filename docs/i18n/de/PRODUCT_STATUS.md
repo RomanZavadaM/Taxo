@@ -1,6 +1,6 @@
 # Taxo — Produktstatus
 
-**Stable / Latest:** 10.27-r4, exakte Quelle `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 Assets, GitHub Latest. **Current Test:** 10.28-r3, exakte Quelle `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 Assets, prerelease=true; Publisher #47402635644 SUCCESS.
+**Stable / Latest:** 10.28-r3, exakte Quelle `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 unveränderte Assets, prerelease=false, GitHub Latest; Promotion #47406626938 SUCCESS. **Current Test:** keiner neuer.
 
 ## 10.28-r3 — Routenplan-Architektur
 - `time_to_minutes`, `parse_hhmm`, `ROUTE_POINT_TYPES`, `parse_route_schedule_text` und `route_schedule_to_text` wurden gemeinsam nach `src/taxo/route_schedule.py` verschoben;

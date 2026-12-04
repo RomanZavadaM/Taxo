@@ -1,6 +1,6 @@
 # 快速开始 — Taxo
 
-日常工作请使用 **Stable/Latest 10.27-r4**。没有单独的更新 Current Test；下一可用修订为 10.27-r5。
+日常工作请使用 **Stable/Latest 10.28-r3**。目前没有更新的独立 Current Test。
 
 Windows 提供 Setup 和 Portable；Windows 7 SP1 x64 使用专用 Windows7_x64 包；macOS 提供 arm64/x86_64 包。START.bat 主要用于源码测试。不要直接在 ZIP 中运行 START.bat，应先完整解压。
 
@@ -8,8 +8,15 @@ Windows 提供 Setup 和 Portable；Windows 7 SP1 x64 使用专用 Windows7_x64 
 
 建议按以下顺序填写：企业 → 员工/驾驶员 → 车辆 → 路线 → 文档编号 → 排班 → 工作时间。在正式使用、大批量修改或升级之前建立备份。
 
-Stable 10.27-r4 支持乌克兰语、英语、德语、西班牙语、法语、韩语、日语和简体中文。在菜单中选择**语言**，选择会保存并在重新启动后生效。本地化只改变显示文本，不会改写工作数据或官方乌克兰语输出表单。
+Stable 10.28-r3 支持乌克兰语、英语、德语、西班牙语、法语、韩语、日语和简体中文。在菜单中选择**语言**，选择会保存并在重新启动后生效。本地化只改变显示文本，不会改写工作数据或官方乌克兰语输出表单。
 
 SMB/NAS 必须遵守工作空间锁。OneDrive/Dropbox/Google Drive：先关闭第一台电脑的 Taxo，等待同步完成，再在第二台电脑打开。
 
 升级后请检查启动、工作空间、一个人员角色、一个考勤日、一份车辆文档、文档目录以及备份/恢复。
+
+## Stable 10.28-r3 — 更新
+
+- Stable / Latest 为 **v10.28-r3**，exact product source 为 `18a3109524e5ca935d05e89f65baf6f9171d1747`，共有 8 个已验证 assets。
+- 相比 v10.28-r3，r1/r2 让已准备 DOCX/PDF 的建议文件名更易读并移除内部 ID；r3 仅做架构调整，将 route schedule/time helpers 移到 `src/taxo/route_schedule.py`。
+- r3 不改变 UI/业务行为、DB/schema、plan/fact、workspace/storage、用户数据或官方乌克兰语输出表单。
+- workspace 数据始终位于 release 之外。升级前请备份；本版本无需数据迁移。

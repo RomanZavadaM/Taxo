@@ -1,15 +1,16 @@
 # Taxo — стан продукту
 
-**Актуально 04.12.2026:** Stable/Latest — **v10.27-r4**, exact source `10ee33ff66d8f79757ab40291ea7f709951421bb`; Current Test — **v10.28-r3**, exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 assets, prerelease=true, publisher #47402635644 SUCCESS.
+**Актуально 04.12.2026:** Stable/Latest — **v10.28-r3**, exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`; 8 canonical assets; prerelease=false; GitHub Latest; promotion publisher #47406626938 SUCCESS. Окремого новішого Current Test немає.
 
 ## Версії
-- **Stable / Latest:** [v10.27-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4)
-- **Current Test:** [v10.28-r3](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r3)
-- r3 exact source: `18a3109524e5ca935d05e89f65baf6f9171d1747`
-- r3 assets: 8 canonical assets; prerelease=true
-- **r3 scope:** behavior-preserving Issue #290 extraction of route-schedule/time helpers to `src/taxo/route_schedule.py`; `main.py` 15 580 → 15 473
-- **Previous Test:** v10.28-r2
-- **Previous Stable / rollback:** v10.27-r1
+- **Stable / Latest:** [v10.28-r3](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r3)
+- exact immutable source: `18a3109524e5ca935d05e89f65baf6f9171d1747`
+- 8 canonical assets; IDs/SHA-256 не змінені під час promotion
+- exact-source START **1912/1912 PASS**
+- Windows / Windows 7 / macOS Intel+ARM — SUCCESS
+- Windows/Win7 Defender + post-scan integrity — PASS
+- **Previous Stable / rollback:** [v10.27-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4)
+- Previous Test: v10.28-r2
 
 ## Поточний функціональний стан
 

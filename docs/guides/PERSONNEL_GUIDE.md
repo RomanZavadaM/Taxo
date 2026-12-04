@@ -1,8 +1,7 @@
-# Робота з персоналом — Taxo Stable 10.27-r4
+# Робота з персоналом — Taxo Stable 10.28-r3
+> **Актуально 04.12.2026:** Stable/Latest — **10.28-r3**, exact product source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 unchanged assets, prerelease=false, GitHub Latest; START 1912/1912 + Windows/Win7/macOS + Defender/integrity PASS; promotion publisher #47406626938 SUCCESS. Окремого новішого Current Test немає.
 
-**Актуально 03.12.2026:** Stable/Latest — **10.27-r4**, exact product source `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 unchanged assets, prerelease=false, GitHub Latest; exact-source START 1876/1876 + Windows/Win7/macOS + Defender/integrity PASS; promotion publisher #47096686322 SUCCESS. Окремого новішого Current Test немає; наступна вільна ревізія — **10.27-r5**.
-
-> **Stable 10.27-r4:** кадрова логіка цього розділу не змінювалася; r4 стосується лише захисту редагування учасників наказу.
+> **Stable 10.28-r3:** кадрова логіка цього розділу не змінювалася; r4 стосується лише захисту редагування учасників наказу.
 
 ## Для чого цей розділ
 
@@ -261,3 +260,10 @@ PDF розбиває місяць на дві частини для читабе
 ## Документи працівника в єдиному каталозі — r6
 
 У Current Test 10.26-r6 записи `employee_documents` read-only відображаються у загальному каталозі «Документи». Ідентифікація працівника виконується за стабільним Taxo ID, тому однакові ПІБ не зливають різних людей. **«Перейти до джерела»** відкриває саме вибраний запис документа працівника за його ID; за потреби реєстр показує й архівний запис. Каталог не змінює картку працівника, не переносить файл і не створює другу копію в іншому сховищі.
+
+## Stable 10.28-r3 — що важливо після оновлення
+
+- Stable/Latest — **v10.28-r3**, exact product source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 перевірених assets.
+- Порівняно з v10.27-r4, r1/r2 дають читабельні suggested filename підготовлених DOCX/PDF без внутрішніх ID; r3 лише переносить route schedule/time helpers у `src/taxo/route_schedule.py`.
+- r3 не змінює UI/business behavior, DB/schema, plan/fact, workspace/storage, файли користувача чи офіційні українські вихідні форми.
+- Дані workspace лишаються поза release. Перед оновленням зробіть backup; міграція даних для 10.28-r3 не потрібна.

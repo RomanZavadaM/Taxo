@@ -1,6 +1,6 @@
 # Taxo 製品ステータス
 
-**Stable / Latest:** 10.27-r4、exact source `10ee33ff66d8f79757ab40291ea7f709951421bb`、8 assets、GitHub Latest。**Current Test:** 10.28-r3、exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`、8 assets、prerelease=true。publisher #47402635644 SUCCESS。
+**Stable / Latest:** 10.28-r3、exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`、変更なしの 8 assets、prerelease=false、GitHub Latest。promotion #47406626938 SUCCESS。**Current Test:** より新しいものはありません。
 
 ## 10.28-r3 — ルートスケジュールのアーキテクチャ
 - `time_to_minutes`、`parse_hhmm`、`ROUTE_POINT_TYPES`、`parse_route_schedule_text`、`route_schedule_to_text` をまとめて `src/taxo/route_schedule.py` へ移動しました。

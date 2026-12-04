@@ -34,3 +34,10 @@ Taxo 建议 `<原名称>_копія-для-редагування.docx`；如果
 
 ## Prepared PDF 文件名 — 10.28-r2
 对于受控 prepared-document PDF 副本，Taxo 建议使用 `<标题>_YYYY-MM-DD_HH-MM-SS_редакція-N.pdf`。旧时间无法读取时使用 `дата-невідома`。内部文档 ID 不再显示，PDF 内容和 provenance 不变。
+
+## Stable 10.28-r3 — 更新
+
+- Stable / Latest 为 **v10.28-r3**，exact product source 为 `18a3109524e5ca935d05e89f65baf6f9171d1747`，共有 8 个已验证 assets。
+- 相比 v10.27-r4，r1/r2 让已准备 DOCX/PDF 的建议文件名更易读并移除内部 ID；r3 仅做架构调整，将 route schedule/time helpers 移到 `src/taxo/route_schedule.py`。
+- r3 不改变 UI/业务行为、DB/schema、plan/fact、workspace/storage、用户数据或官方乌克兰语输出表单。
+- workspace 数据始终位于 release 之外。升级前请备份；本版本无需数据迁移。

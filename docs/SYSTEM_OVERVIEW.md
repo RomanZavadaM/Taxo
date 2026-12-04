@@ -233,5 +233,8 @@ r5 додає третє представлення кореспонденції
 
 Case membership не копіює файли/скани/attachments, не змінює номер листа і не створює sent/received/status. Архівована справа read-only до відновлення. Full backup/restore включає case-store.
 
+## Stable 10.28-r3 — архітектурна межа
 
+У Stable 10.28-r3 спільний блок маршруту/часу (`time_to_minutes`, `parse_hhmm`, `ROUTE_POINT_TYPES`, `parse_route_schedule_text`, `route_schedule_to_text`) належить `src/taxo/route_schedule.py`. Старі `main.<name>` лишаються доступні через import/re-export. Це не змінює маршрути, перехід через північ, DB/schema, plan/fact, workspace/storage, файли користувача або офіційні українські вихідні форми.
 
+Prepared DOCX/PDF у r1/r2 отримали читабельні suggested filename без внутрішніх snapshot/document ID; provenance та внутрішні stable ID залишаються в системі й не втрачаються.
