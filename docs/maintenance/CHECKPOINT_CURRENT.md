@@ -17,12 +17,13 @@
 - DOCX content, snapshot, catalog/storage, DB/schema, plan/fact unchanged.
 - Issue #164 remains OPEN.
 
-## Recovery r10 TEST — FINAL MIRROR PENDING
+## Recovery r10 TEST — CLOSED / COMPLETE
 - Publication verified; Stable/Latest remains v10.27-r4.
 - Public docs foundation: PR #812 → `234867628b74355a2fef6697a78a9d6bcd91404f`.
+- Final public checkpoint: PR #813 → `61d0684d35432c70b3056f03cca488dcf3eb5442`.
 - Private profile/history synchronized.
 - Drive: `42_CURRENT_DOCS_2026-12-04_10.27-r10_TEST` / `1kUeRo3SQx5mLPMsvGhfiimUf9PcrYP3j`; exactly 10 standard documents.
 - First full 10/10 PASS.
 - TAXO_PROFILE refresh + repeated full 10/10 PASS.
-- Final mirror only remains: refresh final public recovery copies + TAXO_PROFILE and verify 10/10.
-- No next product revision and no CLOSED / COMPLETE declaration before final mirror PASS.
+- Final same-folder mirror after PR #813: 10/10 PASS.
+- Recovery r10 TEST is CLOSED / COMPLETE. Next action is a fresh live backlog audit before any new product revision.
