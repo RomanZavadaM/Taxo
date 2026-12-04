@@ -22,7 +22,7 @@ class OrdersCloseoutR10PrepTests(unittest.TestCase):
         self.assertIn('APP_VERSION = "10.28-r3"', (root / "main.py").read_text("utf-8"))
         self.assertIn("Taxo 10.28-r3 - START", (root / "START.bat").read_text("utf-8"))
         self.assertEqual((root / ".release" / "full-current").read_text("utf-8"), "10.28-r3\n")
-        self.assertEqual((root / ".release" / "stable-current").read_text("utf-8"), "10.27-r4\n")
+        self.assertEqual((root / ".release" / "stable-current").read_text("utf-8"), "10.28-r3\n")
 
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory(prefix="taxo_r10_orders_")
