@@ -1,12 +1,14 @@
 # Taxo 문서 — 한국어
 
+r4는 Issue #290의 아키텍처 전용 단계입니다. 시간 길이 변환을 `src/taxo/duration_values.py`로 옮겼고 `main.py`는 15,473 → 15,414줄로 줄었습니다. 사용자 동작은 바뀌지 않습니다.
+
 이 트리는 Taxo의 현재 한국어 문서입니다. 업무 데이터의 기준 언어는 우크라이나어이며, 현지화는 표시만 바꿉니다.
 
 - r3은 Issue #290의 아키텍처 전용 변경입니다. route schedule/time helper를 `src/taxo/route_schedule.py`로 옮겼고 `main.py`는 15,580 → 15,473줄로 줄었습니다. 동작, DB/schema, storage는 변경되지 않았습니다.
 
 ## 현재 릴리스 상태
 - **Stable / Latest:** 10.28-r3, exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 변경 없는 8 assets, prerelease=false, GitHub Latest; promotion #47406626938 SUCCESS.
-- **Current Test:** 더 최신의 별도 Current Test는 없으며 10.28-r3이 Stable/Latest입니다.
+- **Current Test:** 10.28-r4, exact source `2e08336a507d2599d666b3354870964e8a7f40df`, 8 assets, prerelease=true; START 1918/1918 + 플랫폼/보안 PASS. Stable은 10.28-r3입니다.
 - r1은 준비된 DOCX 제안 파일명에서 내부 snapshot ID를 제거하고 읽기 쉬운 시간 + 편집 revision을 사용합니다.
 - Issue #164는 더 넓은 UX/파일명 작업을 위해 열려 있고, Issue #556은 수동 DPI/탐색 검증을 위해 열려 있습니다.
 - 이전 Test: 10.28-r2.
