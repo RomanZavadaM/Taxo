@@ -14,10 +14,10 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class TccVehicleAssignmentR1Test(unittest.TestCase):
     def test_candidate_identity_and_release_markers(self):
-        self.assertEqual((ROOT / "VERSION.txt").read_text("utf-8"), "Version: 10.27-r10\n")
-        self.assertIn('APP_VERSION = "10.27-r10"', (ROOT / "main.py").read_text("utf-8"))
-        self.assertIn("Taxo 10.27-r10", (ROOT / "START.bat").read_text("utf-8"))
-        self.assertEqual((ROOT / ".release" / "full-current").read_text("utf-8"), "10.27-r10\n")
+        self.assertEqual((ROOT / "VERSION.txt").read_text("utf-8"), "Version: 10.28-r1\n")
+        self.assertIn('APP_VERSION = "10.28-r1"', (ROOT / "main.py").read_text("utf-8"))
+        self.assertIn("Taxo 10.28-r1", (ROOT / "START.bat").read_text("utf-8"))
+        self.assertEqual((ROOT / ".release" / "full-current").read_text("utf-8"), "10.28-r1\n")
         self.assertEqual((ROOT / ".release" / "stable-current").read_text("utf-8"), "10.27-r4\n")
 
     def test_vehicle_toolbar_exposes_tcc_workers_directly(self):
