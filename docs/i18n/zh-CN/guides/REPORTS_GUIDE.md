@@ -1,5 +1,7 @@
 # 报表与打印
 
+> **Current Test 10.28-r4：**Issue #290 纯架构步骤——时长转换移到 `src/taxo/duration_values.py`；用户行为、DB/schema、plan/fact、storage 不变。Stable/Latest 保持 **10.28-r3**。
+
 Taxo 可为考勤、排班、人员、驾驶员工作/休息控制、60 天登记、路单、活动证明、车辆文档状态等生成 PDF 和/或 Excel。
 
 系统不会凭空生成缺失的实际数据。PDF 面向打印；Excel 在提供时用于受控编辑/分析。正式使用前应预览。纸质签名和扫描件是独立事实。生成的 Output 不会自动成为统一目录中的来源文档。
