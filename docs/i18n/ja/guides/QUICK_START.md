@@ -1,6 +1,6 @@
 # クイックスタート — Taxo
 
-通常作業には **Stable/Latest 10.27-r4** を使用します。別の新しい Current Test はなく、次に使用できる revision は 10.27-r5 です。
+通常作業には **Stable/Latest 10.28-r3** を使用します。別の新しい Current Test はなく、次に使用できる revision は 10.28-r4 です。
 
 Windows は Setup/Portable、Windows 7 SP1 x64 は専用 Windows7_x64、macOS は arm64/x86_64 を提供します。START.bat は主にソース試験用です。ZIP 内から直接実行せず、全体を展開してください。
 
@@ -17,6 +17,6 @@ SMB/NAS はワークスペースロックに従います。OneDrive/Dropbox/Goog
 ## Stable 10.28-r3 — 更新
 
 - Stable / Latest は **v10.28-r3**、exact product source は `18a3109524e5ca935d05e89f65baf6f9171d1747`、検証済み asset は 8 個です。
-- v10.27-r4 と比べ、r1/r2 は準備済み DOCX/PDF の提案ファイル名から内部 ID を除き読みやすくし、r3 はアーキテクチャのみで route schedule/time helper を `src/taxo/route_schedule.py` へ移します。
+- v10.28-r3 と比べ、r1/r2 は準備済み DOCX/PDF の提案ファイル名から内部 ID を除き読みやすくし、r3 はアーキテクチャのみで route schedule/time helper を `src/taxo/route_schedule.py` へ移します。
 - r3 は UI/業務動作、DB/schema、plan/fact、workspace/storage、ユーザーデータ、公式ウクライナ語出力フォームを変更しません。
 - workspace データは release の外部にあります。更新前に backup を作成してください。データ移行は不要です。

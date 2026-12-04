@@ -18,7 +18,7 @@
 ## Варіанти запуску
 
 ### Windows — встановлена версія
-1. Завантажте **10.27-r4** з [GitHub Releases](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r3): `Taxo_v10_28_candidate_r3_Setup_Windows_x64.exe`.
+1. Завантажте **10.28-r3** з [GitHub Releases](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r3): `Taxo_v10_28_candidate_r3_Setup_Windows_x64.exe`.
 2. Встановіть програму.
 3. Запустіть Taxo з ярлика.
 
@@ -32,7 +32,7 @@
 
 **Не запускайте `START.bat` прямо з відкритого ZIP.** Архіватор може тимчасово витягнути лише BAT-файл без `requirements.txt` та решти програми.
 
-1. Завантажте [START ZIP 10.27-r4](https://github.com/RomanZavadaM/Taxo/releases/download/v10.28-r3/Taxo_v10_28_candidate_r3_START.zip) з GitHub Release.
+1. Завантажте [START ZIP 10.28-r3](https://github.com/RomanZavadaM/Taxo/releases/download/v10.28-r3/Taxo_v10_28_candidate_r3_START.zip) з GitHub Release.
 2. Виберіть **«Видобути все / Extract all»** або в 7-Zip — **«Extract to…»**.
 3. Відкрийте саме розпаковану папку.
 4. Переконайтеся, що поруч із `START.bat` є `requirements.txt` і `taxo_app.py`.
@@ -125,6 +125,6 @@
 ## Stable 10.28-r3 — що важливо після оновлення
 
 - Stable/Latest — **v10.28-r3**, exact product source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 перевірених assets.
-- Порівняно з v10.27-r4, r1/r2 дають читабельні suggested filename підготовлених DOCX/PDF без внутрішніх ID; r3 лише переносить route schedule/time helpers у `src/taxo/route_schedule.py`.
+- Порівняно з v10.28-r3, r1/r2 дають читабельні suggested filename підготовлених DOCX/PDF без внутрішніх ID; r3 лише переносить route schedule/time helpers у `src/taxo/route_schedule.py`.
 - r3 не змінює UI/business behavior, DB/schema, plan/fact, workspace/storage, файли користувача чи офіційні українські вихідні форми.
 - Дані workspace лишаються поза release. Перед оновленням зробіть backup; міграція даних для 10.28-r3 не потрібна.

@@ -1,6 +1,6 @@
 # Inicio rápido — Taxo
 
-Para trabajo normal use **Stable/Latest 10.27-r4**. No hay un Current Test separado más reciente; la siguiente revisión libre es 10.27-r5.
+Para trabajo normal use **Stable/Latest 10.28-r3**. No hay un Current Test separado más reciente; la siguiente revisión libre es 10.28-r4.
 
 Windows ofrece Setup y Portable; Windows 7 SP1 x64 usa el paquete Windows7_x64. macOS dispone de arm64/x86_64. START.bat es principalmente para pruebas de fuente. No ejecute START.bat dentro del ZIP: extraiga todo.
 
@@ -17,6 +17,6 @@ Tras actualizar revise inicio, workspace, un rol, un día de parte, un documento
 ## Stable 10.28-r3 — actualización
 
 - Stable / Latest es **v10.28-r3**, fuente exacta del producto `18a3109524e5ca935d05e89f65baf6f9171d1747`, con 8 assets verificados.
-- Frente a v10.27-r4, r1/r2 hacen legibles los nombres sugeridos de DOCX/PDF preparados y eliminan IDs internos; r3 es solo arquitectura y mueve helpers de horario de ruta/tiempo a `src/taxo/route_schedule.py`.
+- Frente a v10.28-r3, r1/r2 hacen legibles los nombres sugeridos de DOCX/PDF preparados y eliminan IDs internos; r3 es solo arquitectura y mueve helpers de horario de ruta/tiempo a `src/taxo/route_schedule.py`.
 - r3 no cambia comportamiento de UI/negocio, DB/esquema, plan/fact, workspace/almacenamiento, datos de usuario ni formularios oficiales ucranianos.
 - Los datos del workspace permanecen fuera del release. Haga un backup antes de actualizar; no requiere migración de datos.
