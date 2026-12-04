@@ -1,8 +1,15 @@
 # Taxo 製品ステータス
 
-**Stable / Latest:** 10.27-r4、exact source `10ee33ff66d8f79757ab40291ea7f709951421bb`、8 assets、GitHub Latest。**Current Test:** 10.28-r1、exact source `170a7fa48aabf40c2707aca0d5c604034f62b1a8`、8 assets、prerelease=true、publisher #47368111404 SUCCESS。
+**Stable / Latest:** 10.27-r4、exact source `10ee33ff66d8f79757ab40291ea7f709951421bb`、8 assets、GitHub Latest。**Current Test:** 10.28-r2、exact source `22b0a5c01f2945b8ce6716474295a01472d2b25a`、8 assets、prerelease=true、publisher #47385836304 SUCCESS。
 
-## 10.28-r1 — 準備済み DOCX のファイル名
+## 10.28-r2 — prepared PDF ファイル名
+- 提案ファイル名に内部文書 ID の suffix を含めません。
+- 形式: `<タイトル>_YYYY-MM-DD_HH-MM-SS_редакція-N.pdf`。
+- 古い/不正な日時: `дата-невідома`。
+- PDF 内容、provenance、catalog/store/index、DB/schema、plan/fact は変更されません。
+- より広いファイル名 UX のため Issue #164 は引き続き OPEN です。
+
+## 10.28-r2 — 準備済み DOCX のファイル名
 - 内部 `snapshot_id` を提案ファイル名に表示しません。
 - 形式: `<タイトル>_YYYY-MM-DD_HH-MM-SS_редакція-N.docx`。
 - 古い/不正な時刻: `дата-невідома`。
