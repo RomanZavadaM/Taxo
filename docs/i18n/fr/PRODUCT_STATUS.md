@@ -1,8 +1,15 @@
 # Taxo — état du produit
 
-**Stable / Latest :** 10.27-r4, source exacte `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 assets, GitHub Latest. **Current Test :** 10.28-r1, source exacte `170a7fa48aabf40c2707aca0d5c604034f62b1a8`, 8 assets, prerelease=true ; publisher #47368111404 SUCCESS.
+**Stable / Latest :** 10.27-r4, source exacte `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 assets, GitHub Latest. **Current Test :** 10.28-r2, source exacte `22b0a5c01f2945b8ce6716474295a01472d2b25a`, 8 assets, prerelease=true ; publisher #47385836304 SUCCESS.
 
-## 10.28-r1 — nom du DOCX préparé
+## 10.28-r2 — nom du PDF préparé
+- aucun suffixe d’ID interne dans le nom proposé ;
+- format : `<titre>_YYYY-MM-DD_HH-MM-SS_редакція-N.pdf` ;
+- horodatage ancien/invalide : `дата-невідома` ;
+- contenu PDF, provenance, catalogue/stockage/index, DB/schéma et plan/réel inchangés ;
+- Issue #164 reste ouverte pour la ligne UX plus large.
+
+## 10.28-r2 — nom du DOCX préparé
 - le `snapshot_id` interne n’apparaît plus dans le nom proposé ;
 - format : `<titre>_YYYY-MM-DD_HH-MM-SS_редакція-N.docx` ;
 - date ancienne/invalide : `дата-невідома` ;
