@@ -12,6 +12,7 @@ import io
 import os
 import re
 import uuid
+from datetime import datetime
 from pathlib import Path
 from xml.sax.saxutils import escape
 
@@ -46,11 +47,18 @@ def suggested_prepared_pdf_name(record):
     if value.upper() in _RESERVED_NAMES:
         value = "_" + value
     value = value[:105].rstrip(" .") or "Підготовлений документ"
+
+    try:
+        stamp = datetime.fromisoformat(
+            str(record.get("created_at") or "").replace("Z", "+00:00")
+        ).strftime("%Y-%m-%d_%H-%M-%S")
+    except (TypeError, ValueError):
+        stamp = "дата-невідома"
+
     revision = record.get("document_revision")
     if type(revision) is not int or revision < 1:
         revision = 1
-    suffix = str(record.get("id") or "")[-8:] or "prepared"
-    return "%s_r%d_%s.pdf" % (value, revision, suffix)
+    return "%s_%s_редакція-%d.pdf" % (value, stamp, revision)
 
 
 def _font(font_path):
