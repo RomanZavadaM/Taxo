@@ -25,3 +25,10 @@
 
 ## バックアップ
 定期バックアップを行い、PC 移行前には完全コピーを作成し、新しい/試験場所で復元を検証します。
+
+## Stable 10.28-r3 — 更新
+
+- Stable / Latest は **v10.28-r3**、exact product source は `18a3109524e5ca935d05e89f65baf6f9171d1747`、検証済み asset は 8 個です。
+- v10.27-r4 と比べ、r1/r2 は準備済み DOCX/PDF の提案ファイル名から内部 ID を除き読みやすくし、r3 はアーキテクチャのみで route schedule/time helper を `src/taxo/route_schedule.py` へ移します。
+- r3 は UI/業務動作、DB/schema、plan/fact、workspace/storage、ユーザーデータ、公式ウクライナ語出力フォームを変更しません。
+- workspace データは release の外部にあります。更新前に backup を作成してください。データ移行は不要です。
