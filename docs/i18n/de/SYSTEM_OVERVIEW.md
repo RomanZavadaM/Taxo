@@ -25,3 +25,7 @@ Taxo unterstützt Erfassung und Dokumentvorbereitung; automatische Vorschläge u
 
 ## Stable 10.28-r3 — Architekturgrenze
 Routenplan-/Zeit-Helper gehören jetzt zu `src/taxo/route_schedule.py`; der historische Zugriff über `main.<name>` bleibt durch Import/Re-Export erhalten. Die vorgeschlagenen DOCX/PDF-Dateinamen aus r1/r2 sind lesbar und zeigen keine internen IDs. DB/Schema, Plan/Fakt, Workspace/Storage, Benutzerdaten und offizielle ukrainische Ausgaben bleiben unverändert.
+
+
+## Current Test 10.28-r4
+r4 ist ein reiner Architektur-Schritt von Issue #290. Dauerwert-Konvertierungen liegen nun in `src/taxo/duration_values.py`; `main.py` wurde von 15.473 auf 15.414 Zeilen reduziert. UI/Geschäftslogik, DB/Schema, Plan/Fakt, Storage/Backup und offizielle ukrainische Ausgaben bleiben unverändert. Stable/Latest bleibt 10.28-r3.
