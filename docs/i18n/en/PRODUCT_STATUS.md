@@ -1,6 +1,13 @@
 # Taxo product status
 
-**Stable / Latest:** 10.27-r4, exact source `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 assets, GitHub Latest. **Current Test:** 10.27-r8, exact source `a1f2eb2a045e44a86e55f0e6cb83077bcf0bbd48`, 8 assets, prerelease=true; publisher #47188508045 SUCCESS.
+**Stable / Latest:** 10.27-r4, exact source `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 assets, GitHub Latest. **Current Test:** 10.27-r9, exact source `4529ee2b3e8fee2b8a402ec3036882e30dca0efa`, 8 assets, prerelease=true; publisher #47288274106 SUCCESS.
+
+## 10.27-r9 simple monthly schedule filename fallback
+- a single employee with no name no longer gets technical `ID-...` in the suggested PDF/XLSX filename;
+- with a personnel number: `працівник-<personnel-number>`;
+- without both name and personnel number: `працівник-<Taxo-ID>`;
+- named and multi-employee filename contracts, schedule data, PDF/XLSX contents, DB/schema, plan/fact and storage/backup are unchanged;
+- Issue #164 remains open for the wider UX/report-naming line.
 
 ## 10.27-r8 Control №340 filename scope
 - suggested PDF filename is `Контроль_340_YYYY-MM_<name>.pdf`;
