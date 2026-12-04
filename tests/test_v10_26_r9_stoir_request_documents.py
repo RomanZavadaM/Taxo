@@ -92,7 +92,7 @@ class R9StoirRequestDocumentTests(unittest.TestCase):
         )
         self.assertEqual(
             (ROOT / ".release" / "stable-current").read_text("utf-8"),
-            "10.28-r4\n",
+            "10.28-r3\n",
         )
 
     def test_request_file_is_managed_and_original_is_untouched(self):
