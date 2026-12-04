@@ -1,5 +1,9 @@
 # 인사 작업
 
+<!-- TAXO_RELEASE_STATE_START -->
+> **릴리스 상태 — 2026-12-04:** Stable/Latest는 **v10.28-r3**입니다. Current Test는 **v10.28-r4**, exact product source `2e08336a507d2599d666b3354870964e8a7f40df`, 8 assets이며 START 1918/1918, Windows/Windows 7/macOS Intel+ARM, Defender/integrity가 모두 PASS입니다. r4는 아키텍처 전용 변경으로 duration-value helper를 `src/taxo/duration_values.py`로 이동했으며 사용자 동작, DB/schema, plan/fact, storage/backup, 사용자 데이터와 공식 우크라이나어 출력은 변경하지 않습니다.
+<!-- TAXO_RELEASE_STATE_END -->
+
 직원을 한 번만 입력합니다. 고용 기본정보와 특수 역할은 분리되고 역할에는 유효기간이 있어 이력을 보존합니다.
 
 지원되는 공식 XLSX를 인식하고 적용 전 미리봅니다. 비교만, 빈 필드 채우기, 충돌 없는 변경 수락을 선택할 수 있습니다. 외부 빈 값은 로컬 값을 자동 삭제하지 않습니다.

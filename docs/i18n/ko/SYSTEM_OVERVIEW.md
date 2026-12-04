@@ -1,5 +1,9 @@
 # Taxo 시스템 개요
 
+<!-- TAXO_RELEASE_STATE_START -->
+> **릴리스 상태 — 2026-12-04:** Stable/Latest는 **v10.28-r3**입니다. Current Test는 **v10.28-r4**, exact product source `2e08336a507d2599d666b3354870964e8a7f40df`, 8 assets이며 START 1918/1918, Windows/Windows 7/macOS Intel+ARM, Defender/integrity가 모두 PASS입니다. r4는 아키텍처 전용 변경으로 duration-value helper를 `src/taxo/duration_values.py`로 이동했으며 사용자 동작, DB/schema, plan/fact, storage/backup, 사용자 데이터와 공식 우크라이나어 출력은 변경하지 않습니다.
+<!-- TAXO_RELEASE_STATE_END -->
+
 Taxo는 운송 사업자를 위한 데스크톱 정보 시스템입니다. 인사, 차량, 일정, 근로시간, 운행 문서, 명령, 서신, 교육, 문서, 정비, 운행기록계, 보고서, 백업을 하나의 작업공간에서 관리합니다.
 
 ## 주요 모듈
@@ -25,3 +29,7 @@ Taxo는 운송 사업자를 위한 데스크톱 정보 시스템입니다. 인�
 
 ## Stable 10.28-r3 — 아키텍처 경계
 route schedule/time helper는 이제 `src/taxo/route_schedule.py`에 속하며 기존 `main.<name>` 접근은 import/re-export로 유지됩니다. r1/r2의 prepared DOCX/PDF 제안 파일명은 읽기 쉬우며 내부 ID를 노출하지 않습니다. DB/schema, plan/fact, workspace/storage, 사용자 데이터, 공식 우크라이나어 출력 양식은 변경되지 않습니다.
+
+
+## Current Test 10.28-r4 — 아키텍처 경계
+Duration-value 변환 helper는 이제 `src/taxo/duration_values.py`에 있으며 기존 `main.<name>` 접근은 유지됩니다. `main.py`는 15,414줄입니다. UI/업무 동작과 데이터/저장 계약은 변경되지 않습니다.
