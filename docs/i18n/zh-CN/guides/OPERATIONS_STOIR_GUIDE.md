@@ -1,5 +1,9 @@
 # 运营与 STOIR
 
+<!-- TAXO_RELEASE_STATE_START -->
+> **版本状态 — 2026-12-04：** Stable/Latest 为 **v10.28-r3**。Current Test 为 **v10.28-r4**，exact product source `2e08336a507d2599d666b3354870964e8a7f40df`，共 8 个 assets；START 1918/1918、Windows/Windows 7/macOS Intel+ARM、Defender/integrity 均 PASS。r4 仅为架构调整：duration-value helper 移到 `src/taxo/duration_values.py`；用户行为、DB/schema、plan/fact、storage/backup、用户数据和官方乌克兰语输出均未改变。
+<!-- TAXO_RELEASE_STATE_END -->
+
 运营工作区包括路线、驾驶员–车辆配对、路单、命令和准备文档。
 
 命令可以包含多名员工/多辆车辆和明确配对，参与人员可编辑。企业流程规定纸质签字为准时，纸质原件仍是主要依据。

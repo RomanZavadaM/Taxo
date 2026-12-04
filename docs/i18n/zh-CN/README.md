@@ -1,7 +1,12 @@
 # Taxo 文档 — 简体中文
 
+<!-- TAXO_RELEASE_STATE_START -->
+> **版本状态 — 2026-12-04：** Stable/Latest 为 **v10.28-r3**。Current Test 为 **v10.28-r4**，exact product source `2e08336a507d2599d666b3354870964e8a7f40df`，共 8 个 assets；START 1918/1918、Windows/Windows 7/macOS Intel+ARM、Defender/integrity 均 PASS。r4 仅为架构调整：duration-value helper 移到 `src/taxo/duration_values.py`；用户行为、DB/schema、plan/fact、storage/backup、用户数据和官方乌克兰语输出均未改变。
+<!-- TAXO_RELEASE_STATE_END -->
+
 此目录包含 Taxo 当前的简体中文文档。业务数据的规范语言仍为乌克兰语；本地化只改变显示文本。
 
+- r4 是 Issue #290 的纯架构调整：duration-value helper 移到 `src/taxo/duration_values.py`；`main.py` 15,473 → 15,414 行；行为和数据契约不变。
 - r3 是 Issue #290 的纯架构调整：route schedule/time helpers 移至 `src/taxo/route_schedule.py`；`main.py` 15,580 → 15,473 行；行为、DB/schema 和 storage 均未改变。
 
 ## 当前版本状态
