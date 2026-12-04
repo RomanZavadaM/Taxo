@@ -2665,3 +2665,12 @@
 - Live `v10.27-r10`: prerelease=true, draft=false, exact target `57a22e7a3456afb5763748b1daa9de6de986b0eb`, exactly 8 canonical assets. Stable/Latest remains `v10.27-r4`.
 - r10 removes user-facing `_edit` / `Taxo_document_edit.docx` from editable prepared-DOCX copy filenames, using Ukrainian `копія-для-редагування` naming. Storage/content and business data are unchanged.
 - Public multilingual docs/recovery synchronization started. No next revision before full recovery closeout.
+
+
+## 04.12.2026 — 10.27-r10 recovery reached final-mirror checkpoint
+
+- Separate Drive checkpoint `42_CURRENT_DOCS_2026-12-04_10.27-r10_TEST` / `1kUeRo3SQx5mLPMsvGhfiimUf9PcrYP3j` contains exactly 10 standard recovery documents.
+- First full read-back passed 10/10 against current public/private sources.
+- TAXO_PROFILE was refreshed from the private branch; repeated full read-back again passed 10/10.
+- This public marker records the verified closeout state before the required same-folder final mirror. Stable/Latest remains `v10.27-r4`; Current Test remains `v10.27-r10` exact source `57a22e7a3456afb5763748b1daa9de6de986b0eb`.
+- Final action only: refresh HANDOFF_CURRENT / PROJECT_STATE / WORKLOG / CHECKPOINT_CURRENT plus TAXO_PROFILE in the same Drive folder, then final mirror 10/10. No next product revision before PASS.
