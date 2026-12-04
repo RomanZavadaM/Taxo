@@ -11,3 +11,10 @@
 근무제는 규범을 정의하며 8시간을 보편값으로 가정하지 않습니다. 부재는 과거 계획을 지우지 않고 우선 적용됩니다.
 
 P-5와 잔액은 계획/실적을 구분하며 실적이 없을 때 계획 사용 여부를 사용자가 명시적으로 결정합니다.
+
+## Stable 10.28-r3 — 업데이트
+
+- Stable / Latest는 **v10.28-r3**, exact product source는 `18a3109524e5ca935d05e89f65baf6f9171d1747`, 검증된 asset은 8개입니다.
+- v10.27-r4 대비 r1/r2는 준비된 DOCX/PDF의 제안 파일명에서 내부 ID를 제거하고 읽기 쉽게 만들며, r3은 아키텍처 전용으로 route schedule/time helper를 `src/taxo/route_schedule.py`로 이동합니다.
+- r3은 UI/업무 동작, DB/schema, plan/fact, workspace/storage, 사용자 데이터, 공식 우크라이나어 출력 양식을 변경하지 않습니다.
+- workspace 데이터는 release와 분리되어 있습니다. 업데이트 전 backup을 만들고, 데이터 마이그레이션은 필요하지 않습니다.
