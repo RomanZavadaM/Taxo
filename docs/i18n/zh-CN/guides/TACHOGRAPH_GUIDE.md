@@ -1,5 +1,7 @@
 # 行车记录仪指南
 
+> **Current Test 10.28-r4：**Issue #290 纯架构步骤——时长转换移到 `src/taxo/duration_values.py`；用户行为、DB/schema、plan/fact、storage 不变。Stable/Latest 保持 **10.28-r3**。
+
 Taxo 将模拟行车记录仪纸盘扫描件作为独立来源域处理。
 
 流程：选择驾驶员/车辆/日期 → 添加或打开扫描件 → 自动识别仅作为候选 → 人工检查/编辑区间 → 确认 → 用于报表/统计。
