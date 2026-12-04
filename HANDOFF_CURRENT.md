@@ -13,12 +13,12 @@
 - 8 release asset IDs/SHA-256 unchanged across promotion; tag/product source were not moved.
 - Issue #164 remains OPEN; #556 and #290 remain OPEN.
 
-## Recovery 10.28-r3 STABLE — FINAL MIRROR PENDING
-- Public Stable promotion and complete 105-file documentation sync are merged.
-- Private profile/history anchor: `58849995ddbc7e3da391726b44cbe365a827425d`.
-- Canonical Drive checkpoint: `46_CURRENT_DOCS_2026-12-04_10.28-r3_STABLE` / `128xqwFDI6zr80hFmxIb84HCiQZt9-_Qp`.
-- Folder contains exactly 10 standard recovery documents.
-- First full Drive read-back: **10/10 PASS**.
-- After refreshing TAXO_PROFILE in the same folder, repeated full read-back: **10/10 PASS**. A trailing Google Docs `.` artifact was detected as 9/10, removed, then the repeated check passed 10/10.
-- Next and only allowed action: after this public checkpoint merges, refresh the changed public recovery copies + TAXO_PROFILE in the same folder and run the required final 10/10 mirror. Only then mark CLOSED / COMPLETE.
-- Не починати 10.28-r4 до CLOSED / COMPLETE.
+## Recovery 10.28-r3 STABLE — CLOSED / COMPLETE
+- Private recovery anchor: `44cc4c34dea0b99ba5ec219eef338a60a676e981`.
+- Drive checkpoint: `46_CURRENT_DOCS_2026-12-04_10.28-r3_STABLE` / `128xqwFDI6zr80hFmxIb84HCiQZt9-_Qp`.
+- Exactly 10 standard recovery documents.
+- First read-back: **10/10 PASS**.
+- Repeated read-back after TAXO_PROFILE refresh: **10/10 PASS**.
+- Required same-folder final mirror after public checkpoint PR #831: **10/10 PASS**.
+- Stable/Latest remains `v10.28-r3`, exact product source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 unchanged assets.
+- Recovery is CLOSED / COMPLETE. Next code revision may begin only from a fresh live backlog audit and one bounded slice.

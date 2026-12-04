@@ -21,12 +21,12 @@
 - No UI/business behavior, DB/schema, plan/fact, storage/backup, user-data or official-output change.
 - Issue #290 remains OPEN for the wider modularity program.
 
-## Recovery 10.28-r3 STABLE — FINAL MIRROR PENDING
-- Private anchor: `58849995ddbc7e3da391726b44cbe365a827425d`.
+## Recovery 10.28-r3 STABLE — CLOSED / COMPLETE
+- Public final checkpoint: PR #831 → `b4ad5aaf2079e0f82fee16b68d65e1d5273bb37a`.
+- Private anchor: `44cc4c34dea0b99ba5ec219eef338a60a676e981`.
 - Drive: `46_CURRENT_DOCS_2026-12-04_10.28-r3_STABLE` / `128xqwFDI6zr80hFmxIb84HCiQZt9-_Qp`.
 - Exactly 10 standard recovery documents.
-- First read-back: **10/10 PASS**.
-- Repeated read-back after TAXO_PROFILE refresh: **10/10 PASS**; one trailing Google Docs `.` artifact was detected, removed and rechecked rather than ignored.
-- After this public checkpoint merges: same-folder final mirror/read-back of changed public recovery files + TAXO_PROFILE.
-- CLOSED / COMPLETE only after that final 10/10.
-- No 10.28-r4 before closeout.
+- First / repeated / required final read-backs: **10/10 PASS**.
+- Stable/Latest = `v10.28-r3`; product source/tag/8 assets unchanged.
+- CLOSED / COMPLETE.
+- Next: fresh live backlog audit before any 10.28-r4 code.

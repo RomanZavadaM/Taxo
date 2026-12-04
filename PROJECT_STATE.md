@@ -357,12 +357,11 @@ After final Drive refresh/read-back, next free code revision is **10.27-r2**. St
 - Recovery r3 TEST is IN PROGRESS; no 10.28-r4 code before closeout.
 
 
-## Recovery 10.28-r3 Stable — final checkpoint
-- Public Stable docs base: `055617b9707e5852ed604a63b46028b588250f1b`.
-- Private profile/history anchor before final public checkpoint: `58849995ddbc7e3da391726b44cbe365a827425d`.
-- Drive checkpoint: `46_CURRENT_DOCS_2026-12-04_10.28-r3_STABLE` / `128xqwFDI6zr80hFmxIb84HCiQZt9-_Qp`.
+## Recovery 10.28-r3 Stable — CLOSED / COMPLETE
+- Public final checkpoint PR #831 merged as `b4ad5aaf2079e0f82fee16b68d65e1d5273bb37a`.
+- Private recovery anchor: `44cc4c34dea0b99ba5ec219eef338a60a676e981`.
+- Drive: `46_CURRENT_DOCS_2026-12-04_10.28-r3_STABLE` / `128xqwFDI6zr80hFmxIb84HCiQZt9-_Qp`.
 - Exactly 10 standard recovery documents.
-- First full read-back **10/10 PASS**.
-- Repeated full read-back **10/10 PASS** after correcting one detected trailing Google Docs `.` artifact in TAXO_PROFILE.
-- Recovery is not CLOSED / COMPLETE until the required same-folder final mirror passes after this checkpoint.
-- No 10.28-r4 product code before closeout.
+- First / repeated / required final same-folder read-backs: **10/10 PASS**.
+- Stable/Latest remains `v10.28-r3`; exact product source/tag/8 assets are unchanged.
+- Recovery CLOSED / COMPLETE. Next revision starts only after fresh live reconciliation/backlog audit.
