@@ -1,6 +1,13 @@
 # Taxo 製品ステータス
 
-**Stable / Latest:** 10.28-r3、exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`、変更なしの 8 assets、prerelease=false、GitHub Latest。promotion #47406626938 SUCCESS。**Current Test:** より新しいものはありません。
+## 10.28-r4 — 時間長アーキテクチャ
+- 7 個の時間長変換 helper を `src/taxo/duration_values.py` へ移動;
+- `main.py`: 15,473 → **15,414** 行;
+- 既存の `main.<name>` アクセスを維持;
+- UI/業務動作、DB/schema、plan/fact、storage/backup、公式ウクライナ語出力は変更なし;
+- Stable/Latest は 10.28-r3 のまま。
+
+**Stable / Latest:** 10.28-r3。**Current Test:** 10.28-r4、exact source `2e08336a507d2599d666b3354870964e8a7f40df`、8 assets、prerelease=true。START 1918/1918 + platform/security PASS、publisher #47425411982 SUCCESS。
 
 ## 10.28-r3 — ルートスケジュールのアーキテクチャ
 - `time_to_minutes`、`parse_hhmm`、`ROUTE_POINT_TYPES`、`parse_route_schedule_text`、`route_schedule_to_text` をまとめて `src/taxo/route_schedule.py` へ移動しました。
