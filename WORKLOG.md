@@ -2830,3 +2830,15 @@
 - Stable/Latest remains `v10.28-r3`; stable marker was not moved.
 - Input-stream interruption occurred after publisher trigger; live reconciliation confirmed the release already existed and duplicate PR #837 was closed without merge.
 - Full multilingual living-doc sync and separate TEST recovery checkpoint are now in progress.
+
+
+### 2026-12-04 — Recovery 10.28-r4 TEST CLOSED / COMPLETE
+
+- Public multilingual living-doc sync PR #838 merged as `41e5d5d98727c5464a9c1f89053e8b6f4a1aa7ca`.
+- Private recovery readiness anchor: `038b6dabd1cbd41d8bc9ad831c9b3f399555fd3a`.
+- Drive checkpoint: `47_CURRENT_DOCS_2026-12-04_10.28-r4_TEST` / `1GKJgN-_8jv5dGNjX83tU9Sz6O2rfuRpn`.
+- Exactly 10 standard recovery documents.
+- First full Drive read-back: **10/10 PASS**; every non-empty Google Docs paragraph matches its GitHub source in order.
+- Stable/Latest remains v10.28-r3; Current Test remains v10.28-r4; exact product source `2e08336a507d2599d666b3354870964e8a7f40df` and 8 release assets unchanged.
+- Recovery marked CLOSED / COMPLETE. Required post-marker same-folder refresh/read-back remains mirror verification only.
+- No 10.28-r5 product work started during closeout.
