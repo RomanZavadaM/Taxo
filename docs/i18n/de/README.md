@@ -7,7 +7,7 @@ Dieser Baum enthält die aktuelle deutsche Dokumentation für Taxo. Die kanonisc
 - **Current Test:** 10.27-r9, exakte Quelle `4529ee2b3e8fee2b8a402ec3036882e30dca0efa`, 8 Assets, prerelease=true; Publisher #47288274106 SUCCESS.
 - r8 ändert nur den vorgeschlagenen PDF-Dateinamen für Kontrolle №340 auf `Контроль_340_YYYY-MM_<Name>.pdf`; Berechnungen und PDF-Inhalt bleiben unverändert.
 - Issue #164 bleibt für die breitere UX-/Berichtsnamen-Linie offen; Issue #556 bleibt für die manuelle DPI-/Navigationsabnahme offen.
-- Vorheriger Test: 10.27-r7.
+- Vorheriger Test: 10.27-r8.
 
 - r9 ändert nur den Dateinamen-Fallback des einfachen Monatsplans für einen einzelnen Mitarbeiter ohne Namen: `працівник-<Personalnummer>` oder `працівник-<Taxo-ID>`; Daten und Dokumentinhalt bleiben unverändert.
 
