@@ -23,7 +23,7 @@ class LocalizationR3Tests(unittest.TestCase):
         self.assertEqual(main.APP_VERSION, "10.28-r3")
         self.assertEqual((ROOT / "VERSION.txt").read_text("utf-8"), "Version: 10.28-r3\n")
         self.assertEqual((ROOT / ".release" / "full-current").read_text("utf-8"), "10.28-r3\n")
-        self.assertEqual((ROOT / ".release" / "stable-current").read_text("utf-8"), "10.27-r4\n")
+        self.assertEqual((ROOT / ".release" / "stable-current").read_text("utf-8"), "10.28-r3\n")
 
     def test_all_project_locales_are_built_in(self):
         self.assertEqual(localization_catalogs.SUPPORTED_LOCALES, EXPECTED)
