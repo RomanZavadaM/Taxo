@@ -11,3 +11,10 @@ Actualizar el programa no sustituye el workspace. Después revise inicio, worksp
 10.27-r3 guarda la locale de UI como ajuste; cambiar idioma no migra ni traduce la base.
 
 Use solo releases oficiales y verifique SHA-256. Los paquetes Windows/Win7 pasan controles malware/integridad. Nuevas dependencias deben cumplir licencias; PyMuPDF/fitz está prohibido.
+
+## Stable 10.28-r3 — actualización
+
+- Stable / Latest es **v10.28-r3**, fuente exacta del producto `18a3109524e5ca935d05e89f65baf6f9171d1747`, con 8 assets verificados.
+- Frente a v10.27-r4, r1/r2 hacen legibles los nombres sugeridos de DOCX/PDF preparados y eliminan IDs internos; r3 es solo arquitectura y mueve helpers de horario de ruta/tiempo a `src/taxo/route_schedule.py`.
+- r3 no cambia comportamiento de UI/negocio, DB/esquema, plan/fact, workspace/almacenamiento, datos de usuario ni formularios oficiales ucranianos.
+- Los datos del workspace permanecen fuera del release. Haga un backup antes de actualizar; no requiere migración de datos.
