@@ -11,7 +11,7 @@
 
 ## 当前版本状态
 - **Stable / Latest：** 10.28-r3，exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`，8 个未变更 assets，prerelease=false，GitHub Latest；promotion #47406626938 SUCCESS。
-- **Current Test：** 没有更新的独立 Current Test；10.28-r3 即 Stable/Latest。
+- **Current Test：** v10.28-r4，exact source `2e08336a507d2599d666b3354870964e8a7f40df`，8 个 assets，prerelease=true；Stable/Latest 保持 v10.28-r3。
 - r1 从已准备 DOCX 的建议文件名中移除内部 snapshot ID，并使用可读时间 + 编辑 revision。
 - Issue #164 继续用于更广泛的 UX/文件名工作；Issue #556 继续用于手动 DPI/导航验收。
 - 上一 Test：10.28-r2。
