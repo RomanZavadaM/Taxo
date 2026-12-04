@@ -24,3 +24,6 @@ The suggested PDF/XLSX filename now includes the report date, vehicle scope (`in
 ## Control №340 PDF filename — 10.27-r8
 For **Control №340 / one-driver balance**, the suggested PDF filename is now `Контроль_340_YYYY-MM_<name>.pdf` instead of `Аналіз_340_<name>_YYYY_MM.pdf`. Calculations, PDF contents and report data are unchanged; this only aligns the suggested filename with the visible function name and the current output-naming convention.
 
+
+## Simple monthly schedule filename fallback — 10.27-r9
+For one employee with a blank name, Taxo no longer suggests technical `ID-...` in the PDF/XLSX filename. It uses `працівник-<personnel-number>` when a personnel number exists, otherwise `працівник-<Taxo-ID>`. Named employees and multi-employee filenames are unchanged; schedule data and document contents do not change.
