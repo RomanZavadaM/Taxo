@@ -1,5 +1,9 @@
 # Переклади README Taxo
 
+<!-- TAXO_RELEASE_STATE_START -->
+> **Стан релізів — 04.12.2026:** Stable/Latest — **v10.28-r3**. Current Test — **v10.28-r4**, exact product source `2e08336a507d2599d666b3354870964e8a7f40df`, 8 assets; START 1918/1918, Windows/Windows 7/macOS Intel+ARM та Defender/integrity — PASS. r4 — лише архітектурне винесення duration-value helpers у `src/taxo/duration_values.py`; поведінка користувача, DB/schema, plan/fact, storage/backup, робочі дані й офіційні українські форми не змінені.
+<!-- TAXO_RELEASE_STATE_END -->
+
 Головний README і повна робоча документація Taxo ведуться українською.
 
 Публічний короткий опис доступний:

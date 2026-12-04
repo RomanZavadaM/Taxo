@@ -1,5 +1,9 @@
 # Taxo / Driver Worktime
 
+<!-- TAXO_RELEASE_STATE_START -->
+> **État des versions — 04.12.2026 :** Stable/Latest est **v10.28-r3**. Current Test est **v10.28-r4**, source exacte `2e08336a507d2599d666b3354870964e8a7f40df`, 8 assets ; START 1918/1918 et tous les contrôles plateforme/sécurité PASS. r4 est uniquement architectural et déplace les helpers de durée vers `src/taxo/duration_values.py`.
+<!-- TAXO_RELEASE_STATE_END -->
+
 🇺🇦 [Українська](../../README.md) · 🇬🇧 [English](README.en.md) · 🇩🇪 [Deutsch](README.de.md) · 🇪🇸 [Español](README.es.md) · 🇫🇷 [Français](README.fr.md) · 🇰🇷 [한국어](README.ko.md) · 🇯🇵 [日本語](README.ja.md) · 🇨🇳 [简体中文](README.zh-CN.md)
 
 Taxo est un système de bureau pour les entreprises de transport : personnel et véhicules, horaires et temps de travail, feuilles de route, ordres, documents, correspondance, maintenance, rapports, relevés TCC des véhicules et sauvegardes.

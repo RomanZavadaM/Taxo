@@ -1,5 +1,9 @@
 # Taxo / Driver Worktime
 
+<!-- TAXO_RELEASE_STATE_START -->
+> **版本状态 — 2026-12-04：** Stable/Latest 为 **v10.28-r3**，Current Test 为 **v10.28-r4**，exact source 为 `2e08336a507d2599d666b3354870964e8a7f40df`，共 8 个 assets；START 1918/1918 及所有平台/安全检查均 PASS。r4 仅为架构调整，将 duration-value helper 移到 `src/taxo/duration_values.py`。
+<!-- TAXO_RELEASE_STATE_END -->
+
 🇺🇦 [Українська](../../README.md) · 🇬🇧 [English](README.en.md) · 🇩🇪 [Deutsch](README.de.md) · 🇪🇸 [Español](README.es.md) · 🇫🇷 [Français](README.fr.md) · 🇰🇷 [한국어](README.ko.md) · 🇯🇵 [日本語](README.ja.md) · 🇨🇳 [简体中文](README.zh-CN.md)
 
 Taxo 是面向运输企业的桌面系统：员工与车辆、排班与工作时间、路单、命令、文档、往来函件、安全培训、维护维修、报表、TCC 车辆报表以及备份。
