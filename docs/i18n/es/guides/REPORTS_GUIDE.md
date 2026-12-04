@@ -1,5 +1,9 @@
 # Informes e impresión
 
+<!-- TAXO_RELEASE_STATE_START -->
+> **Estado de versión — 04.12.2026:** Stable/Latest es **v10.28-r3**. Current Test es **v10.28-r4**, fuente exacta `2e08336a507d2599d666b3354870964e8a7f40df`, 8 assets; START 1918/1918, Windows/Windows 7/macOS Intel+ARM y Defender/integridad están PASS. r4 es solo arquitectura: los helpers de duración se movieron a `src/taxo/duration_values.py`; no cambian comportamiento de usuario, DB/esquema, plan/fact, storage/backup, datos ni formularios oficiales ucranianos.
+<!-- TAXO_RELEASE_STATE_END -->
+
 Taxo genera PDF y/o Excel para partes, horarios, personal, control trabajo/descanso del conductor, registro de 60 días, hojas de ruta, certificados de actividad, estado de documentos de vehículos y otros registros.
 
 No se inventan hechos ausentes. PDF está orientado a impresión; Excel a edición/análisis controlados. Revise antes del uso oficial. Firma en papel y escaneo son hechos diferentes. Output generado no se convierte automáticamente en documento fuente.

@@ -1,5 +1,9 @@
 # Visión general de Taxo
 
+<!-- TAXO_RELEASE_STATE_START -->
+> **Estado de versión — 04.12.2026:** Stable/Latest es **v10.28-r3**. Current Test es **v10.28-r4**, fuente exacta `2e08336a507d2599d666b3354870964e8a7f40df`, 8 assets; START 1918/1918, Windows/Windows 7/macOS Intel+ARM y Defender/integridad están PASS. r4 es solo arquitectura: los helpers de duración se movieron a `src/taxo/duration_values.py`; no cambian comportamiento de usuario, DB/esquema, plan/fact, storage/backup, datos ni formularios oficiales ucranianos.
+<!-- TAXO_RELEASE_STATE_END -->
+
 Taxo es un sistema de escritorio para una empresa de transporte. Reúne personal, vehículos, horarios, tiempo de trabajo, hojas de ruta, órdenes, correspondencia, instrucciones, documentos, mantenimiento, tacógrafo, informes y copias de seguridad.
 
 ## Módulos
@@ -25,3 +29,7 @@ Las sugerencias automáticas y el reconocimiento deben verificarse por una perso
 
 ## Stable 10.28-r3 — límite de arquitectura
 Los helpers de horario de ruta/tiempo pertenecen ahora a `src/taxo/route_schedule.py`; el acceso histórico `main.<name>` se conserva mediante import/re-export. Los nombres sugeridos de DOCX/PDF de r1/r2 son legibles y no muestran IDs internos. DB/esquema, plan/fact, workspace/almacenamiento, datos de usuario y formularios oficiales ucranianos no cambian.
+
+
+## Current Test 10.28-r4 — límite de arquitectura
+Las conversiones de duración ahora pertenecen a `src/taxo/duration_values.py`; el acceso histórico `main.<name>` se conserva. `main.py` tiene 15.414 líneas. UI/negocio y contratos de datos/almacenamiento no cambian.

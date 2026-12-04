@@ -1,6 +1,10 @@
 # Inicio rápido — Taxo
 
-Para trabajo normal use **Stable/Latest 10.28-r3**. No hay un Current Test separado más reciente; la siguiente revisión libre es 10.28-r4.
+<!-- TAXO_RELEASE_STATE_START -->
+> **Estado de versión — 04.12.2026:** Stable/Latest es **v10.28-r3**. Current Test es **v10.28-r4**, fuente exacta `2e08336a507d2599d666b3354870964e8a7f40df`, 8 assets; START 1918/1918, Windows/Windows 7/macOS Intel+ARM y Defender/integridad están PASS. r4 es solo arquitectura: los helpers de duración se movieron a `src/taxo/duration_values.py`; no cambian comportamiento de usuario, DB/esquema, plan/fact, storage/backup, datos ni formularios oficiales ucranianos.
+<!-- TAXO_RELEASE_STATE_END -->
+
+Para trabajo normal use **Stable/Latest 10.28-r3**. Current Test es v10.28-r4; Stable/Latest permanece v10.28-r3.
 
 Windows ofrece Setup y Portable; Windows 7 SP1 x64 usa el paquete Windows7_x64. macOS dispone de arm64/x86_64. START.bat es principalmente para pruebas de fuente. No ejecute START.bat dentro del ZIP: extraiga todo.
 
