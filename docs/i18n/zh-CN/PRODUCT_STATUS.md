@@ -1,6 +1,13 @@
 # Taxo 产品状态
 
-**Stable / Latest：** 10.27-r4，精确源码 `10ee33ff66d8f79757ab40291ea7f709951421bb`，8 个 assets，GitHub Latest。**Current Test：** 10.27-r9，精确源码 `4529ee2b3e8fee2b8a402ec3036882e30dca0efa`，8 个 assets，prerelease=true，publisher #47288274106 SUCCESS。
+**Stable / Latest：** 10.27-r4，精确源码 `10ee33ff66d8f79757ab40291ea7f709951421bb`，8 个 assets，GitHub Latest。**Current Test：** 10.27-r10，精确源码 `57a22e7a3456afb5763748b1daa9de6de986b0eb`，8 个 assets，prerelease=true，publisher #47354066832 SUCCESS。
+
+## 10.27-r10 — 可编辑 DOCX 副本文件名
+- 移除用户可见的 `_edit` 与 `Taxo_document_edit.docx`；
+- 已知源文件：`<名称>_копія-для-редагування.docx`；
+- fallback：`Підготовлений_документ_копія-для-редагування.docx`；
+- DOCX 内容、snapshot、目录/存储、数据库/模式以及计划/实际不变；
+- Issue #164 继续保持开放。
 
 ## 10.27-r9 — 简单月度工作计划文件名回退
 - 单个员工姓名为空时，不再建议 `ID-...`。
