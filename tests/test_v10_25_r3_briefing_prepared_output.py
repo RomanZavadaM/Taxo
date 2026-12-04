@@ -35,7 +35,7 @@ class BriefingPreparedOutputR3PrepTests(unittest.TestCase):
         )
         self.assertEqual(
             (root / ".release" / "stable-current").read_text("utf-8"),
-            "10.27-r4\n",
+            "10.28-r3\n",
         )
 
     def setUp(self):
