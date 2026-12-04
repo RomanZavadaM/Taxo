@@ -1,6 +1,13 @@
 # Taxo product status
 
-**Stable / Latest:** 10.27-r4, exact source `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 assets, GitHub Latest. **Current Test:** 10.27-r9, exact source `4529ee2b3e8fee2b8a402ec3036882e30dca0efa`, 8 assets, prerelease=true; publisher #47288274106 SUCCESS.
+**Stable / Latest:** 10.27-r4, exact source `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 assets, GitHub Latest. **Current Test:** 10.27-r10, exact source `57a22e7a3456afb5763748b1daa9de6de986b0eb`, 8 assets, prerelease=true; publisher #47354066832 SUCCESS.
+
+## 10.27-r10 — editable DOCX copy filename
+- removes user-facing `_edit` and `Taxo_document_edit.docx`;
+- known source: `<stem>_копія-для-редагування.docx`;
+- fallback: `Підготовлений_документ_копія-для-редагування.docx`;
+- DOCX content, snapshot, catalog/storage, DB/schema and plan/fact are unchanged;
+- Issue #164 remains open.
 
 ## 10.27-r9 simple monthly schedule filename fallback
 - a single employee with no name no longer gets technical `ID-...` in the suggested PDF/XLSX filename;
