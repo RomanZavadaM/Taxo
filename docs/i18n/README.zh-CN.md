@@ -6,11 +6,11 @@ Taxo 是面向运输企业的桌面系统：员工与车辆、排班与工作时
 
 ## 当前状态
 
-**Stable / Latest：** [Taxo 10.27-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4)，exact source `10ee33ff66d8f79757ab40291ea7f709951421bb`，8 assets，GitHub Latest。
+**Stable / Latest：** [Taxo 10.28-r3](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r3)，exact product source `18a3109524e5ca935d05e89f65baf6f9171d1747`，8 个未变更 assets，prerelease=false，GitHub Latest；promotion #47406626938 SUCCESS。
 
-**Current Test：** [Taxo 10.28-r3](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r3)，exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`，8 assets，prerelease=true；publisher #47402635644 SUCCESS。Exact-source START 1912/1912，Windows / Windows 7 / macOS Intel 与 ARM、Defender / integrity 均成功。Stable/Latest 保持 10.27-r4。
+**Current Test：** 没有更新的独立 Current Test；10.28-r3 即 Stable/Latest。
 
-**上一 Stable / rollback：** v10.27-r1 保持不变。
+**上一 Stable / rollback：** v10.27-r4 保持 immutable。
 
 ## 10.28-r3 的变化
 
