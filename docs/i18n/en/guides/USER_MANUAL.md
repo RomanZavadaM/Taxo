@@ -1,5 +1,7 @@
 # Taxo user manual
 
+> **Current Test 10.28-r4:** architecture-only Issue #290 — duration-value conversions moved to `src/taxo/duration_values.py`; user behavior, DB/schema, plan/fact and storage are unchanged. Stable/Latest remains **10.28-r3**.
+
 This manual is for dispatchers, working-time staff, HR staff, vehicle/route staff and tachograph reviewers.
 
 ## Navigation
