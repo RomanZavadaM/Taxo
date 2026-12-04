@@ -1,6 +1,6 @@
-# Test publish trigger FINAL: Taxo 10.28-r3 exact product source 18a3109524e5ca935d05e89f65baf6f9171d1747; full package; resilient artifact retries.
+# Test publish trigger FINAL: Taxo 10.28-r3 exact product source ac428f2c62cefcbb2c4002c03ee0db702756edbb; full package; resilient artifact retries.
 name: Publish current Taxo release
-# Test publish trigger: Taxo 10.28-r3 exact source 18a3109524e5ca935d05e89f65baf6f9171d1747; full package.
+# Test publish trigger: Taxo 10.28-r3 exact source ac428f2c62cefcbb2c4002c03ee0db702756edbb; full package.
 # Stable promotion: Taxo 10.27-r4 exact product source 10ee33ff66d8f79757ab40291ea7f709951421bb; reuse existing 8 verified assets.
 
 on:
