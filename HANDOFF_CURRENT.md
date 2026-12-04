@@ -13,12 +13,14 @@
 - Snapshot/provenance, store/index/catalog/registration, DB/schema, plan/fact and DOCX content unchanged.
 - Issue #164 remains OPEN; #556 and #290 remain OPEN.
 
-## Recovery 10.28-r1 TEST — FINAL MIRROR PENDING
+## Recovery 10.28-r1 TEST — CLOSED / COMPLETE
 - Public multilingual docs/recovery foundation PR #817 merged as `e2ffc6e6f2c2f1a1947d33b3c00515affe06a2f7`.
+- Final public recovery checkpoint PR #818 merged as `464d865254dbe5af58f89bbcacaa584b007d7d33`.
 - Private TAXO_PROFILE/DEVELOPMENT_LOG synchronized.
 - Drive checkpoint: `43_CURRENT_DOCS_2026-12-04_10.28-r1_TEST` / `1xOj2HknJN0jDUZZ4DRMEaFdZorL4Zo3j`.
 - Exactly 10 standard recovery documents.
 - First full read-back: **10/10 PASS**.
 - TAXO_PROFILE refresh + repeated full read-back: **10/10 PASS**.
-- Final action: refresh final public recovery copies + TAXO_PROFILE in the same folder and run final mirror 10/10.
-- До final mirror PASS **не починати 10.28-r2** і не вважати recovery CLOSED / COMPLETE.
+- Required final same-folder mirror after PR #818: **10/10 PASS**.
+- Recovery `10.28-r1 TEST` is **CLOSED / COMPLETE**.
+- Next: fresh live backlog audit before any 10.28-r2 code.
