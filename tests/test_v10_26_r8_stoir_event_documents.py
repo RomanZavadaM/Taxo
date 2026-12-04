@@ -103,7 +103,7 @@ class R8StoirEventDocumentTests(unittest.TestCase):
         )
         self.assertEqual(
             (ROOT / ".release" / "stable-current").read_text("utf-8"),
-            "10.28-r4\n",
+            "10.28-r3\n",
         )
 
     def test_file_is_taxo_owned_and_integrity_checked(self):
