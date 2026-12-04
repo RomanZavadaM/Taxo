@@ -331,3 +331,12 @@ After final Drive refresh/read-back, next free code revision is **10.27-r2**. St
 - filename-only Issue #164 slice: prepared PDF filename uses readable timestamp + revision, no internal document ID;
 - PDF content, snapshot/provenance, catalog/store/index, DB/schema, plan/fact unchanged;
 - Recovery r2 TEST IN PROGRESS; no r3 before closeout.
+
+
+## Recovery 10.28-r2 TEST — final mirror pending (04.12.2026)
+- Current Test release: `v10.28-r2`, exact product source `22b0a5c01f2945b8ce6716474295a01472d2b25a`, 8 assets, prerelease=true; Stable/Latest remains `v10.27-r4`.
+- Public docs/recovery foundation PR #822 merged as `415862a474e867ed527d2a700f26f983dfa656d7`.
+- Drive checkpoint `44_CURRENT_DOCS_2026-12-04_10.28-r2_TEST` / `1wxauEKo7mNp7Oi58IGXLEqF6cDO6uE9D` contains exactly 10 standard documents.
+- First full read-back 10/10 PASS; after TAXO_PROFILE refresh repeated full read-back 10/10 PASS.
+- Remaining closeout action: refresh final public recovery copies + TAXO_PROFILE in the same Drive folder and run final mirror 10/10.
+- Recovery is not CLOSED / COMPLETE and 10.28-r3 must not start before final mirror PASS.
