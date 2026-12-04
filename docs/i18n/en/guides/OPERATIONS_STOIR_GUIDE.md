@@ -1,5 +1,7 @@
 # Operations and STOIR guide
 
+> **Current Test 10.28-r4:** architecture-only Issue #290 — duration-value conversions moved to `src/taxo/duration_values.py`; user behavior, DB/schema, plan/fact and storage are unchanged. Stable/Latest remains **10.28-r3**.
+
 ## Operations
 The Operations workspace covers routes, driver–vehicle pairs, waybills, orders and related prepared documents.
 
