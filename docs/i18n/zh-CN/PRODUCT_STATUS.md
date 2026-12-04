@@ -1,6 +1,13 @@
 # Taxo 产品状态
 
-**Stable / Latest：** 10.28-r3，exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`，8 个未变更 assets，prerelease=false，GitHub Latest；promotion #47406626938 SUCCESS。**Current Test：** 无更新版本。
+## 10.28-r4 — 时长架构
+- 7 个时长转换 helper 移到 `src/taxo/duration_values.py`；
+- `main.py`：15,473 → **15,414** 行；
+- 保留原有 `main.<name>` 访问；
+- UI/业务行为、DB/schema、plan/fact、storage/backup 和乌克兰语官方输出表单不变；
+- Stable/Latest 保持 10.28-r3。
+
+**Stable / Latest：**10.28-r3。**Current Test：**10.28-r4，exact source `2e08336a507d2599d666b3354870964e8a7f40df`，8 个 assets，prerelease=true；START 1918/1918 + 平台/安全 PASS；publisher #47425411982 SUCCESS。
 
 ## 10.28-r3 — 路线时刻架构
 - `time_to_minutes`、`parse_hhmm`、`ROUTE_POINT_TYPES`、`parse_route_schedule_text` 和 `route_schedule_to_text` 一并移至 `src/taxo/route_schedule.py`；
