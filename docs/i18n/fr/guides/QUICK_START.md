@@ -1,6 +1,10 @@
 # Démarrage rapide — Taxo
 
-Pour le travail normal, utilisez **Stable/Latest 10.28-r3**. Il n’existe pas de Current Test séparé plus récent.
+<!-- TAXO_RELEASE_STATE_START -->
+> **État des versions — 04.12.2026 :** Stable/Latest est **v10.28-r3**. Current Test est **v10.28-r4**, source produit exacte `2e08336a507d2599d666b3354870964e8a7f40df`, 8 assets ; START 1918/1918, Windows/Windows 7/macOS Intel+ARM et Defender/intégrité sont PASS. r4 est uniquement architectural : les helpers de durée ont été déplacés vers `src/taxo/duration_values.py` ; comportement utilisateur, DB/schéma, plan/fact, storage/backup, données utilisateur et sorties ukrainiennes officielles sont inchangés.
+<!-- TAXO_RELEASE_STATE_END -->
+
+Pour le travail normal, utilisez **Stable/Latest 10.28-r3**. Current Test est v10.28-r4 ; Stable/Latest reste v10.28-r3.
 
 Windows propose Setup et Portable ; Windows 7 SP1 x64 utilise le paquet Windows7_x64. macOS propose arm64/x86_64. START.bat sert surtout aux tests de source. Ne lancez pas START.bat depuis le ZIP : extrayez tout.
 
