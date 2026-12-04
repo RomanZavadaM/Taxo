@@ -3,6 +3,8 @@
 from pathlib import Path
 import unittest
 
+import main
+
 from prepared_document_docx import suggested_docx_name
 
 
@@ -10,6 +12,21 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class PreparedDocxFilenameR1Tests(unittest.TestCase):
+    def test_candidate_identity_and_stable_boundary(self):
+        self.assertEqual(main.APP_VERSION, "10.28-r1")
+        self.assertEqual(
+            (ROOT / "VERSION.txt").read_text("utf-8"),
+            "Version: 10.28-r1\n",
+        )
+        self.assertEqual(
+            (ROOT / ".release" / "full-current").read_text("utf-8"),
+            "10.28-r1\n",
+        )
+        self.assertEqual(
+            (ROOT / ".release" / "stable-current").read_text("utf-8"),
+            "10.27-r4\n",
+        )
+
     def test_filename_uses_readable_time_and_revision(self):
         self.assertEqual(
             suggested_docx_name(
