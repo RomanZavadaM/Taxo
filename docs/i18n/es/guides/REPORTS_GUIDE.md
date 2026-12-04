@@ -1,5 +1,7 @@
 # Informes e impresión
 
+> **Current Test 10.28-r4:** cambio solo de arquitectura Issue #290 — las conversiones de duración pasan a `src/taxo/duration_values.py`; comportamiento, DB/esquema, plan/fact y storage no cambian. Stable/Latest sigue en **10.28-r3**.
+
 Taxo genera PDF y/o Excel para partes, horarios, personal, control trabajo/descanso del conductor, registro de 60 días, hojas de ruta, certificados de actividad, estado de documentos de vehículos y otros registros.
 
 No se inventan hechos ausentes. PDF está orientado a impresión; Excel a edición/análisis controlados. Revise antes del uso oficial. Firma en papel y escaneo son hechos diferentes. Output generado no se convierte automáticamente en documento fuente.
