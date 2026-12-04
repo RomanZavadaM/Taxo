@@ -18,19 +18,29 @@
 - Windows/Win7 Defender та post-scan integrity — PASS;
 - попередній Stable `10.27-r1` зберігається як rollback checkpoint.
 
-### Current Test — 10.28-r1
+### Current Test — 10.28-r2
 
-**[Taxo 10.28-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r1)** — Test / prerelease.
+**[Taxo 10.28-r2](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r2)** — Test / prerelease.
 
-- exact immutable product source: `170a7fa48aabf40c2707aca0d5c604034f62b1a8`;
+- exact immutable product source: `22b0a5c01f2945b8ce6716474295a01472d2b25a`;
 - 8 canonical assets;
 - `prerelease=true`, `draft=false`; Stable/Latest лишається **10.27-r4**;
-- exact-source START — **1904/1904 PASS**;
+- exact-source START — **1905/1905 PASS**;
 - Windows, Windows 7, macOS Intel/ARM — SUCCESS;
 - Windows/Win7 Defender та integrity gates — PASS;
-- publisher #47368111404 — SUCCESS.
+- publisher #47385836304, attempt 2 — SUCCESS.
 
 Усі основні посилання на встановлення нижче й далі ведуть на **Stable 10.27-r4**.
+
+## Що змінилось у 10.28-r2
+
+Для PDF-копії контрольованої редакції **підготовленого документа** запропоноване ім’я файла більше не містить останні 8 символів внутрішнього document ID.
+
+Новий формат:
+- `<назва>_YYYY-MM-DD_HH-MM-SS_редакція-N.pdf`;
+- якщо дата старого запису відсутня або некоректна — `<назва>_дата-невідома_редакція-N.pdf`.
+
+Це filename-only UX slice Issue #164. PDF content, controlled revision, snapshot/provenance, catalog/store/index/registration, DB/schema, plan/fact та storage/backup не змінені.
 
 ## Що змінилось у 10.28-r1
 

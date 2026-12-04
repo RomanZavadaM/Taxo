@@ -1,9 +1,10 @@
 # Випуски Taxo
 
-**Стан:** 04.12.2026: Stable/Latest v10.27-r4; Current Test v10.28-r1, exact source `170a7fa48aabf40c2707aca0d5c604034f62b1a8`, 8 assets, prerelease=true; publisher #47368111404 SUCCESS.
+**Стан:** 04.12.2026: Stable/Latest v10.27-r4; Current Test v10.28-r2, exact source `22b0a5c01f2945b8ce6716474295a01472d2b25a`, 8 assets, prerelease=true; publisher #47385836304 attempt 2 SUCCESS.
 
 | Лінія | Версія | Призначення |
 |---|---|---|
+| Test / prerelease | [10.28-r2](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r2) | Issue #164 filename-only slice: prepared PDF uses timestamp + `редакція-N`, no internal ID; exact target `22b0a5c01f2945b8ce6716474295a01472d2b25a`; 8 assets; START 1905/1905 + platform/security PASS; publisher #47385836304 attempt 2. |
 | Test / prerelease | [10.28-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r1) | Issue #164 filename-only slice: prepared DOCX suggested name removes internal snapshot ID and uses timestamp + edit revision; exact target `170a7fa48aabf40c2707aca0d5c604034f62b1a8`; 8 assets; START 1904/1904 + platform/security PASS; publisher #47368111404. |
 | Test / prerelease | [10.27-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r10) | Issue #164 filename-only slice: editable prepared-DOCX copy uses Ukrainian `копія-для-редагування`; exact target `57a22e7a3456afb5763748b1daa9de6de986b0eb`; 8 assets; START 1899/1899 + platform/security PASS; publisher #47354066832. |
 | Test / prerelease | [10.27-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r9) | Issue #164 filename fallback slice for simple monthly schedule: `працівник-<табельний-номер>` or `працівник-<Taxo-ID>` when ПІБ is blank; exact target `4529ee2b3e8fee2b8a402ec3036882e30dca0efa`; 8 assets; START 1894/1894 + platform/security PASS; publisher #47288274106. |

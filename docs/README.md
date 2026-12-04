@@ -3,8 +3,8 @@
 ## Актуальний стан — 04.12.2026
 
 - **Stable / Latest:** 10.27-r4.
-- **Current Test:** 10.28-r1, exact source `170a7fa48aabf40c2707aca0d5c604034f62b1a8`, 8 assets, prerelease=true.
-- r1 прибирає internal snapshot ID з suggested filename підготовленого DOCX: `<назва>_YYYY-MM-DD_HH-MM-SS_редакція-N.docx`; storage і content не змінені.
+- **Current Test:** 10.28-r2, exact source `22b0a5c01f2945b8ce6716474295a01472d2b25a`, 8 assets, prerelease=true.
+- r2 прибирає internal document ID з suggested filename prepared PDF: `<назва>_YYYY-MM-DD_HH-MM-SS_редакція-N.pdf`; PDF content і storage не змінені.
 - Stable localization boundary лишається uk/en/de/es/fr/ko/ja/zh-CN, display-only.
 - Історичні release notes/audits не переписуються як поточний стан.
 
@@ -29,6 +29,7 @@
 - [HANDOFF_CURRENT](../HANDOFF_CURRENT.md)
 - [PROJECT_STATE](../PROJECT_STATE.md)
 - [Release index](releases/RELEASE_INDEX.md)
+- [Release notes 10.28-r2](releases/RELEASE_NOTES_v10.28-r2.md)
 - [Release notes 10.28-r1](releases/RELEASE_NOTES_v10.28-r1.md)
 - [Release notes 10.27-r10](releases/RELEASE_NOTES_v10.27-r10.md)
 - [Release notes 10.27-r9](releases/RELEASE_NOTES_v10.27-r9.md)

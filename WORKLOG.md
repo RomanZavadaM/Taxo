@@ -2728,3 +2728,14 @@
 - Функціональна зміна: suggested prepared PDF filename більше не містить внутрішні 8 символів document ID; використовується `<title>_YYYY-MM-DD_HH-MM-SS_редакція-N.pdf`, legacy timestamp fallback — `дата-невідома`.
 - PDF content, controlled revision, snapshot/provenance, catalog/store/index, DB/schema, plan/fact і Stable/Latest не змінені.
 - Після green pre-version gate candidate identity механічно синхронізовано на `10.28-r2`; legacy current-version guards повернуті без ослаблення feature assertions.
+
+
+## 04.12.2026 — 10.28-r2 Test published; recovery started
+
+- Fresh post-r1 backlog audit selected one bounded Issue #164 filename-only slice for prepared PDF.
+- An early pre-version branch mistakenly changed 100 identity guards before actual version identity; branch was rebuilt from live main, leaving only the 2-file functional diff. Clean pre-version head `fe37ed5b077434aac3ae07196c972016b18a5f6d` passed START 1905/1905 + Windows/Win7/macOS/security.
+- Candidate head `bf3be0aed6bf99c3433639e3d1fcd111c2f8c23c` passed all gates; PR #820 merged as exact immutable source `22b0a5c01f2945b8ce6716474295a01472d2b25a` with identical tree.
+- Trigger PR #821 merged as `6df299eaa75643344c0fdc8259b3a26bfb82f72e`. Publisher #47385836304 attempt 1 raced exact-source Windows push-build and failed before publication; after that build succeeded, the same publisher attempt 2 succeeded.
+- Live `v10.28-r2`: prerelease=true, draft=false, exact target `22b0a5c01f2945b8ce6716474295a01472d2b25a`, exactly 8 canonical assets. Stable/Latest remains `v10.27-r4`.
+- r2 removes the internal ID fragment from prepared PDF suggested filenames and uses timestamp + `редакція-N`; content/storage/business data unchanged.
+- Public multilingual recovery synchronization started. No r3 before CLOSED / COMPLETE.
