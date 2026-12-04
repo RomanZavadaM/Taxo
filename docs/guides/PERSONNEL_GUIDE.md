@@ -1,5 +1,7 @@
 # Робота з персоналом — Taxo Stable 10.28-r3
-> **Актуально 04.12.2026:** Stable/Latest — **10.28-r3**, exact product source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 unchanged assets, prerelease=false, GitHub Latest; START 1912/1912 + Windows/Win7/macOS + Defender/integrity PASS; promotion publisher #47406626938 SUCCESS. Окремого новішого Current Test немає.
+
+> **Current Test 10.28-r4:** лише архітектурний крок Issue #290 — перетворення тривалості винесені в `src/taxo/duration_values.py`; користувацька поведінка, БД, plan/fact і storage не змінені. Stable/Latest лишається **10.28-r3**.
+> **Актуально 04.12.2026:** Stable/Latest — **10.28-r3**, exact product source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 unchanged assets, prerelease=false, GitHub Latest; START 1912/1912 + Windows/Win7/macOS + Defender/integrity PASS; promotion publisher #47406626938 SUCCESS. Current Test — **10.28-r4**; Stable/Latest — **10.28-r3**.
 
 > **Stable 10.28-r3:** кадрова логіка цього розділу не змінювалася. Захист редагування учасників наказу, доданий у 10.27-r4, не змінює кадрові дані.
 
