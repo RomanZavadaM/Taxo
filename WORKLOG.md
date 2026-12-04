@@ -2798,3 +2798,15 @@
 - The artifact was deleted; repeated full read-back then passed **10/10** and folder count remained 10.
 - Private profile/history anchor: `58849995ddbc7e3da391726b44cbe365a827425d`.
 - Next: merge final public recovery checkpoint, refresh changed recovery copies + TAXO_PROFILE into the same folder, run final 10/10 mirror, then mark recovery CLOSED / COMPLETE.
+
+
+## 04.12.2026 — 10.28-r3 Stable recovery CLOSED / COMPLETE
+
+- Public final recovery checkpoint PR #831 merged as `b4ad5aaf2079e0f82fee16b68d65e1d5273bb37a`.
+- Private recovery anchor: `44cc4c34dea0b99ba5ec219eef338a60a676e981`.
+- Stable Drive checkpoint: `46_CURRENT_DOCS_2026-12-04_10.28-r3_STABLE` / `128xqwFDI6zr80hFmxIb84HCiQZt9-_Qp`; exactly 10 standard recovery documents.
+- First full read-back: **10/10 PASS**.
+- Repeated full read-back after TAXO_PROFILE refresh: **10/10 PASS**.
+- Required same-folder final mirror after PR #831: **10/10 PASS**.
+- Stable/Latest remains v10.28-r3, exact immutable product source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 unchanged assets, prerelease=false, GitHub Latest.
+- Recovery CLOSED / COMPLETE. A post-close Drive refresh will mirror this CLOSED marker as an extra consistency safeguard; it does not reopen recovery.
