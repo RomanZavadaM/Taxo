@@ -19,7 +19,25 @@
 - Stable promotion publisher #47406626938 — SUCCESS;
 - попередній Stable / rollback: **v10.27-r4**.
 
-Окремого новішого Current Test зараз немає. Recovery/closeout Stable 10.28-r3 — CLOSED / COMPLETE; наступна продуктова ревізія починається тільки після fresh live audit і одного bounded slice.
+### Current Test — 10.28-r4
+
+**[Taxo 10.28-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r4)** — поточний Test prerelease.
+
+- exact immutable product source: `2e08336a507d2599d666b3354870964e8a7f40df`;
+- 8 canonical assets;
+- START — **1918/1918 PASS**;
+- Windows / Windows 7 / macOS Intel+ARM — SUCCESS;
+- Windows/Win7 Defender та post-scan integrity — PASS;
+- publisher #47425411982 — SUCCESS;
+- Stable/Latest навмисно лишається **v10.28-r3**.
+
+r4 — вузький architecture-only крок Issue #290: сім перетворень тривалості винесені в `src/taxo/duration_values.py`; `main.py` 15 473 → **15 414**. UI/business behavior, DB/schema, plan/fact, storage/backup, робочі дані та офіційні українські форми не змінені.
+
+## Що змінилось у 10.28-r4
+
+Сім helper-функцій перетворення тривалості робочого часу винесено з `main.py` у чистий `src/taxo/duration_values.py`. Старі `main.<name>` лишилися доступними через import/re-export. START preflight перевіряє наявність нового модуля; regression фіксує старі формати `2:30`, `2.5`, `2,5`, legacy decimal і signed balance.
+
+Це behavior-preserving Issue #290 slice без зміни UI, бізнес-правил, БД/schema, plan/fact, storage/backup, робочих даних чи офіційних вихідних форм.
 
 ## Що змінилось у 10.28-r3
 

@@ -1,8 +1,11 @@
-# Огляд системи Taxo — Stable 10.28-r3
+# Огляд системи Taxo — Stable 10.28-r3 / Current Test 10.28-r4
 
-> **Актуально 04.12.2026:** Stable/Latest — **10.28-r3**, exact product source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 unchanged canonical assets, prerelease=false, GitHub Latest; START 1912/1912 + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; promotion publisher #47406626938 SUCCESS. Попередній Stable `10.27-r4` збережено як rollback. Окремого новішого Current Test немає.
+> **Актуально 04.12.2026:** Stable/Latest — **10.28-r3** (`18a3109524e5ca935d05e89f65baf6f9171d1747`); Current Test — **10.28-r4** (`2e08336a507d2599d666b3354870964e8a7f40df`), 8 assets, prerelease=true; exact-source START 1918/1918 + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; publisher #47425411982 SUCCESS.
 
 Taxo — настільна інформаційна система для обліку роботи водіїв, планування змін, оформлення супровідних документів, контролю робочого часу та вибіркової роботи з аналоговими тахокартами.
+
+## Current Test 10.28-r4
+r4 продовжує поступове розділення `main.py`: сім чистих helper-функцій перетворення тривалості перенесені у `src/taxo/duration_values.py`. Старі `main.<name>` збережені через import/re-export; `main.py` 15 473 → 15 414. UI/business, DB/schema, plan/fact, storage/backup, робочі дані та офіційні українські форми не змінені.
 
 ## Поточний Stable
 

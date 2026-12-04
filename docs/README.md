@@ -3,8 +3,9 @@
 ## Актуальний стан — 04.12.2026
 
 - **Stable / Latest:** 10.28-r3, exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 assets, prerelease=false, GitHub Latest.
-- Окремого новішого Current Test немає.
+- **Current Test:** 10.28-r4, exact source `2e08336a507d2599d666b3354870964e8a7f40df`, 8 assets, prerelease=true; START 1918/1918 + platform/security PASS; publisher #47425411982 SUCCESS.
 - r1/r2 прибрали внутрішні ID із suggested filename prepared DOCX/PDF та залишили читабельний timestamp + revision.
+- r4 — architecture-only Issue #290: duration-value helpers → `src/taxo/duration_values.py`; `main.py` 15 473 → 15 414; behavior/data contracts unchanged.
 - r3 — architecture-only Issue #290: route schedule/time helpers винесені у `src/taxo/route_schedule.py`; `main.py` 15 580 → 15 473; поведінка, DB/schema і storage не змінені.
 - Stable localization boundary: uk/en/de/es/fr/ko/ja/zh-CN, display-only.
 - Історичні release notes/audits не переписуються як поточний стан.
@@ -30,6 +31,7 @@
 - [HANDOFF_CURRENT](../HANDOFF_CURRENT.md)
 - [PROJECT_STATE](../PROJECT_STATE.md)
 - [Release index](releases/RELEASE_INDEX.md)
+- [Release notes 10.28-r4 — Test](releases/RELEASE_NOTES_v10.28-r4.md)
 - [Release notes 10.28-r3 — Stable](releases/RELEASE_NOTES_v10.28-r3.md)
 - [Release notes 10.28-r2](releases/RELEASE_NOTES_v10.28-r2.md)
 - [Release notes 10.28-r1](releases/RELEASE_NOTES_v10.28-r1.md)

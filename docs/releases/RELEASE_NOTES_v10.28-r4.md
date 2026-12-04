@@ -19,5 +19,11 @@
 DB/schema, plan/fact, storage/backup, робочі дані, UI, офіційні українські форми, release/security механізми.
 
 ## Перевірка
-Pre-version PR #833: START 1918/1918 PASS; Windows, Win7, macOS Intel/ARM SUCCESS; Defender/integrity PASS.
-Exact candidate evidence додається після завершення CI.
+- exact product source: `2e08336a507d2599d666b3354870964e8a7f40df`;
+- START #47423273125 — **1918/1918 PASS**;
+- Windows #47423273917 — SUCCESS; Defender + post-scan integrity PASS;
+- Win7 #47423272451 — SUCCESS; Defender + post-scan integrity PASS;
+- macOS #47423272629 — Intel + ARM SUCCESS;
+- publisher #47425411982 — SUCCESS;
+- release: prerelease=true, exactly 8 canonical assets, tag target `2e08336a507d2599d666b3354870964e8a7f40df`;
+- Stable/Latest remains v10.28-r3.

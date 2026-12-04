@@ -1,6 +1,14 @@
 # Taxo — стан продукту
 
-**Актуально 04.12.2026:** Stable/Latest — **v10.28-r3**, exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`; 8 canonical assets; prerelease=false; GitHub Latest; promotion publisher #47406626938 SUCCESS. Окремого новішого Current Test немає.
+**Актуально 04.12.2026:** Stable/Latest — **v10.28-r3**, exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 assets, prerelease=false, GitHub Latest. Current Test — **v10.28-r4**, exact source `2e08336a507d2599d666b3354870964e8a7f40df`, 8 assets, prerelease=true; START 1918/1918 + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; publisher #47425411982 SUCCESS.
+
+## 10.28-r4 — перетворення тривалості
+- Issue #290, behavior-preserving architecture slice.
+- 7 helper-функцій тривалості перенесені з `main.py` у `src/taxo/duration_values.py`.
+- `main.py`: 15 473 → **15 414**; старі `main.<name>` збережені через import/re-export.
+- START preflight і regression захищають старі формати десяткових годин / HH:MM / signed balance.
+- UI/business behavior, DB/schema, plan/fact, storage/backup, робочі дані та офіційні українські форми не змінені.
+- Stable/Latest лишається v10.28-r3; r4 — Test prerelease.
 
 ## Версії
 - **Stable / Latest:** [v10.28-r3](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r3)
