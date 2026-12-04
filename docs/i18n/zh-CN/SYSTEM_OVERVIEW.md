@@ -25,3 +25,7 @@ Taxo 是面向运输企业的桌面信息系统，将人员、车辆、排班、
 
 ## Stable 10.28-r3 — 架构边界
 route schedule/time helpers 现在归属 `src/taxo/route_schedule.py`；历史 `main.<name>` 访问通过 import/re-export 保留。r1/r2 的 prepared DOCX/PDF 建议文件名更易读且不再暴露内部 ID。DB/schema、plan/fact、workspace/storage、用户数据和官方乌克兰语输出表单均不改变。
+
+
+## Current Test 10.28-r4
+r4 是 Issue #290 的纯架构步骤。时长转换现在位于 `src/taxo/duration_values.py`，`main.py` 从 15,473 行减少到 15,414 行。UI/业务行为、DB/schema、plan/fact、storage/backup 和乌克兰语官方输出表单不变。Stable/Latest 保持 10.28-r3。
