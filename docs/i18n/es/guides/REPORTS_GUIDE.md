@@ -20,3 +20,6 @@ Para un solo empleado sin nombre, Taxo ya no propone `ID-...` en el nombre PDF/X
 
 ## Nombre de la copia DOCX editable — 10.27-r10
 Taxo propone `<nombre-original>_копія-для-редагування.docx`; sin ruta de origen usa `Підготовлений_документ_копія-для-редагування.docx`. El documento, snapshot, registro, catálogo y almacenamiento no cambian.
+
+## Nombre del DOCX preparado — 10.28-r1
+El nombre DOCX sugerido ahora es `<título>_YYYY-MM-DD_HH-MM-SS_редакція-N.docx` y ya no muestra el ID interno del snapshot. Para fecha antigua/no válida se usa `дата-невідома`. Snapshot, procedencia, registro, almacenamiento y contenido DOCX no cambian.

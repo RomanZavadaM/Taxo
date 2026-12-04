@@ -2,17 +2,12 @@
 
 Este árbol contiene la documentación actual de Taxo en español. El ucraniano sigue siendo el idioma canónico de los datos de negocio; la localización solo modifica la presentación.
 
-## Estado de versiones
+## Estado actual de la versión
 - **Stable / Latest:** 10.27-r4.
-- **Current Test:** 10.27-r10, fuente exacta `57a22e7a3456afb5763748b1daa9de6de986b0eb`, 8 assets, prerelease=true; publisher #47354066832 SUCCESS.
-- r8 solo cambia el nombre PDF sugerido de Control №340 a `Контроль_340_YYYY-MM_<nombre>.pdf`; los cálculos y el contenido PDF no cambian.
-- Issue #164 sigue abierto para la línea UX/nombres de informes; Issue #556 sigue abierto para la aceptación manual de DPI/navegación.
-- Test anterior: 10.27-r8.
-
-- r9 solo cambia el fallback del nombre de archivo del horario mensual simple para un empleado sin nombre: `працівник-<número-de-personal>` o `працівник-<Taxo-ID>`; los datos y el contenido del documento no cambian.
-
-- r10 solo cambia el nombre sugerido de una copia DOCX editable a un nombre ucraniano legible con `копія-для-редагування`; el contenido y el almacenamiento no cambian.
-
+- **Current Test:** 10.28-r1, fuente exacta `170a7fa48aabf40c2707aca0d5c604034f62b1a8`, 8 assets, prerelease=true; publisher #47368111404 SUCCESS.
+- r1 elimina el ID interno del snapshot del nombre sugerido del DOCX preparado y usa fecha/hora legible + revisión.
+- Issue #164 sigue abierto; Issue #556 sigue abierto para aceptación manual DPI/navegación.
+- Test anterior: 10.27-r10.
 ## Guías
 - [Inicio rápido](guides/QUICK_START.md)
 - [Manual de usuario](guides/USER_MANUAL.md)

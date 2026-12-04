@@ -6,12 +6,15 @@ Taxo es un sistema de escritorio para empresas de transporte: personal y vehícu
 
 ## Estado actual
 
-**Stable / Latest:** [Taxo 10.27-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4), 8 archivos canónicos sin cambios, fuente exacta del producto `10ee33ff66d8f79757ab40291ea7f709951421bb`, prerelease=false, GitHub Latest. START exact-source pasó 1876/1876; Windows, Windows 7 y macOS Intel/ARM, además de Defender/integridad de Windows/Win7, pasaron. El publisher de promoción #47096686322 terminó correctamente.
+**Stable / Latest:** [Taxo 10.27-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4), fuente exacta `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 assets, GitHub Latest.
 
-**Current Test:** [Taxo 10.27-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r9), fuente exacta `57a22e7a3456afb5763748b1daa9de6de986b0eb`, 8 assets, prerelease=true; publisher #47354066832 correcto. Stable/Latest sigue en 10.27-r4.
+**Current Test:** [Taxo 10.28-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r1), fuente exacta `170a7fa48aabf40c2707aca0d5c604034f62b1a8`, 8 assets, prerelease=true; publisher #47368111404 correcto. START exacto 1904/1904; Windows, Windows 7 y macOS Intel/ARM correctos. Stable/Latest sigue en 10.27-r4.
 
-**Stable anterior / rollback:** v10.27-r1 se conserva sin cambios.
+**Stable anterior / rollback:** v10.27-r1 permanece inmutable.
 
+## Cambios en 10.28-r1
+
+Al exportar un DOCX preparado, el nombre sugerido ya no muestra los últimos 8 caracteres del `snapshot_id` interno. Nuevo formato: `<título>_YYYY-MM-DD_HH-MM-SS_редакція-N.docx`; para fecha antigua o no válida se usa `дата-невідома`. Ambas pantallas de exportación usan `created_at` y `edit_revision` verificados. Snapshot/procedencia, store/index/catálogo, DB/esquema y contenido DOCX no cambian.
 ## Cambios en 10.27-r10
 
 En **Documentos → crear una copia DOCX editable**, Taxo ya no propone `_edit` ni `Taxo_document_edit.docx`. Origen conocido: `<nombre-original>_копія-для-редагування.docx`; fallback: `Підготовлений_документ_копія-для-редагування.docx`. El contenido DOCX, snapshot, catálogo/almacenamiento, DB/esquema y plan/real no cambian.
