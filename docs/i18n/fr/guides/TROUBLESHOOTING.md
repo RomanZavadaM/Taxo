@@ -1,5 +1,7 @@
 # Dépannage
 
+> **Current Test 10.28-r4 :** étape uniquement architecturale Issue #290 — les conversions de durée passent dans `src/taxo/duration_values.py` ; comportement, DB/schéma, plan/fact et storage restent inchangés. Stable/Latest reste **10.28-r3**.
+
 **Taxo ne démarre pas :** extrayez/installez le paquet complet ; ne lancez pas START.bat depuis le ZIP.
 
 **Workspace inaccessible :** vérifiez chemin, droits et verrou. Pour les dossiers synchronisés, attendez la synchro et évitez l’usage parallèle.
