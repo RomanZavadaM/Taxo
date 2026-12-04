@@ -26,6 +26,9 @@ PDF/XLSX 建议文件名现在包含报表日期、车辆范围（运营中/全�
 ## 可编辑 DOCX 副本文件名 — 10.27-r10
 Taxo 建议 `<原名称>_копія-для-редагування.docx`；如果源路径不可用，则使用 `Підготовлений_документ_копія-для-редагування.docx`。文档、snapshot、登记、目录和存储均不改变。
 
+## 路线时刻架构 — 10.28-r3
+10.28-r3 不改变报表内容或打印规则。路线点 parser/serializer 与共享时间 helper 一并从 `main.py` 移到 `src/taxo/route_schedule.py`，避免重复 `time_to_minutes`。历史的 `main.<name>` API 保持可用。路单路线值、跨午夜处理、DB/schema、plan/fact、storage 和官方乌克兰语表单均未改变。
+
 ## 已准备 DOCX 文件名 — 10.28-r2
 建议 DOCX 文件名现在为 `<标题>_YYYY-MM-DD_HH-MM-SS_редакція-N.docx`，不再显示内部 snapshot ID。旧的/无效时间使用 `дата-невідома`。Snapshot、provenance、注册、存储和 DOCX 内容均不改变。
 

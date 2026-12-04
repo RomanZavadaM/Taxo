@@ -3,7 +3,7 @@
 ## Актуальний стан
 
 - **Stable/Latest:** [10.27-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4), exact source `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 unchanged canonical assets, prerelease=false, GitHub Latest.
-- **Current Test:** [10.28-r2](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r2), exact source `22b0a5c01f2945b8ce6716474295a01472d2b25a`, 8 assets, prerelease=true, publisher #47385836304 attempt 2 SUCCESS.
+- **Current Test:** [10.28-r3](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r3), exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 assets, prerelease=true, publisher #47402635644 SUCCESS.
 - **r4 exact proof:** START #47072541871 — 1876/1876 PASS; Windows #47072541751; Win7 #47072542166; macOS #47072541783 — SUCCESS; Defender/integrity PASS.
 - **Promotion:** PR #784 → `273dc268c8b40fee2362060bd96ede66644fc2e3`; publisher #47096686322 SUCCESS; 8 asset IDs/SHA-256 unchanged.
 - **Previous Stable / rollback:** [10.27-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r1).
@@ -18,9 +18,9 @@
 
 ## Поточна лінія — Issue #290
 
-r10 виніс одометр/пробіг шляхівки з `main.py` у `waybill_odometer.py`. r1 виніс форматування дати/часу шляхівки в `waybill_datetime.py`. `main.py` зменшився 15 738 → 15 617 → **15 597** рядків. Новий regression фіксує ownership/re-export і no-growth budget `15597`.
+r10 виніс одометр/пробіг шляхівки у `waybill_odometer.py`; 10.27-r1 — форматування дати/часу в `waybill_datetime.py`; 10.27-r2 — helpers періоду підтвердження діяльності в `attestation_period.py`. У 10.28-r3 увесь спільний блок route schedule (`time_to_minutes`, `parse_hhmm`, `ROUTE_POINT_TYPES`, parser і serializer) винесено в `route_schedule.py` без дублювання та без зміни поведінки. `main.py` 15 580 → **15 473** рядки; no-growth guard 15 473.
 
-Issue #289 завершений. Source-owned документні домени r5–r9 і generated `Output` boundaries не змінені. r4 переведено у Stable за прямою командою власника 03.12.2026; r1 збережено як rollback. Issue #553 закрито як completed після owner acceptance.
+Issue #290 лишається OPEN для наступних малих behavior-preserving extraction після повного recovery. Issue #289 завершений; Stable/Latest лишається 10.27-r4.
 
 Історичні аудити не переписувати заднім числом; актуальний стан — у CHECKPOINT_CURRENT/PROJECT_STATE.
 

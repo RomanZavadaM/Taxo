@@ -2,14 +2,14 @@
 
 이 트리는 Taxo의 현재 한국어 문서입니다. 업무 데이터의 기준 언어는 우크라이나어이며, 현지화는 표시만 바꿉니다.
 
-- r2는 prepared PDF의 제안 파일명만 변경합니다: 읽기 쉬운 시간 + 리비전, 내부 문서 ID 없음. PDF 내용과 저장 방식은 변경되지 않습니다.
+- r3은 Issue #290의 아키텍처 전용 변경입니다. route schedule/time helper를 `src/taxo/route_schedule.py`로 옮겼고 `main.py`는 15,580 → 15,473줄로 줄었습니다. 동작, DB/schema, storage는 변경되지 않았습니다.
 
 ## 현재 릴리스 상태
 - **Stable / Latest:** 10.27-r4.
-- **Current Test:** 10.28-r2, exact source `22b0a5c01f2945b8ce6716474295a01472d2b25a`, 8 assets, prerelease=true; publisher #47385836304 SUCCESS.
+- **Current Test:** 10.28-r3, exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 assets, prerelease=true; publisher #47402635644 SUCCESS; START 1912/1912 + Windows/Win7/macOS 및 Defender/integrity PASS.
 - r1은 준비된 DOCX 제안 파일명에서 내부 snapshot ID를 제거하고 읽기 쉬운 시간 + 편집 revision을 사용합니다.
 - Issue #164는 더 넓은 UX/파일명 작업을 위해 열려 있고, Issue #556은 수동 DPI/탐색 검증을 위해 열려 있습니다.
-- 이전 Test: 10.27-r10.
+- 이전 Test: 10.28-r2.
 ## 가이드
 - [빠른 시작](guides/QUICK_START.md)
 - [사용자 설명서](guides/USER_MANUAL.md)

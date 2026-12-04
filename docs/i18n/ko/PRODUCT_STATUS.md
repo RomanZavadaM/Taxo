@@ -1,6 +1,14 @@
 # Taxo 제품 상태
 
-**Stable / Latest:** 10.27-r4, exact source `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 assets, GitHub Latest. **Current Test:** 10.28-r2, exact source `22b0a5c01f2945b8ce6716474295a01472d2b25a`, 8 assets, prerelease=true; publisher #47385836304 SUCCESS.
+**Stable / Latest:** 10.27-r4, exact source `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 assets, GitHub Latest. **Current Test:** 10.28-r3, exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 assets, prerelease=true; publisher #47402635644 SUCCESS.
+
+## 10.28-r3 — 경로 일정 아키텍처
+- `time_to_minutes`, `parse_hhmm`, `ROUTE_POINT_TYPES`, `parse_route_schedule_text`, `route_schedule_to_text`를 함께 `src/taxo/route_schedule.py`로 이동했습니다.
+- 기존 `main.<name>` 접근은 import/re-export로 유지됩니다.
+- `main.py`: 15,580 → 15,473줄, no-growth guard 15,473.
+- 새 모듈은 Tk에 의존하지 않고 `main`을 import하지 않습니다.
+- UI/업무 동작, DB/schema, plan/fact, storage/backup, 사용자 데이터 및 공식 우크라이나어 출력 양식은 변경되지 않았습니다.
+- Issue #290은 더 넓은 모듈화 작업을 위해 OPEN 상태를 유지합니다.
 
 ## 10.28-r2 — prepared PDF 파일명
 - 제안 파일명에 내부 문서 ID suffix가 없습니다.

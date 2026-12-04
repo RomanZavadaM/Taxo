@@ -1,6 +1,14 @@
 # Taxo — état du produit
 
-**Stable / Latest :** 10.27-r4, source exacte `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 assets, GitHub Latest. **Current Test :** 10.28-r2, source exacte `22b0a5c01f2945b8ce6716474295a01472d2b25a`, 8 assets, prerelease=true ; publisher #47385836304 SUCCESS.
+**Stable / Latest :** 10.27-r4, source exacte `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 assets, GitHub Latest. **Current Test :** 10.28-r3, source exacte `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 assets, prerelease=true ; publisher #47402635644 SUCCESS.
+
+## 10.28-r3 — architecture du planning de route
+- `time_to_minutes`, `parse_hhmm`, `ROUTE_POINT_TYPES`, `parse_route_schedule_text` et `route_schedule_to_text` ont été déplacés ensemble vers `src/taxo/route_schedule.py` ;
+- l’accès historique `main.<name>` reste disponible par import/re-export ;
+- `main.py` : 15 580 → 15 473 lignes ; garde no-growth à 15 473 ;
+- le nouveau module n’a pas de dépendance Tk et n’importe pas `main` ;
+- UI/comportement métier, DB/schéma, plan/réel, stockage/sauvegarde, données utilisateur et formulaires ukrainiens officiels restent inchangés ;
+- l’Issue #290 reste ouverte pour la modularisation plus large.
 
 ## 10.28-r2 — nom du PDF préparé
 - aucun suffixe d’ID interne dans le nom proposé ;

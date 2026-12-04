@@ -1,6 +1,6 @@
 # Звіти і друковані документи — Taxo Stable 10.27-r4
 
-**Актуально 04.12.2026:** Stable/Latest — **10.27-r4**; Current Test — **10.28-r2**, exact product source `22b0a5c01f2945b8ce6716474295a01472d2b25a`, 8 assets, prerelease=true, publisher #47385836304 attempt 2 SUCCESS.
+**Актуально 04.12.2026:** Stable/Latest — **10.27-r4**; Current Test — **10.28-r3**, exact product source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 assets, prerelease=true, publisher #47402635644 SUCCESS.
 
 > **Stable 10.27-r4:** формули звітів і правила друкованих документів не змінено; r4 стосується лише захисту редагування учасника наказу.
 
@@ -23,6 +23,10 @@
 ## Підготовлений PDF — filename 10.28-r2
 
 Для PDF-копії контрольованої редакції підготовленого документа Taxo пропонує ім’я `<назва>_YYYY-MM-DD_HH-MM-SS_редакція-N.pdf`. Якщо timestamp старого запису неможливо прочитати, використовується `дата-невідома`. Внутрішній document ID у filename більше не показується; PDF content і provenance не змінюються.
+
+## Route schedule parser — architecture 10.28-r3
+
+r3 не змінює зміст звітів або друкованих документів. Парсер точок маршруту та спільні helpers часу перенесені з `main.py` у `src/taxo/route_schedule.py` разом, без дублювання `time_to_minutes`. Старий API через `main.<name>` збережено. Формування шляхового листа, часові значення, перехід через північ, DB/schema, plan/fact, storage та офіційні українські форми не змінені.
 
 ## Загальні правила
 

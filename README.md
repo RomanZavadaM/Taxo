@@ -18,19 +18,31 @@
 - Windows/Win7 Defender та post-scan integrity — PASS;
 - попередній Stable `10.27-r1` зберігається як rollback checkpoint.
 
-### Current Test — 10.28-r2
+### Current Test — 10.28-r3
 
-**[Taxo 10.28-r2](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r2)** — Test / prerelease.
+**[Taxo 10.28-r3](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r3)** — Test / prerelease.
 
-- exact immutable product source: `22b0a5c01f2945b8ce6716474295a01472d2b25a`;
+- exact immutable product source: `18a3109524e5ca935d05e89f65baf6f9171d1747`;
 - 8 canonical assets;
 - `prerelease=true`, `draft=false`; Stable/Latest лишається **10.27-r4**;
-- exact-source START — **1905/1905 PASS**;
+- exact-source START — **1912/1912 PASS**;
 - Windows, Windows 7, macOS Intel/ARM — SUCCESS;
-- Windows/Win7 Defender та integrity gates — PASS;
-- publisher #47385836304, attempt 2 — SUCCESS.
+- Windows/Win7 Defender та post-scan integrity gates — PASS;
+- publisher #47402635644 — SUCCESS.
 
 Усі основні посилання на встановлення нижче й далі ведуть на **Stable 10.27-r4**.
+
+## Що змінилось у 10.28-r3
+
+Це вузький **architecture-only** крок Issue #290 без зміни поведінки користувача. З `main.py` у чистий модуль `src/taxo/route_schedule.py` перенесено:
+
+- `time_to_minutes`;
+- `parse_hhmm`;
+- `ROUTE_POINT_TYPES`;
+- `parse_route_schedule_text`;
+- `route_schedule_to_text`.
+
+Старі `main.<name>` лишаються доступні через import/re-export. `main.py` зменшився з **15 580** до **15 473** рядків. Новий модуль не залежить від Tk і не імпортує `main`. DB/schema, plan/fact, storage/backup, файли користувача, UI/business behavior та офіційні друковані форми не змінені.
 
 ## Що змінилось у 10.28-r2
 

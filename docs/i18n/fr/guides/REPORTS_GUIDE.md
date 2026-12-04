@@ -21,6 +21,9 @@ Pour un seul employé sans nom, Taxo ne propose plus `ID-...` dans le nom PDF/XL
 ## Nom de la copie DOCX modifiable — 10.27-r10
 Taxo propose `<nom-original>_копія-для-редагування.docx`; sans chemin source, `Підготовлений_документ_копія-для-редагування.docx`. Le document, le snapshot, l’enregistrement, le catalogue et le stockage restent inchangés.
 
+## Architecture du planning de route — 10.28-r3
+10.28-r3 ne change ni le contenu des rapports ni les règles d’impression. Le parser/serializer des points de route et les helpers de temps partagés ont été déplacés ensemble de `main.py` vers `src/taxo/route_schedule.py`, sans dupliquer `time_to_minutes`. L’API historique `main.<name>` reste disponible. Les valeurs de route des feuilles de route, le passage de minuit, DB/schéma, plan/réel, stockage et formulaires ukrainiens officiels restent inchangés.
+
 ## Nom du DOCX préparé — 10.28-r2
 Le nom DOCX proposé est désormais `<titre>_YYYY-MM-DD_HH-MM-SS_редакція-N.docx` et n’expose plus l’identifiant interne du snapshot. Pour une date ancienne/invalide, `дата-невідома` est utilisé. Snapshot, provenance, enregistrement, stockage et contenu DOCX restent inchangés.
 

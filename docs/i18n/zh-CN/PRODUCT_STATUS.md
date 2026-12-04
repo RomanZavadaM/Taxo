@@ -1,6 +1,14 @@
 # Taxo 产品状态
 
-**Stable / Latest：** 10.27-r4，exact source `10ee33ff66d8f79757ab40291ea7f709951421bb`，8 assets，GitHub Latest。**Current Test：** 10.28-r2，exact source `22b0a5c01f2945b8ce6716474295a01472d2b25a`，8 assets，prerelease=true；publisher #47385836304 SUCCESS。
+**Stable / Latest：** 10.27-r4，exact source `10ee33ff66d8f79757ab40291ea7f709951421bb`，8 assets，GitHub Latest。**Current Test：** 10.28-r3，exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`，8 assets，prerelease=true；publisher #47402635644 SUCCESS。
+
+## 10.28-r3 — 路线时刻架构
+- `time_to_minutes`、`parse_hhmm`、`ROUTE_POINT_TYPES`、`parse_route_schedule_text` 和 `route_schedule_to_text` 一并移至 `src/taxo/route_schedule.py`；
+- 历史的 `main.<name>` 访问通过 import/re-export 保留；
+- `main.py`：15,580 → 15,473 行；no-growth guard 为 15,473；
+- 新模块不依赖 Tk，也不 import `main`；
+- UI/业务行为、DB/schema、plan/fact、storage/backup、用户数据以及官方乌克兰语输出表单均未改变；
+- Issue #290 继续保持 OPEN，用于后续分步模块化。
 
 ## 10.28-r2 — prepared PDF 文件名
 - 建议文件名不含内部文档 ID 后缀；

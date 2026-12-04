@@ -1,6 +1,6 @@
 # PROJECT_STATE — Taxo
 
-**Підтверджено 04.12.2026: Stable/Latest = v10.27-r4; Current Test = v10.28-r2, exact product source `22b0a5c01f2945b8ce6716474295a01472d2b25a`, 8 canonical assets, prerelease=true.**
+**Підтверджено 04.12.2026: Stable/Latest = v10.27-r4; Current Test = v10.28-r3, exact product source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 canonical assets, prerelease=true.**
 
 ## Поточний Stable
 - `v10.27-r4`
@@ -33,14 +33,16 @@ r6 exact navigation remains for correspondence/employee/vehicle documents. r7 ta
 
 ## Architecture / modularity — Issue #290
 - Issue #290 is the active architecture line.
-- r10: `main.py` 15 738 → 15 617; owner `src/taxo/waybill_odometer.py`.
-- r1: `main.py` 15 617 → 15 597; owner `src/taxo/waybill_datetime.py`.
-- r1 extracted only `waybill_date_range_label` and `waybill_time_label`.
-- old `main.<function>` names remain available by import/re-export.
-- new r1 module has no Tk dependency and no import of `main`.
-- regression locks the post-r1 `main.py` no-growth budget at 15 597 lines.
-- no business behavior, schema, plan/fact, storage or user-data change.
-- `parse_route_schedule_text` + `route_schedule_to_text` remain a possible later slice, intentionally deferred because the parser depends on shared `time_to_minutes`; do not duplicate that logic.
+- 10.26-r10: `main.py` 15 738 → 15 617; owner `src/taxo/waybill_odometer.py`.
+- 10.27-r1: date/time labels → `src/taxo/waybill_datetime.py`; `main.py` 15 617 → 15 597.
+- 10.27-r2: attestation-period helpers → `src/taxo/attestation_period.py`; `main.py` 15 597 → 15 579.
+- 10.28-r3: shared route schedule/time block → `src/taxo/route_schedule.py`: `time_to_minutes`, `parse_hhmm`, `ROUTE_POINT_TYPES`, `parse_route_schedule_text`, `route_schedule_to_text`.
+- r3 moved the shared `time_to_minutes` together with the parser, so no duplicate helper was introduced.
+- Historical `main.<name>` access remains available by import/re-export.
+- New r3 module has no Tk dependency and no import of `main`.
+- r3 `main.py`: 15 580 → **15 473** lines; regression tightens no-growth budget to 15 473.
+- No UI/business behavior, DB/schema, plan/fact, storage/backup, user-data or official-output change.
+- Issue #290 remains OPEN for later bounded extractions.
 
 ## Inventory boundaries
 - generated `Output` is not a catalog source by itself;
@@ -341,3 +343,13 @@ After final Drive refresh/read-back, next free code revision is **10.27-r2**. St
 - First full read-back 10/10 PASS; after TAXO_PROFILE refresh repeated full read-back 10/10 PASS.
 - Required final same-folder mirror after PR #823: 10/10 PASS.
 - Recovery `10.28-r2 TEST` is CLOSED / COMPLETE. Fresh live backlog audit is required before the next r3 slice.
+
+
+## 10.28-r3 — route schedule architecture / Current Test
+- Product PR #825 merged as exact immutable source `18a3109524e5ca935d05e89f65baf6f9171d1747`.
+- Exact-source START **1912/1912 PASS**; Windows, Win7, macOS Intel/ARM SUCCESS; Windows/Win7 Defender + post-scan integrity PASS.
+- Release-trigger PR #826 merged as `8d79a97e5ac0ffb81d7af3afaa80dcf455768555`; publisher #47402635644 SUCCESS.
+- `v10.28-r3`: 8 canonical assets, prerelease=true, draft=false, exact target `18a31095…`.
+- Stable/Latest remains `v10.27-r4`.
+- Scope is architecture-only Issue #290: route schedule/time helpers extracted to `src/taxo/route_schedule.py`; old `main.<name>` API preserved; `main.py` 15 580 → 15 473.
+- Recovery r3 TEST is IN PROGRESS; no 10.28-r4 code before closeout.

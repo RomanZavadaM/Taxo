@@ -8,9 +8,13 @@ Taxo 是面向运输企业的桌面系统：员工与车辆、排班与工作时
 
 **Stable / Latest：** [Taxo 10.27-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4)，exact source `10ee33ff66d8f79757ab40291ea7f709951421bb`，8 assets，GitHub Latest。
 
-**Current Test：** [Taxo 10.28-r2](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r2)，exact source `22b0a5c01f2945b8ce6716474295a01472d2b25a`，8 assets，prerelease=true；publisher #47385836304 SUCCESS。Exact-source START 1905/1905，Windows / Windows 7 / macOS Intel 与 ARM 均成功。Stable/Latest 保持 10.27-r4。
+**Current Test：** [Taxo 10.28-r3](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r3)，exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`，8 assets，prerelease=true；publisher #47402635644 SUCCESS。Exact-source START 1912/1912，Windows / Windows 7 / macOS Intel 与 ARM、Defender / integrity 均成功。Stable/Latest 保持 10.27-r4。
 
 **上一 Stable / rollback：** v10.27-r1 保持不变。
+
+## 10.28-r3 的变化
+
+10.28-r3 是保持行为不变的 Issue #290 架构拆分。`time_to_minutes`、`parse_hhmm`、`ROUTE_POINT_TYPES`、`parse_route_schedule_text` 和 `route_schedule_to_text` 一并从 `main.py` 移到纯模块 `src/taxo/route_schedule.py`，避免复制时间逻辑。历史的 `main.<name>` 通过 import/re-export 继续可用。`main.py` 从 15,580 行减少到 15,473 行。UI/业务行为、DB/schema、plan/fact、storage/backup、用户数据以及官方乌克兰语输出表单均未改变。
 
 ## 10.28-r2 的变化
 

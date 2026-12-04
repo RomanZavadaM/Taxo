@@ -1,6 +1,14 @@
 # Taxo 製品ステータス
 
-**Stable / Latest:** 10.27-r4、exact source `10ee33ff66d8f79757ab40291ea7f709951421bb`、8 assets、GitHub Latest。**Current Test:** 10.28-r2、exact source `22b0a5c01f2945b8ce6716474295a01472d2b25a`、8 assets、prerelease=true、publisher #47385836304 SUCCESS。
+**Stable / Latest:** 10.27-r4、exact source `10ee33ff66d8f79757ab40291ea7f709951421bb`、8 assets、GitHub Latest。**Current Test:** 10.28-r3、exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`、8 assets、prerelease=true。publisher #47402635644 SUCCESS。
+
+## 10.28-r3 — ルートスケジュールのアーキテクチャ
+- `time_to_minutes`、`parse_hhmm`、`ROUTE_POINT_TYPES`、`parse_route_schedule_text`、`route_schedule_to_text` をまとめて `src/taxo/route_schedule.py` へ移動しました。
+- 従来の `main.<name>` は import/re-export で維持されます。
+- `main.py`：15,580 → 15,473 行、no-growth guard は 15,473。
+- 新モジュールは Tk に依存せず、`main` を import しません。
+- UI/業務動作、DB/schema、plan/fact、storage/backup、ユーザーデータ、公式ウクライナ語出力フォームは変更していません。
+- Issue #290 は今後の段階的なモジュール化のため OPEN のままです。
 
 ## 10.28-r2 — prepared PDF ファイル名
 - 提案ファイル名に内部文書 ID の suffix を含めません。

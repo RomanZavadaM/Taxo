@@ -2767,3 +2767,14 @@
 - `main.py`: 15 580 → 15 473 рядки; новий модуль не імпортує Tk або `main`.
 - Чистий pre-version exact head `310b4320113a30d4c4e19b38adda027ae2f3eee6` пройшов START **1909/1909 PASS**, Windows, Windows 7, macOS Intel/ARM; Defender/integrity PASS.
 - Лише після повністю green pre-version gate candidate identity механічно синхронізовано на `10.28-r3`; Stable/Latest лишається `v10.27-r4`.
+
+
+## 04.12.2026 — 10.28-r3 published / recovery started
+
+- Product PR #825 merged; exact immutable product source: `18a3109524e5ca935d05e89f65baf6f9171d1747`.
+- Exact-source START **1912/1912 PASS**; Windows/Win7/macOS Intel/ARM SUCCESS; Windows/Win7 Defender + post-scan integrity PASS.
+- Release-trigger PR #826 merged as `8d79a97e5ac0ffb81d7af3afaa80dcf455768555`.
+- Publisher #47402635644 SUCCESS; `v10.28-r3` published as prerelease=true, draft=false, exact target `18a31095…`, exactly 8 canonical assets.
+- GitHub Latest remains Stable `v10.27-r4`; no promotion was performed.
+- Recovery closeout opened: public multilingual docs → private profile/history → Drive checkpoint №45 exactly 10 docs + repeated read-backs → final public marker → final/post-close Drive mirror.
+- No 10.28-r4 product code before CLOSED / COMPLETE.
