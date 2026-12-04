@@ -1,6 +1,6 @@
 # Збереження, класифікація та AI-сортування документів Taxo
 
-**Актуально 04.12.2026:** Stable/Latest — **10.28-r3**, exact product source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 unchanged canonical assets, prerelease=false, GitHub Latest; exact-source START 1912/1912 + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; promotion publisher #47406626938 SUCCESS. Окремого новішого Current Test немає. Recovery 10.28-r3 STABLE — CLOSED / COMPLETE.
+**Актуально 04.12.2026:** Stable/Latest — **10.28-r3**; Current Test — **10.28-r4**, exact source `2e08336a507d2599d666b3354870964e8a7f40df`, 8 assets, prerelease=true. r4 не змінює document/storage model; recovery r4 TEST триває.
 
 > **Stable 10.28-r3:** storage/document model не змінювався у 10.28-r1/r2/r3. Захист редагування учасників наказу, доданий у 10.27-r4, збережений. Issue #289 лишається completed; source families r5–r9 і всі правила ANALYZE → PROPOSE → REVIEW → explicit APPLY чинні.
 
