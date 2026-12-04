@@ -1,5 +1,7 @@
 # Taxo administration guide
 
+> **Current Test 10.28-r4:** architecture-only Issue #290 — duration-value conversions moved to `src/taxo/duration_values.py`; user behavior, DB/schema, plan/fact and storage are unchanged. Stable/Latest remains **10.28-r3**.
+
 ## Workspace
 The workspace is the root of all mutable data. Keep it separate from program files. It may be local, SMB/NAS or a synchronized folder, but only one Taxo instance may own it at a time according to the workspace lock.
 
