@@ -1,6 +1,13 @@
 # État du produit Taxo
 
-**Stable / Latest :** 10.27-r4, source exacte `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 assets, GitHub Latest. **Current Test :** 10.27-r7, source exacte `a1f2eb2a045e44a86e55f0e6cb83077bcf0bbd48`, 8 assets, prerelease=true ; publisher #47188508045 SUCCESS.
+**Stable / Latest :** 10.27-r4, source exacte `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 assets, GitHub Latest. **Current Test :** 10.27-r7, source exacte `4529ee2b3e8fee2b8a402ec3036882e30dca0efa`, 8 assets, prerelease=true ; publisher #47288274106 SUCCESS.
+
+## 10.27-r9 — fallback du nom du planning mensuel simple
+- pour un seul employé sans nom, `ID-...` n’est plus proposé ;
+- avec matricule : `працівник-<matricule>` ;
+- sans nom ni matricule : `працівник-<Taxo-ID>` ;
+- les employés nommés, les sélections multiples, les données, le contenu PDF/XLSX, la DB/le schéma, plan/réel et stockage/sauvegarde restent inchangés ;
+- Issue #164 reste ouverte pour la ligne UX/noms de rapports plus large.
 
 ## 10.27-r8 — nom du Contrôle №340
 - nom PDF proposé : `Контроль_340_YYYY-MM_<nom>.pdf` ;
