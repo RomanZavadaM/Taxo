@@ -272,10 +272,11 @@ After final Drive refresh/read-back, next free code revision is **10.27-r2**. St
 
 
 
-## Recovery r9 TEST — final mirror pending (04.12.2026)
+## Recovery r9 TEST — CLOSED / COMPLETE (04.12.2026)
 - Current Test release: `v10.27-r9`, exact product source `4529ee2b3e8fee2b8a402ec3036882e30dca0efa`, 8 assets, prerelease=true; Stable/Latest remains `v10.27-r4`.
 - Public docs/recovery foundation PR #807 merged as `8d9d4616b4736a0f3c4df85ddedb1e363a78ec86`.
+- Final public recovery checkpoint PR #808 merged as `73b2a153d7a9338af700d9bc0cb3d6cee2b31c42`.
 - Drive checkpoint `41_CURRENT_DOCS_2026-12-04_10.27-r9_TEST` / `1j4FTX6PhD40Ci7PY58I-yMQs_HU98_tS` contains exactly 10 standard documents.
 - First full read-back 10/10 PASS; after TAXO_PROFILE refresh repeated full read-back 10/10 PASS.
-- Remaining closeout action: refresh final public recovery copies + TAXO_PROFILE in the same Drive folder and run final mirror 10/10.
-- Recovery is not CLOSED / COMPLETE and r10 must not start before final mirror PASS.
+- Final same-folder mirror after PR #808: 10/10 PASS.
+- Recovery `10.27-r9 TEST` is CLOSED / COMPLETE. Fresh live backlog audit is required before the next r10 slice.
