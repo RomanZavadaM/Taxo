@@ -1,5 +1,7 @@
 # 运营与 STOIR
 
+> **Current Test 10.28-r4：**Issue #290 纯架构步骤——时长转换移到 `src/taxo/duration_values.py`；用户行为、DB/schema、plan/fact、storage 不变。Stable/Latest 保持 **10.28-r3**。
+
 运营工作区包括路线、驾驶员–车辆配对、路单、命令和准备文档。
 
 命令可以包含多名员工/多辆车辆和明确配对，参与人员可编辑。企业流程规定纸质签字为准时，纸质原件仍是主要依据。
