@@ -2,9 +2,11 @@
 
 Dieser Baum enthält die aktuelle deutsche Dokumentation für Taxo. Die kanonische Sprache der Geschäftsdaten bleibt Ukrainisch; die Lokalisierung verändert nur die Anzeige.
 
+- r2 ändert nur den vorgeschlagenen Dateinamen des vorbereiteten PDF: lesbarer Zeitstempel + Revision, keine interne Dokument-ID; PDF-Inhalt und Speicherung bleiben unverändert.
+
 ## Aktueller Release-Stand
 - **Stable / Latest:** 10.27-r4.
-- **Current Test:** 10.28-r1, exakte Quelle `170a7fa48aabf40c2707aca0d5c604034f62b1a8`, 8 Assets, prerelease=true; Publisher #47368111404 SUCCESS.
+- **Current Test:** 10.28-r2, exakte Quelle `22b0a5c01f2945b8ce6716474295a01472d2b25a`, 8 Assets, prerelease=true; Publisher #47385836304 SUCCESS.
 - r1 entfernt die interne Snapshot-ID aus dem vorgeschlagenen DOCX-Dateinamen und verwendet Zeitstempel + Bearbeitungsrevision.
 - Issue #164 bleibt offen; Issue #556 bleibt für manuelle DPI-/Navigationsprüfung offen.
 - Vorheriger Test: 10.27-r10.

@@ -1,8 +1,15 @@
 # Taxo product status
 
-**Stable / Latest:** 10.27-r4, exact source `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 assets, GitHub Latest. **Current Test:** 10.28-r1, exact source `170a7fa48aabf40c2707aca0d5c604034f62b1a8`, 8 assets, prerelease=true; publisher #47368111404 SUCCESS.
+**Stable / Latest:** 10.27-r4, exact source `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 assets, GitHub Latest. **Current Test:** 10.28-r2, exact source `22b0a5c01f2945b8ce6716474295a01472d2b25a`, 8 assets, prerelease=true; publisher #47385836304 SUCCESS.
 
-## 10.28-r1 — prepared DOCX filename
+## 10.28-r2 prepared PDF filename
+- no internal document ID suffix in the suggested filename;
+- format: `<title>_YYYY-MM-DD_HH-MM-SS_редакція-N.pdf`;
+- invalid/legacy timestamp: `дата-невідома`;
+- PDF content, controlled revision, provenance, catalog/store/index, DB/schema and plan/fact are unchanged;
+- Issue #164 remains open for the wider filename UX line.
+
+## 10.28-r2 — prepared DOCX filename
 - internal `snapshot_id` is no longer exposed in the suggested filename;
 - format: `<title>_YYYY-MM-DD_HH-MM-SS_редакція-N.docx`;
 - legacy/invalid time uses `дата-невідома`;

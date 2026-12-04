@@ -8,11 +8,11 @@ Taxo is a desktop system for transport companies: staff and vehicles, schedules 
 
 **Stable / Latest:** [Taxo 10.27-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4), exact product source `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 assets, GitHub Latest.
 
-**Current Test:** [Taxo 10.28-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r1), exact source `170a7fa48aabf40c2707aca0d5c604034f62b1a8`, 8 assets, prerelease=true; publisher #47368111404 succeeded. Exact-source START 1904/1904; Windows, Windows 7 and macOS Intel/ARM passed. Stable/Latest remains 10.27-r4.
+**Current Test:** [Taxo 10.28-r2](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r2), exact source `22b0a5c01f2945b8ce6716474295a01472d2b25a`, 8 assets, prerelease=true; publisher #47385836304 succeeded. Exact-source START 1905/1905; Windows, Windows 7 and macOS Intel/ARM passed. Stable/Latest remains 10.27-r4.
 
 **Previous Stable / rollback:** v10.27-r1 remains immutable.
 
-## What 10.28-r1 changes
+## What 10.28-r2 changes
 
 When exporting a prepared DOCX, the suggested filename no longer exposes the last 8 characters of the internal `snapshot_id`. New format: `<title>_YYYY-MM-DD_HH-MM-SS_редакція-N.docx`; legacy or invalid time uses `дата-невідома`. Both export screens use verified snapshot `created_at` and `edit_revision`. Snapshot/provenance, store/index/catalog, DB/schema and DOCX contents are unchanged.
 ## What r10 changes

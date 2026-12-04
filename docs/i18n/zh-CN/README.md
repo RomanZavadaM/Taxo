@@ -2,9 +2,11 @@
 
 此目录包含 Taxo 当前的简体中文文档。业务数据的规范语言仍为乌克兰语；本地化只改变显示文本。
 
+- r2 只改变 prepared PDF 的建议文件名：可读时间 + 修订号，不显示内部文档 ID；PDF 内容和存储规则不变。
+
 ## 当前版本状态
 - **Stable / Latest：** 10.27-r4。
-- **Current Test：** 10.28-r1，exact source `170a7fa48aabf40c2707aca0d5c604034f62b1a8`，8 assets，prerelease=true；publisher #47368111404 SUCCESS。
+- **Current Test：** 10.28-r2，exact source `22b0a5c01f2945b8ce6716474295a01472d2b25a`，8 assets，prerelease=true；publisher #47385836304 SUCCESS。
 - r1 从已准备 DOCX 的建议文件名中移除内部 snapshot ID，并使用可读时间 + 编辑 revision。
 - Issue #164 继续用于更广泛的 UX/文件名工作；Issue #556 继续用于手动 DPI/导航验收。
 - 上一 Test：10.27-r10。

@@ -1,6 +1,6 @@
 # PROJECT_STATE — Taxo
 
-**Підтверджено 04.12.2026: Stable/Latest = v10.27-r4; Current Test = v10.28-r1, exact product source `170a7fa48aabf40c2707aca0d5c604034f62b1a8`, 8 canonical assets, prerelease=true.**
+**Підтверджено 04.12.2026: Stable/Latest = v10.27-r4; Current Test = v10.28-r2, exact product source `22b0a5c01f2945b8ce6716474295a01472d2b25a`, 8 canonical assets, prerelease=true.**
 
 ## Поточний Stable
 - `v10.27-r4`
@@ -321,3 +321,13 @@ After final Drive refresh/read-back, next free code revision is **10.27-r2**. St
 - Required final same-folder mirror after PR #818: 10/10 PASS.
 - Recovery `10.28-r1 TEST` is CLOSED / COMPLETE.
 - Fresh live backlog audit is required before the next r2 slice.
+
+
+## Current Test — 10.28-r2
+- exact immutable source: `22b0a5c01f2945b8ce6716474295a01472d2b25a`;
+- product PR #820; release trigger PR #821 → `6df299eaa75643344c0fdc8259b3a26bfb82f72e`;
+- 8 canonical assets; prerelease=true; publisher #47385836304 attempt 2 SUCCESS;
+- START 1905/1905, Windows, Win7, macOS Intel/ARM and security gates PASS;
+- filename-only Issue #164 slice: prepared PDF filename uses readable timestamp + revision, no internal document ID;
+- PDF content, snapshot/provenance, catalog/store/index, DB/schema, plan/fact unchanged;
+- Recovery r2 TEST IN PROGRESS; no r3 before closeout.

@@ -33,3 +33,6 @@ Taxo suggests `<original-name>_копія-для-редагування.docx`; i
 
 ## Prepared DOCX filename — 10.28-r1
 The suggested DOCX filename is now `<title>_YYYY-MM-DD_HH-MM-SS_редакція-N.docx` and no longer exposes the internal snapshot ID. Legacy/invalid time uses `дата-невідома`. Snapshot, provenance, registration, storage and DOCX contents are unchanged.
+
+## Prepared PDF filename — 10.28-r2
+For a controlled prepared-document PDF copy, Taxo suggests `<title>_YYYY-MM-DD_HH-MM-SS_редакція-N.pdf`; unreadable legacy timestamps use `дата-невідома`. The internal document ID is no longer shown. PDF contents and provenance are unchanged.

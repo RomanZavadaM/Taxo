@@ -1,8 +1,15 @@
 # Taxo — Produktstatus
 
-**Stable / Latest:** 10.27-r4, exakte Quelle `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 Assets, GitHub Latest. **Current Test:** 10.28-r1, exakte Quelle `170a7fa48aabf40c2707aca0d5c604034f62b1a8`, 8 Assets, prerelease=true; Publisher #47368111404 SUCCESS.
+**Stable / Latest:** 10.27-r4, exakte Quelle `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 Assets, GitHub Latest. **Current Test:** 10.28-r2, exakte Quelle `22b0a5c01f2945b8ce6716474295a01472d2b25a`, 8 Assets, prerelease=true; Publisher #47385836304 SUCCESS.
 
-## 10.28-r1 — Dateiname des vorbereiteten DOCX
+## 10.28-r2 — Dateiname des vorbereiteten PDF
+- keine interne Dokument-ID im vorgeschlagenen Dateinamen;
+- Format: `<Titel>_YYYY-MM-DD_HH-MM-SS_редакція-N.pdf`;
+- ungültiger/alter Zeitstempel: `дата-невідома`;
+- PDF-Inhalt, Provenienz, Katalog/Speicher/Index, DB/Schema und Plan/Ist bleiben unverändert.
+- Issue #164 bleibt für die breitere Dateinamen-UX offen.
+
+## 10.28-r2 — Dateiname des vorbereiteten DOCX
 - interne `snapshot_id` erscheint nicht mehr im vorgeschlagenen Dateinamen;
 - Format: `<Titel>_YYYY-MM-DD_HH-MM-SS_редакція-N.docx`;
 - alte/ungültige Zeitwerte: `дата-невідома`;

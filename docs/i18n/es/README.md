@@ -2,9 +2,11 @@
 
 Este árbol contiene la documentación actual de Taxo en español. El ucraniano sigue siendo el idioma canónico de los datos de negocio; la localización solo modifica la presentación.
 
+- r2 solo cambia el nombre sugerido del PDF preparado: fecha legible + revisión, sin ID interno; el contenido y almacenamiento no cambian.
+
 ## Estado actual de la versión
 - **Stable / Latest:** 10.27-r4.
-- **Current Test:** 10.28-r1, fuente exacta `170a7fa48aabf40c2707aca0d5c604034f62b1a8`, 8 assets, prerelease=true; publisher #47368111404 SUCCESS.
+- **Current Test:** 10.28-r2, fuente exacta `22b0a5c01f2945b8ce6716474295a01472d2b25a`, 8 assets, prerelease=true; publisher #47385836304 SUCCESS.
 - r1 elimina el ID interno del snapshot del nombre sugerido del DOCX preparado y usa fecha/hora legible + revisión.
 - Issue #164 sigue abierto; Issue #556 sigue abierto para aceptación manual DPI/navegación.
 - Test anterior: 10.27-r10.

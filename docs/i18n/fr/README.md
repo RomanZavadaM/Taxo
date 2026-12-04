@@ -2,9 +2,11 @@
 
 Cet arbre contient la documentation actuelle de Taxo en français. L’ukrainien reste la langue canonique des données métier ; la localisation ne modifie que l’affichage.
 
+- r2 modifie uniquement le nom proposé du PDF préparé : horodatage lisible + révision, sans ID interne ; contenu et stockage inchangés.
+
 ## État actuel de la version
 - **Stable / Latest :** 10.27-r4.
-- **Current Test :** 10.28-r1, source exacte `170a7fa48aabf40c2707aca0d5c604034f62b1a8`, 8 assets, prerelease=true ; publisher #47368111404 SUCCESS.
+- **Current Test :** 10.28-r2, source exacte `22b0a5c01f2945b8ce6716474295a01472d2b25a`, 8 assets, prerelease=true ; publisher #47385836304 SUCCESS.
 - r1 retire l’identifiant interne du snapshot du nom proposé du DOCX préparé et utilise un horodatage lisible + la révision.
 - Issue #164 reste ouverte ; Issue #556 reste ouverte pour la validation manuelle DPI/navigation.
 - Test précédent : 10.27-r10.

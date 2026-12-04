@@ -1,6 +1,6 @@
 # Звіти і друковані документи — Taxo Stable 10.27-r4
 
-**Актуально 04.12.2026:** Stable/Latest — **10.27-r4**; Current Test — **10.28-r1**, exact product source `170a7fa48aabf40c2707aca0d5c604034f62b1a8`, 8 assets, prerelease=true, publisher #47368111404 SUCCESS.
+**Актуально 04.12.2026:** Stable/Latest — **10.27-r4**; Current Test — **10.28-r2**, exact product source `22b0a5c01f2945b8ce6716474295a01472d2b25a`, 8 assets, prerelease=true, publisher #47385836304 attempt 2 SUCCESS.
 
 > **Stable 10.27-r4:** формули звітів і правила друкованих документів не змінено; r4 стосується лише захисту редагування учасника наказу.
 
@@ -19,6 +19,10 @@
 ## Підготовлений DOCX — filename 10.28-r1
 
 При експорті підготовленого DOCX Taxo пропонує `<назва>_YYYY-MM-DD_HH-MM-SS_редакція-N.docx`. Внутрішній snapshot ID більше не використовується у видимому імені. Для старого/некоректного часу використовується `дата-невідома`. Це не змінює snapshot, provenance, реєстрацію, storage або вміст DOCX.
+
+## Підготовлений PDF — filename 10.28-r2
+
+Для PDF-копії контрольованої редакції підготовленого документа Taxo пропонує ім’я `<назва>_YYYY-MM-DD_HH-MM-SS_редакція-N.pdf`. Якщо timestamp старого запису неможливо прочитати, використовується `дата-невідома`. Внутрішній document ID у filename більше не показується; PDF content і provenance не змінюються.
 
 ## Загальні правила
 

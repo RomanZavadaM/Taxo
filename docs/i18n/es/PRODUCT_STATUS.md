@@ -1,8 +1,15 @@
 # Taxo — estado del producto
 
-**Stable / Latest:** 10.27-r4, fuente exacta `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 assets, GitHub Latest. **Current Test:** 10.28-r1, fuente exacta `170a7fa48aabf40c2707aca0d5c604034f62b1a8`, 8 assets, prerelease=true; publisher #47368111404 SUCCESS.
+**Stable / Latest:** 10.27-r4, fuente exacta `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 assets, GitHub Latest. **Current Test:** 10.28-r2, fuente exacta `22b0a5c01f2945b8ce6716474295a01472d2b25a`, 8 assets, prerelease=true; publisher #47385836304 SUCCESS.
 
-## 10.28-r1 — nombre del DOCX preparado
+## 10.28-r2 — nombre del PDF preparado
+- sin sufijo de ID interno;
+- formato: `<título>_YYYY-MM-DD_HH-MM-SS_редакція-N.pdf`;
+- fecha antigua/no válida: `дата-невідома`;
+- contenido, procedencia, catálogo/almacenamiento/índice, DB/esquema y plan/real no cambian;
+- Issue #164 sigue abierto para la línea UX más amplia.
+
+## 10.28-r2 — nombre del DOCX preparado
 - el `snapshot_id` interno ya no aparece en el nombre sugerido;
 - formato: `<título>_YYYY-MM-DD_HH-MM-SS_редакція-N.docx`;
 - fecha antigua/no válida: `дата-невідома`;
