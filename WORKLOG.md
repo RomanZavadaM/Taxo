@@ -2810,3 +2810,12 @@
 - Required same-folder final mirror after PR #831: **10/10 PASS**.
 - Stable/Latest remains v10.28-r3, exact immutable product source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 unchanged assets, prerelease=false, GitHub Latest.
 - Recovery CLOSED / COMPLETE. A post-close Drive refresh will mirror this CLOSED marker as an extra consistency safeguard; it does not reopen recovery.
+
+
+### 2026-12-04 — старт 10.28-r4: duration-values extraction
+
+- Fresh backlog audit після CLOSED / COMPLETE Stable 10.28-r3 обрав один bounded Issue #290 slice.
+- Pre-version PR #833 виніс 7 helper-функцій тривалості у чистий `src/taxo/duration_values.py`; `main.py` 15 473 → 15 414.
+- Pre-version exact head `27035616a618144f221750f7bae6c39b6355486b`: START 1918/1918 PASS; Windows/Win7/macOS Intel+ARM SUCCESS; Defender/integrity PASS.
+- Окремий living-doc audit PR #834 merged as `9430bd56d649a3bdb75babfb23def2dc77224c4e`.
+- Candidate 10.28-r4 створюється від цього свіжого main; Stable marker лишається 10.28-r3 до прямого рішення власника.
