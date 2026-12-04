@@ -1,6 +1,6 @@
 # Taxo 产品状态
 
-**Stable / Latest：** 10.27-r4，精确源码 `10ee33ff66d8f79757ab40291ea7f709951421bb`，8 个 assets，GitHub Latest。**Current Test：** 10.27-r7，精确源码 `4529ee2b3e8fee2b8a402ec3036882e30dca0efa`，8 个 assets，prerelease=true，publisher #47288274106 SUCCESS。
+**Stable / Latest：** 10.27-r4，精确源码 `10ee33ff66d8f79757ab40291ea7f709951421bb`，8 个 assets，GitHub Latest。**Current Test：** 10.27-r9，精确源码 `4529ee2b3e8fee2b8a402ec3036882e30dca0efa`，8 个 assets，prerelease=true，publisher #47288274106 SUCCESS。
 
 ## 10.27-r9 — 简单月度工作计划文件名回退
 - 单个员工姓名为空时，不再建议 `ID-...`。
