@@ -1,17 +1,25 @@
 # Taxo — стан продукту
 
-**Актуально 04.12.2026:** Stable/Latest — **v10.27-r4**, exact source `10ee33ff66d8f79757ab40291ea7f709951421bb`; Current Test — **v10.28-r2**, exact source `22b0a5c01f2945b8ce6716474295a01472d2b25a`, 8 assets, prerelease=true, publisher #47385836304 attempt 2 SUCCESS.
+**Актуально 04.12.2026:** Stable/Latest — **v10.27-r4**, exact source `10ee33ff66d8f79757ab40291ea7f709951421bb`; Current Test — **v10.28-r3**, exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 assets, prerelease=true, publisher #47402635644 SUCCESS.
 
 ## Версії
 - **Stable / Latest:** [v10.27-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4)
-- **Current Test:** [v10.28-r2](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r2)
-- r2 exact source: `22b0a5c01f2945b8ce6716474295a01472d2b25a`
-- r2 assets: 8 canonical assets; prerelease=true
-- **r2 scope:** prepared PDF filename uses readable timestamp + revision and no longer exposes internal document ID
-- **Previous Test:** v10.28-r1
+- **Current Test:** [v10.28-r3](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r3)
+- r3 exact source: `18a3109524e5ca935d05e89f65baf6f9171d1747`
+- r3 assets: 8 canonical assets; prerelease=true
+- **r3 scope:** behavior-preserving Issue #290 extraction of route-schedule/time helpers to `src/taxo/route_schedule.py`; `main.py` 15 580 → 15 473
+- **Previous Test:** v10.28-r2
 - **Previous Stable / rollback:** v10.27-r1
 
 ## Поточний функціональний стан
+
+### Архітектура route schedule — 10.28-r3
+- `time_to_minutes`, `parse_hhmm`, `ROUTE_POINT_TYPES`, `parse_route_schedule_text`, `route_schedule_to_text` перенесені в `src/taxo/route_schedule.py`;
+- старі `main.<name>` збережені через import/re-export;
+- `main.py`: 15 580 → 15 473 рядки, no-growth guard 15 473;
+- новий модуль без Tk та без імпорту `main`;
+- UI/business behavior, DB/schema, plan/fact, storage/backup, user data та official Ukrainian output forms не змінені;
+- Issue #290 лишається OPEN для ширшої модульності.
 
 ### Підготовлений PDF — 10.28-r2
 - suggested filename більше не містить internal document ID suffix;
