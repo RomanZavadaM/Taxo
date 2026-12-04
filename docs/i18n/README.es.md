@@ -8,9 +8,13 @@ Taxo es un sistema de escritorio para empresas de transporte: personal y vehícu
 
 **Stable / Latest:** [Taxo 10.27-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4), fuente exacta `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 assets, GitHub Latest.
 
-**Current Test:** [Taxo 10.28-r2](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r2), fuente exacta `22b0a5c01f2945b8ce6716474295a01472d2b25a`, 8 assets, prerelease=true; publisher #47385836304 correcto. START exacto 1905/1905; Windows, Windows 7 y macOS Intel/ARM correctos. Stable/Latest sigue en 10.27-r4.
+**Current Test:** [Taxo 10.28-r3](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r3), fuente exacta `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 assets, prerelease=true; publisher #47402635644 correcto. START exacto 1912/1912; Windows, Windows 7 y macOS Intel/ARM correctos; Defender/integridad correctos. Stable/Latest sigue en 10.27-r4.
 
 **Stable anterior / rollback:** v10.27-r1 permanece inmutable.
+
+## Cambios en 10.28-r3
+
+10.28-r3 es un cambio de arquitectura de Issue #290 que conserva el comportamiento. `time_to_minutes`, `parse_hhmm`, `ROUTE_POINT_TYPES`, `parse_route_schedule_text` y `route_schedule_to_text` se trasladaron juntos de `main.py` al módulo puro `src/taxo/route_schedule.py`, sin duplicar la lógica de tiempo. Los nombres históricos `main.<name>` siguen disponibles mediante import/re-export. `main.py` pasó de 15.580 a 15.473 líneas. No cambian la UI/lógica de negocio, DB/esquema, plan/real, almacenamiento/backup, datos de usuario ni formularios oficiales ucranianos.
 
 ## Cambios en 10.28-r2
 
