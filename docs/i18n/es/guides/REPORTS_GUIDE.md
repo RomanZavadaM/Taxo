@@ -14,3 +14,6 @@ El nombre sugerido para PDF/XLSX incluye ahora fecha del informe, alcance de veh
 ## Nombre PDF de Control №340 — 10.27-r8
 Para **Control №340 / balance de un conductor**, el nombre PDF sugerido ahora es `Контроль_340_YYYY-MM_<nombre>.pdf` en lugar de `Аналіз_340_<nombre>_YYYY_MM.pdf`. Los cálculos, el contenido PDF y los datos del informe no cambian; solo cambia el nombre sugerido.
 
+
+## Fallback del nombre del horario mensual simple — 10.27-r9
+Para un solo empleado sin nombre, Taxo ya no propone `ID-...` en el nombre PDF/XLSX. Usa `працівник-<número-de-personal>` si existe ese número; de lo contrario, `працівник-<Taxo-ID>`. Los nombres para empleados con nombre y selecciones múltiples, los datos y el contenido del documento no cambian.
