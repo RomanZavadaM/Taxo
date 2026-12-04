@@ -26,9 +26,9 @@ EXTRACTED_NAMES = (
 
 class ArchitectureExtractionR10Tests(unittest.TestCase):
     def test_candidate_identity_and_stable_boundary(self):
-        self.assertEqual(main.APP_VERSION, "10.27-r9")
-        self.assertEqual((ROOT / "VERSION.txt").read_text("utf-8"), "Version: 10.27-r9\n")
-        self.assertEqual((ROOT / ".release" / "full-current").read_text("utf-8"), "10.27-r9\n")
+        self.assertEqual(main.APP_VERSION, "10.27-r10")
+        self.assertEqual((ROOT / "VERSION.txt").read_text("utf-8"), "Version: 10.27-r10\n")
+        self.assertEqual((ROOT / ".release" / "full-current").read_text("utf-8"), "10.27-r10\n")
         self.assertEqual((ROOT / ".release" / "stable-current").read_text("utf-8"), "10.27-r4\n")
 
     def test_odometer_logic_is_owned_by_dedicated_module_and_reexported(self):
