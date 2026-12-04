@@ -1,6 +1,13 @@
 # Taxo — état du produit
 
-**Stable / Latest :** 10.28-r3, source exacte `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 assets inchangés, prerelease=false, GitHub Latest ; promotion #47406626938 SUCCESS. **Current Test :** aucun plus récent.
+## 10.28-r4 — architecture des durées
+- sept conversions de durée passent dans `src/taxo/duration_values.py` ;
+- `main.py` : 15 473 → **15 414** lignes ;
+- l’accès historique `main.<name>` reste disponible ;
+- UI/métier, DB/schéma, plan/fact, storage/backup et formulaires officiels ukrainiens restent inchangés ;
+- Stable/Latest reste 10.28-r3.
+
+**Stable / Latest :** 10.28-r3. **Current Test :** 10.28-r4, source exacte `2e08336a507d2599d666b3354870964e8a7f40df`, 8 assets, prerelease=true ; START 1918/1918 + plateforme/sécurité PASS ; publisher #47425411982 SUCCESS.
 
 ## 10.28-r3 — architecture du planning de route
 - `time_to_minutes`, `parse_hhmm`, `ROUTE_POINT_TYPES`, `parse_route_schedule_text` et `route_schedule_to_text` ont été déplacés ensemble vers `src/taxo/route_schedule.py` ;
