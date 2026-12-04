@@ -1,5 +1,7 @@
 # Berichte und Drucken
 
+> **Current Test 10.28-r4:** reiner Architektur-Schritt Issue #290 — Dauerwert-Konvertierungen wurden nach `src/taxo/duration_values.py` verschoben; Benutzerverhalten, DB/Schema, Plan/Fakt und Storage bleiben unverändert. Stable/Latest bleibt **10.28-r3**.
+
 Taxo erstellt PDF und/oder Excel für Zeiterfassung, Dienstpläne, Personal, Fahrer-Arbeits-/Ruhezeit, 60-Tage-Register, Fahrtenblätter, Tätigkeitsbescheinigungen, Fahrzeugdokumentstatus und operative Nachweise.
 
 - Fehlende Fakten werden nicht erfunden.
