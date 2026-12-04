@@ -1,5 +1,7 @@
 # Taxo ユーザーマニュアル
 
+> **Current Test 10.28-r4:** Issue #290 のアーキテクチャ専用ステップです。時間長の変換を `src/taxo/duration_values.py` に移しました。ユーザー動作、DB/schema、plan/fact、storage は変更されていません。Stable/Latest は **10.28-r3** のままです。
+
 配車、労働時間、人事、車両/ルート、タコグラフ担当者向けです。
 
 ## ナビゲーション
