@@ -1,5 +1,7 @@
 # Reports and printing
 
+> **Current Test 10.28-r4:** architecture-only Issue #290 — duration-value conversions moved to `src/taxo/duration_values.py`; user behavior, DB/schema, plan/fact and storage are unchanged. Stable/Latest remains **10.28-r3**.
+
 Taxo produces PDF and/or Excel for timesheets, schedules, personnel, driver work/rest control, the 60-day activity register, waybills, activity-attestation forms, vehicle-document status and other operational records.
 
 ## Rules
