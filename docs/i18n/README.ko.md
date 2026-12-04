@@ -8,9 +8,13 @@ Taxo는 운송 사업자를 위한 데스크톱 시스템입니다. 직원과 �
 
 **Stable / Latest:** [Taxo 10.27-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4), exact source `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 assets, GitHub Latest.
 
-**Current Test:** [Taxo 10.28-r2](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r2), exact source `22b0a5c01f2945b8ce6716474295a01472d2b25a`, 8 assets, prerelease=true; publisher #47385836304 SUCCESS. Exact-source START 1905/1905, Windows/Windows 7/macOS Intel·ARM SUCCESS. Stable/Latest는 10.27-r4를 유지합니다.
+**Current Test:** [Taxo 10.28-r3](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r3), exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 assets, prerelease=true; publisher #47402635644 SUCCESS. Exact-source START 1912/1912, Windows/Windows 7/macOS Intel·ARM, Defender/integrity 모두 성공했습니다. Stable/Latest는 10.27-r4로 유지됩니다.
 
 **이전 Stable / rollback:** v10.27-r1은 변경하지 않습니다.
+
+## 10.28-r3 변경 사항
+
+10.28-r3은 동작을 바꾸지 않는 Issue #290 아키텍처 분리입니다. `time_to_minutes`, `parse_hhmm`, `ROUTE_POINT_TYPES`, `parse_route_schedule_text`, `route_schedule_to_text`를 `main.py`에서 순수 모듈 `src/taxo/route_schedule.py`로 함께 옮겨 시간 로직 중복을 피했습니다. 기존 `main.<name>` 접근은 import/re-export로 유지됩니다. `main.py`는 15,580줄에서 15,473줄로 줄었습니다. UI/업무 동작, DB/schema, plan/fact, storage/backup, 사용자 데이터 및 공식 우크라이나어 출력 양식은 변경되지 않았습니다.
 
 ## 10.28-r2 변경 사항
 
