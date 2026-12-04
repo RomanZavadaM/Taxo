@@ -6,12 +6,15 @@ Taxo ist ein Desktop-System für Transportunternehmen: Personal und Fahrzeuge, D
 
 ## Aktueller Stand
 
-**Stable / Latest:** [Taxo 10.27-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4), 8 unveränderte kanonische Dateien, exakte Produktquelle `10ee33ff66d8f79757ab40291ea7f709951421bb`, prerelease=false, GitHub Latest. Exact-Source START bestand 1876/1876; Windows, Windows 7 und macOS Intel/ARM sowie Defender/Integrität für Windows/Win7 waren erfolgreich. Promotion-Publisher #47096686322 war erfolgreich.
+**Stable / Latest:** [Taxo 10.27-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4), exakte Quelle `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 Assets, GitHub Latest.
 
-**Current Test:** [Taxo 10.27-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r9), exakte Quelle `57a22e7a3456afb5763748b1daa9de6de986b0eb`, 8 Assets, prerelease=true; Publisher #47354066832 erfolgreich. Stable/Latest bleibt 10.27-r4.
+**Current Test:** [Taxo 10.28-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r1), exakte Quelle `170a7fa48aabf40c2707aca0d5c604034f62b1a8`, 8 Assets, prerelease=true; Publisher #47368111404 erfolgreich. Exact-source START 1904/1904; Windows, Windows 7 und macOS Intel/ARM erfolgreich. Stable/Latest bleibt 10.27-r4.
 
-**Vorherige Stable / Rollback:** v10.27-r1 bleibt unverändert erhalten.
+**Vorheriger Stable / Rollback:** v10.27-r1 bleibt unveränderlich.
 
+## Änderungen in 10.28-r1
+
+Beim Export eines vorbereiteten DOCX enthält der vorgeschlagene Dateiname nicht mehr die letzten 8 Zeichen der internen `snapshot_id`. Neues Format: `<Titel>_YYYY-MM-DD_HH-MM-SS_редакція-N.docx`; alte oder ungültige Zeitwerte verwenden `дата-невідома`. Beide Exportansichten verwenden geprüfte `created_at` und `edit_revision`. Snapshot/Provenienz, Store/Index/Katalog, DB/Schema und DOCX-Inhalt bleiben unverändert.
 ## Änderungen in 10.27-r10
 
 Unter **Dokumente → bearbeitbare DOCX-Kopie erstellen** schlägt Taxo nicht mehr `_edit` oder `Taxo_document_edit.docx` vor. Bekannte Quelle: `<Originalname>_копія-для-редагування.docx`; Fallback: `Підготовлений_документ_копія-для-редагування.docx`. DOCX-Inhalt, Snapshot, Katalog/Speicher, DB/Schema sowie Plan/Ist bleiben unverändert.

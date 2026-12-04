@@ -1,7 +1,14 @@
 # Taxo product status
 
-**Stable / Latest:** 10.27-r4, exact source `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 assets, GitHub Latest. **Current Test:** 10.27-r10, exact source `57a22e7a3456afb5763748b1daa9de6de986b0eb`, 8 assets, prerelease=true; publisher #47354066832 SUCCESS.
+**Stable / Latest:** 10.27-r4, exact source `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 assets, GitHub Latest. **Current Test:** 10.28-r1, exact source `170a7fa48aabf40c2707aca0d5c604034f62b1a8`, 8 assets, prerelease=true; publisher #47368111404 SUCCESS.
 
+## 10.28-r1 — prepared DOCX filename
+- internal `snapshot_id` is no longer exposed in the suggested filename;
+- format: `<title>_YYYY-MM-DD_HH-MM-SS_редакція-N.docx`;
+- legacy/invalid time uses `дата-невідома`;
+- export screens use verified `created_at + edit_revision`;
+- snapshot/provenance, store/index/catalog, DB/schema and DOCX content are unchanged;
+- Issue #164 remains open.
 ## 10.27-r10 — editable DOCX copy filename
 - removes user-facing `_edit` and `Taxo_document_edit.docx`;
 - known source: `<stem>_копія-для-редагування.docx`;

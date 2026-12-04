@@ -6,12 +6,15 @@ Taxo is a desktop system for transport companies: staff and vehicles, schedules 
 
 ## Current status
 
-**Stable / Latest:** [Taxo 10.27-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4), 8 unchanged canonical assets, exact product source `10ee33ff66d8f79757ab40291ea7f709951421bb`, prerelease=false, GitHub Latest. Exact-source START passed 1876/1876; Windows, Windows 7 and macOS Intel/ARM passed, including Windows/Win7 Defender and integrity gates. Promotion publisher #47096686322 succeeded.
+**Stable / Latest:** [Taxo 10.27-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4), exact product source `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 assets, GitHub Latest.
 
-**Current Test:** [Taxo 10.27-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r9), exact source `57a22e7a3456afb5763748b1daa9de6de986b0eb`, 8 assets, prerelease=true; publisher #47354066832 succeeded. Stable/Latest remains 10.27-r4.
+**Current Test:** [Taxo 10.28-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r1), exact source `170a7fa48aabf40c2707aca0d5c604034f62b1a8`, 8 assets, prerelease=true; publisher #47368111404 succeeded. Exact-source START 1904/1904; Windows, Windows 7 and macOS Intel/ARM passed. Stable/Latest remains 10.27-r4.
 
 **Previous Stable / rollback:** v10.27-r1 remains immutable.
 
+## What 10.28-r1 changes
+
+When exporting a prepared DOCX, the suggested filename no longer exposes the last 8 characters of the internal `snapshot_id`. New format: `<title>_YYYY-MM-DD_HH-MM-SS_редакція-N.docx`; legacy or invalid time uses `дата-невідома`. Both export screens use verified snapshot `created_at` and `edit_revision`. Snapshot/provenance, store/index/catalog, DB/schema and DOCX contents are unchanged.
 ## What r10 changes
 
 In **Documents → create an editable DOCX copy**, Taxo no longer suggests the technical `_edit` or `Taxo_document_edit.docx`. Known source: `<original-name>_копія-для-редагування.docx`; fallback: `Підготовлений_документ_копія-для-редагування.docx`. DOCX content, snapshots, catalog/storage, DB/schema and plan/fact are unchanged.
