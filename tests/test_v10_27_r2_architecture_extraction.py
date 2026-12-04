@@ -21,9 +21,9 @@ EXTRACTED_NAMES = (
 
 class ArchitectureExtractionR2Tests(unittest.TestCase):
     def test_candidate_identity_and_stable_boundary(self):
-        self.assertEqual(main.APP_VERSION, "10.28-r3")
-        self.assertEqual((ROOT / "VERSION.txt").read_text("utf-8"), "Version: 10.28-r3\n")
-        self.assertEqual((ROOT / ".release" / "full-current").read_text("utf-8"), "10.28-r3\n")
+        self.assertEqual(main.APP_VERSION, "10.28-r4")
+        self.assertEqual((ROOT / "VERSION.txt").read_text("utf-8"), "Version: 10.28-r4\n")
+        self.assertEqual((ROOT / ".release" / "full-current").read_text("utf-8"), "10.28-r4\n")
         self.assertEqual((ROOT / ".release" / "stable-current").read_text("utf-8"), "10.28-r3\n")
 
     def test_period_logic_is_owned_by_dedicated_module_and_reexported(self):
