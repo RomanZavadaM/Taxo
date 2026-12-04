@@ -22,3 +22,6 @@ Application binaries and working data are separate. The selected workspace owns 
 
 ## Safety boundary
 Taxo assists with records and document preparation; automated suggestions and recognition require human verification. Registry data, local operational data and stored file copies have separate ownership and must not be silently merged.
+
+## Stable 10.28-r3 architecture boundary
+Route-schedule/time helpers now belong to `src/taxo/route_schedule.py`; historical `main.<name>` access remains through import/re-export. Prepared DOCX/PDF suggested filenames from r1/r2 are readable and no longer expose internal IDs. DB/schema, plan/fact, workspace/storage, user data and official Ukrainian output forms are unchanged.
