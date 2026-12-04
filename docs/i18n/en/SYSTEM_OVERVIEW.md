@@ -25,3 +25,7 @@ Taxo assists with records and document preparation; automated suggestions and re
 
 ## Stable 10.28-r3 architecture boundary
 Route-schedule/time helpers now belong to `src/taxo/route_schedule.py`; historical `main.<name>` access remains through import/re-export. Prepared DOCX/PDF suggested filenames from r1/r2 are readable and no longer expose internal IDs. DB/schema, plan/fact, workspace/storage, user data and official Ukrainian output forms are unchanged.
+
+
+## Current Test 10.28-r4
+r4 is an architecture-only Issue #290 slice. Duration-value conversions now live in `src/taxo/duration_values.py`; `main.py` is reduced from 15,473 to 15,414 lines. UI/business behavior, DB/schema, plan/fact, storage/backup and official Ukrainian output forms are unchanged. Stable/Latest remains 10.28-r3.
