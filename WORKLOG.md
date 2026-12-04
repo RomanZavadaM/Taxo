@@ -2702,3 +2702,12 @@
 - Live `v10.28-r1`: prerelease=true, draft=false, exact target `170a7fa48aabf40c2707aca0d5c604034f62b1a8`, exactly 8 canonical assets. Stable/Latest remains `v10.27-r4`.
 - r1 removes internal snapshot ID from user-facing prepared-DOCX filenames and uses readable timestamp + edit revision; snapshot/provenance/content/storage remain unchanged.
 - Public multilingual docs/recovery synchronization started. No 10.28-r2 before full recovery closeout.
+
+
+## 04.12.2026 — 10.28-r1 recovery reached final-mirror checkpoint
+
+- Separate Drive checkpoint `43_CURRENT_DOCS_2026-12-04_10.28-r1_TEST` / `1xOj2HknJN0jDUZZ4DRMEaFdZorL4Zo3j` contains exactly 10 standard recovery documents.
+- First full read-back passed 10/10 against current public/private sources.
+- TAXO_PROFILE was refreshed from the private branch; repeated full read-back again passed 10/10.
+- This public marker records the verified closeout state before the required same-folder final mirror. Stable/Latest remains `v10.27-r4`; Current Test remains `v10.28-r1` exact source `170a7fa48aabf40c2707aca0d5c604034f62b1a8`.
+- Final action only: refresh HANDOFF_CURRENT / PROJECT_STATE / WORKLOG / CHECKPOINT_CURRENT plus TAXO_PROFILE in the same Drive folder, then final mirror 10/10. No r2 before PASS.

@@ -18,7 +18,12 @@
 - Snapshot/provenance, store/index/catalog, DB/schema, plan/fact and DOCX content unchanged.
 - Issue #164 remains OPEN.
 
-## Recovery 10.28-r1 TEST — IN PROGRESS
+## Recovery 10.28-r1 TEST — FINAL MIRROR PENDING
 - Publication verified; Stable/Latest remains v10.27-r4.
-- Public multilingual docs synchronization in progress.
-- Next: private profile/history and separate exactly-10 Drive checkpoint with first/repeated/final 10/10 read-backs.
+- Public docs foundation: PR #817 → `e2ffc6e6f2c2f1a1947d33b3c00515affe06a2f7`.
+- Private profile/history synchronized.
+- Drive: `43_CURRENT_DOCS_2026-12-04_10.28-r1_TEST` / `1xOj2HknJN0jDUZZ4DRMEaFdZorL4Zo3j`; exactly 10 standard documents.
+- First full 10/10 PASS.
+- TAXO_PROFILE refresh + repeated full 10/10 PASS.
+- Final mirror only remains: refresh final public recovery copies + TAXO_PROFILE and verify 10/10.
+- No 10.28-r2 product work and no CLOSED / COMPLETE declaration before final mirror PASS.
