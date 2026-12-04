@@ -25,3 +25,7 @@ Taxo は運送事業者向けデスクトップ情報システムです。人員
 
 ## Stable 10.28-r3 — アーキテクチャ境界
 route schedule/time helper は `src/taxo/route_schedule.py` に属し、従来の `main.<name>` アクセスは import/re-export で維持されます。r1/r2 の prepared DOCX/PDF 提案ファイル名は読みやすく、内部 ID を表示しません。DB/schema、plan/fact、workspace/storage、ユーザーデータ、公式ウクライナ語出力フォームは変更されません。
+
+
+## Current Test 10.28-r4
+r4 は Issue #290 のアーキテクチャ専用ステップです。時間長の変換は `src/taxo/duration_values.py` に移り、`main.py` は 15,473 行から 15,414 行になりました。UI/業務動作、DB/schema、plan/fact、storage/backup、公式ウクライナ語出力は変更されていません。Stable/Latest は 10.28-r3 のままです。
