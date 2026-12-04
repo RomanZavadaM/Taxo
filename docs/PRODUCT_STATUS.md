@@ -1,6 +1,6 @@
 # Taxo — стан продукту
 
-**Актуально 04.12.2026:** Stable/Latest — **v10.28-r3**, exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`; 8 canonical assets; prerelease=false; GitHub Latest; promotion publisher #47406626938 SUCCESS. Окремого новішого Current Test немає.
+**Актуально 04.12.2026:** Stable/Latest — **v10.28-r3**. Current Test — **v10.28-r4**, exact source `2e08336a507d2599d666b3354870964e8a7f40df`, 8 canonical assets, prerelease=true; START 1918/1918 + Windows/Win7/macOS + Defender/integrity PASS; publisher #47425411982 SUCCESS.
 
 ## Версії
 - **Stable / Latest:** [v10.28-r3](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r3)
@@ -13,6 +13,17 @@
 - Previous Test: v10.28-r2
 
 ## Поточний функціональний стан
+
+### Архітектура duration values — 10.28-r4
+- 7 перетворень тривалості винесені у `src/taxo/duration_values.py`;
+- `main.py`: 15 473 → **15 414** рядків;
+- старий `main.<name>` API збережено через import/re-export;
+- `2:30`, `2.5`, `2,5`, legacy decimal та signed balance трактуються як раніше;
+- UI/business behavior, DB/schema, plan/fact, storage/backup, user data та official Ukrainian output forms не змінені;
+- Issue #290 лишається OPEN для подальших bounded extraction;
+- Stable/Latest лишається v10.28-r3; r4 — Test/prerelease.
+
+
 
 ### Архітектура route schedule — 10.28-r3
 - `time_to_minutes`, `parse_hhmm`, `ROUTE_POINT_TYPES`, `parse_route_schedule_text`, `route_schedule_to_text` перенесені в `src/taxo/route_schedule.py`;
