@@ -4,7 +4,8 @@
 
 - [Fresh audit #164 / #556 — 05.12.2026](AUDIT_164_556_2026-12-05.md) — що реально закрито, що лишилося OPEN, і два bounded candidates.
 
-- **10.28-r6 UX / Issue #164:** one visible top-level «Працівники» entry; internal Реєстр / Планування / Табель / Звіти; driver schedule via Працівники → Планування; legacy/core/service routes preserved.
+- **10.28-r7 UX / Issue #164:** menu «Розділи» → one canonical Працівники → Реєстр route; duplicate ordinary Табель / Графік водіїв entries removed from that menu; underlying routes preserved.
+- **10.28-r6 historical UX / Issue #164:** one visible top-level «Працівники» entry; internal Реєстр / Планування / Табель / Звіти; driver schedule via Працівники → Планування.
 - **10.28-r5 historical UX / Issue #164:** report format/save flow unified.
 
 ## Актуальний стан
@@ -13,7 +14,7 @@
 - **Promotion:** PR #829 → `628720b4567133e53ea97a3f184a0cf1fbc8c617`; publisher #47406626938 SUCCESS; existing tag/product source/assets reused without rebuild.
 - **Exact product proof:** START 1912/1912 PASS; Windows/Win7/macOS Intel/ARM SUCCESS; Defender/integrity PASS.
 - **Previous Stable / rollback:** [10.27-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4).
-- **Current Test:** [10.28-r6](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r6), exact source `b67b9b5a1019d84afdb2fa5533aa712003bd3b6c`, 8 assets, prerelease=true; START 1924/1924 + platform/security PASS; publisher #47541771131 SUCCESS.
+- **Current Test:** [10.28-r7](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r7), exact source `3395ca9bdc08f9c9c5f332912d53664323b1e6c3`, 8 assets, prerelease=true; START 1929/1929 + platform/security PASS; publisher #47552575001 SUCCESS.
 
 - [Поточний стан](../../PROJECT_STATE.md)
 - [Поточна контрольна точка](CHECKPOINT_CURRENT.md)

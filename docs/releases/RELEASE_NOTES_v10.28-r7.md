@@ -54,8 +54,16 @@ Release-candidate PR #858, final head `5f430ae3d0b621e91b43e504efbb7ad53594c3fd`
 - Windows 7 #47546962667 — **SUCCESS**, Defender/integrity PASS;
 - macOS #47546962657 — **ARM64 + x86_64 SUCCESS**.
 
-## Release finalization
+## Release finalization і immutable publication
 
-Finalization синхронізує `.release/full-current = 10.28-r7` та всі залежні regression guards. Stable/Latest лишається **v10.28-r3**; r7 призначений для **Current Test prerelease**, а не для Stable promotion.
+Release-finalization PR #859 синхронізував `.release/full-current = 10.28-r7` і був merged як immutable exact product source `3395ca9bdc08f9c9c5f332912d53664323b1e6c3`.
 
-Merge commit finalization PR є immutable exact product source. Після merge він окремо проходить exact-source START/Windows/Windows 7/macOS + Defender/integrity gate. Лише після повного green exact-source gate дозволена публікація `v10.28-r7`.
+Exact-source gate на цьому SHA:
+- START #47548536547 — **1929/1929 PASS**;
+- Windows #47548536597 — **SUCCESS**, Defender + post-scan integrity PASS;
+- Windows 7 #47548536613 — **SUCCESS**, Defender + post-scan integrity PASS;
+- macOS #47548536540 — **ARM64 + x86_64 SUCCESS**.
+
+Publisher-trigger PR #861 merged as `50addf806100dd97261f21e7b827ecf1eca3985f`; publisher #47552575001 — **SUCCESS**. Release `v10.28-r7` має рівно **8 canonical assets**, `prerelease=true`, exact tag target `3395ca9bdc08f9c9c5f332912d53664323b1e6c3`.
+
+Stable/Latest лишається **v10.28-r3**. Issue #164 лишається OPEN; #556 і #290 не змішувались з r7.
