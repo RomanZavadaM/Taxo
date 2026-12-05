@@ -89,6 +89,18 @@ r6 exact navigation remains for correspondence/employee/vehicle documents. r7 ta
 - No product source/tag/asset movement during recovery.
 - No 10.28-r5 code was started before closure.
 
+## Fresh UX/UI audit #164 / #556 — 05.12.2026
+
+Audit only; no product/release/version change.
+
+- #164 remains OPEN. Current filename helpers are largely normalized and fresh scan found no new confirmed filename collision/internal-ID leak in the audited save-dialogs.
+- Confirmed remaining #164 gaps: duplicate Personnel/Timesheet/Schedules/Reports entry paths; P-5 and vehicle-document reports still use parallel PDF/Excel actions instead of one format selector + one Save flow; simple/advanced split is partial.
+- #556 remains OPEN, but the original eight concrete defects are historical baseline and are already addressed by existing code/regressions, including Document Catalog 760×470, Order Preview 760×560 and Order Entities 760×520 / 520×240 coverage.
+- Remaining #556 boundary: physical/manual DPI 100/125/150 %, 1024×768 / 1366×768, Win/Win7/macOS, complete open/change/cancel/save/reopen matrix, keyboard/focus and one consistent unsaved-changes policy.
+- Fresh static risk for a future bounded #556 slice: `vehicle_documents_report_ui.py` uses fixed horizontal top/footer at minimum 900×540 and has no dedicated small-viewport live regression.
+- Recommended next bounded #164 slice: P-5 format selector + one `Зберегти…`, without content/calculation/plan-fact changes.
+- Full report: `docs/maintenance/AUDIT_164_556_2026-12-05.md`.
+
 ## Historical anchors
 - Taxo 10.3 / `v10.3` — immutable rollback source `7d2044d2cad00acdd7d6fccdad2ffc037dc2bf60`.
 - Stable r4 exact source `956f7804a34218f7264561a3c1e07a7965965cf0`.

@@ -24,3 +24,11 @@
 - Stable/Latest remains `v10.28-r3`; Current Test remains `v10.28-r4`; product source/tag/8 assets unchanged.
 - Recovery is **CLOSED / COMPLETE**.
 - Next code revision may begin only from a fresh live backlog audit and one bounded slice.
+
+
+## Fresh audit #164 / #556 — 05.12.2026
+- Audit-only; product code/version/release unchanged.
+- #164 OPEN: filename cleanup largely complete; confirmed residual = duplicate entry paths + inconsistent report format/save flow.
+- #556 OPEN: original 8 code defects addressed; remaining = full manual DPI/platform/navigation acceptance, keyboard/focus, unsaved-change policy, plus isolated fresh viewport risks.
+- Full report: `docs/maintenance/AUDIT_164_556_2026-12-05.md`.
+- No 10.28-r5 code started. Next action: choose exactly one bounded slice from the fresh audit.

@@ -2842,3 +2842,15 @@
 - Stable/Latest remains v10.28-r3; Current Test remains v10.28-r4; exact product source `2e08336a507d2599d666b3354870964e8a7f40df` and 8 release assets unchanged.
 - Recovery marked CLOSED / COMPLETE. Required post-marker same-folder refresh/read-back remains mirror verification only.
 - No 10.28-r5 product work started during closeout.
+
+
+## 05.12.2026 — fresh detailed audit #164 / #556
+
+- Live base: main `d2aa29186d6fbde5fa397e839e6015729cec97b5`; Stable v10.28-r3; Current Test v10.28-r4; no product code started.
+- Re-read complete live Issues #164/#556, current UX/navigation audits, Function Registry, current report/save-dialog code and relevant live-Tk regressions.
+- #164: recent filename slices are real and current; fresh scan found no new confirmed filename collision/internal-ID leak in audited main save-dialog defaults. Confirmed residuals are broader UX: duplicate entry paths and inconsistent report flow. P-5 and vehicle-document reports still expose parallel PDF/Excel actions.
+- #556: original 8 body defects are historical baseline and are addressed by code/regressions. Document Catalog 760×470, Order Preview 760×560, Order Entities 760×520 / 520×240 are protected.
+- #556 remains open because full physical DPI/platform Scenario B and whole-app Scenario C have no manual PASS; unsaved-change warning policy is not globally uniform.
+- Fresh risk recorded: vehicle-document report fixed horizontal top/footer at minimum 900×540 has no dedicated small-viewport live test; classify as risk, not confirmed FAIL.
+- Created `docs/maintenance/AUDIT_164_556_2026-12-05.md`. No DB/schema/plan-fact/storage/release/version change.
+- Recommended bounded candidates: #164 P-5 one format selector + one Save; #556 vehicle-document-report small-viewport live gate. Do not mix into a broad cleanup.
