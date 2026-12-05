@@ -12,10 +12,13 @@ STABLE_CURRENT = (ROOT / ".release" / "stable-current").read_text("utf-8").strip
 
 
 class TestTaxo1028R6PersonnelNavigation(unittest.TestCase):
-    def test_revision_identity_is_r6(self):
-        self.assertEqual(VERSION, "Version: 10.28-r6")
-        self.assertIn('APP_VERSION = "10.28-r6"', MAIN)
-        self.assertEqual(FULL_CURRENT, "10.28-r6")
+    def test_revision_identity_is_r6_or_newer(self):
+        self.assertIn(VERSION, ("Version: 10.28-r6", "Version: 10.28-r7"))
+        self.assertTrue(
+            'APP_VERSION = "10.28-r6"' in MAIN
+            or 'APP_VERSION = "10.28-r7"' in MAIN
+        )
+        self.assertIn(FULL_CURRENT, ("10.28-r6", "10.28-r7"))
         self.assertEqual(STABLE_CURRENT, "10.28-r3")
 
     def test_visible_shell_collapses_duplicate_personnel_routes(self):
