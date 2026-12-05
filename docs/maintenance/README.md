@@ -1,6 +1,6 @@
 # Maintenance / контрольні матеріали Taxo
 
-- [ARCHITECTURE_INVENTORY_v10.28-r4.md](ARCHITECTURE_INVENTORY_v10.28-r4.md) — Issue #290 duration-value extraction; main 15 473 → 15 414; Current Test r4.
+- [ARCHITECTURE_INVENTORY_v10.28-r6.md](ARCHITECTURE_INVENTORY_v10.28-r6.md) — Issue #290 duration-value extraction; main 15 473 → 15 414; Current Test r4.
 
 - [Fresh audit #164 / #556 — 05.12.2026](AUDIT_164_556_2026-12-05.md) — що реально закрито, що лишилося OPEN, і два bounded candidates.
 
@@ -12,7 +12,7 @@
 - **Promotion:** PR #829 → `628720b4567133e53ea97a3f184a0cf1fbc8c617`; publisher #47406626938 SUCCESS; existing tag/product source/assets reused without rebuild.
 - **Exact product proof:** START 1912/1912 PASS; Windows/Win7/macOS Intel/ARM SUCCESS; Defender/integrity PASS.
 - **Previous Stable / rollback:** [10.27-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4).
-- **Current Test:** [10.28-r5](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r5), exact source `0e225accbfcf37a19fffc6e6608a8e1e351967e7`, 8 assets, prerelease=true; START 1918/1918 + platform/security PASS; publisher #47532974349 SUCCESS.
+- **Current Test:** [10.28-r6](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r6), exact source `b67b9b5a1019d84afdb2fa5533aa712003bd3b6c`, 8 assets, prerelease=true; START 1924/1924 + platform/security PASS; publisher #47541771131 SUCCESS.
 
 - [Поточний стан](../../PROJECT_STATE.md)
 - [Поточна контрольна точка](CHECKPOINT_CURRENT.md)

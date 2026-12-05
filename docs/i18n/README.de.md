@@ -1,7 +1,7 @@
 # Taxo / Driver Worktime
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **Release-Stand — 05.12.2026:** Stable/Latest ist **v10.28-r3**. Current Test ist **v10.28-r5**, exakte Produktquelle `0e225accbfcf37a19fffc6e6608a8e1e351967e7`, 8 Assets; START 1918/1918, Windows/Windows 7/macOS Intel+ARM sowie Defender/Integrität sind PASS; Publisher #47532974349 SUCCESS. r5 vereinheitlicht Berichte: **Format wählen → eine Aktion „Speichern…“** für P-5, Fahrzeugdokumentstatus und Arbeitszeitberichte; P-5 hat eine Aktion „Letzte Datei öffnen“; die Bezeichnung Kontrolle №340 wurde vereinheitlicht. Berechnungen, DB/Schema, Plan/Ist, Storage/Backup, Dateinamen-Helfer und Navigationsrouten bleiben unverändert.
+> **Release-Stand — 05.12.2026:** Stable/Latest ist **v10.28-r3**. Current Test ist **v10.28-r6**, exakte Produktquelle `b67b9b5a1019d84afdb2fa5533aa712003bd3b6c`, 8 Assets; START 1924/1924, Windows/Windows 7/macOS Intel+ARM sowie Defender/Integrität sind PASS; Publisher #47541771131 SUCCESS. r6 entfernt doppelte Top-Level-Einstiege im Personalbereich: sichtbar bleibt nur **„Personal“**, mit lokaler Navigation **Register / Planung / Zeiterfassung / Berichte**; der Fahrerplan bleibt unter Personal → Planung erreichbar. Legacy/Core/Service-Routen bleiben erhalten. DB/Schema, Plan/Ist, Berechnungen, Storage/Backup, Berichtsinhalte, Dateinamen-Helfer und offizielle Formulare bleiben unverändert.
 <!-- TAXO_RELEASE_STATE_END -->
 
 🇺🇦 [Українська](../../README.md) · 🇬🇧 [English](README.en.md) · 🇩🇪 [Deutsch](README.de.md) · 🇪🇸 [Español](README.es.md) · 🇫🇷 [Français](README.fr.md) · 🇰🇷 [한국어](README.ko.md) · 🇯🇵 [日本語](README.ja.md) · 🇨🇳 [简体中文](README.zh-CN.md)
@@ -12,7 +12,7 @@ Taxo ist ein Desktop-System für Transportunternehmen: Personal und Fahrzeuge, D
 
 **Stable / Latest:** [Taxo 10.28-r3](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r3), exakte Produktquelle `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 unveränderte Assets, prerelease=false, GitHub Latest; Promotion #47406626938 SUCCESS.
 
-**Current Test:** v10.28-r4, exakte Quelle `2e08336a507d2599d666b3354870964e8a7f40df`, 8 Assets, prerelease=true; Stable/Latest bleibt v10.28-r3.
+**Current Test:** v10.28-r6, exakte Quelle `b67b9b5a1019d84afdb2fa5533aa712003bd3b6c`, 8 Assets, prerelease=true; Stable/Latest bleibt v10.28-r3.
 
 **Vorheriger Stable / Rollback:** v10.27-r4 bleibt unveränderlich.
 
