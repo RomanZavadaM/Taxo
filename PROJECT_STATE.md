@@ -1,35 +1,35 @@
 # PROJECT_STATE — Taxo
 
-**Підтверджено 05.12.2026: Stable/Latest = v10.28-r3; Current Test = v10.28-r5.**
+**Підтверджено 05.12.2026: Stable/Latest = v10.28-r3; Current Test = v10.28-r6.**
 
-## Current Test 10.28-r5
-- exact immutable product source: `0e225accbfcf37a19fffc6e6608a8e1e351967e7`;
+## Current Test 10.28-r6
+- exact immutable product source: `b67b9b5a1019d84afdb2fa5533aa712003bd3b6c`;
 - 8 canonical assets; prerelease=true;
-- START #47531133928 — **1918/1918 PASS**;
-- Windows #47531133919 / Win7 #47531133894 / macOS #47531133896 — SUCCESS;
+- START #47540355765 — **1924/1924 PASS**;
+- Windows #47540355856 / Win7 #47540355722 / macOS #47540355794 — SUCCESS;
 - Windows/Win7 Defender + post-scan integrity — PASS;
-- publisher #47532974349 — SUCCESS;
-- `.release/full-current = 10.28-r5`;
+- publisher #47541771131 — SUCCESS;
+- `.release/full-current = 10.28-r6`;
 - `.release/stable-current = 10.28-r3`.
 
-### r5 scope — Issue #164
-- P-5 report flow: one format selector, one `Зберегти…`, one `Відкрити останній`;
-- vehicle-document report: one format selector + one `Зберегти…`;
-- selected-person and legacy work report bars: one format selector + one `Зберегти…`;
-- Control №340 user-facing save wording normalized;
-- report content/calculations, DB/schema, plan/fact, storage/backup, filename helpers and navigation routes unchanged;
-- duplicate navigation cleanup is explicitly deferred to another revision.
+### r6 scope — Issue #164
+- duplicate top-level personnel entries are collapsed to one visible **«Працівники»** entry;
+- local navigation inside Personnel: **Реєстр / Планування / Табель / Звіти**;
+- existing driver schedule stays reachable through **Працівники → Планування**;
+- legacy/core/service routes are retained internally for compatibility;
+- DB/schema, plan/fact, work-time calculations, storage/backup, report contents, filename helpers and official forms are unchanged;
+- Issue #164 remains OPEN for simple/advanced mode, later legacy/service cleanup and manual UI acceptance.
 
-## Recovery 10.28-r5 TEST — CLOSED / COMPLETE
-- Public multilingual docs sync: #848 → `1c68cd63c0764b4775d09c0046dec02cf1e26ec3`; storage-status correction #849 → `43de69aaf3df31cc513aa23f9075b93bde94e6bb`.
-- Private recovery readiness anchor: `ca54a5bf292f422388b47230403ffbfaf064113c`.
-- Drive checkpoint: `48_CURRENT_DOCS_2026-12-05_10.28-r5_TEST` / `1Cqme8-_SuW9iqMYzIDlsZMu0a5vo8llG`.
-- Exactly 10 standard recovery documents; first full read-back **10/10 PASS**.
-- Stable/Latest remains v10.28-r3; Current Test remains v10.28-r5.
-- Product source/tag/8 assets unchanged during recovery.
-- No r6 product work started before closure.
-- Duplicate navigation cleanup remains OPEN under #164 as a separate future slice.
+## Recovery 10.28-r6 TEST — IN PROGRESS
+- Product/release is complete and immutable.
+- Public multilingual docs sync is being completed.
+- Private profile + separate Drive recovery checkpoint + full read-back remain required.
+- No 10.28-r7 product work before recovery closure.
 
+## Previous recovery 10.28-r5 TEST — CLOSED / COMPLETE
+- Public multilingual docs #848/#849/#850 completed.
+- Private recovery anchor: `ca54a5bf292f422388b47230403ffbfaf064113c`.
+- Drive checkpoint: `48_CURRENT_DOCS_2026-12-05_10.28-r5_TEST`; full read-back **10/10 PASS**.
 
 ## Поточний Stable
 - `v10.28-r3`

@@ -1,10 +1,11 @@
 # Maintenance / контрольні матеріали Taxo
 
-- [ARCHITECTURE_INVENTORY_v10.28-r6.md](ARCHITECTURE_INVENTORY_v10.28-r6.md) — Issue #290 duration-value extraction; main 15 473 → 15 414; Current Test r4.
+- [ARCHITECTURE_INVENTORY_v10.28-r4.md](ARCHITECTURE_INVENTORY_v10.28-r4.md) — Issue #290 duration-value extraction; main 15 473 → 15 414; historical Test r4.
 
 - [Fresh audit #164 / #556 — 05.12.2026](AUDIT_164_556_2026-12-05.md) — що реально закрито, що лишилося OPEN, і два bounded candidates.
 
-- **10.28-r5 UX / Issue #164:** report format/save flow unified; duplicate navigation cleanup remains separate.
+- **10.28-r6 UX / Issue #164:** one visible top-level «Працівники» entry; internal Реєстр / Планування / Табель / Звіти; driver schedule via Працівники → Планування; legacy/core/service routes preserved.
+- **10.28-r5 historical UX / Issue #164:** report format/save flow unified.
 
 ## Актуальний стан
 
