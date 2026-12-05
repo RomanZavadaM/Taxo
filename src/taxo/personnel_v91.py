@@ -2415,7 +2415,7 @@ def install(core, base_app):
             ).pack(anchor="w",pady=(12,8))
             b = core.ttk.Frame(rpanel); b.pack(fill="x")
             self.personnel_p5_format = core.tk.StringVar(value="PDF — для друку")
-            core.ttk.Label(b,text="Формат П-5:").pack(side="left",padx=(0,4))
+            core.ttk.Label(b,text="Формат:").pack(side="left",padx=(0,4))
             core.ttk.Combobox(
                 b,
                 textvariable=self.personnel_p5_format,
