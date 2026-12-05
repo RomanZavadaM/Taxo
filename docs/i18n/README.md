@@ -1,6 +1,6 @@
 # Переклади README Taxo
 
-<!-- TAXO_RELEASE_STATE_START -->->
+<!-- TAXO_RELEASE_STATE_START -->
 > **Стан релізів — 05.12.2026:** Stable/Latest — **v10.28-r3**. Current Test — **v10.28-r6**, exact product source `b67b9b5a1019d84afdb2fa5533aa712003bd3b6c`, 8 assets; START 1924/1924, Windows/Windows 7/macOS Intel+ARM та Defender/integrity — PASS; publisher #47541771131 SUCCESS.
 <!-- TAXO_RELEASE_STATE_END -->
 

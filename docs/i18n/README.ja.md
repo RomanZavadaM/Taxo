@@ -1,6 +1,6 @@
 # Taxo / Driver Worktime
 
-<!-- TAXO_RELEASE_STATE_START -->->
+<!-- TAXO_RELEASE_STATE_START -->
 > **リリース状態 — 2026-12-05:** Stable/Latest は **v10.28-r3** です。Current Test は **v10.28-r6**、exact product source `b67b9b5a1019d84afdb2fa5533aa712003bd3b6c`、8 assets で、START 1924/1924、Windows/Windows 7/macOS Intel+ARM、Defender/integrity はすべて PASS、publisher #47541771131 SUCCESS.
 <!-- TAXO_RELEASE_STATE_END -->
 
