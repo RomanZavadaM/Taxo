@@ -1,6 +1,6 @@
 # HANDOFF_CURRENT — Taxo
 
-**05.12.2026 — Stable/Latest = v10.28-r3; Current Test = v10.28-r6. Recovery r6 docs/private/Drive closeout IN PROGRESS.**
+**05.12.2026 — Stable/Latest = v10.28-r3; Current Test = v10.28-r6. Recovery r6 TEST — CLOSED / COMPLETE.**
 
 ## Підтверджена база
 - Stable/Latest: `v10.28-r3`, exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 assets, prerelease=false, GitHub Latest.
@@ -23,11 +23,17 @@
 - no DB/schema, plan/fact, work-time calculation, storage/backup, report-content, filename-helper or official-form change;
 - Issue #164 remains OPEN for simple/advanced split, later legacy/service cleanup and manual UI acceptance.
 
-## Recovery 10.28-r6 TEST — IN PROGRESS
-- Product/release checkpoint is complete and immutable.
-- Public multilingual documentation sync is in progress on the r6 docs closeout branch.
-- Next: merge public docs → sync private `profile/taxo` → create separate Drive checkpoint → full read-back → mark recovery CLOSED / COMPLETE.
-- Do not start 10.28-r7 product work before recovery closure.
+## Recovery 10.28-r6 TEST — CLOSED / COMPLETE
+- Public multilingual documentation foundation: PR #855 → `f9560c68dea5b2fec2f52ed42a05cf9fdb97d48f`.
+- Private recovery anchor: `a47dcca2ac8589e82843f11d242a2d8295ddcb17`.
+- Drive checkpoint: `49_CURRENT_DOCS_2026-12-05_10.28-r6_TEST` / `1uLIHnKruU9eOkCDHEbUKoWwlpbpNEu2S`.
+- Folder contains exactly 10 standard recovery documents.
+- First full source-vs-Drive read-back: **10/10 PASS**.
+- After TAXO_PROFILE refresh, repeated full read-back: **10/10 PASS**.
+- Stable/Latest remains `v10.28-r3`; Current Test remains `v10.28-r6`; exact product source/tag/8 assets unchanged during recovery.
+- Recovery is **CLOSED / COMPLETE**.
+- Required next: same-folder post-marker refresh + final full 10/10 mirror verification; this is mirror verification only and does not reopen recovery.
+- No 10.28-r7 product work started during closeout.
 
 ## Previous recovery
 - 10.28-r5 TEST recovery is **CLOSED / COMPLETE**: public #848/#849/#850, private anchor `ca54a5bf292f422388b47230403ffbfaf064113c`, Drive checkpoint `48_CURRENT_DOCS_2026-12-05_10.28-r5_TEST`, full 10/10 read-back PASS.
