@@ -2920,3 +2920,18 @@
 - Recovery status is **CLOSED / COMPLETE**.
 - Required same-folder post-marker refresh/final 10/10 follows as mirror verification only.
 - No 10.28-r7 product work started during recovery closeout.
+
+
+## 05.12.2026 — 10.28-r7 Current Test published
+
+- Fresh live audit after r6 confirmed r6 sidebar behavior and identified one bounded #164 residue: the application menu «Розділи» still exposed legacy personnel section entries.
+- Pre-version PR #857 merged as `35e5ce441df52339f11d4911e7705904b19d06b4`; bounded regression reached 1928/1928.
+- Candidate PR #858 merged as `75f8683ecbd6583f186147134fa430f47fa27825`; candidate START #47546962709 — 1929/1929 PASS; Windows/Win7/macOS + Defender/integrity PASS.
+- Release-finalization PR #859 produced immutable exact product source `3395ca9bdc08f9c9c5f332912d53664323b1e6c3`.
+- Exact-source START #47548536547 — 1929/1929 PASS.
+- Exact-source Windows #47548536597 / Win7 #47548536613 / macOS #47548536540 — SUCCESS; Windows/Win7 Defender + post-scan integrity PASS.
+- Publisher-trigger PR #861 merged as `50addf806100dd97261f21e7b827ecf1eca3985f`; publisher #47552575001 SUCCESS.
+- `v10.28-r7`: prerelease=true, exactly 8 canonical assets, exact tag target `3395ca9bdc08f9c9c5f332912d53664323b1e6c3`.
+- Scope: menu «Розділи» → one canonical Працівники → Реєстр; duplicate ordinary Табель / Графік водіїв entries removed from this menu only; legacy/core/service and underlying functions preserved.
+- Stable/Latest remains v10.28-r3; `.release/stable-current=10.28-r3`, `.release/full-current=10.28-r7`.
+- Public multilingual documentation/recovery synchronization started; no r8 product work before recovery closeout.
