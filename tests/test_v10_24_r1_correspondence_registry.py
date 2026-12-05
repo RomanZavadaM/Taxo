@@ -34,11 +34,11 @@ class CorrespondenceRegistryR1Tests(unittest.TestCase):
             "Version: 10.28-r8\n",
         )
         self.assertIn(
-            'APP_VERSION = "10.28-r7"',
+            'APP_VERSION = "10.28-r8"',
             (root / "main.py").read_text("utf-8"),
         )
         start = (root / "START.bat").read_text("utf-8")
-        self.assertIn("Taxo 10.28-r7", start)
+        self.assertIn("Taxo 10.28-r8", start)
         self.assertIn("correspondence_registry.py", start)
         self.assertIn("correspondence_service.py", start)
         self.assertEqual(
