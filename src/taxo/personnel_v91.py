@@ -1991,6 +1991,26 @@ def install(core, base_app):
                     )
                 nav_buttons[str(self.tab_personnel)]=personnel_button
 
+            # 10.28-r6: the main shell has one obvious personnel entry.
+            # Timesheet, schedules and reports remain reachable from the
+            # internal personnel navigation, while their legacy tabs/functions
+            # stay intact for compatibility and advanced/service routes.
+            named_buttons=getattr(self,"_nav_named_buttons",{})
+            for duplicate_label, duplicate_tab in (
+                ("Табель обліку", getattr(self,"tab_work",None)),
+                ("Графіки", getattr(self,"tab_schedule",None)),
+                ("Звіти", None),
+            ):
+                duplicate_button=named_buttons.pop(duplicate_label,None)
+                if duplicate_tab is not None:
+                    nav_buttons.pop(str(duplicate_tab),None)
+                if duplicate_button is not None and duplicate_button is not personnel_button:
+                    try:
+                        duplicate_button.pack_forget()
+                        duplicate_button.destroy()
+                    except core.tk.TclError:
+                        pass
+
             # Numeric tab indexes became unstable after adding «Персонал».
             # Keep a label-based preference from r3 onward.
             def remember_section(_event=None):
@@ -2106,22 +2126,46 @@ def install(core, base_app):
                 getattr(self,"personnel_planning_page",None),"Працівники"
             )
 
+        def show_personnel_timesheet_page(self):
+            self._select_personnel_page(
+                getattr(self,"personnel_timesheet_page",None),"Працівники"
+            )
+
+        def show_personnel_driver_schedule(self):
+            # The specialized driver schedule remains the same legacy tab,
+            # but it is conceptually entered from Personnel → Planning.
+            self.show_tab(self.tab_schedule)
+            self._nav_active_override="Працівники"
+            self._refresh_nav_selection()
+
         def show_dispatch_month_planner(self):
             """Compatibility route: old dispatch planner now opens one planner."""
             return self.show_general_personnel_shift_planner()
 
         def show_reports_home(self):
             self._select_personnel_page(
-                getattr(self,"personnel_reports_page",None),"Звіти"
+                getattr(self,"personnel_reports_page",None),"Працівники"
             )
 
         def _build_personnel_section(self):
             root = self.tab_personnel
-            # The approved shell shows the personnel registry as the page
-            # itself; the internal notebook stays only as a hidden container
-            # for legacy planning/report panels.
+            # The approved shell has one top-level personnel route.
+            # Keep the notebook tabs hidden, but expose a clear local route
+            # between the four personnel tasks.
+            section_nav = core.ttk.Frame(root, padding=(10,10,10,0))
+            section_nav.pack(fill="x")
+            for label, command in (
+                ("Реєстр", self.show_personnel_overview),
+                ("Планування", self.show_personnel_planning),
+                ("Табель", self.show_personnel_timesheet_page),
+                ("Звіти", self.show_reports_home),
+            ):
+                core.ttk.Button(
+                    section_nav, text=label, command=command
+                ).pack(side="left", padx=(0,6))
+
             book = core.ttk.Notebook(root, style="Shell.TNotebook")
-            book.pack(fill="both", expand=True, padx=10, pady=10)
+            book.pack(fill="both", expand=True, padx=10, pady=(4,10))
             self.personnel_book = book
             overview = core.ttk.Frame(book)
             planning = core.ttk.Frame(book)
@@ -2139,10 +2183,7 @@ def install(core, base_app):
             def sync_personnel_nav(_event=None):
                 try:
                     selected=book.select()
-                    self._nav_active_override=(
-                        "Звіти" if selected==str(self.personnel_reports_page)
-                        else "Працівники"
-                    )
+                    self._nav_active_override="Працівники"
                     self._refresh_nav_selection()
                 except (core.tk.TclError,AttributeError):
                     pass
@@ -2329,7 +2370,7 @@ def install(core, base_app):
             primary.pack(fill="x", pady=(0,10))
             core.ttk.Button(
                 primary, text="Графік водіїв…",
-                command=lambda:self.show_tab(self.tab_schedule)
+                command=self.show_personnel_driver_schedule
             ).pack(anchor="w", pady=4)
             core.ttk.Button(
                 primary, text="Робочі зміни персоналу — масово…",
