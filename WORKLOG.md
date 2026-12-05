@@ -2906,3 +2906,17 @@
 - Stable/Latest remains v10.28-r3; `.release/stable-current=r3`, `.release/full-current=r6`.
 - Parallel duplicate publisher-trigger PR #854 was reconciled and closed without merge after #853 had already published r6.
 - Public multilingual documentation/recovery synchronization started; no r7 product work before recovery closeout.
+
+
+## 05.12.2026 — Recovery 10.28-r6 TEST CLOSED / COMPLETE
+
+- Public multilingual documentation foundation PR #855 merged as `f9560c68dea5b2fec2f52ed42a05cf9fdb97d48f`.
+- Private recovery anchor: `a47dcca2ac8589e82843f11d242a2d8295ddcb17`.
+- New separate Drive checkpoint: `49_CURRENT_DOCS_2026-12-05_10.28-r6_TEST` / `1uLIHnKruU9eOkCDHEbUKoWwlpbpNEu2S`; historical #48 was not modified.
+- Folder contains exactly 10 standard recovery documents.
+- First full source-vs-Drive read-back: **10/10 PASS**.
+- TAXO_PROFILE was refreshed in the same #49 checkpoint; repeated full read-back: **10/10 PASS**.
+- Stable/Latest remains v10.28-r3; Current Test remains v10.28-r6; exact product source `b67b9b5a1019d84afdb2fa5533aa712003bd3b6c`, release tag and 8 assets are unchanged.
+- Recovery status is **CLOSED / COMPLETE**.
+- Required same-folder post-marker refresh/final 10/10 follows as mirror verification only.
+- No 10.28-r7 product work started during recovery closeout.

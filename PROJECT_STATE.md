@@ -20,11 +20,15 @@
 - DB/schema, plan/fact, work-time calculations, storage/backup, report contents, filename helpers and official forms are unchanged;
 - Issue #164 remains OPEN for simple/advanced mode, later legacy/service cleanup and manual UI acceptance.
 
-## Recovery 10.28-r6 TEST — IN PROGRESS
-- Product/release is complete and immutable.
-- Public multilingual docs sync is being completed.
-- Private profile + separate Drive recovery checkpoint + full read-back remain required.
-- No 10.28-r7 product work before recovery closure.
+## Recovery 10.28-r6 TEST — CLOSED / COMPLETE
+- Public multilingual docs foundation: PR #855 → `f9560c68dea5b2fec2f52ed42a05cf9fdb97d48f`.
+- Private recovery anchor: `a47dcca2ac8589e82843f11d242a2d8295ddcb17`.
+- Drive checkpoint: `49_CURRENT_DOCS_2026-12-05_10.28-r6_TEST` / `1uLIHnKruU9eOkCDHEbUKoWwlpbpNEu2S`.
+- Exactly 10 standard recovery documents; first and repeated full source-vs-Drive read-backs **10/10 PASS**.
+- Stable/Latest remains v10.28-r3; Current Test remains v10.28-r6; product source/tag/8 assets unchanged during recovery.
+- Recovery is **CLOSED / COMPLETE**.
+- Same-folder post-marker refresh/final mirror follows as verification only.
+- No 10.28-r7 product work started during closeout.
 
 ## Previous recovery 10.28-r5 TEST — CLOSED / COMPLETE
 - Public multilingual docs #848/#849/#850 completed.
