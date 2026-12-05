@@ -1,7 +1,7 @@
 # Trabajo con personal
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **Estado de versión — 05.12.2026:** Stable/Latest es **v10.28-r3**. Current Test es **v10.28-r6**, fuente exacta `b67b9b5a1019d84afdb2fa5533aa712003bd3b6c`, 8 assets; START 1924/1924, Windows/Windows 7/macOS Intel+ARM y Defender/integridad están PASS; publisher #47541771131 SUCCESS. r6 elimina entradas duplicadas de nivel superior del área de personal: queda una sola entrada visible **«Personal»**, con navegación local **Registro / Planificación / Parte de horas / Informes**; el horario de conductores sigue en Personal → Planificación. Se conservan las rutas legacy/core/service. No cambian DB/esquema, plan/fact, cálculos, storage/backup, contenido de informes, helpers de nombre ni formularios oficiales.
+> **Estado de versión — 05.12.2026:** Stable/Latest es **v10.28-r3**. Current Test es **v10.28-r7**, fuente exacta `3395ca9bdc08f9c9c5f332912d53664323b1e6c3`, 8 assets; START 1929/1929, Windows/Windows 7/macOS Intel+ARM y Defender/integridad están PASS; publisher #47552575001 SUCCESS. r7 alinea el menú **«Secciones»** con la navegación de personal: queda una ruta canónica **«Personal»** → Registro; las entradas duplicadas **«Parte de horas»** y **«Horario de conductores»** se eliminan solo de ese menú, mientras las rutas legacy/core/service y las funciones siguen disponibles mediante Personal/rutas de compatibilidad. No cambian DB/esquema, plan/fact, cálculos, storage/backup, contenido de informes, helpers de nombre ni formularios oficiales.
 <!-- TAXO_RELEASE_STATE_END -->
 
 ## Navegación de personal en Current Test 10.28-r6
