@@ -16,7 +16,8 @@ class TestTaxo1028R6PersonnelNavigation(unittest.TestCase):
         self.assertIn(VERSION, ("Version: 10.28-r6", "Version: 10.28-r7", "Version: 10.28-r8"))
         self.assertTrue(
             'APP_VERSION = "10.28-r6"' in MAIN
-            or 'APP_VERSION = "10.28-r7"' in MAIN\n            or 'APP_VERSION = "10.28-r8"' in MAIN
+            or 'APP_VERSION = "10.28-r7"' in MAIN
+            or 'APP_VERSION = "10.28-r8"' in MAIN
         )
         self.assertIn(FULL_CURRENT, ("10.28-r6", "10.28-r7", "10.28-r8"))
         self.assertEqual(STABLE_CURRENT, "10.28-r3")
