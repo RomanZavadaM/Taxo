@@ -12,14 +12,14 @@
 - 내용/계산, DB/schema, plan/fact, storage/backup, 파일명 helper와 navigation route는 변경되지 않습니다.
 - Stable/Latest는 v10.28-r3, r5는 Current Test입니다.
 
-**Stable / Latest:** 10.28-r3, exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 변경 없는 8 assets, prerelease=false, GitHub Latest; promotion #47406626938 SUCCESS. **Current Test:** 더 최신 버전 없음.
+**Stable / Latest:** 10.28-r3, exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 변경 없는 8 assets, prerelease=false, GitHub Latest; promotion #47406626938 SUCCESS. **Current Test:** v10.28-r5, exact source `0e225accbfcf37a19fffc6e6608a8e1e351967e7`, 8 assets, prerelease=true; START 1918/1918 + platform/security PASS; publisher #47532974349 SUCCESS.
 
 ## 10.28-r4 — duration-value 아키텍처
 - 7개의 duration helper를 `main.py`에서 `src/taxo/duration_values.py`로 이동했습니다.
 - 기존 `main.<name>` 접근은 import/re-export로 유지됩니다.
 - `main.py`: 15,473 → **15,414**줄.
 - UI/업무 동작, DB/schema, plan/fact, storage/backup, 사용자 데이터, 공식 우크라이나어 출력은 변경되지 않습니다.
-- Stable/Latest는 v10.28-r3, r4는 Current Test입니다.
+- Stable/Latest는 v10.28-r3이며 r4는 이전 Test, r5는 Current Test입니다.
 
 ## 10.28-r3 — 경로 일정 아키텍처
 - `time_to_minutes`, `parse_hhmm`, `ROUTE_POINT_TYPES`, `parse_route_schedule_text`, `route_schedule_to_text`를 함께 `src/taxo/route_schedule.py`로 이동했습니다.

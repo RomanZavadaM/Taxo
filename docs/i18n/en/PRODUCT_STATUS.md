@@ -19,7 +19,7 @@
 - Historical `main.<name>` access is preserved by import/re-export.
 - `main.py`: 15,473 → **15,414** lines; no-growth guard 15,414.
 - No UI/business behavior, DB/schema, plan/fact, storage/backup, user-data or official-output change.
-- Stable/Latest remains v10.28-r3; r4 is the Current Test prerelease.
+- Stable/Latest remains v10.28-r3; r4 is the previous Test and r5 is the Current Test prerelease.
 
 ## 10.28-r3 — route-schedule architecture
 - `time_to_minutes`, `parse_hhmm`, `ROUTE_POINT_TYPES`, `parse_route_schedule_text` and `route_schedule_to_text` moved together to `src/taxo/route_schedule.py`;

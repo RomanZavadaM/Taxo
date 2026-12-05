@@ -12,14 +12,14 @@
 - 内容/計算、DB/schema、plan/fact、storage/backup、ファイル名 helper、navigation route は変更していません。
 - Stable/Latest は v10.28-r3、r5 は Current Test です。
 
-**Stable / Latest:** 10.28-r3、exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`、変更なしの 8 assets、prerelease=false、GitHub Latest。promotion #47406626938 SUCCESS。**Current Test:** より新しいものはありません。
+**Stable / Latest:** 10.28-r3、exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`、変更なしの 8 assets、prerelease=false、GitHub Latest。promotion #47406626938 SUCCESS。**Current Test:** v10.28-r5、exact source `0e225accbfcf37a19fffc6e6608a8e1e351967e7`、8 assets、prerelease=true。START 1918/1918 + platform/security PASS、publisher #47532974349 SUCCESS。
 
 ## 10.28-r4 — duration-value アーキテクチャ
 - 7 個の duration helper を `main.py` から `src/taxo/duration_values.py` へ移動しました。
 - 既存の `main.<name>` アクセスは import/re-export で維持します。
 - `main.py`: 15,473 → **15,414** 行。
 - UI/業務動作、DB/schema、plan/fact、storage/backup、ユーザーデータ、公式ウクライナ語出力は変更していません。
-- Stable/Latest は v10.28-r3、r4 は Current Test です。
+- Stable/Latest は v10.28-r3、r4 は以前の Test、r5 が Current Test です。
 
 ## 10.28-r3 — ルートスケジュールのアーキテクチャ
 - `time_to_minutes`、`parse_hhmm`、`ROUTE_POINT_TYPES`、`parse_route_schedule_text`、`route_schedule_to_text` をまとめて `src/taxo/route_schedule.py` へ移動しました。

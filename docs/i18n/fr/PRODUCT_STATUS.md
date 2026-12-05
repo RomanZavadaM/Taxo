@@ -12,14 +12,14 @@
 - Contenu/calculs, DB/schéma, plan/fact, storage/backup, helpers de nom et routes de navigation restent inchangés.
 - Stable/Latest reste v10.28-r3 ; r5 est Current Test.
 
-**Stable / Latest :** 10.28-r3, source exacte `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 assets inchangés, prerelease=false, GitHub Latest ; promotion #47406626938 SUCCESS. **Current Test :** aucun plus récent.
+**Stable / Latest :** 10.28-r3, source exacte `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 assets inchangés, prerelease=false, GitHub Latest ; promotion #47406626938 SUCCESS. **Current Test :** v10.28-r5, source exacte `0e225accbfcf37a19fffc6e6608a8e1e351967e7`, 8 assets, prerelease=true ; START 1918/1918 + contrôles plateforme/sécurité PASS ; publisher #47532974349 SUCCESS.
 
 ## 10.28-r4 — architecture des durées
 - Sept helpers de durée ont été déplacés de `main.py` vers `src/taxo/duration_values.py`.
 - L’accès historique `main.<name>` reste disponible par import/re-export.
 - `main.py` : 15 473 → **15 414** lignes.
 - Aucun changement UI/métier, DB/schéma, plan/fact, storage/backup, données utilisateur ou sorties ukrainiennes officielles.
-- Stable/Latest reste v10.28-r3 ; r4 est Current Test.
+- Stable/Latest reste v10.28-r3 ; r4 est le Test précédent et r5 est Current Test.
 
 ## 10.28-r3 — architecture du planning de route
 - `time_to_minutes`, `parse_hhmm`, `ROUTE_POINT_TYPES`, `parse_route_schedule_text` et `route_schedule_to_text` ont été déplacés ensemble vers `src/taxo/route_schedule.py` ;

@@ -12,14 +12,14 @@
 - 内容/计算、DB/schema、plan/fact、storage/backup、文件名 helper 和 navigation route 均未改变。
 - Stable/Latest 仍为 v10.28-r3，r5 为 Current Test。
 
-**Stable / Latest：** 10.28-r3，exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`，8 个未变更 assets，prerelease=false，GitHub Latest；promotion #47406626938 SUCCESS。**Current Test：** 无更新版本。
+**Stable / Latest：** 10.28-r3，exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`，8 个未变 assets，prerelease=false，GitHub Latest；promotion #47406626938 SUCCESS。**Current Test：** v10.28-r5，exact source `0e225accbfcf37a19fffc6e6608a8e1e351967e7`，8 assets，prerelease=true；START 1918/1918 + platform/security PASS；publisher #47532974349 SUCCESS。
 
 ## 10.28-r4 — duration-value 架构
 - 7 个 duration helper 从 `main.py` 移到 `src/taxo/duration_values.py`。
 - 旧的 `main.<name>` 访问通过 import/re-export 保留。
 - `main.py`：15,473 → **15,414** 行。
 - UI/业务行为、DB/schema、plan/fact、storage/backup、用户数据和官方乌克兰语输出均未改变。
-- Stable/Latest 仍为 v10.28-r3，r4 为 Current Test。
+- Stable/Latest 仍为 v10.28-r3；r4 为上一版 Test，r5 为 Current Test。
 
 ## 10.28-r3 — 路线时刻架构
 - `time_to_minutes`、`parse_hhmm`、`ROUTE_POINT_TYPES`、`parse_route_schedule_text` 和 `route_schedule_to_text` 一并移至 `src/taxo/route_schedule.py`；
