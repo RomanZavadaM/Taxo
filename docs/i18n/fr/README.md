@@ -1,7 +1,7 @@
 # Documentation Taxo — Français
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **État des versions — 05.12.2026 :** Stable/Latest est **v10.28-r3**. Current Test est **v10.28-r5**, source exacte `0e225accbfcf37a19fffc6e6608a8e1e351967e7`, 8 assets ; START 1918/1918, Windows/Windows 7/macOS Intel+ARM et Defender/intégrité sont PASS ; publisher #47532974349 SUCCESS. r5 unifie les rapports : **choisir le format → une seule action « Enregistrer… »** pour P-5, l’état des documents véhicule et les rapports de temps ; P-5 a une seule action « Ouvrir le dernier » ; le libellé Contrôle №340 est harmonisé. Calculs, DB/schéma, plan/fact, storage/backup, helpers de nom et routes de navigation restent inchangés.
+> **État des versions — 05.12.2026 :** Stable/Latest est **v10.28-r3**. Current Test est **v10.28-r6**, source exacte `b67b9b5a1019d84afdb2fa5533aa712003bd3b6c`, 8 assets ; START 1924/1924, Windows/Windows 7/macOS Intel+ARM et Defender/intégrité sont PASS ; publisher #47541771131 SUCCESS. r6 supprime les entrées de niveau supérieur en double du bloc personnel : une seule entrée visible **« Personnel »**, avec navigation locale **Registre / Planification / Feuille de temps / Rapports** ; le planning des conducteurs reste accessible via Personnel → Planification. Les routes legacy/core/service sont conservées. DB/schéma, plan/fact, calculs, storage/backup, contenu des rapports, helpers de nom et formulaires officiels sont inchangés.
 <!-- TAXO_RELEASE_STATE_END -->
 
 Cet arbre contient la documentation actuelle de Taxo en français. L’ukrainien reste la langue canonique des données métier ; la localisation ne modifie que l’affichage.
@@ -12,7 +12,7 @@ Cet arbre contient la documentation actuelle de Taxo en français. L’ukrainien
 
 ## État actuel de la version
 - **Stable / Latest :** 10.28-r3, source exacte `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 assets inchangés, prerelease=false, GitHub Latest ; promotion #47406626938 SUCCESS.
-- **Current Test :** v10.28-r5, source exacte `0e225accbfcf37a19fffc6e6608a8e1e351967e7`, 8 assets, prerelease=true ; START 1918/1918 + contrôles plateforme/sécurité PASS ; publisher #47532974349 SUCCESS.
+- **Current Test :** v10.28-r6, source exacte `b67b9b5a1019d84afdb2fa5533aa712003bd3b6c`, 8 assets, prerelease=true ; START 1924/1924 + contrôles plateforme/sécurité PASS ; publisher #47541771131 SUCCESS.
 - r1 retire l’identifiant interne du snapshot du nom proposé du DOCX préparé et utilise un horodatage lisible + la révision.
 - Issue #164 reste ouverte ; Issue #556 reste ouverte pour la validation manuelle DPI/navigation.
 - Test précédent : 10.28-r2.

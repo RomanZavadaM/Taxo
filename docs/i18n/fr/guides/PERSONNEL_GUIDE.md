@@ -1,10 +1,15 @@
 # Travail avec le personnel
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **État des versions — 05.12.2026 :** Stable/Latest est **v10.28-r3**. Current Test est **v10.28-r5**, source exacte `0e225accbfcf37a19fffc6e6608a8e1e351967e7`, 8 assets ; START 1918/1918, Windows/Windows 7/macOS Intel+ARM et Defender/intégrité sont PASS ; publisher #47532974349 SUCCESS. r5 unifie les rapports : **choisir le format → une seule action « Enregistrer… »** pour P-5, l’état des documents véhicule et les rapports de temps ; P-5 a une seule action « Ouvrir le dernier » ; le libellé Contrôle №340 est harmonisé. Calculs, DB/schéma, plan/fact, storage/backup, helpers de nom et routes de navigation restent inchangés.
+> **État des versions — 05.12.2026 :** Stable/Latest est **v10.28-r3**. Current Test est **v10.28-r6**, source exacte `b67b9b5a1019d84afdb2fa5533aa712003bd3b6c`, 8 assets ; START 1924/1924, Windows/Windows 7/macOS Intel+ARM et Defender/intégrité sont PASS ; publisher #47541771131 SUCCESS. r6 supprime les entrées de niveau supérieur en double du bloc personnel : une seule entrée visible **« Personnel »**, avec navigation locale **Registre / Planification / Feuille de temps / Rapports** ; le planning des conducteurs reste accessible via Personnel → Planification. Les routes legacy/core/service sont conservées. DB/schéma, plan/fact, calculs, storage/backup, contenu des rapports, helpers de nom et formulaires officiels sont inchangés.
 <!-- TAXO_RELEASE_STATE_END -->
 
-## P-5 dans Current Test 10.28-r5
+## Navigation du personnel dans Current Test 10.28-r6
+
+Utilisez l’unique entrée de niveau supérieur **Personnel**. À l’intérieur, passez entre **Registre / Planification / Feuille de temps / Rapports**. Le planning des conducteurs existant reste accessible via **Personnel → Planification**. Les routes legacy/core/service sont conservées en interne pour compatibilité ; les données du personnel, les règles plan/fact et les calculs ne changent pas.
+
+
+## P-5 dans Current Test 10.28-r6
 
 Dans Personnel → Rapports, choisissez **PDF — pour impression** ou **Excel — pour modification**, puis **Enregistrer…**. **Ouvrir le dernier** suit le format choisi. Les données P-5, règles plan/fact et le contenu du rapport sont inchangés.
 
