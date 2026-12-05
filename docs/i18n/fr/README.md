@@ -11,7 +11,7 @@ Cet arbre contient la documentation actuelle de Taxo en français. L’ukrainien
 
 ## État actuel de la version
 - **Stable / Latest :** 10.28-r3, source exacte `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 assets inchangés, prerelease=false, GitHub Latest ; promotion #47406626938 SUCCESS.
-- **Current Test :** v10.28-r4, source exacte `2e08336a507d2599d666b3354870964e8a7f40df`, 8 assets, prerelease=true.28-r3 est Stable/Latest.
+- **Current Test :** v10.28-r4, source exacte `2e08336a507d2599d666b3354870964e8a7f40df`, 8 assets, prerelease=true ; Stable/Latest reste v10.28-r3.
 - r1 retire l’identifiant interne du snapshot du nom proposé du DOCX préparé et utilise un horodatage lisible + la révision.
 - Issue #164 reste ouverte ; Issue #556 reste ouverte pour la validation manuelle DPI/navigation.
 - Test précédent : 10.28-r2.

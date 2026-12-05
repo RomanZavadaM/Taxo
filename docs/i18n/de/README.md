@@ -11,7 +11,7 @@ Dieser Baum enthält die aktuelle deutsche Dokumentation für Taxo. Die kanonisc
 
 ## Aktueller Release-Stand
 - **Stable / Latest:** 10.28-r3, exakte Quelle `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 unveränderte Assets, prerelease=false, GitHub Latest; Promotion #47406626938 SUCCESS.
-- **Current Test:** kein neuerer separater Current Test; 10.28-r3 ist Stable/Latest.
+- **Current Test:** v10.28-r4, exakte Quelle `2e08336a507d2599d666b3354870964e8a7f40df`, 8 Assets, prerelease=true; Stable/Latest bleibt v10.28-r3.
 - r1 entfernt die interne Snapshot-ID aus dem vorgeschlagenen DOCX-Dateinamen und verwendet Zeitstempel + Bearbeitungsrevision.
 - Issue #164 bleibt offen; Issue #556 bleibt für manuelle DPI-/Navigationsprüfung offen.
 - Vorheriger Test: 10.28-r2.
