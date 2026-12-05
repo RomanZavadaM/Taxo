@@ -1,7 +1,7 @@
 # 故障排除
 
-<!-- TAXO_RELEASE_STATE_START -->
-> **版本状态 — 2026-12-05：** Stable/Latest 为 **v10.28-r3**。Current Test 为 **v10.28-r5**，exact product source `0e225accbfcf37a19fffc6e6608a8e1e351967e7`，共 8 个 assets；START 1918/1918、Windows/Windows 7/macOS Intel+ARM、Defender/integrity 均 PASS，publisher #47532974349 SUCCESS。r5 将报表 UX 统一为 **选择格式 → 一个“保存…”操作**，适用于 P-5、车辆文档状态和工时报表；P-5 的“打开上一个”按当前所选格式工作；Control №340 用语也统一。计算、DB/schema、plan/fact、storage/backup、文件名 helper 和 navigation route 均未改变。
+<!-- TAXO_RELEASE_STATE_START -->->
+> **版本状态 — 2026-12-05：** Stable/Latest 为 **v10.28-r3**。Current Test 为 **v10.28-r6**，exact product source `b67b9b5a1019d84afdb2fa5533aa712003bd3b6c`，共 8 个 assets；START 1924/1924、Windows/Windows 7/macOS Intel+ARM、Defender/integrity 均 PASS，publisher #47541771131 SUCCESS.
 <!-- TAXO_RELEASE_STATE_END -->
 
 **Taxo 无法启动：** 确认完整安装/解压；不要在 ZIP 内运行 START.bat。
