@@ -3,7 +3,7 @@
 ## Актуальний стан — 05.12.2026
 
 - **Stable / Latest:** 10.28-r3, exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 assets, prerelease=false, GitHub Latest.
-- **Current Test:** 10.28-r5, exact source `0e225accbfcf37a19fffc6e6608a8e1e351967e7`, 8 assets, prerelease=true; START 1918/1918 + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; publisher #47532974349 SUCCESS.
+- **Current Test:** 10.28-r6, exact source `b67b9b5a1019d84afdb2fa5533aa712003bd3b6c`, 8 assets, prerelease=true; START 1924/1924 + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; publisher #47541771131 SUCCESS.
 - r5 — Issue #164 UX: report format selector + one `Зберегти…` for P-5, vehicle-document report and work-report bars; Control №340 wording normalized; report content/calculations unchanged.
 - r1/r2 прибрали внутрішні ID із suggested filename prepared DOCX/PDF та залишили читабельний timestamp + revision.
 - r4 — architecture-only Issue #290: duration-value helpers → `src/taxo/duration_values.py`; `main.py` 15 473 → 15 414; behavior/data contracts unchanged.
