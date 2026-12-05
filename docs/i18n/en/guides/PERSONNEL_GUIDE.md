@@ -9,7 +9,7 @@
 Use the single top-level **Personnel** entry. Inside it, switch between **Registry / Planning / Timesheet / Reports**. The existing Driver schedule remains available through **Personnel → Planning**. Legacy/core/service routes are preserved internally for compatibility; employee data, plan/fact rules and calculations are unchanged.
 
 
-## P-5 in Current Test 10.28-r6
+## P-5 report UX from 10.28-r5 (still current in r6)
 
 In Personnel → Reports, choose **PDF — for printing** or **Excel — for editing** and use one **Save…** button. **Open last** follows the selected format. P-5 data, plan/fact substitution rules and report contents are unchanged.
 

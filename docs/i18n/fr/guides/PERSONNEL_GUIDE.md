@@ -9,7 +9,7 @@
 Utilisez l’unique entrée de niveau supérieur **Personnel**. À l’intérieur, passez entre **Registre / Planification / Feuille de temps / Rapports**. Le planning des conducteurs existant reste accessible via **Personnel → Planification**. Les routes legacy/core/service sont conservées en interne pour compatibilité ; les données du personnel, les règles plan/fact et les calculs ne changent pas.
 
 
-## P-5 dans Current Test 10.28-r6
+## UX du rapport P-5 depuis 10.28-r5 (toujours valable en r6)
 
 Dans Personnel → Rapports, choisissez **PDF — pour impression** ou **Excel — pour modification**, puis **Enregistrer…**. **Ouvrir le dernier** suit le format choisi. Les données P-5, règles plan/fact et le contenu du rapport sont inchangés.
 

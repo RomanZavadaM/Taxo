@@ -9,7 +9,7 @@
 Verwenden Sie den einzigen Top-Level-Einstieg **Personal**. Darin wechseln Sie zwischen **Register / Planung / Zeiterfassung / Berichte**. Der bestehende Fahrerplan bleibt über **Personal → Planung** erreichbar. Legacy/Core/Service-Routen bleiben intern aus Kompatibilitätsgründen erhalten; Personaldaten, Plan/Ist-Regeln und Berechnungen ändern sich nicht.
 
 
-## P-5 in Current Test 10.28-r6
+## P-5-Berichts-UX seit 10.28-r5 (auch in r6 aktuell)
 
 Unter Personal → Berichte Format **PDF — zum Drucken** oder **Excel — zur Bearbeitung** wählen und einmal **Speichern…** verwenden. **Letzte Datei öffnen** folgt dem gewählten Format. P-5-Daten, Plan/Ist-Regeln und Berichtsinhalte bleiben unverändert.
 

@@ -9,7 +9,7 @@
 Use la única entrada de nivel superior **Personal**. Dentro puede cambiar entre **Registro / Planificación / Parte de horas / Informes**. El horario de conductores existente sigue disponible mediante **Personal → Planificación**. Las rutas legacy/core/service se conservan internamente por compatibilidad; los datos de personal, las reglas plan/fact y los cálculos no cambian.
 
 
-## P-5 en Current Test 10.28-r6
+## UX del informe P-5 desde 10.28-r5 (vigente también en r6)
 
 En Personal → Informes, elija **PDF — para imprimir** o **Excel — para editar** y use una sola acción **Guardar…**. **Abrir el último** sigue el formato seleccionado. Los datos P-5, reglas plan/fact y contenido no cambian.
 
