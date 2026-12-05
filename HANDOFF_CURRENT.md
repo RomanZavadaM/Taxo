@@ -23,8 +23,13 @@
 - No report calculations/content, DB/schema, plan/fact, storage/backup, filename-helper or navigation-route change.
 - Duplicate navigation cleanup remains a separate future #164 slice.
 
-## Recovery 10.28-r5 TEST — IN PROGRESS
-- Product/release checkpoint is complete and immutable.
-- Public multilingual documentation sync is in progress.
-- Next: private `profile/taxo` sync → separate Drive checkpoint #48 → full 10/10 read-back → public CLOSED / COMPLETE marker.
-- **Stop-rule:** no 10.28-r6 or another product slice before this recovery is CLOSED / COMPLETE.
+## Recovery 10.28-r5 TEST — CLOSED / COMPLETE
+- Public multilingual docs sync: #848 → `1c68cd63c0764b4775d09c0046dec02cf1e26ec3`.
+- Storage/current-state correction: #849 → `43de69aaf3df31cc513aa23f9075b93bde94e6bb`.
+- Private recovery readiness anchor: `ca54a5bf292f422388b47230403ffbfaf064113c`.
+- Drive checkpoint: `48_CURRENT_DOCS_2026-12-05_10.28-r5_TEST` / `1Cqme8-_SuW9iqMYzIDlsZMu0a5vo8llG`.
+- Exactly 10 standard recovery documents.
+- Full Drive read-back: **10/10 PASS**; every non-empty Google Docs paragraph matches its GitHub source in order.
+- Stable/Latest remains `v10.28-r3`; Current Test remains `v10.28-r5`; exact product source `0e225accbfcf37a19fffc6e6608a8e1e351967e7` and 8 release assets unchanged.
+- Recovery is **CLOSED / COMPLETE**.
+- Next product revision may begin only after a fresh live audit and one bounded slice. Duplicate navigation cleanup remains the next separate #164 candidate; it was not mixed into r5.

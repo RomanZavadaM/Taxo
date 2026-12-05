@@ -20,11 +20,16 @@
 - report content/calculations, DB/schema, plan/fact, storage/backup, filename helpers and navigation routes unchanged;
 - duplicate navigation cleanup is explicitly deferred to another revision.
 
-## Recovery 10.28-r5 TEST — IN PROGRESS
-- product/release is complete;
-- public multilingual docs sync is being completed;
-- private profile + Drive checkpoint #48 + full read-back remain required;
-- no r6 product work before recovery closure.
+## Recovery 10.28-r5 TEST — CLOSED / COMPLETE
+- Public multilingual docs sync: #848 → `1c68cd63c0764b4775d09c0046dec02cf1e26ec3`; storage-status correction #849 → `43de69aaf3df31cc513aa23f9075b93bde94e6bb`.
+- Private recovery readiness anchor: `ca54a5bf292f422388b47230403ffbfaf064113c`.
+- Drive checkpoint: `48_CURRENT_DOCS_2026-12-05_10.28-r5_TEST` / `1Cqme8-_SuW9iqMYzIDlsZMu0a5vo8llG`.
+- Exactly 10 standard recovery documents; first full read-back **10/10 PASS**.
+- Stable/Latest remains v10.28-r3; Current Test remains v10.28-r5.
+- Product source/tag/8 assets unchanged during recovery.
+- No r6 product work started before closure.
+- Duplicate navigation cleanup remains OPEN under #164 as a separate future slice.
+
 
 ## Поточний Stable
 - `v10.28-r3`
