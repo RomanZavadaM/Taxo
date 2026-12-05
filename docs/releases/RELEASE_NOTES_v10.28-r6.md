@@ -56,6 +56,14 @@ Candidate PR #851, final head `a922a38ec954d54a2b75d2e8c6654032e6579fcf`:
 - macOS #47538736592 — **ARM64 + x86_64 SUCCESS**;
 - platform build/security gates — **PASS**.
 
-Release-finalization окремо синхронізує `.release/full-current = 10.28-r6` і повторно проходить exact-source gate перед immutable publication.
+Release-finalization PR #852 синхронізував `.release/full-current = 10.28-r6`; exact immutable product source: `b67b9b5a1019d84afdb2fa5533aa712003bd3b6c`.
 
-Stable/Latest лишається **v10.28-r3**; 10.28-r6 публікується лише як **Current Test prerelease**.
+Exact-source gate:
+- START #47540355765 — **1924/1924 PASS**;
+- Windows #47540355856 — **SUCCESS**, Defender + post-scan integrity PASS;
+- Windows 7 #47540355722 — **SUCCESS**, Defender + post-scan integrity PASS;
+- macOS #47540355794 — **ARM64 + x86_64 SUCCESS**.
+
+Publisher-trigger PR #853 merged as `330c10474f96e8dddcb4a38c82c791692f472a20`; publisher #47541771131 — **SUCCESS**. Release `v10.28-r6` має рівно **8 canonical assets**, `prerelease=true`, exact tag target `b67b9b5a1019d84afdb2fa5533aa712003bd3b6c`.
+
+Stable/Latest лишається **v10.28-r3**.
