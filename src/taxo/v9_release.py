@@ -137,7 +137,7 @@ def install(core, base_app):
                 writer,
                 target,
                 parent=parent,
-                kind="PDF аналізу №340",
+                kind="PDF Контролю №340",
                 error_title="Помилка PDF",
             )
 
@@ -176,7 +176,7 @@ def install(core, base_app):
             default = analysis_pdf_default_path(core.OUTPUT_DIR, driver_name, data).name
             path = core.filedialog.asksaveasfilename(
                 parent=parent,
-                title="Зберегти аналіз у PDF",
+                title="Зберегти Контроль №340 у PDF",
                 initialdir=str(core.OUTPUT_DIR),
                 initialfile=default,
                 defaultextension=".pdf",

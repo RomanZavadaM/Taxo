@@ -80,6 +80,7 @@ def open_vehicle_documents_report(
     active_only = tk.BooleanVar(value=True)
     only_issues = tk.BooleanVar(value=False)
     summary = tk.StringVar(value="")
+    report_format = tk.StringVar(value="PDF — для друку")
     cache = {"rows": [], "date": date.today()}
 
     ttk.Label(top, text="Стан документів на дату:").pack(side="left")
@@ -201,10 +202,24 @@ def open_vehicle_documents_report(
                 parent=win,
             )
 
-    ttk.Button(footer, text="Оновити", command=refresh).pack(side="right", padx=3)
-    ttk.Button(footer, text="Excel", command=lambda: export_report("xlsx")).pack(side="right", padx=3)
-    ttk.Button(footer, text="PDF", style="Accent.TButton", command=lambda: export_report("pdf")).pack(side="right", padx=3)
     ttk.Button(footer, text="Закрити", command=win.destroy).pack(side="right", padx=(10, 3))
+    ttk.Button(
+        footer,
+        text="Зберегти…",
+        style="Accent.TButton",
+        command=lambda: export_report(
+            "xlsx" if report_format.get().startswith("Excel") else "pdf"
+        ),
+    ).pack(side="right", padx=3)
+    ttk.Combobox(
+        footer,
+        textvariable=report_format,
+        values=("PDF — для друку", "Excel — для редагування"),
+        state="readonly",
+        width=22,
+    ).pack(side="right", padx=(3, 6))
+    ttk.Label(footer, text="Формат:").pack(side="right", padx=(8, 3))
+    ttk.Button(footer, text="Оновити", command=refresh).pack(side="right", padx=3)
 
     active_only.trace_add("write", lambda *_args: refresh())
     only_issues.trace_add("write", lambda *_args: refresh())

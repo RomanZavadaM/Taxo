@@ -167,7 +167,7 @@ def install(core):
                 lambda out: core.export_work_analysis_pdf(data, driver_name, out),
                 target,
                 parent=getattr(self, "_work_analysis_r10_win", self),
-                kind="PDF аналізу №340",
+                kind="PDF Контролю №340",
                 error_title="Помилка PDF",
             )
             if actual is not None:

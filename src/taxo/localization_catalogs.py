@@ -467,6 +467,7 @@ _ROWS = [
     ("Виберіть одну або кілька дат", "Select one or more dates", "Wählen Sie ein oder mehrere Daten", "Seleccione una o varias fechas", "Sélectionnez une ou plusieurs dates", "하나 이상의 날짜를 선택하세요", "1つ以上の日付を選択してください", "请选择一个或多个日期"),
     ("Дні місяця", "Days of month", "Monatstage", "Días del mes", "Jours du mois", "월의 날짜", "月の日", "月份日期"),
     ("Контроль №340", "Control No. 340", "Kontrolle Nr. 340", "Control n.º 340", "Contrôle n° 340", "규정 340 관리", "規則340号管理", "第340号控制"),
+    ("Зберегти Контроль №340 у PDF", "Save Control No. 340 as PDF", "Kontrolle Nr. 340 als PDF speichern", "Guardar Control n.º 340 como PDF", "Enregistrer le Contrôle n° 340 en PDF", "규정 340 관리를 PDF로 저장", "規則340号管理をPDFで保存", "将第340号控制保存为 PDF"),
     ("Підтвердження", "Confirmation", "Bestätigung", "Confirmación", "Confirmation", "확인", "確認", "确认"),
     ("Вимкнути цей маршрут?", "Disable this route?", "Diese Route deaktivieren?", "¿Desactivar esta ruta?", "Désactiver cet itinéraire ?", "이 노선을 비활성화할까요?", "このルートを無効にしますか？", "禁用此路线？"),
     ("Історичні записи табеля та його часовий сценарій залишаться.", "Historical timesheet records and its time scenario will remain.", "Historische Zeiterfassungsdaten und das Zeitszenario bleiben erhalten.", "Se conservarán los registros históricos del parte y su escenario temporal.", "Les enregistrements historiques de la feuille de temps et son scénario horaire seront conservés.", "과거 근태 기록과 시간 시나리오는 유지됩니다.", "過去の勤務表記録と時間シナリオは残ります。", "历史考勤记录及其时间方案将保留。"),

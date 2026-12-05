@@ -36,6 +36,22 @@ APPROVED_LABEL_REPLACEMENTS = {
         "Зберегти копію DOCX…",
     ("src/taxo/company_template_draft_preview_ui.py", "Button", "Зберегти DOCX у каталозі Taxo"):
         "Зберегти DOCX у Taxo",
+    ("src/taxo/personnel_v91.py", "Button", "Табель П-5 — PDF"):
+        "Зберегти…",
+    ("src/taxo/personnel_v91.py", "Button", "Табель П-5 — Excel"):
+        "Зберегти…",
+    ("src/taxo/personnel_v91.py", "Button", "Відкрити останній PDF"):
+        "Відкрити останній",
+    ("src/taxo/personnel_v91.py", "Button", "Відкрити останній Excel"):
+        "Відкрити останній",
+    ("src/taxo/vehicle_documents_report_ui.py", "Button", "PDF"):
+        "Зберегти…",
+    ("src/taxo/vehicle_documents_report_ui.py", "Button", "Excel"):
+        "Зберегти…",
+    ("main.py", "Button", "PDF"):
+        "Зберегти…",
+    ("main.py", "Button", "Excel"):
+        "Зберегти…",
 }
 
 # Explicit architectural moves approved by the owner-facing modularization rule.

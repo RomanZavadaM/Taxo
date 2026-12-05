@@ -2414,13 +2414,33 @@ def install(core, base_app):
                 foreground=core.PALETTE["muted"],wraplength=980,justify="left"
             ).pack(anchor="w",pady=(12,8))
             b = core.ttk.Frame(rpanel); b.pack(fill="x")
-            b1 = core.ttk.Frame(b); b1.pack(fill="x")
-            core.ttk.Button(b1,text="Табель П-5 — PDF",command=lambda:self._save_p5("pdf")).pack(side="left",padx=(0,5))
-            core.ttk.Button(b1,text="Відкрити останній PDF",command=lambda:self._open_last_p5("pdf")).pack(side="left",padx=5)
-            core.ttk.Button(b1,text="Табель П-5 — Excel",command=lambda:self._save_p5("xlsx")).pack(side="left",padx=(16,5))
-            b2 = core.ttk.Frame(b); b2.pack(fill="x",pady=(6,0))
-            core.ttk.Button(b2,text="Відкрити останній Excel",command=lambda:self._open_last_p5("xlsx")).pack(side="left",padx=(0,5))
-            core.ttk.Button(b2,text="Звичайний місячний табель",command=self.show_employee_timesheet).pack(side="left",padx=5)
+            self.personnel_p5_format = core.tk.StringVar(value="PDF — для друку")
+            core.ttk.Label(b,text="Формат:").pack(side="left",padx=(0,4))
+            core.ttk.Combobox(
+                b,
+                textvariable=self.personnel_p5_format,
+                values=("PDF — для друку","Excel — для редагування"),
+                state="readonly",
+                width=22,
+            ).pack(side="left",padx=(0,5))
+            core.ttk.Button(
+                b,
+                text="Зберегти…",
+                style="Accent.TButton",
+                command=lambda:self._save_p5(
+                    "xlsx" if self.personnel_p5_format.get().startswith("Excel") else "pdf"
+                ),
+            ).pack(side="left",padx=5)
+            core.ttk.Button(
+                b,
+                text="Відкрити останній",
+                command=lambda:self._open_last_p5(
+                    "xlsx" if self.personnel_p5_format.get().startswith("Excel") else "pdf"
+                ),
+            ).pack(side="left",padx=5)
+            core.ttk.Button(
+                b,text="Звичайний місячний табель",command=self.show_employee_timesheet
+            ).pack(side="left",padx=(12,5))
 
             vehicle_reports = core.ttk.LabelFrame(
                 rpanel, text="Транспортні засоби", padding=10
