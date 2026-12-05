@@ -8,7 +8,7 @@ FUNCTION_REGISTRY = (ROOT / "src" / "taxo" / "function_registry.py").read_text("
 
 
 class TestTaxo1028R7PersonnelSectionsMenu(unittest.TestCase):
-    def test_candidate_identity_is_r7_before_full_marker_finalization(self):
+    def test_release_identity_is_r7_after_full_marker_finalization(self):
         self.assertEqual(
             (ROOT / "VERSION.txt").read_text("utf-8"),
             "Version: 10.28-r7\n",
@@ -16,7 +16,7 @@ class TestTaxo1028R7PersonnelSectionsMenu(unittest.TestCase):
         self.assertIn('APP_VERSION = "10.28-r7"', MAIN)
         self.assertEqual(
             (ROOT / ".release" / "full-current").read_text("utf-8"),
-            "10.28-r6\n",
+            "10.28-r7\n",
         )
         self.assertEqual(
             (ROOT / ".release" / "stable-current").read_text("utf-8"),
