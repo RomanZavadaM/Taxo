@@ -2854,3 +2854,16 @@
 - Fresh risk recorded: vehicle-document report fixed horizontal top/footer at minimum 900×540 has no dedicated small-viewport live test; classify as risk, not confirmed FAIL.
 - Created `docs/maintenance/AUDIT_164_556_2026-12-05.md`. No DB/schema/plan-fact/storage/release/version change.
 - Recommended bounded candidates: #164 P-5 one format selector + one Save; #556 vehicle-document-report small-viewport live gate. Do not mix into a broad cleanup.
+
+
+## 05.12.2026 — 10.28-r5 Issue #164 report UX, release checkpoint in progress
+
+- Owner selected the confirmed #164 report-flow/terminology block; duplicate navigation cleanup deliberately deferred.
+- PR #843 merged as `7619b26772fde44ea2388252645b953199b9ef8d`: P-5, vehicle-document report and work-report surfaces now use format selector + one Save; P-5 also has one Open Last; Control №340 wording normalized.
+- No report content/calculation, DB/schema, plan/fact, storage/backup, filename-helper or navigation-route change.
+- Release-finalization found missing exact-tree release notes before publisher; corrected safely in PR #844 by adding `RELEASE_NOTES_v10.28-r5.md` plus regression, without product behavior change.
+- PR #844 full head gate: START 1918/1918 PASS; Windows/Win7/macOS Intel+ARM SUCCESS; Defender/integrity PASS.
+- PR #844 merged as `0e225accbfcf37a19fffc6e6608a8e1e351967e7`; merge tree equals green head tree.
+- Post-merge exact-source runs: START #47531133928, Windows #47531133919, Win7 #47531133894, macOS #47531133896.
+- At this marker v10.28-r5 is NOT yet published; published Current Test remains v10.28-r4, Stable remains v10.28-r3.
+- Stop-rule: no new product revision before r5 publisher + docs/recovery/Drive closeout.
