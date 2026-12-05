@@ -1,6 +1,6 @@
 # HANDOFF_CURRENT — Taxo
 
-**05.12.2026 — Stable/Latest = v10.28-r3; Current Test = v10.28-r7. Recovery r7 docs/private/Drive closeout IN PROGRESS.**
+**05.12.2026 — Stable/Latest = v10.28-r3; Current Test = v10.28-r7. Recovery r7 TEST — CLOSED / COMPLETE.**
 
 ## Підтверджена база
 - Stable/Latest: `v10.28-r3`, exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 assets, prerelease=false, GitHub Latest.
@@ -25,12 +25,17 @@
 - Issue #164 remains OPEN for simple/advanced split, later legacy/service cleanup and manual UI acceptance;
 - #556 and #290 were not mixed into r7.
 
-## Recovery 10.28-r7 TEST — IN PROGRESS
-- Product/release checkpoint is complete and immutable.
-- Public multilingual documentation sync is being completed on the r7 docs closeout branch.
-- Next: merge public docs → sync private `profile/taxo` → create separate Drive checkpoint → full read-back → final public/private recovery marker.
-- Stable/Latest remains `v10.28-r3`; Current Test remains `v10.28-r7`; exact product source/tag/8 assets must not change during recovery.
-- Do not start 10.28-r8 product work before recovery closure.
+## Recovery 10.28-r7 TEST — CLOSED / COMPLETE
+- Public multilingual documentation foundation: PR #862 → `7a2774111074a3f5f57c6a7aabe0f99e68a0e834`.
+- Private recovery readiness anchor after repeated Drive verification: `0a1e325841b129a84e8c94223852a514f5b39670`.
+- Drive checkpoint: `50_CURRENT_DOCS_2026-12-05_10.28-r7_TEST` / `1LMVJ3DwY9T9riuOs-bXAfHHOImwUD6wP`.
+- Folder contains exactly 10 standard recovery documents.
+- First full source-vs-Drive read-back: **10/10 PASS**.
+- After TAXO_PROFILE refresh, repeated full read-back: **10/10 PASS**; TAXO_PROFILE **160/160**, WORKLOG **2329/2329** non-empty paragraphs.
+- Stable/Latest remains `v10.28-r3`; Current Test remains `v10.28-r7`; exact product source/tag/8 assets unchanged during recovery.
+- Recovery is **CLOSED / COMPLETE**.
+- Required next: same-folder post-marker refresh of changed public recovery documents plus TAXO_PROFILE, then final full 10/10 mirror verification. This verification does not reopen recovery.
+- No 10.28-r8 product work started during closeout.
 
 ## Previous recovery
 - 10.28-r6 TEST recovery is **CLOSED / COMPLETE**: public #855/#856, private final anchor `a0a84c7eb77af38df17a1050b2569f9e7f7fc135`, Drive checkpoint `49_CURRENT_DOCS_2026-12-05_10.28-r6_TEST` / `1uLIHnKruU9eOkCDHEbUKoWwlpbpNEu2S`, final 10/10 read-back and TAXO_PROFILE 159/159 PASS.

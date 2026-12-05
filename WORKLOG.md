@@ -2935,3 +2935,17 @@
 - Scope: menu «Розділи» → one canonical Працівники → Реєстр; duplicate ordinary Табель / Графік водіїв entries removed from this menu only; legacy/core/service and underlying functions preserved.
 - Stable/Latest remains v10.28-r3; `.release/stable-current=10.28-r3`, `.release/full-current=10.28-r7`.
 - Public multilingual documentation/recovery synchronization started; no r8 product work before recovery closeout.
+
+
+## 05.12.2026 — Recovery 10.28-r7 TEST CLOSED / COMPLETE
+
+- Public multilingual documentation foundation PR #862 merged as `7a2774111074a3f5f57c6a7aabe0f99e68a0e834`.
+- Private recovery readiness anchor after repeated Drive verification: `0a1e325841b129a84e8c94223852a514f5b39670`.
+- New separate Drive checkpoint: `50_CURRENT_DOCS_2026-12-05_10.28-r7_TEST` / `1LMVJ3DwY9T9riuOs-bXAfHHOImwUD6wP`; historical #49 was not modified.
+- Folder contains exactly 10 standard recovery documents.
+- First full source-vs-Drive read-back: **10/10 PASS**.
+- TAXO_PROFILE was refreshed in the same #50 checkpoint; repeated full read-back: **10/10 PASS**; TAXO_PROFILE 160/160 and WORKLOG 2329/2329 non-empty paragraphs.
+- Stable/Latest remains v10.28-r3; Current Test remains v10.28-r7; exact product source `3395ca9bdc08f9c9c5f332912d53664323b1e6c3`, release tag and 8 assets are unchanged.
+- Recovery status is **CLOSED / COMPLETE**.
+- Required same-folder post-marker refresh/final 10/10 follows as mirror verification only.
+- No 10.28-r8 product work started during recovery closeout.
