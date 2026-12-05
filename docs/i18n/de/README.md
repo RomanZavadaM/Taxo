@@ -1,6 +1,6 @@
 # Taxo-Dokumentation — Deutsch
 
-<!-- TAXO_RELEASE_STATE_START -->->
+<!-- TAXO_RELEASE_STATE_START -->
 > **Release-Stand — 05.12.2026:** Stable/Latest ist **v10.28-r3**. Current Test ist **v10.28-r6**, exakte Produktquelle `b67b9b5a1019d84afdb2fa5533aa712003bd3b6c`, 8 Assets; START 1924/1924, Windows/Windows 7/macOS Intel+ARM sowie Defender/Integrität sind PASS; Publisher #47541771131 SUCCESS.
 <!-- TAXO_RELEASE_STATE_END -->
 
@@ -12,7 +12,7 @@ Dieser Baum enthält die aktuelle deutsche Dokumentation für Taxo. Die kanonisc
 
 ## Aktueller Release-Stand
 - **Stable / Latest:** 10.28-r3, exakte Quelle `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 unveränderte Assets, prerelease=false, GitHub Latest; Promotion #47406626938 SUCCESS.
-- **Current Test:** v10.28-r5, exakte Quelle `0e225accbfcf37a19fffc6e6608a8e1e351967e7`, 8 Assets, prerelease=true; START 1918/1918 + Plattform-/Security-Gates PASS; Publisher #47532974349 SUCCESS.
+- **Current Test:** v10.28-r6, exakte Quelle `b67b9b5a1019d84afdb2fa5533aa712003bd3b6c`, 8 Assets, prerelease=true; START 1924/1924 + Plattform-/Security-Gates PASS; Publisher #47541771131 SUCCESS.
 - r1 entfernt die interne Snapshot-ID aus dem vorgeschlagenen DOCX-Dateinamen und verwendet Zeitstempel + Bearbeitungsrevision.
 - Issue #164 bleibt offen; Issue #556 bleibt für manuelle DPI-/Navigationsprüfung offen.
 - Vorheriger Test: 10.28-r2.

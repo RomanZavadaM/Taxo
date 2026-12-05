@@ -1,6 +1,6 @@
 # Taxo documentation — English
 
-<!-- TAXO_RELEASE_STATE_START -->->
+<!-- TAXO_RELEASE_STATE_START -->
 > **Release state — 2026-12-05:** Stable/Latest is **v10.28-r3**. Current Test is **v10.28-r6**, exact product source `b67b9b5a1019d84afdb2fa5533aa712003bd3b6c`, 8 assets; START 1924/1924, Windows/Windows 7/macOS Intel+ARM and Defender/integrity all PASS; publisher #47541771131 SUCCESS.
 <!-- TAXO_RELEASE_STATE_END -->
 
@@ -12,7 +12,7 @@ This tree is the current English documentation for Taxo. The canonical business-
 
 ## Current release state
 - **Stable / Latest:** 10.28-r3, exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 unchanged assets, prerelease=false, GitHub Latest; promotion #47406626938 SUCCESS.
-- **Current Test:** v10.28-r5, exact source `0e225accbfcf37a19fffc6e6608a8e1e351967e7`, 8 assets, prerelease=true; START 1918/1918 + platform/security PASS; publisher #47532974349 SUCCESS.
+- **Current Test:** v10.28-r6, exact source `b67b9b5a1019d84afdb2fa5533aa712003bd3b6c`, 8 assets, prerelease=true; START 1924/1924 + platform/security PASS; publisher #47541771131 SUCCESS.
 - r1 removes internal snapshot ID from the prepared-DOCX suggested filename and uses readable timestamp + edit revision.
 - Issue #164 remains open for the broader UX/report-naming program; Issue #556 remains open for manual DPI/navigation acceptance.
 - Previous Test: 10.28-r2.
