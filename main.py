@@ -8879,11 +8879,21 @@ class App(tk.Tk):
         ttk.Label(
             report_bar,text="Звіт вибраного працівника:",font=("TkDefaultFont",9,"bold")
         ).pack(side="left",padx=(0,3))
+        selected_report_kind=tk.StringVar(value="PDF — для друку")
+        ttk.Label(report_bar,text="Формат:").pack(side="left",padx=(3,3))
+        ttk.Combobox(
+            report_bar,
+            textvariable=selected_report_kind,
+            values=("PDF — для друку","Excel — для редагування"),
+            state="readonly",
+            width=22,
+        ).pack(side="left",padx=(0,3))
         ttk.Button(
-            report_bar,text="Excel",command=lambda:export_selected("xlsx")
-        ).pack(side="left",padx=3)
-        ttk.Button(
-            report_bar,text="PDF",command=lambda:export_selected("pdf")
+            report_bar,
+            text="Зберегти…",
+            command=lambda:export_selected(
+                "xlsx" if selected_report_kind.get().startswith("Excel") else "pdf"
+            ),
         ).pack(side="left",padx=3)
         ttk.Button(
             report_bar,text="Підсумки / контроль",command=show_control
@@ -9275,8 +9285,22 @@ class App(tk.Tk):
         report_bar=ttk.Frame(controls)
         report_bar.pack(fill="x",pady=(5,0))
         ttk.Label(report_bar,text="Звіти:").pack(side="left",padx=(0,3))
-        ttk.Button(report_bar,text="Excel",command=lambda:self.export_current("xlsx")).pack(side="left",padx=4)
-        ttk.Button(report_bar,text="PDF",command=lambda:self.export_current("pdf")).pack(side="left",padx=4)
+        self.work_report_format=tk.StringVar(value="PDF — для друку")
+        ttk.Label(report_bar,text="Формат:").pack(side="left",padx=(3,3))
+        ttk.Combobox(
+            report_bar,
+            textvariable=self.work_report_format,
+            values=("PDF — для друку","Excel — для редагування"),
+            state="readonly",
+            width=22,
+        ).pack(side="left",padx=(0,3))
+        ttk.Button(
+            report_bar,
+            text="Зберегти…",
+            command=lambda:self.export_current(
+                "xlsx" if self.work_report_format.get().startswith("Excel") else "pdf"
+            ),
+        ).pack(side="left",padx=4)
         ttk.Button(report_bar,text="Підсумки / контроль",command=self.show_work_analysis).pack(side="left",padx=4)
         ttk.Button(
             report_bar,text="Місячний табель / баланс",
