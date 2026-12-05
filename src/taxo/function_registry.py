@@ -29,8 +29,8 @@ FUNCTION_ROUTES = (
     FunctionRoute("personnel.diia_cycle", "Дані / Дія / документи", "Офіційний цикл Дії…", "open_diia_reconciliation_cycle", runtime_smoke=True),
     FunctionRoute("personnel.military", "Дані / Дія / документи", "Військовий облік / строки…", "open_military_accounting_overview", runtime_smoke=True),
     FunctionRoute("personnel.bulk_replan", "Працівники → Планування", "Перепланувати: замінити існуючий ПЛАН", "show_general_personnel_shift_planner", runtime_smoke=True),
-    FunctionRoute("drivers.report_selection", "Графіки", "Водії для звіту…", "choose_monthly_shift_report_drivers", runtime_smoke=True),
-    FunctionRoute("timesheet.plan_to_fact", "Табель", "План → факт", "show_employee_timesheet", runtime_smoke=True),
+    FunctionRoute("drivers.report_selection", "Працівники → Планування → Графік водіїв", "Водії для звіту…", "choose_monthly_shift_report_drivers", runtime_smoke=True),
+    FunctionRoute("timesheet.plan_to_fact", "Працівники → Табель", "План → факт", "show_employee_timesheet", runtime_smoke=True),
     FunctionRoute("vehicles.core", "Транспорт", "Картка транспортного засобу", "vehicle_core_toolbar", runtime_smoke=True),
     FunctionRoute("vehicles.military", "Транспорт", "Військово-транспортний облік", "open_military_transport_dashboard", runtime_smoke=True),
     FunctionRoute("vehicles.military.statement", "Військово-транспортний облік", "Відомість (додаток 1)", "open_military_transport_statement", runtime_smoke=True),
@@ -83,7 +83,7 @@ FUNCTION_ROUTES = (
     FunctionRoute("documents.catalog_tree_modes", "Документи → Дерево", "За видами / За датами / Мої папки", "document_catalog_ui.change_library_mode", runtime_smoke=True),
     FunctionRoute("waybills.actions", "Шляхові листи", "Повна панель дій", "WAYBILL_ACTION_LABELS", runtime_smoke=True),
     FunctionRoute("tachograph.main", "Ліве меню", "Тахограф", "tab_tacho", runtime_smoke=True),
-    FunctionRoute("reports.home", "Ліве меню", "Звіти", "show_reports_home", runtime_smoke=True),
+    FunctionRoute("reports.home", "Працівники", "Звіти", "show_reports_home", runtime_smoke=True),
     FunctionRoute("settings.main", "Ліве меню", "Налаштування", "tab_company", runtime_smoke=True),
 )
 
