@@ -20,7 +20,7 @@ class EditableDocxCopyFilenameR10Tests(unittest.TestCase):
         )
         self.assertEqual(
             (ROOT / ".release" / "full-current").read_text("utf-8"),
-            "10.28-r6\n",
+            "10.28-r7\n",
         )
         self.assertEqual(
             (ROOT / ".release" / "stable-current").read_text("utf-8"),

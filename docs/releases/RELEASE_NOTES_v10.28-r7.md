@@ -45,13 +45,17 @@ PR #857, head `7886061abe17e393da41d778c6c1bf2a67f96372`, інтегровано
 - Windows 7 #47545604980 — **SUCCESS**, Defender/integrity PASS;
 - macOS #47545604927 — **ARM64 + x86_64 SUCCESS**.
 
-## Candidate / release boundary
+## Candidate gate
 
-Під час candidate gate:
+Release-candidate PR #858, final head `5f430ae3d0b621e91b43e504efbb7ad53594c3fd`, merged to main as `75f8683ecbd6583f186147134fa430f47fa27825`:
 
-- machine identity: **10.28-r7**;
-- Stable/Latest лишається **v10.28-r3**;
-- опублікований Current Test до завершення r7 — **v10.28-r6**;
-- `.release/full-current` навмисно лишається **10.28-r6**.
+- START #47546962709 — **1929/1929 PASS**;
+- Windows #47546962650 — **SUCCESS**, Defender/integrity PASS;
+- Windows 7 #47546962667 — **SUCCESS**, Defender/integrity PASS;
+- macOS #47546962657 — **ARM64 + x86_64 SUCCESS**.
 
-Після повного candidate gate окремий release-finalization PR синхронізує `.release/full-current = 10.28-r7`. Його merge commit стане immutable exact product source і повторно пройде exact-source START/Windows/Windows 7/macOS + security/integrity gate перед публікацією Current Test prerelease.
+## Release finalization
+
+Finalization синхронізує `.release/full-current = 10.28-r7` та всі залежні regression guards. Stable/Latest лишається **v10.28-r3**; r7 призначений для **Current Test prerelease**, а не для Stable promotion.
+
+Merge commit finalization PR є immutable exact product source. Після merge він окремо проходить exact-source START/Windows/Windows 7/macOS + Defender/integrity gate. Лише після повного green exact-source gate дозволена публікація `v10.28-r7`.
