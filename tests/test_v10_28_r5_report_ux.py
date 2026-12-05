@@ -1,7 +1,9 @@
 # -*- coding: utf-8 -*-
-"""10.28-r5 pre-version regression — consistent report save UX for Issue #164."""
+"""10.28-r5 — consistent report save UX for Issue #164."""
 
 from pathlib import Path
+
+import main
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -9,6 +11,14 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def read(path):
     return (ROOT / path).read_text(encoding="utf-8")
+
+
+def test_candidate_identity_and_stable_boundary():
+    assert main.APP_VERSION == "10.28-r5"
+    assert read("VERSION.txt") == "Version: 10.28-r5\n"
+    assert read(".release/full-current") == "10.28-r5\n"
+    assert read(".release/stable-current") == "10.28-r3\n"
+    assert "Taxo 10.28-r5" in read("START.bat")
 
 
 def test_p5_uses_one_format_selector_one_save_and_one_open_last():
