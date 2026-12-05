@@ -1,10 +1,10 @@
 # Vue d’ensemble de Taxo
 
-<!-- TAXO_RELEASE_STATE_START -->->
+<!-- TAXO_RELEASE_STATE_START -->
 > **État des versions — 05.12.2026 :** Stable/Latest est **v10.28-r3**. Current Test est **v10.28-r6**, source exacte `b67b9b5a1019d84afdb2fa5533aa712003bd3b6c`, 8 assets ; START 1924/1924, Windows/Windows 7/macOS Intel+ARM et Defender/intégrité sont PASS ; publisher #47541771131 SUCCESS.
 <!-- TAXO_RELEASE_STATE_END -->
 
-## Current Test 10.28-r5 — enregistrement unifié des rapports
+## Current Test 10.28-r6 — enregistrement unifié des rapports
 
 Pour P-5, **État des documents des véhicules** et les rapports de temps, choisissez d’abord **PDF — pour impression** ou **Excel — pour modification**, puis utilisez une seule action **Enregistrer…**. Dans P-5, **Ouvrir le dernier** ouvre le dernier fichier du format choisi. Les boîtes de dialogue utilisent désormais uniformément « Contrôle №340 ». Le contenu et les calculs des rapports restent inchangés.
 
