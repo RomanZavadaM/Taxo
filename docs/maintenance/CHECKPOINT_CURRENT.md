@@ -21,8 +21,12 @@
 - No calculations/content, DB/schema, plan/fact, storage/backup, filename-helper or navigation-route change.
 - Duplicate navigation cleanup remains OPEN for a separate revision.
 
-## Recovery 10.28-r5 TEST — IN PROGRESS
-- release is published and immutable;
-- public multilingual docs sync is in progress;
-- private profile, Drive checkpoint #48 and full read-back remain required;
-- no 10.28-r6 product code before CLOSED / COMPLETE.
+## Recovery 10.28-r5 TEST — CLOSED / COMPLETE
+- Public multilingual docs sync: #848 → `1c68cd63c0764b4775d09c0046dec02cf1e26ec3`; storage-status correction #849 → `43de69aaf3df31cc513aa23f9075b93bde94e6bb`.
+- Private recovery readiness anchor: `ca54a5bf292f422388b47230403ffbfaf064113c`.
+- Drive: `48_CURRENT_DOCS_2026-12-05_10.28-r5_TEST` / `1Cqme8-_SuW9iqMYzIDlsZMu0a5vo8llG`.
+- Exactly 10 standard recovery documents.
+- Full read-back: **10/10 PASS**.
+- Stable/Latest = `v10.28-r3`; Current Test = `v10.28-r5`; exact product source/tag/assets unchanged.
+- CLOSED / COMPLETE.
+- Next: fresh live audit before any 10.28-r6 code.
