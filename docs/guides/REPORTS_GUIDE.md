@@ -1,7 +1,7 @@
 # Звіти і друковані документи — Taxo Stable 10.28-r3
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **Стан релізів — 05.12.2026:** Stable/Latest — **v10.28-r3**. Current Test — **v10.28-r5**, exact product source `0e225accbfcf37a19fffc6e6608a8e1e351967e7`, 8 assets; START 1918/1918, Windows/Windows 7/macOS Intel+ARM та Defender/integrity — PASS; publisher #47532974349 SUCCESS. r5 уніфікує звіти: **вибір формату → одна дія «Зберегти…»** для П-5, звіту документів ТЗ і робочих report bars; у П-5 одна дія «Відкрити останній»; назву Контролю №340 вирівняно. Розрахунки, DB/schema, plan/fact, storage/backup, filename helpers та navigation routes не змінені.
+> **Стан релізів — 05.12.2026:** Stable/Latest — **v10.28-r3**. Current Test — **v10.28-r6**, exact product source `b67b9b5a1019d84afdb2fa5533aa712003bd3b6c`, 8 assets; START 1924/1924, Windows/Windows 7/macOS Intel+ARM та Defender/integrity — PASS; publisher #47541771131 SUCCESS.
 <!-- TAXO_RELEASE_STATE_END -->
 
 ## Current Test 10.28-r5 — єдиний потік збереження звітів
