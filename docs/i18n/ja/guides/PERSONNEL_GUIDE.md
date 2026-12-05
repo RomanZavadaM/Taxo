@@ -1,10 +1,15 @@
 # 人員管理
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **リリース状態 — 2026-12-05:** Stable/Latest は **v10.28-r3** です。Current Test は **v10.28-r5**、exact product source `0e225accbfcf37a19fffc6e6608a8e1e351967e7`、8 assets で、START 1918/1918、Windows/Windows 7/macOS Intel+ARM、Defender/integrity はすべて PASS、publisher #47532974349 SUCCESS です。r5 はレポート UX を **形式を選択 → 1つの「保存…」操作**に統一します。P-5、車両文書状態、勤務時間レポートが対象で、P-5 の「最後を開く」も選択形式に従います。Control №340 の表記も統一しました。計算、DB/schema、plan/fact、storage/backup、ファイル名 helper、navigation route は変更していません。
+> **リリース状態 — 2026-12-05:** Stable/Latest は **v10.28-r3** です。Current Test は **v10.28-r6**、exact product source `b67b9b5a1019d84afdb2fa5533aa712003bd3b6c`、8 assets で、START 1924/1924、Windows/Windows 7/macOS Intel+ARM、Defender/integrity はすべて PASS、publisher #47541771131 SUCCESS です。r6 は人事領域の重複した最上位入口を整理し、表示される入口を **「従業員」** 1つにします。内部では **登録 / 計画 / 勤務表 / レポート** を移動でき、運転者スケジュールは 従業員 → 計画 から引き続き開けます。legacy/core/service route は保持されます。DB/schema、plan/fact、計算、storage/backup、レポート内容、ファイル名 helper、公式フォームは変更していません。
 <!-- TAXO_RELEASE_STATE_END -->
 
-## Current Test 10.28-r5 の P-5
+## Current Test 10.28-r6 の人事ナビゲーション
+
+最上位の **従業員** 入口を1つ使用します。その中で **登録 / 計画 / 勤務表 / レポート** を切り替えます。既存の運転者スケジュールは **従業員 → 計画** から引き続き開けます。互換性のため legacy/core/service route は内部に保持され、従業員データ、plan/fact ルール、計算は変更されません。
+
+
+## Current Test 10.28-r6 の P-5
 
 人員 → レポートで **PDF — 印刷用** または **Excel — 編集用** を選び、1つの **保存…** を使います。**最後を開く** は選択した形式に従います。P-5 データ、plan/fact 代替ルール、レポート内容は変更していません。
 
