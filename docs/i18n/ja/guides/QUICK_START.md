@@ -1,10 +1,10 @@
 # クイックスタート — Taxo
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **リリース状態 — 2026-12-05:** Stable/Latest は **v10.28-r3** です。Current Test は **v10.28-r5**、exact product source `0e225accbfcf37a19fffc6e6608a8e1e351967e7`、8 assets で、START 1918/1918、Windows/Windows 7/macOS Intel+ARM、Defender/integrity はすべて PASS、publisher #47532974349 SUCCESS です。r5 はレポート UX を **形式を選択 → 1つの「保存…」操作**に統一します。P-5、車両文書状態、勤務時間レポートが対象で、P-5 の「最後を開く」も選択形式に従います。Control №340 の表記も統一しました。計算、DB/schema、plan/fact、storage/backup、ファイル名 helper、navigation route は変更していません。
+> **リリース状態 — 2026-12-05:** Stable/Latest は **v10.28-r3** です。Current Test は **v10.28-r6**、exact product source `b67b9b5a1019d84afdb2fa5533aa712003bd3b6c`、8 assets で、START 1924/1924、Windows/Windows 7/macOS Intel+ARM、Defender/integrity はすべて PASS、publisher #47541771131 SUCCESS です。r6 は人事領域の重複した最上位入口を整理し、表示される入口を **「従業員」** 1つにします。内部では **登録 / 計画 / 勤務表 / レポート** を移動でき、運転者スケジュールは 従業員 → 計画 から引き続き開けます。legacy/core/service route は保持されます。DB/schema、plan/fact、計算、storage/backup、レポート内容、ファイル名 helper、公式フォームは変更していません。
 <!-- TAXO_RELEASE_STATE_END -->
 
-通常作業には **Stable/Latest 10.28-r3** を使用します。Current Test は **v10.28-r4** です。
+通常作業には **Stable/Latest 10.28-r3** を使用します。Current Test は **v10.28-r6** です。
 
 Windows は Setup/Portable、Windows 7 SP1 x64 は専用 Windows7_x64、macOS は arm64/x86_64 を提供します。START.bat は主にソース試験用です。ZIP 内から直接実行せず、全体を展開してください。
 

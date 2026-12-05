@@ -1,7 +1,7 @@
 # Taxo / Driver Worktime
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **版本状态 — 2026-12-05：** Stable/Latest 为 **v10.28-r3**。Current Test 为 **v10.28-r5**，exact product source `0e225accbfcf37a19fffc6e6608a8e1e351967e7`，共 8 个 assets；START 1918/1918、Windows/Windows 7/macOS Intel+ARM、Defender/integrity 均 PASS，publisher #47532974349 SUCCESS。r5 将报表 UX 统一为 **选择格式 → 一个“保存…”操作**，适用于 P-5、车辆文档状态和工时报表；P-5 的“打开上一个”按当前所选格式工作；Control №340 用语也统一。计算、DB/schema、plan/fact、storage/backup、文件名 helper 和 navigation route 均未改变。
+> **版本状态 — 2026-12-05：** Stable/Latest 为 **v10.28-r3**。Current Test 为 **v10.28-r6**，exact product source `b67b9b5a1019d84afdb2fa5533aa712003bd3b6c`，共 8 个 assets；START 1924/1924、Windows/Windows 7/macOS Intel+ARM、Defender/integrity 均 PASS，publisher #47541771131 SUCCESS。r6 移除人员模块重复的顶层入口：只保留一个可见的 **“员工”** 入口，内部提供 **登记 / 计划 / 工时表 / 报表** 导航；驾驶员排班仍可通过 员工 → 计划 打开。legacy/core/service route 均保留。DB/schema、plan/fact、计算、storage/backup、报表内容、文件名 helper 和官方表单均未改变。
 <!-- TAXO_RELEASE_STATE_END -->
 
 🇺🇦 [Українська](../../README.md) · 🇬🇧 [English](README.en.md) · 🇩🇪 [Deutsch](README.de.md) · 🇪🇸 [Español](README.es.md) · 🇫🇷 [Français](README.fr.md) · 🇰🇷 [한국어](README.ko.md) · 🇯🇵 [日本語](README.ja.md) · 🇨🇳 [简体中文](README.zh-CN.md)
@@ -12,9 +12,13 @@ Taxo 是面向运输企业的桌面系统：员工与车辆、排班与工作时
 
 **Stable / Latest：** [Taxo 10.28-r3](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r3)，exact product source `18a3109524e5ca935d05e89f65baf6f9171d1747`，8 个未变更 assets，prerelease=false，GitHub Latest；promotion #47406626938 SUCCESS。
 
-**Current Test：** v10.28-r4，exact source `2e08336a507d2599d666b3354870964e8a7f40df`，8 个 assets，prerelease=true；Stable/Latest 保持 v10.28-r3。
+**Current Test：** [Taxo 10.28-r6](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r6)，exact product source `b67b9b5a1019d84afdb2fa5533aa712003bd3b6c`，8 个 assets，prerelease=true；START 1924/1924、Windows/Windows 7/macOS Intel+ARM、Defender/integrity 均 PASS，publisher #47541771131 SUCCESS。Stable/Latest 仍为 v10.28-r3。
 
 **上一 Stable / rollback：** v10.27-r4 保持 immutable。
+
+## 10.28-r6 的变化
+
+10.28-r6 是 Issue #164 的一个有限 UX 步骤。人员模块顶层只保留一个可见的 **员工** 入口，内部可在 **登记 / 计划 / 工时表 / 报表** 之间切换。现有驾驶员排班仍可通过 **员工 → 计划** 使用。为兼容性保留内部 legacy/core/service route。DB/schema、plan/fact、工时计算、storage/backup、报表内容、文件名 helper 和官方表单均未改变。Issue #164 仍保持开放，用于后续简单/高级模式区分和手动 UI 验收。
 
 ## 10.28-r3 的变化
 
@@ -78,9 +82,9 @@ r2 不改变业务行为：`parse_attestation_period` 与 `format_attestation_pe
 - **行车记录仪：** 模拟纸盘、已核验时间区间和报告。
 - **备份：** 轻量备份和完整工作空间迁移。
 
-## 下载 — Stable 10.27-r4
+## 下载 — Stable 10.28-r3
 
-[START ZIP](https://github.com/RomanZavadaM/Taxo/releases/download/v10.27-r4/Taxo_v10_27_candidate_r4_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.27-r4/SHA256SUMS_v10_27_r4.txt) · [完整发布页](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4)
+[START ZIP](https://github.com/RomanZavadaM/Taxo/releases/download/v10.28-r3/Taxo_v10_28_candidate_r3_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.28-r3/SHA256SUMS_v10_28_r3.txt) · [完整发布页](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r3)
 
 ## 数据与文档
 

@@ -19,19 +19,29 @@
 - Stable promotion publisher #47406626938 — SUCCESS;
 - попередній Stable / rollback: **v10.27-r4**.
 
-### Current Test — 10.28-r5
+### Current Test — 10.28-r6
 
-**[Taxo 10.28-r5](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r5)** — поточний Test prerelease.
+**[Taxo 10.28-r6](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r6)** — поточний Test prerelease.
 
-- exact immutable product source: `0e225accbfcf37a19fffc6e6608a8e1e351967e7`;
+- exact immutable product source: `b67b9b5a1019d84afdb2fa5533aa712003bd3b6c`;
 - 8 canonical assets;
-- START — **1918/1918 PASS**;
-- Windows / Windows 7 / macOS Intel+ARM — SUCCESS;
+- START #47540355765 — **1924/1924 PASS**;
+- Windows #47540355856 / Windows 7 #47540355722 / macOS #47540355794 — SUCCESS;
 - Windows/Win7 Defender та post-scan integrity — PASS;
-- publisher #47532974349 — SUCCESS;
+- publisher #47541771131 — SUCCESS;
 - Stable/Latest навмисно лишається **v10.28-r3**.
 
-r5 — вузький UX-крок Issue #164: у П-5, звіті стану документів ТЗ та двох табельних report bars окремі PDF/Excel дії замінені на **вибір формату → одну кнопку «Зберегти…»**. У П-5 є одна дія **«Відкрити останній»** для вибраного формату. Формулювання Контролю №340 приведене до однієї назви. Розрахунки, зміст звітів, DB/schema, plan/fact, storage/backup, filename helpers і навігаційні маршрути не змінені.
+r6 — вузький UX-крок Issue #164: у лівій навігації кадрового блоку лишається один очевидний верхньорівневий вхід **«Працівники»**. Усередині нього є **Реєстр / Планування / Табель / Звіти**; чинний **«Графік водіїв»** відкривається через **Працівники → Планування**. Legacy/core/service routes не видалені — вони лишаються для сумісності та внутрішніх сценаріїв. DB/schema, plan/fact, розрахунки робочого часу, storage/backup, зміст звітів, filename helpers та офіційні форми не змінені.
+
+## Що змінилось у 10.28-r6
+
+- **Один верхньорівневий кадровий вхід:** видимим entry лишається **«Працівники»**.
+- **Внутрішня навігація:** **Реєстр / Планування / Табель / Звіти**.
+- **Графік водіїв:** збережений як наявний спеціалізований екран і відкривається через **Працівники → Планування**.
+- **Сумісність:** старі вкладки, функції та service routes не видалені.
+- **Межа кроку:** дані, DB/schema, plan/fact, розрахунки, storage/backup, report content, filenames та official output не змінені.
+
+Issue #164 **лишається OPEN**: окремо лишаються simple/advanced mode, legacy/service cleanup і фізичне ручне UI-приймання.
 
 ## Що змінилось у 10.28-r5
 

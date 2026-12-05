@@ -1,13 +1,13 @@
-# Огляд системи Taxo — Stable 10.28-r3 / Current Test 10.28-r5
+# Огляд системи Taxo — Stable 10.28-r3 / Current Test 10.28-r6
 
-> **Актуально 05.12.2026:** Stable/Latest — **10.28-r3** (`18a3109524e5ca935d05e89f65baf6f9171d1747`); Current Test — **10.28-r5** (`0e225accbfcf37a19fffc6e6608a8e1e351967e7`), 8 assets, prerelease=true; exact-source START 1918/1918 + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; publisher #47532974349 SUCCESS.
+> **Актуально 05.12.2026:** Stable/Latest — **10.28-r3** (`18a3109524e5ca935d05e89f65baf6f9171d1747`); Current Test — **10.28-r6** (`b67b9b5a1019d84afdb2fa5533aa712003bd3b6c`), 8 assets, prerelease=true; exact-source START 1924/1924 + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; publisher #47541771131 SUCCESS.
 
 Taxo — настільна інформаційна система для обліку роботи водіїв, планування змін, оформлення супровідних документів, контролю робочого часу та вибіркової роботи з аналоговими тахокартами.
 
-## Current Test 10.28-r5
+## Current Test 10.28-r6
 r5 уніфікує report UX без зміни розрахунків: для П-5, звіту стану документів ТЗ та робочих report bars використовується **вибір формату → одна дія «Зберегти…»**. У П-5 одна дія «Відкрити останній» працює для вибраного формату. Термінологію Контролю №340 вирівняно. DB/schema, plan/fact, storage/backup, filename helpers, official output content і navigation routes не змінені.
 
-## Historical Current Test 10.28-r4
+## Historical Current Test 10.28-r6
 r4 продовжує поступове розділення `main.py`: сім чистих helper-функцій перетворення тривалості перенесені у `src/taxo/duration_values.py`. Старі `main.<name>` збережені через import/re-export; `main.py` 15 473 → 15 414. UI/business, DB/schema, plan/fact, storage/backup, робочі дані та офіційні українські форми не змінені.
 
 ## Поточний Stable

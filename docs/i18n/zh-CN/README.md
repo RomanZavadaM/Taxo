@@ -1,7 +1,7 @@
 # Taxo 文档 — 简体中文
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **版本状态 — 2026-12-05：** Stable/Latest 为 **v10.28-r3**。Current Test 为 **v10.28-r5**，exact product source `0e225accbfcf37a19fffc6e6608a8e1e351967e7`，共 8 个 assets；START 1918/1918、Windows/Windows 7/macOS Intel+ARM、Defender/integrity 均 PASS，publisher #47532974349 SUCCESS。r5 将报表 UX 统一为 **选择格式 → 一个“保存…”操作**，适用于 P-5、车辆文档状态和工时报表；P-5 的“打开上一个”按当前所选格式工作；Control №340 用语也统一。计算、DB/schema、plan/fact、storage/backup、文件名 helper 和 navigation route 均未改变。
+> **版本状态 — 2026-12-05：** Stable/Latest 为 **v10.28-r3**。Current Test 为 **v10.28-r6**，exact product source `b67b9b5a1019d84afdb2fa5533aa712003bd3b6c`，共 8 个 assets；START 1924/1924、Windows/Windows 7/macOS Intel+ARM、Defender/integrity 均 PASS，publisher #47541771131 SUCCESS。r6 移除人员模块重复的顶层入口：只保留一个可见的 **“员工”** 入口，内部提供 **登记 / 计划 / 工时表 / 报表** 导航；驾驶员排班仍可通过 员工 → 计划 打开。legacy/core/service route 均保留。DB/schema、plan/fact、计算、storage/backup、报表内容、文件名 helper 和官方表单均未改变。
 <!-- TAXO_RELEASE_STATE_END -->
 
 此目录包含 Taxo 当前的简体中文文档。业务数据的规范语言仍为乌克兰语；本地化只改变显示文本。
@@ -12,7 +12,7 @@
 
 ## 当前版本状态
 - **Stable / Latest：** 10.28-r3，exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`，8 个未变更 assets，prerelease=false，GitHub Latest；promotion #47406626938 SUCCESS。
-- **Current Test：** v10.28-r5，exact source `0e225accbfcf37a19fffc6e6608a8e1e351967e7`，8 assets，prerelease=true；START 1918/1918 + platform/security PASS；publisher #47532974349 SUCCESS。
+- **Current Test：** v10.28-r6，exact source `b67b9b5a1019d84afdb2fa5533aa712003bd3b6c`，8 assets，prerelease=true；START 1924/1924 + platform/security PASS；publisher #47541771131 SUCCESS。
 - r1 从已准备 DOCX 的建议文件名中移除内部 snapshot ID，并使用可读时间 + 编辑 revision。
 - Issue #164 继续用于更广泛的 UX/文件名工作；Issue #556 继续用于手动 DPI/导航验收。
 - 上一 Test：10.28-r2。

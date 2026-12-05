@@ -1,7 +1,7 @@
 # Taxo — Produktstatus
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **Release-Stand — 05.12.2026:** Stable/Latest ist **v10.28-r3**. Current Test ist **v10.28-r5**, exakte Produktquelle `0e225accbfcf37a19fffc6e6608a8e1e351967e7`, 8 Assets; START 1918/1918, Windows/Windows 7/macOS Intel+ARM sowie Defender/Integrität sind PASS; Publisher #47532974349 SUCCESS. r5 vereinheitlicht Berichte: **Format wählen → eine Aktion „Speichern…“** für P-5, Fahrzeugdokumentstatus und Arbeitszeitberichte; P-5 hat eine Aktion „Letzte Datei öffnen“; die Bezeichnung Kontrolle №340 wurde vereinheitlicht. Berechnungen, DB/Schema, Plan/Ist, Storage/Backup, Dateinamen-Helfer und Navigationsrouten bleiben unverändert.
+> **Release-Stand — 05.12.2026:** Stable/Latest ist **v10.28-r3**. Current Test ist **v10.28-r6**, exakte Produktquelle `b67b9b5a1019d84afdb2fa5533aa712003bd3b6c`, 8 Assets; START 1924/1924, Windows/Windows 7/macOS Intel+ARM sowie Defender/Integrität sind PASS; Publisher #47541771131 SUCCESS. r6 entfernt doppelte Top-Level-Einstiege im Personalbereich: sichtbar bleibt nur **„Personal“**, mit lokaler Navigation **Register / Planung / Zeiterfassung / Berichte**; der Fahrerplan bleibt unter Personal → Planung erreichbar. Legacy/Core/Service-Routen bleiben erhalten. DB/Schema, Plan/Ist, Berechnungen, Storage/Backup, Berichtsinhalte, Dateinamen-Helfer und offizielle Formulare bleiben unverändert.
 <!-- TAXO_RELEASE_STATE_END -->
 
 ## 10.28-r5 — Berichts-UX und Begriffe
@@ -12,7 +12,7 @@
 - Inhalte/Berechnungen, DB/Schema, Plan/Ist, Storage/Backup, Dateinamen-Helfer und Navigationsrouten bleiben unverändert.
 - Stable/Latest bleibt v10.28-r3; r5 ist Current Test.
 
-**Stable / Latest:** 10.28-r3, exakte Quelle `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 unveränderte Assets, prerelease=false, GitHub Latest; Promotion #47406626938 SUCCESS. **Current Test:** v10.28-r5, exakte Quelle `0e225accbfcf37a19fffc6e6608a8e1e351967e7`, 8 Assets, prerelease=true; START 1918/1918 + Plattform-/Security-Gates PASS; Publisher #47532974349 SUCCESS.
+**Stable / Latest:** 10.28-r3, exakte Quelle `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 unveränderte Assets, prerelease=false, GitHub Latest; Promotion #47406626938 SUCCESS. **Current Test:** v10.28-r6, exakte Quelle `b67b9b5a1019d84afdb2fa5533aa712003bd3b6c`, 8 Assets, prerelease=true; START 1924/1924 + Plattform-/Security-Gates PASS; Publisher #47541771131 SUCCESS.
 
 ## 10.28-r4 — Architektur der Dauerwerte
 - Sieben Hilfsfunktionen für Dauerwerte wurden aus `main.py` nach `src/taxo/duration_values.py` verschoben.

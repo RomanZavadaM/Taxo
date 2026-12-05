@@ -1,7 +1,7 @@
 # Taxo / Driver Worktime
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **릴리스 상태 — 2026-12-05:** Stable/Latest는 **v10.28-r3**입니다. Current Test는 **v10.28-r5**, exact product source `0e225accbfcf37a19fffc6e6608a8e1e351967e7`, 8 assets이며 START 1918/1918, Windows/Windows 7/macOS Intel+ARM, Defender/integrity가 모두 PASS이고 publisher #47532974349 SUCCESS입니다. r5는 보고서 UX를 **형식 선택 → 하나의 «저장…» 동작**으로 통일합니다. P-5, 차량 문서 상태, 근무시간 보고서에 적용되며 P-5의 «마지막 파일 열기»도 선택한 형식을 따릅니다. Control №340 명칭도 통일했습니다. 계산, DB/schema, plan/fact, storage/backup, 파일명 helper와 navigation route는 변경하지 않습니다.
+> **릴리스 상태 — 2026-12-05:** Stable/Latest는 **v10.28-r3**입니다. Current Test는 **v10.28-r6**, exact product source `b67b9b5a1019d84afdb2fa5533aa712003bd3b6c`, 8 assets이며 START 1924/1924, Windows/Windows 7/macOS Intel+ARM, Defender/integrity가 모두 PASS이고 publisher #47541771131 SUCCESS입니다. r6는 인사 영역의 중복 최상위 진입점을 제거합니다. 보이는 진입점은 **«직원»** 하나이며 내부에서 **등록부 / 계획 / 근무표 / 보고서**로 이동합니다. 운전자 일정은 직원 → 계획에서 계속 열 수 있습니다. legacy/core/service route는 유지됩니다. DB/schema, plan/fact, 계산, storage/backup, 보고서 내용, 파일명 helper, 공식 양식은 변경되지 않습니다.
 <!-- TAXO_RELEASE_STATE_END -->
 
 🇺🇦 [Українська](../../README.md) · 🇬🇧 [English](README.en.md) · 🇩🇪 [Deutsch](README.de.md) · 🇪🇸 [Español](README.es.md) · 🇫🇷 [Français](README.fr.md) · 🇰🇷 [한국어](README.ko.md) · 🇯🇵 [日本語](README.ja.md) · 🇨🇳 [简体中文](README.zh-CN.md)
@@ -12,9 +12,13 @@ Taxo는 운송 사업자를 위한 데스크톱 시스템입니다. 직원과 �
 
 **Stable / Latest:** [Taxo 10.28-r3](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r3), exact product source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 변경 없는 8 assets, prerelease=false, GitHub Latest; promotion #47406626938 SUCCESS.
 
-**Current Test:** 더 최신의 별도 Current Test는 없으며 10.28-r3이 Stable/Latest입니다.
+**Current Test:** [Taxo 10.28-r6](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r6), exact product source `b67b9b5a1019d84afdb2fa5533aa712003bd3b6c`, 8 assets, prerelease=true; START 1924/1924, Windows/Windows 7/macOS Intel+ARM 및 Defender/integrity PASS, publisher #47541771131 SUCCESS. Stable/Latest는 v10.28-r3으로 유지됩니다.
 
 **이전 Stable / rollback:** v10.27-r4는 immutable 상태로 유지됩니다.
+
+## 10.28-r6 변경 사항
+
+10.28-r6는 Issue #164의 제한된 UX 단계입니다. 인사 영역의 최상위에는 **직원** 진입점 하나만 보이며 내부에서 **등록부 / 계획 / 근무표 / 보고서**를 전환합니다. 기존 운전자 일정은 **직원 → 계획**에서 계속 사용할 수 있습니다. 호환성을 위해 legacy/core/service route는 내부에 유지합니다. DB/schema, plan/fact, 근무시간 계산, storage/backup, 보고서 내용, 파일명 helper 및 공식 양식은 변경되지 않습니다. Issue #164는 이후 단순/고급 모드 분리와 수동 UI 승인 작업을 위해 열어 둡니다.
 
 ## 10.28-r3 변경 사항
 
@@ -67,9 +71,9 @@ Taxo 10.27-r4는 애플리케이션 UI를 **우크라이나어, 영어, 독일�
 
 저장되는 업무 값의 기준 언어는 계속 우크라이나어입니다. 현지화는 표시 계층에만 적용되며 SQLite 값, 계획/실적 데이터 또는 사용자 파일을 다시 쓰지 않습니다. Windows 및 Windows 7 설치 프로그램도 동일한 8개 언어를 지원합니다. 현재 사용자/관리자 문서는 모든 프로젝트 언어로 유지됩니다.
 
-## 다운로드 — Stable 10.27-r4
+## 다운로드 — Stable 10.28-r3
 
-[START ZIP](https://github.com/RomanZavadaM/Taxo/releases/download/v10.27-r4/Taxo_v10_27_candidate_r4_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.27-r4/SHA256SUMS_v10_27_r4.txt) · [전체 릴리스](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4)
+[START ZIP](https://github.com/RomanZavadaM/Taxo/releases/download/v10.28-r3/Taxo_v10_28_candidate_r3_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.28-r3/SHA256SUMS_v10_28_r3.txt) · [전체 릴리스](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r3)
 
 ## 데이터와 문서
 

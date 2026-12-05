@@ -1,10 +1,15 @@
 # 인사 작업
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **릴리스 상태 — 2026-12-05:** Stable/Latest는 **v10.28-r3**입니다. Current Test는 **v10.28-r5**, exact product source `0e225accbfcf37a19fffc6e6608a8e1e351967e7`, 8 assets이며 START 1918/1918, Windows/Windows 7/macOS Intel+ARM, Defender/integrity가 모두 PASS이고 publisher #47532974349 SUCCESS입니다. r5는 보고서 UX를 **형식 선택 → 하나의 «저장…» 동작**으로 통일합니다. P-5, 차량 문서 상태, 근무시간 보고서에 적용되며 P-5의 «마지막 파일 열기»도 선택한 형식을 따릅니다. Control №340 명칭도 통일했습니다. 계산, DB/schema, plan/fact, storage/backup, 파일명 helper와 navigation route는 변경하지 않습니다.
+> **릴리스 상태 — 2026-12-05:** Stable/Latest는 **v10.28-r3**입니다. Current Test는 **v10.28-r6**, exact product source `b67b9b5a1019d84afdb2fa5533aa712003bd3b6c`, 8 assets이며 START 1924/1924, Windows/Windows 7/macOS Intel+ARM, Defender/integrity가 모두 PASS이고 publisher #47541771131 SUCCESS입니다. r6는 인사 영역의 중복 최상위 진입점을 제거합니다. 보이는 진입점은 **«직원»** 하나이며 내부에서 **등록부 / 계획 / 근무표 / 보고서**로 이동합니다. 운전자 일정은 직원 → 계획에서 계속 열 수 있습니다. legacy/core/service route는 유지됩니다. DB/schema, plan/fact, 계산, storage/backup, 보고서 내용, 파일명 helper, 공식 양식은 변경되지 않습니다.
 <!-- TAXO_RELEASE_STATE_END -->
 
-## Current Test 10.28-r5의 P-5
+## Current Test 10.28-r6의 인사 탐색
+
+최상위 **직원** 진입점 하나를 사용합니다. 내부에서 **등록부 / 계획 / 근무표 / 보고서** 사이를 전환할 수 있습니다. 기존 운전자 일정은 **직원 → 계획**에서 계속 열 수 있습니다. 호환성을 위해 legacy/core/service route는 내부에 유지되며 직원 데이터, plan/fact 규칙과 계산은 변경되지 않습니다.
+
+
+## Current Test 10.28-r6의 P-5
 
 인사 → 보고서에서 **PDF — 인쇄용** 또는 **Excel — 편집용**을 선택하고 하나의 **저장…** 버튼을 사용합니다. **마지막 파일 열기**는 선택한 형식을 따릅니다. P-5 데이터, plan/fact 대체 규칙과 보고서 내용은 변경되지 않습니다.
 

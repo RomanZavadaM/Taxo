@@ -1,13 +1,18 @@
 # Робота з персоналом — Taxo Stable 10.28-r3
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **Стан релізів — 05.12.2026:** Stable/Latest — **v10.28-r3**. Current Test — **v10.28-r5**, exact product source `0e225accbfcf37a19fffc6e6608a8e1e351967e7`, 8 assets; START 1918/1918, Windows/Windows 7/macOS Intel+ARM та Defender/integrity — PASS; publisher #47532974349 SUCCESS. r5 уніфікує звіти: **вибір формату → одна дія «Зберегти…»** для П-5, звіту документів ТЗ і робочих report bars; у П-5 одна дія «Відкрити останній»; назву Контролю №340 вирівняно. Розрахунки, DB/schema, plan/fact, storage/backup, filename helpers та navigation routes не змінені.
+> **Стан релізів — 05.12.2026:** Stable/Latest — **v10.28-r3**. Current Test — **v10.28-r6**, exact product source `b67b9b5a1019d84afdb2fa5533aa712003bd3b6c`, 8 assets; START 1924/1924, Windows/Windows 7/macOS Intel+ARM та Defender/integrity — PASS; publisher #47541771131 SUCCESS. r6 прибирає дубльовані верхньорівневі входи кадрового блоку: видимим входом лишається **«Працівники»**, а всередині доступні **Реєстр / Планування / Табель / Звіти**; «Графік водіїв» відкривається через Працівники → Планування. Legacy/core/service routes збережені. DB/schema, plan/fact, розрахунки, storage/backup, report content, filename helpers та офіційні форми не змінені.
 <!-- TAXO_RELEASE_STATE_END -->
 
-## П-5 у Current Test 10.28-r5
+## Навігація персоналу у Current Test 10.28-r6
+
+Використовуйте один верхньорівневий вхід **«Працівники»**. Усередині перемикайтесь між **Реєстр / Планування / Табель / Звіти**. Чинний спеціалізований **«Графік водіїв»** відкривається через **Працівники → Планування**. Legacy/core/service routes збережені внутрішньо для сумісності; кадрові дані, plan/fact і розрахунки не змінені.
+
+
+## П-5 у Current Test 10.28-r6
 
 У «Персонал → Звіти» для П-5 виберіть формат **PDF — для друку** або **Excel — для редагування** і натисніть одну кнопку **«Зберегти…»**. **«Відкрити останній»** працює для поточного вибраного формату. Дані, правила підстановки plan/fact і зміст П-5 не змінені.
-> **Актуально 05.12.2026:** Stable/Latest — **10.28-r3**, exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 assets, prerelease=false, GitHub Latest. Current Test — **10.28-r5**, exact source `0e225accbfcf37a19fffc6e6608a8e1e351967e7`, 8 assets, prerelease=true; START 1918/1918 + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; publisher #47532974349 SUCCESS.
+> **Актуально 05.12.2026:** Stable/Latest — **10.28-r3**, exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 assets, prerelease=false, GitHub Latest. Current Test — **10.28-r6**, exact source `b67b9b5a1019d84afdb2fa5533aa712003bd3b6c`, 8 assets, prerelease=true; START 1924/1924 + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; publisher #47541771131 SUCCESS.
 
 > **Stable 10.28-r3:** кадрова логіка цього розділу не змінювалася. Захист редагування учасників наказу, доданий у 10.27-r4, не змінює кадрові дані.
 

@@ -1,10 +1,15 @@
 # 人员管理
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **版本状态 — 2026-12-05：** Stable/Latest 为 **v10.28-r3**。Current Test 为 **v10.28-r5**，exact product source `0e225accbfcf37a19fffc6e6608a8e1e351967e7`，共 8 个 assets；START 1918/1918、Windows/Windows 7/macOS Intel+ARM、Defender/integrity 均 PASS，publisher #47532974349 SUCCESS。r5 将报表 UX 统一为 **选择格式 → 一个“保存…”操作**，适用于 P-5、车辆文档状态和工时报表；P-5 的“打开上一个”按当前所选格式工作；Control №340 用语也统一。计算、DB/schema、plan/fact、storage/backup、文件名 helper 和 navigation route 均未改变。
+> **版本状态 — 2026-12-05：** Stable/Latest 为 **v10.28-r3**。Current Test 为 **v10.28-r6**，exact product source `b67b9b5a1019d84afdb2fa5533aa712003bd3b6c`，共 8 个 assets；START 1924/1924、Windows/Windows 7/macOS Intel+ARM、Defender/integrity 均 PASS，publisher #47541771131 SUCCESS。r6 移除人员模块重复的顶层入口：只保留一个可见的 **“员工”** 入口，内部提供 **登记 / 计划 / 工时表 / 报表** 导航；驾驶员排班仍可通过 员工 → 计划 打开。legacy/core/service route 均保留。DB/schema、plan/fact、计算、storage/backup、报表内容、文件名 helper 和官方表单均未改变。
 <!-- TAXO_RELEASE_STATE_END -->
 
-## Current Test 10.28-r5 的 P-5
+## Current Test 10.28-r6 的人员导航
+
+使用唯一的顶层 **员工** 入口。在其中可切换 **登记 / 计划 / 工时表 / 报表**。现有驾驶员排班仍可通过 **员工 → 计划** 打开。为兼容性保留内部 legacy/core/service route；员工数据、plan/fact 规则和计算均未改变。
+
+
+## Current Test 10.28-r6 的 P-5
 
 在 人员 → 报表 中选择 **PDF — 用于打印** 或 **Excel — 用于编辑**，然后使用一个 **保存…**。**打开上一个** 按所选格式工作。P-5 数据、plan/fact 替代规则和报表内容均未改变。
 

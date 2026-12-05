@@ -2893,3 +2893,16 @@
 - Stable/Latest remains v10.28-r3; Current Test remains v10.28-r5; exact product source `0e225accbfcf37a19fffc6e6608a8e1e351967e7`, tag and 8 assets unchanged.
 - Recovery marked CLOSED / COMPLETE. Required post-marker same-folder refresh/read-back remains mirror verification only.
 - No 10.28-r6 product code started.
+
+
+## 05.12.2026 — 10.28-r6 Current Test published
+
+- Issue #164 bounded navigation slice completed: one visible top-level «Працівники» entry; internal Реєстр / Планування / Табель / Звіти; existing driver schedule through Працівники → Планування; legacy/core/service routes preserved.
+- Product PR #851 merged as `4a408a0409a55c2111016bf1cae38051d308d876`; release-finalization PR #852 produced exact immutable product source `b67b9b5a1019d84afdb2fa5533aa712003bd3b6c`.
+- Exact-source START #47540355765 — 1924/1924 PASS.
+- Windows #47540355856 / Win7 #47540355722 / macOS #47540355794 — SUCCESS; Windows/Win7 Defender + post-scan integrity PASS.
+- Publisher-trigger PR #853 merged as `330c10474f96e8dddcb4a38c82c791692f472a20`; publisher #47541771131 SUCCESS.
+- `v10.28-r6`: prerelease=true, exactly 8 canonical assets, exact tag target `b67b9b5a1019d84afdb2fa5533aa712003bd3b6c`.
+- Stable/Latest remains v10.28-r3; `.release/stable-current=r3`, `.release/full-current=r6`.
+- Parallel duplicate publisher-trigger PR #854 was reconciled and closed without merge after #853 had already published r6.
+- Public multilingual documentation/recovery synchronization started; no r7 product work before recovery closeout.

@@ -1,7 +1,7 @@
 # Taxo / Driver Worktime
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **Estado de versión — 05.12.2026:** Stable/Latest es **v10.28-r3**. Current Test es **v10.28-r5**, fuente exacta `0e225accbfcf37a19fffc6e6608a8e1e351967e7`, 8 assets; START 1918/1918, Windows/Windows 7/macOS Intel+ARM y Defender/integridad están PASS; publisher #47532974349 SUCCESS. r5 unifica los informes: **elegir formato → una acción «Guardar…»** para P-5, estado de documentos del vehículo e informes de jornada; P-5 usa una sola acción «Abrir el último»; se unifica el nombre Control №340. No cambian cálculos, DB/esquema, plan/fact, storage/backup, helpers de nombre ni rutas de navegación.
+> **Estado de versión — 05.12.2026:** Stable/Latest es **v10.28-r3**. Current Test es **v10.28-r6**, fuente exacta `b67b9b5a1019d84afdb2fa5533aa712003bd3b6c`, 8 assets; START 1924/1924, Windows/Windows 7/macOS Intel+ARM y Defender/integridad están PASS; publisher #47541771131 SUCCESS. r6 elimina entradas duplicadas de nivel superior del área de personal: queda una sola entrada visible **«Personal»**, con navegación local **Registro / Planificación / Parte de horas / Informes**; el horario de conductores sigue en Personal → Planificación. Se conservan las rutas legacy/core/service. No cambian DB/esquema, plan/fact, cálculos, storage/backup, contenido de informes, helpers de nombre ni formularios oficiales.
 <!-- TAXO_RELEASE_STATE_END -->
 
 🇺🇦 [Українська](../../README.md) · 🇬🇧 [English](README.en.md) · 🇩🇪 [Deutsch](README.de.md) · 🇪🇸 [Español](README.es.md) · 🇫🇷 [Français](README.fr.md) · 🇰🇷 [한국어](README.ko.md) · 🇯🇵 [日本語](README.ja.md) · 🇨🇳 [简体中文](README.zh-CN.md)
@@ -12,9 +12,13 @@ Taxo es un sistema de escritorio para empresas de transporte: personal y vehícu
 
 **Stable / Latest:** [Taxo 10.28-r3](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r3), fuente exacta del producto `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 assets sin cambios, prerelease=false, GitHub Latest; promoción #47406626938 SUCCESS.
 
-**Current Test:** no hay un Current Test separado más reciente; 10.28-r3 es Stable/Latest.
+**Current Test:** [Taxo 10.28-r6](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r6), fuente exacta del producto `b67b9b5a1019d84afdb2fa5533aa712003bd3b6c`, 8 assets, prerelease=true; START 1924/1924, Windows/Windows 7/macOS Intel+ARM y Defender/integridad PASS; publisher #47541771131 SUCCESS. Stable/Latest permanece en v10.28-r3.
 
 **Stable anterior / rollback:** v10.27-r4 permanece inmutable.
+
+## Cambios en 10.28-r6
+
+10.28-r6 es un paso UX acotado de Issue #164. El área de personal tiene ahora una sola entrada visible de nivel superior, **Personal**, con navegación interna **Registro / Planificación / Parte de horas / Informes**. El horario de conductores existente sigue disponible mediante **Personal → Planificación**. Las rutas legacy/core/service se conservan internamente por compatibilidad. No cambian DB/esquema, plan/fact, cálculos de jornada, storage/backup, contenido de informes, helpers de nombre ni formularios oficiales. Issue #164 sigue abierto para la separación posterior Simple/Avanzado y la aceptación manual de UI.
 
 ## Cambios en 10.28-r3
 
@@ -63,9 +67,9 @@ Taxo 10.27-r4 ofrece la interfaz de la aplicación en **ucraniano, inglés, alem
 
 El ucraniano sigue siendo el idioma canónico de los valores de negocio almacenados. La localización solo afecta a la presentación: no reescribe valores de SQLite, datos plan/real ni archivos del usuario. Los instaladores de Windows y Windows 7 admiten los mismos ocho idiomas. La documentación actual de usuario y administración se mantiene en todos los idiomas del proyecto.
 
-## Descargas — Stable 10.27-r4
+## Descargas — Stable 10.28-r3
 
-[START ZIP](https://github.com/RomanZavadaM/Taxo/releases/download/v10.27-r4/Taxo_v10_27_candidate_r4_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.27-r4/SHA256SUMS_v10_27_r4.txt) · [Release completo](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4)
+[START ZIP](https://github.com/RomanZavadaM/Taxo/releases/download/v10.28-r3/Taxo_v10_28_candidate_r3_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.28-r3/SHA256SUMS_v10_28_r3.txt) · [Release completo](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r3)
 
 ## Datos y documentación
 
