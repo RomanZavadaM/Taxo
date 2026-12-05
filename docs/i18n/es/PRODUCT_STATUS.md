@@ -1,6 +1,6 @@
 # Taxo — estado del producto
 
-<!-- TAXO_RELEASE_STATE_START -->->
+<!-- TAXO_RELEASE_STATE_START -->
 > **Estado de versión — 05.12.2026:** Stable/Latest es **v10.28-r3**. Current Test es **v10.28-r6**, fuente exacta `b67b9b5a1019d84afdb2fa5533aa712003bd3b6c`, 8 assets; START 1924/1924, Windows/Windows 7/macOS Intel+ARM y Defender/integridad están PASS; publisher #47541771131 SUCCESS.
 <!-- TAXO_RELEASE_STATE_END -->
 
@@ -12,7 +12,7 @@
 - Contenido/cálculos, DB/esquema, plan/fact, storage/backup, helpers de nombre y rutas de navegación no cambian.
 - Stable/Latest sigue en v10.28-r3; r5 es Current Test.
 
-**Stable / Latest:** 10.28-r3, fuente exacta `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 assets sin cambios, prerelease=false, GitHub Latest; promoción #47406626938 SUCCESS. **Current Test:** v10.28-r5, fuente exacta `0e225accbfcf37a19fffc6e6608a8e1e351967e7`, 8 assets, prerelease=true; START 1918/1918 + controles de plataforma/seguridad PASS; publisher #47532974349 SUCCESS.
+**Stable / Latest:** 10.28-r3, fuente exacta `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 assets sin cambios, prerelease=false, GitHub Latest; promoción #47406626938 SUCCESS. **Current Test:** v10.28-r6, fuente exacta `b67b9b5a1019d84afdb2fa5533aa712003bd3b6c`, 8 assets, prerelease=true; START 1924/1924 + controles de plataforma/seguridad PASS; publisher #47541771131 SUCCESS.
 
 ## 10.28-r4 — arquitectura de duración
 - Siete helpers de duración se movieron de `main.py` a `src/taxo/duration_values.py`.

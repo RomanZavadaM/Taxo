@@ -1,10 +1,10 @@
 # Trabajo con personal
 
-<!-- TAXO_RELEASE_STATE_START -->->
+<!-- TAXO_RELEASE_STATE_START -->
 > **Estado de versión — 05.12.2026:** Stable/Latest es **v10.28-r3**. Current Test es **v10.28-r6**, fuente exacta `b67b9b5a1019d84afdb2fa5533aa712003bd3b6c`, 8 assets; START 1924/1924, Windows/Windows 7/macOS Intel+ARM y Defender/integridad están PASS; publisher #47541771131 SUCCESS.
 <!-- TAXO_RELEASE_STATE_END -->
 
-## P-5 en Current Test 10.28-r5
+## P-5 en Current Test 10.28-r6
 
 En Personal → Informes, elija **PDF — para imprimir** o **Excel — para editar** y use una sola acción **Guardar…**. **Abrir el último** sigue el formato seleccionado. Los datos P-5, reglas plan/fact y contenido no cambian.
 

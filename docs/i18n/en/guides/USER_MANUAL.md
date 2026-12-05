@@ -1,10 +1,10 @@
 # Taxo user manual
 
-<!-- TAXO_RELEASE_STATE_START -->->
+<!-- TAXO_RELEASE_STATE_START -->
 > **Release state — 2026-12-05:** Stable/Latest is **v10.28-r3**. Current Test is **v10.28-r6**, exact product source `b67b9b5a1019d84afdb2fa5533aa712003bd3b6c`, 8 assets; START 1924/1924, Windows/Windows 7/macOS Intel+ARM and Defender/integrity all PASS; publisher #47541771131 SUCCESS.
 <!-- TAXO_RELEASE_STATE_END -->
 
-## Current Test 10.28-r5 — unified report saving
+## Current Test 10.28-r6 — unified report saving
 
 For P-5, **Vehicle document status**, and work-timesheet reports, first choose **PDF — for printing** or **Excel — for editing**, then use one **Save…** action. In P-5, **Open last** opens the latest file for the currently selected format. Control №340 save dialogs no longer call the document “analysis №340”. Report contents and calculations are unchanged.
 

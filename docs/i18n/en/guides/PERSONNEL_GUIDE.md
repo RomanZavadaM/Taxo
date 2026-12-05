@@ -1,10 +1,10 @@
 # Working with personnel
 
-<!-- TAXO_RELEASE_STATE_START -->->
+<!-- TAXO_RELEASE_STATE_START -->
 > **Release state — 2026-12-05:** Stable/Latest is **v10.28-r3**. Current Test is **v10.28-r6**, exact product source `b67b9b5a1019d84afdb2fa5533aa712003bd3b6c`, 8 assets; START 1924/1924, Windows/Windows 7/macOS Intel+ARM and Defender/integrity all PASS; publisher #47541771131 SUCCESS.
 <!-- TAXO_RELEASE_STATE_END -->
 
-## P-5 in Current Test 10.28-r5
+## P-5 in Current Test 10.28-r6
 
 In Personnel → Reports, choose **PDF — for printing** or **Excel — for editing** and use one **Save…** button. **Open last** follows the selected format. P-5 data, plan/fact substitution rules and report contents are unchanged.
 
