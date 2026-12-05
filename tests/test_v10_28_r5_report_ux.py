@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""10.28-r5 — consistent report save UX for Issue #164."""
+"""10.28-r6 — consistent report save UX for Issue #164."""
 
 from pathlib import Path
 
@@ -14,11 +14,11 @@ def read(path):
 
 
 def test_candidate_identity_and_stable_boundary():
-    assert main.APP_VERSION == "10.28-r5"
-    assert read("VERSION.txt") == "Version: 10.28-r5\n"
+    assert main.APP_VERSION == "10.28-r6"
+    assert read("VERSION.txt") == "Version: 10.28-r6\n"
     assert read(".release/full-current") == "10.28-r5\n"
     assert read(".release/stable-current") == "10.28-r3\n"
-    assert "Taxo 10.28-r5" in read("START.bat")
+    assert "Taxo 10.28-r6" in read("START.bat")
 
 
 def test_p5_uses_one_format_selector_one_save_and_one_open_last():
@@ -87,8 +87,8 @@ def test_feature_loss_gate_documents_intentional_button_consolidation():
 
 
 def test_release_notes_capture_r5_scope():
-    notes = read("docs/releases/RELEASE_NOTES_v10.28-r5.md")
-    assert "Taxo 10.28-r5" in notes
+    notes = read("docs/releases/RELEASE_NOTES_v10.28-r6.md")
+    assert "Taxo 10.28-r6" in notes
     assert "П-5" in notes
     assert "Стан документів транспортних засобів" in notes
     assert "Контроль №340" in notes
