@@ -54,7 +54,7 @@ class _App(tk.Tk):
 
 
 class VehicleDocumentReportSmallViewportProbeTests(TestCase):
-    def test_candidate_identity_is_r8_before_full_marker_finalization(self):
+    def test_release_identity_is_r8_after_full_marker_finalization(self):
         root = Path(__file__).resolve().parents[1]
         self.assertEqual(
             (root / "VERSION.txt").read_text("utf-8"),
@@ -66,7 +66,7 @@ class VehicleDocumentReportSmallViewportProbeTests(TestCase):
         )
         self.assertEqual(
             (root / ".release" / "full-current").read_text("utf-8"),
-            "10.28-r7\n",
+            "10.28-r8\n",
         )
         self.assertEqual(
             (root / ".release" / "stable-current").read_text("utf-8"),

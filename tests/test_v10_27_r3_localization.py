@@ -22,7 +22,7 @@ class LocalizationR3Tests(unittest.TestCase):
     def test_candidate_identity_and_stable_boundary(self):
         self.assertEqual(main.APP_VERSION, "10.28-r8")
         self.assertEqual((ROOT / "VERSION.txt").read_text("utf-8"), "Version: 10.28-r8\n")
-        self.assertEqual((ROOT / ".release" / "full-current").read_text("utf-8"), "10.28-r7\n")
+        self.assertEqual((ROOT / ".release" / "full-current").read_text("utf-8"), "10.28-r8\n")
         self.assertEqual((ROOT / ".release" / "stable-current").read_text("utf-8"), "10.28-r3\n")
 
     def test_all_project_locales_are_built_in(self):

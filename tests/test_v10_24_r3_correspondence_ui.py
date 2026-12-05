@@ -104,7 +104,7 @@ class CorrespondenceUiR3Tests(unittest.TestCase):
         self.assertIn("correspondence_feature.py", start)
         self.assertEqual(
             (root / ".release" / "full-current").read_text("utf-8"),
-            "10.28-r7\n",
+            "10.28-r8\n",
         )
 
     def setUp(self):

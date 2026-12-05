@@ -117,7 +117,7 @@ class R7TachographCatalogSourceTests(unittest.TestCase):
         )
         self.assertEqual(
             (ROOT / ".release" / "full-current").read_text("utf-8"),
-            "10.28-r7\n",
+            "10.28-r8\n",
         )
         self.assertEqual(
             (ROOT / ".release" / "stable-current").read_text("utf-8"),

@@ -49,3 +49,17 @@ PR #864, final head `b6d294b5a1188d837dbaf9971838b745701bb499`, merged to main a
 ## Межа #556
 
 Ця ревізія закриває один конкретний viewport regression. **Issue #556 лишається OPEN** для physical/manual DPI 100/125/150%, 1024×768/1366×768, повної open→change→cancel→save→reopen матриці, keyboard/focus та єдиної політики незбережених змін.
+
+
+## Candidate gate — підтверджено
+
+Release-candidate PR #865, final head `5decce8849db1d75b587e8d28a0c613dab4b485c`, merged to main as `c0c7a69a335952f893ac81ef969c40cd10e810ec`:
+
+- START #47562040171 — **1931/1931 PASS**;
+- Windows #47562040122 — **SUCCESS**, Defender/integrity PASS;
+- Windows 7 #47562040115 — **SUCCESS**, Defender/integrity PASS;
+- macOS #47562040134 — **ARM64 + x86_64 SUCCESS**.
+
+## Release finalization
+
+Окремий finalization синхронізує `.release/full-current = 10.28-r8` і залежні release guards. Stable/Latest лишається **v10.28-r3**. Merge commit finalization PR є immutable exact product source; після merge він має окремо пройти exact-source START/Windows/Windows 7/macOS + Defender/integrity gate перед публікацією Current Test `v10.28-r8`.
