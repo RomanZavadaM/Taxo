@@ -24,9 +24,9 @@ class BriefingQuarterViewR2PrepTests(unittest.TestCase):
     def test_candidate_identity_and_package_guard(self):
         root = Path(__file__).resolve().parents[1]
         self.assertEqual((root / "VERSION.txt").read_text("utf-8"), "Version: 10.28-r8\n")
-        self.assertIn('APP_VERSION = "10.28-r7"', (root / "main.py").read_text("utf-8"))
+        self.assertIn('APP_VERSION = "10.28-r8"', (root / "main.py").read_text("utf-8"))
         start = (root / "START.bat").read_text("utf-8")
-        self.assertIn("Taxo 10.28-r7 - START", start)
+        self.assertIn("Taxo 10.28-r8 - START", start)
         self.assertIn("briefing_quarter_view.py", start)
         self.assertEqual((root / ".release" / "full-current").read_text("utf-8"), "10.28-r7\n")
         self.assertEqual((root / ".release" / "stable-current").read_text("utf-8"), "10.28-r3\n")
