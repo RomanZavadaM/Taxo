@@ -1,7 +1,7 @@
 # Taxo 管理ガイド
 
-<!-- TAXO_RELEASE_STATE_START -->
-> **リリース状態 — 2026-12-05:** Stable/Latest は **v10.28-r3** です。Current Test は **v10.28-r5**、exact product source `0e225accbfcf37a19fffc6e6608a8e1e351967e7`、8 assets で、START 1918/1918、Windows/Windows 7/macOS Intel+ARM、Defender/integrity はすべて PASS、publisher #47532974349 SUCCESS です。r5 はレポート UX を **形式を選択 → 1つの「保存…」操作**に統一します。P-5、車両文書状態、勤務時間レポートが対象で、P-5 の「最後を開く」も選択形式に従います。Control №340 の表記も統一しました。計算、DB/schema、plan/fact、storage/backup、ファイル名 helper、navigation route は変更していません。
+<!-- TAXO_RELEASE_STATE_START -->->
+> **リリース状態 — 2026-12-05:** Stable/Latest は **v10.28-r3** です。Current Test は **v10.28-r6**、exact product source `b67b9b5a1019d84afdb2fa5533aa712003bd3b6c`、8 assets で、START 1924/1924、Windows/Windows 7/macOS Intel+ARM、Defender/integrity はすべて PASS、publisher #47541771131 SUCCESS.
 <!-- TAXO_RELEASE_STATE_END -->
 
 ワークスペースにはすべての変更可能データがあり、プログラムファイルと分離します。ローカル、SMB/NAS、同期フォルダーを利用できますが、ロック規則に従い同時に一つの Taxo だけが所有します。
