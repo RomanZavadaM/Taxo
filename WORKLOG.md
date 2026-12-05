@@ -2867,3 +2867,16 @@
 - Post-merge exact-source runs: START #47531133928, Windows #47531133919, Win7 #47531133894, macOS #47531133896.
 - At this marker v10.28-r5 is NOT yet published; published Current Test remains v10.28-r4, Stable remains v10.28-r3.
 - Stop-rule: no new product revision before r5 publisher + docs/recovery/Drive closeout.
+
+
+## 05.12.2026 — 10.28-r5 Current Test published; recovery sync
+
+- Issue #164 bounded UX slice implemented without navigation cleanup.
+- Product PR #843 merged as `7619b26772fde44ea2388252645b953199b9ef8d`; release-finalization PR #844 produced exact product source `0e225accbfcf37a19fffc6e6608a8e1e351967e7`.
+- r5 scope: P-5 format selector + one Save + one Open-last; vehicle-document report one format selector + one Save; selected-person and legacy work report bars one format selector + one Save; Control №340 terminology normalized.
+- Exact-source START #47531133928 — 1918/1918 PASS.
+- Windows #47531133919 / Win7 #47531133894 / macOS #47531133896 — SUCCESS; Windows/Win7 Defender + post-scan integrity PASS.
+- Test publisher #47532974349 — SUCCESS; `v10.28-r5` prerelease=true, exactly 8 assets, tag target `0e225accbfcf37a19fffc6e6608a8e1e351967e7`.
+- Stable/Latest remains v10.28-r3; `.release/stable-current=r3`, `.release/full-current=r5`.
+- Chat input-stream interruption occurred after publication; live reconciliation recovered the actual published state from GitHub rather than repeating release work.
+- Public multilingual documentation/recovery synchronization started; no r6 product code.

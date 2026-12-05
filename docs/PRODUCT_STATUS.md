@@ -1,6 +1,16 @@
 # Taxo — стан продукту
 
-**Актуально 04.12.2026:** Stable/Latest — **v10.28-r3**, exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 assets, prerelease=false, GitHub Latest. Current Test — **v10.28-r4**, exact source `2e08336a507d2599d666b3354870964e8a7f40df`, 8 assets, prerelease=true; START 1918/1918 + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; publisher #47425411982 SUCCESS.
+**Актуально 05.12.2026:** Stable/Latest — **v10.28-r3**, exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 assets, prerelease=false, GitHub Latest. Current Test — **v10.28-r5**, exact source `0e225accbfcf37a19fffc6e6608a8e1e351967e7`, 8 assets, prerelease=true; START 1918/1918 + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; publisher #47532974349 SUCCESS.
+
+## 10.28-r5 — уніфікація звітів і термінів
+- Issue #164, bounded UX slice.
+- П-5: один selector формату + одна `Зберегти…` + одна `Відкрити останній`.
+- Vehicle document report: selector формату + одна `Зберегти…`.
+- Selected-person та legacy work report bars: selector формату + одна `Зберегти…`.
+- Контроль №340: user-facing save wording вирівняний до однієї назви.
+- Report calculations/content, DB/schema, plan/fact, storage/backup, filename helpers і navigation routes не змінені.
+- Дубльовані входи лишаються окремим наступним #164 slice.
+- Stable/Latest лишається v10.28-r3; r5 — Current Test prerelease.
 
 ## 10.28-r4 — перетворення тривалості
 - Issue #290, behavior-preserving architecture slice.

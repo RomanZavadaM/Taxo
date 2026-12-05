@@ -44,13 +44,14 @@
 
 ## Перевірка
 
-Початковий r5 candidate PR #843, head `3c8afe0566b1c5ea9e4fb1578a5ebb7451a80930`:
-- START — **1918/1918 PASS**;
-- Windows — SUCCESS; Defender + post-scan integrity PASS;
-- Windows 7 — SUCCESS; Defender + post-scan integrity PASS;
-- macOS arm64 + x86_64 — SUCCESS.
+Остаточний exact product source: `0e225accbfcf37a19fffc6e6608a8e1e351967e7`.
 
-Остаточний exact-source SHA та publisher evidence фіксуються після завершення release-finalization CI.
+- START #47531133928 — **1918/1918 PASS**;
+- Windows #47531133919 — SUCCESS; Defender + post-scan integrity PASS;
+- Windows 7 #47531133894 — SUCCESS; Defender + post-scan integrity PASS;
+- macOS #47531133896 — arm64 + x86_64 SUCCESS;
+- publisher #47532974349 — SUCCESS;
+- release `v10.28-r5`: prerelease=true, draft=false, exactly 8 canonical assets, tag target `0e225accbfcf37a19fffc6e6608a8e1e351967e7`.
 
 ## Межа Stable
 

@@ -1,34 +1,30 @@
 # PROJECT_STATE — Taxo
 
-**Підтверджено 04.12.2026: Stable/Latest = v10.28-r3; Current Test = v10.28-r4.**
+**Підтверджено 05.12.2026: Stable/Latest = v10.28-r3; Current Test = v10.28-r5.**
 
-## 10.28-r5 release checkpoint — IN PROGRESS
-- product UX slice #164 is merged;
-- exact-source candidate: `0e225accbfcf37a19fffc6e6608a8e1e351967e7`;
-- `APP_VERSION/VERSION/full-current = 10.28-r5`, stable marker remains 10.28-r3;
-- published Current Test is still v10.28-r4 until r5 publisher succeeds;
-- PR-head full gate passed: START 1918/1918, Windows/Win7/macOS Intel+ARM, Defender/integrity;
-- post-merge exact-source gate is running;
-- no r6 code may start before r5 release/recovery closeout.
+## Current Test 10.28-r5
+- exact immutable product source: `0e225accbfcf37a19fffc6e6608a8e1e351967e7`;
+- 8 canonical assets; prerelease=true;
+- START #47531133928 — **1918/1918 PASS**;
+- Windows #47531133919 / Win7 #47531133894 / macOS #47531133896 — SUCCESS;
+- Windows/Win7 Defender + post-scan integrity — PASS;
+- publisher #47532974349 — SUCCESS;
+- `.release/full-current = 10.28-r5`;
+- `.release/stable-current = 10.28-r3`.
 
-### r5 scope
-- unified report-format/save flow for P-5, vehicle documents, selected-person and legacy work reports;
-- Control №340 terminology normalized;
-- no calculation/data/storage/navigation-route change.
+### r5 scope — Issue #164
+- P-5 report flow: one format selector, one `Зберегти…`, one `Відкрити останній`;
+- vehicle-document report: one format selector + one `Зберегти…`;
+- selected-person and legacy work report bars: one format selector + one `Зберегти…`;
+- Control №340 user-facing save wording normalized;
+- report content/calculations, DB/schema, plan/fact, storage/backup, filename helpers and navigation routes unchanged;
+- duplicate navigation cleanup is explicitly deferred to another revision.
 
-## Current Test 10.28-r4
-- exact immutable product source: `2e08336a507d2599d666b3354870964e8a7f40df`
-- 8 canonical assets; prerelease=true
-- START **1918/1918 PASS**
-- Windows / Windows 7 / macOS Intel+ARM — SUCCESS
-- Windows / Win7 Defender + post-scan integrity — PASS
-- publisher #47425411982 — SUCCESS
-- `.release/full-current = 10.28-r4`
-- `.release/stable-current = 10.28-r3`
-- Issue #290 behavior-preserving extraction: `hours_value_to_minutes`, `minutes_to_db_hours`, `minutes_hhmm`, `minutes_decimal`, `minutes_dual`, `hours_value_hhmm`, `signed_hours_hhmm` → `src/taxo/duration_values.py`.
-- Historical `main.<name>` access remains by import/re-export.
-- `main.py`: 15 473 → **15 414**; no-growth guard 15 414.
-- No r4 UI/business, DB/schema, plan/fact, storage/backup, user-data or official-output change.
+## Recovery 10.28-r5 TEST — IN PROGRESS
+- product/release is complete;
+- public multilingual docs sync is being completed;
+- private profile + Drive checkpoint #48 + full read-back remain required;
+- no r6 product work before recovery closure.
 
 ## Поточний Stable
 - `v10.28-r3`
