@@ -2,13 +2,15 @@
 
 - [ARCHITECTURE_INVENTORY_v10.28-r4.md](ARCHITECTURE_INVENTORY_v10.28-r4.md) — Issue #290 duration-value extraction; main 15 473 → 15 414; Current Test r4.
 
+- [Fresh audit #164 / #556 — 05.12.2026](AUDIT_164_556_2026-12-05.md) — що реально закрито, що лишилося OPEN, і два bounded candidates.
+
 ## Актуальний стан
 
 - **Stable/Latest:** [10.28-r3](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r3), exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 unchanged canonical assets, prerelease=false, GitHub Latest.
 - **Promotion:** PR #829 → `628720b4567133e53ea97a3f184a0cf1fbc8c617`; publisher #47406626938 SUCCESS; existing tag/product source/assets reused without rebuild.
 - **Exact product proof:** START 1912/1912 PASS; Windows/Win7/macOS Intel/ARM SUCCESS; Defender/integrity PASS.
 - **Previous Stable / rollback:** [10.27-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4).
-- Окремого новішого Current Test немає.
+- **Current Test:** [10.28-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r4), exact source `2e08336a507d2599d666b3354870964e8a7f40df`, 8 assets, prerelease=true.
 
 - [Поточний стан](../../PROJECT_STATE.md)
 - [Поточна контрольна точка](CHECKPOINT_CURRENT.md)

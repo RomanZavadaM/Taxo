@@ -230,6 +230,13 @@
 ## Дані й резерв
 GitHub — канонічне джерело коду/releases/checksums. Робочі дані підприємства не входять у release. Google Drive у процесі розробки використовується як незалежний резерв документації/recovery, а не коду.
 
+## Fresh audit #164/#556 — 05.12.2026
+
+- #164 remains OPEN, but current filename cleanup is largely complete. Confirmed residuals are duplicate navigation paths and inconsistent report UX (notably parallel PDF/Excel actions in P-5 and vehicle-document report).
+- #556 remains OPEN for full physical/manual DPI/platform/navigation acceptance. Original eight concrete defects from the issue body are already addressed by existing code/regressions and should not be planned again as unresolved.
+- Fresh viewport risk: vehicle-document report has fixed horizontal top/footer at minimum 900×540 and no dedicated small-viewport live gate.
+- Full evidence: `docs/maintenance/AUDIT_164_556_2026-12-05.md`.
+
 ## Далі
 Issue #769 (повна локалізація) завершений і входить у Stable 10.28-r3. Issue #289 (єдиний каталог документів) також завершений. Активні довгі лінії: #290 — поступова модульність без big-bang rewrite, #164 — ширший UX/назви, #556 — ручне UI/DPI/навігаційне приймання. Наступну продуктову ревізію обирати лише одним bounded slice після fresh live audit.
 
