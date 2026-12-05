@@ -2880,3 +2880,16 @@
 - Stable/Latest remains v10.28-r3; `.release/stable-current=r3`, `.release/full-current=r5`.
 - Chat input-stream interruption occurred after publication; live reconciliation recovered the actual published state from GitHub rather than repeating release work.
 - Public multilingual documentation/recovery synchronization started; no r6 product code.
+
+
+## 05.12.2026 — Recovery 10.28-r5 TEST CLOSED / COMPLETE
+
+- Public multilingual documentation sync #848 merged as `1c68cd63c0764b4775d09c0046dec02cf1e26ec3`.
+- Missing current-state line in document-storage guide corrected by #849 → `43de69aaf3df31cc513aa23f9075b93bde94e6bb`.
+- Private recovery readiness anchor: `ca54a5bf292f422388b47230403ffbfaf064113c`.
+- Drive checkpoint: `48_CURRENT_DOCS_2026-12-05_10.28-r5_TEST` / `1Cqme8-_SuW9iqMYzIDlsZMu0a5vo8llG`.
+- Exactly 10 standard recovery documents.
+- First full Drive read-back: **10/10 PASS**; every non-empty Google Docs paragraph matches its GitHub source in order.
+- Stable/Latest remains v10.28-r3; Current Test remains v10.28-r5; exact product source `0e225accbfcf37a19fffc6e6608a8e1e351967e7`, tag and 8 assets unchanged.
+- Recovery marked CLOSED / COMPLETE. Required post-marker same-folder refresh/read-back remains mirror verification only.
+- No 10.28-r6 product code started.
