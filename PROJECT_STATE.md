@@ -1,34 +1,36 @@
 # PROJECT_STATE — Taxo
 
-**Підтверджено 05.12.2026: Stable/Latest = v10.28-r3; Current Test = v10.28-r6.**
+**Підтверджено 05.12.2026: Stable/Latest = v10.28-r3; Current Test = v10.28-r7. Recovery r7 IN PROGRESS.**
 
-## Current Test 10.28-r6
-- exact immutable product source: `b67b9b5a1019d84afdb2fa5533aa712003bd3b6c`;
+## Current Test 10.28-r7
+- exact immutable product source: `3395ca9bdc08f9c9c5f332912d53664323b1e6c3`;
 - 8 canonical assets; prerelease=true;
-- START #47540355765 — **1924/1924 PASS**;
-- Windows #47540355856 / Win7 #47540355722 / macOS #47540355794 — SUCCESS;
+- START #47548536547 — **1929/1929 PASS**;
+- Windows #47548536597 / Win7 #47548536613 / macOS #47548536540 — SUCCESS;
 - Windows/Win7 Defender + post-scan integrity — PASS;
-- publisher #47541771131 — SUCCESS;
-- `.release/full-current = 10.28-r6`;
+- publisher #47552575001 — SUCCESS;
+- `.release/full-current = 10.28-r7`;
 - `.release/stable-current = 10.28-r3`.
 
-### r6 scope — Issue #164
-- duplicate top-level personnel entries are collapsed to one visible **«Працівники»** entry;
-- local navigation inside Personnel: **Реєстр / Планування / Табель / Звіти**;
-- existing driver schedule stays reachable through **Працівники → Планування**;
-- legacy/core/service routes are retained internally for compatibility;
-- DB/schema, plan/fact, work-time calculations, storage/backup, report contents, filename helpers and official forms are unchanged;
-- Issue #164 remains OPEN for simple/advanced mode, later legacy/service cleanup and manual UI acceptance.
+### r7 scope — Issue #164
+- menu «Розділи» exposes one canonical ordinary personnel route **Працівники → Реєстр**;
+- duplicate ordinary **Табель / Графік водіїв** entries removed from that menu only;
+- r6 sidebar/local Personnel navigation remains intact;
+- legacy/core/service routes and callbacks retained;
+- DB/schema, plan/fact, work-time calculations, storage/backup, report contents, filename helpers and official forms unchanged;
+- #164 remains OPEN; #556 and #290 remain separate.
 
-## Recovery 10.28-r6 TEST — CLOSED / COMPLETE
-- Public multilingual docs foundation: PR #855 → `f9560c68dea5b2fec2f52ed42a05cf9fdb97d48f`.
-- Private recovery anchor: `a47dcca2ac8589e82843f11d242a2d8295ddcb17`.
+## Recovery 10.28-r7 TEST — IN PROGRESS
+- Product/release source is complete and immutable.
+- Public multilingual docs sync is being completed.
+- Private `profile/taxo` + separate Drive recovery checkpoint + full read-back remain required.
+- No 10.28-r8 product work before recovery closure.
+
+## Previous recovery 10.28-r6 TEST — CLOSED / COMPLETE
+- Public multilingual docs #855/#856 completed.
+- Final private anchor: `a0a84c7eb77af38df17a1050b2569f9e7f7fc135`.
 - Drive checkpoint: `49_CURRENT_DOCS_2026-12-05_10.28-r6_TEST` / `1uLIHnKruU9eOkCDHEbUKoWwlpbpNEu2S`.
-- Exactly 10 standard recovery documents; first and repeated full source-vs-Drive read-backs **10/10 PASS**.
-- Stable/Latest remains v10.28-r3; Current Test remains v10.28-r6; product source/tag/8 assets unchanged during recovery.
-- Recovery is **CLOSED / COMPLETE**.
-- Same-folder post-marker refresh/final mirror follows as verification only.
-- No 10.28-r7 product work started during closeout.
+- Final full read-back **10/10 PASS**; TAXO_PROFILE source-vs-Drive **159/159 PASS**.
 
 ## Previous recovery 10.28-r5 TEST — CLOSED / COMPLETE
 - Public multilingual docs #848/#849/#850 completed.

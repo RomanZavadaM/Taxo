@@ -1,7 +1,7 @@
 # 人员管理
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **版本状态 — 2026-12-05：** Stable/Latest 为 **v10.28-r3**。Current Test 为 **v10.28-r6**，exact product source `b67b9b5a1019d84afdb2fa5533aa712003bd3b6c`，共 8 个 assets；START 1924/1924、Windows/Windows 7/macOS Intel+ARM、Defender/integrity 均 PASS，publisher #47541771131 SUCCESS。r6 移除人员模块重复的顶层入口：只保留一个可见的 **“员工”** 入口，内部提供 **登记 / 计划 / 工时表 / 报表** 导航；驾驶员排班仍可通过 员工 → 计划 打开。legacy/core/service route 均保留。DB/schema、plan/fact、计算、storage/backup、报表内容、文件名 helper 和官方表单均未改变。
+> **版本状态 — 2026-12-05：** Stable/Latest 为 **v10.28-r3**。Current Test 为 **v10.28-r7**，exact product source `3395ca9bdc08f9c9c5f332912d53664323b1e6c3`，共 8 个 assets；START 1929/1929、Windows/Windows 7/macOS Intel+ARM、Defender/integrity 均 PASS，publisher #47552575001 SUCCESS。r7 使 **“分区”** 菜单与人员 navigation 保持一致：普通 navigation 仅保留 **“员工”** → 登记这一条 canonical route；重复的 **“工时表”** 和 **“驾驶员排班”** section entry 仅从该菜单移除，legacy/core/service route 和实际功能仍可通过员工/compatibility route 使用。DB/schema、plan/fact、计算、storage/backup、报表内容、文件名 helper 和官方表单均未改变。
 <!-- TAXO_RELEASE_STATE_END -->
 
 ## Current Test 10.28-r6 的人员导航

@@ -1,14 +1,20 @@
-# Огляд системи Taxo — Stable 10.28-r3 / Current Test 10.28-r6
+# Огляд системи Taxo — Stable 10.28-r3 / Current Test 10.28-r7
 
-> **Актуально 05.12.2026:** Stable/Latest — **10.28-r3** (`18a3109524e5ca935d05e89f65baf6f9171d1747`); Current Test — **10.28-r6** (`b67b9b5a1019d84afdb2fa5533aa712003bd3b6c`), 8 assets, prerelease=true; exact-source START 1924/1924 + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; publisher #47541771131 SUCCESS.
+> **Актуально 05.12.2026:** Stable/Latest — **10.28-r3** (`18a3109524e5ca935d05e89f65baf6f9171d1747`); Current Test — **10.28-r7** (`3395ca9bdc08f9c9c5f332912d53664323b1e6c3`), 8 assets, prerelease=true; exact-source START 1929/1929 + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; publisher #47552575001 SUCCESS.
 
 Taxo — настільна інформаційна система для обліку роботи водіїв, планування змін, оформлення супровідних документів, контролю робочого часу та вибіркової роботи з аналоговими тахокартами.
 
-## Current Test 10.28-r6
-r5 уніфікує report UX без зміни розрахунків: для П-5, звіту стану документів ТЗ та робочих report bars використовується **вибір формату → одна дія «Зберегти…»**. У П-5 одна дія «Відкрити останній» працює для вибраного формату. Термінологію Контролю №340 вирівняно. DB/schema, plan/fact, storage/backup, filename helpers, official output content і navigation routes не змінені.
+## Current Test 10.28-r7
+r7 доводить ordinary personnel navigation до одного маршруту: меню **«Розділи»** має **Працівники → Реєстр**, без дубльованих entries **Табель** і **Графік водіїв**. Underlying tabs/callbacks, Personnel routes та service/compatibility routes не видалені. Sidebar-контракт r6 — Працівники → Реєстр / Планування / Табель / Звіти, графік водіїв через Планування — збережений. Дані, DB/schema, plan/fact, розрахунки, storage/backup, reports, filenames та official forms не змінені.
 
 ## Historical Current Test 10.28-r6
-r4 продовжує поступове розділення `main.py`: сім чистих helper-функцій перетворення тривалості перенесені у `src/taxo/duration_values.py`. Старі `main.<name>` збережені через import/re-export; `main.py` 15 473 → 15 414. UI/business, DB/schema, plan/fact, storage/backup, робочі дані та офіційні українські форми не змінені.
+r6 прибрав дубльовані верхньорівневі кадрові кнопки sidebar і залишив один **«Працівники»** з локальною навігацією **Реєстр / Планування / Табель / Звіти**. Графік водіїв лишився доступним через Працівники → Планування; legacy/core/service routes збережені.
+
+## Historical Current Test 10.28-r5
+r5 уніфікував report UX: format selector → одна дія «Зберегти…» для П-5, звіту стану документів ТЗ та work-report bars; Control №340 wording вирівняний.
+
+## Historical Current Test 10.28-r4
+r4 виніс сім helper-функцій тривалості в `src/taxo/duration_values.py` без зміни поведінки, DB/schema, plan/fact чи storage.
 
 ## Поточний Stable
 

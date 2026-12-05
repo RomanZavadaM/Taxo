@@ -1,6 +1,21 @@
 # Taxo — стан продукту
 
-**Актуально 05.12.2026:** Stable/Latest — **v10.28-r3**, exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 assets, prerelease=false, GitHub Latest. Current Test — **v10.28-r6**, exact source `b67b9b5a1019d84afdb2fa5533aa712003bd3b6c`, 8 assets, prerelease=true; START 1924/1924 + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; publisher #47541771131 SUCCESS.
+**Актуально 05.12.2026:** Stable/Latest — **v10.28-r3**, exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 assets, prerelease=false, GitHub Latest. Current Test — **v10.28-r7**, exact source `3395ca9bdc08f9c9c5f332912d53664323b1e6c3`, 8 assets, prerelease=true; START 1929/1929 + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; publisher #47552575001 SUCCESS.
+
+## 10.28-r7 — єдиний кадровий маршрут у меню «Розділи»
+- Issue #164, bounded UX navigation slice.
+- Меню «Розділи»: один canonical route **Працівники → Реєстр**.
+- Ordinary section entries **Табель** і **Графік водіїв** прибрані лише з цього меню.
+- Personnel/compatibility/service routes та underlying tabs/callbacks збережені.
+- Sidebar r6 з одним верхньорівневим «Працівники» та Реєстр / Планування / Табель / Звіти збережений.
+- DB/schema, plan/fact, calculations, storage/backup, report contents, filename helpers та official forms не змінені.
+- #164 лишається OPEN; #556 і #290 не змішувались.
+
+## 10.28-r6 — один верхньорівневий кадровий вхід
+- Issue #164, bounded UX navigation slice.
+- Один видимий верхньорівневий «Працівники».
+- Усередині: Реєстр / Планування / Табель / Звіти; графік водіїв через Працівники → Планування.
+- Legacy/core/service routes збережені.
 
 ## 10.28-r5 — уніфікація звітів і термінів
 - Issue #164, bounded UX slice.

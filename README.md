@@ -19,19 +19,29 @@
 - Stable promotion publisher #47406626938 — SUCCESS;
 - попередній Stable / rollback: **v10.27-r4**.
 
-### Current Test — 10.28-r6
+### Current Test — 10.28-r7
 
-**[Taxo 10.28-r6](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r6)** — поточний Test prerelease.
+**[Taxo 10.28-r7](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r7)** — поточний Test prerelease.
 
-- exact immutable product source: `b67b9b5a1019d84afdb2fa5533aa712003bd3b6c`;
+- exact immutable product source: `3395ca9bdc08f9c9c5f332912d53664323b1e6c3`;
 - 8 canonical assets;
-- START #47540355765 — **1924/1924 PASS**;
-- Windows #47540355856 / Windows 7 #47540355722 / macOS #47540355794 — SUCCESS;
+- START #47548536547 — **1929/1929 PASS**;
+- Windows #47548536597 / Windows 7 #47548536613 / macOS #47548536540 — SUCCESS;
 - Windows/Win7 Defender та post-scan integrity — PASS;
-- publisher #47541771131 — SUCCESS;
+- publisher #47552575001 — SUCCESS;
 - Stable/Latest навмисно лишається **v10.28-r3**.
 
-r6 — вузький UX-крок Issue #164: у лівій навігації кадрового блоку лишається один очевидний верхньорівневий вхід **«Працівники»**. Усередині нього є **Реєстр / Планування / Табель / Звіти**; чинний **«Графік водіїв»** відкривається через **Працівники → Планування**. Legacy/core/service routes не видалені — вони лишаються для сумісності та внутрішніх сценаріїв. DB/schema, plan/fact, розрахунки робочого часу, storage/backup, зміст звітів, filename helpers та офіційні форми не змінені.
+r7 — вузький UX-крок Issue #164: меню **«Розділи»** тепер повторює кадровий контракт r6 і має один канонічний ordinary route **«Працівники» → Реєстр**. Дубльовані section entries **«Табель»** і **«Графік водіїв»** прибрані саме з цього меню; legacy/core/service routes, табель і графік фізично збережені та доступні через Personnel/compatibility routes. DB/schema, plan/fact, розрахунки робочого часу, storage/backup, зміст звітів, filename helpers та офіційні форми не змінені.
+
+## Що змінилось у 10.28-r7
+
+- **Меню «Розділи»:** один канонічний кадровий entry **«Працівники» → Реєстр**.
+- **Без дублювання:** ordinary entries **«Табель»** і **«Графік водіїв»** прибрані з цього меню.
+- **Функції не видалені:** табель, графік водіїв, legacy/core/service callbacks лишаються через Personnel та compatibility/service routes.
+- **Sidebar r6 збережений:** **Працівники → Реєстр / Планування / Табель / Звіти**, графік водіїв через **Працівники → Планування**.
+- **Межа кроку:** дані, DB/schema, plan/fact, розрахунки, storage/backup, report content, filenames та official output не змінені.
+
+Issue #164 **лишається OPEN** для simple/advanced mode, подальшого legacy/service cleanup і фізичного manual UI-приймання.
 
 ## Що змінилось у 10.28-r6
 

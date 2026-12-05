@@ -1,7 +1,7 @@
 # Taxo documentation — English
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **Release state — 2026-12-05:** Stable/Latest is **v10.28-r3**. Current Test is **v10.28-r6**, exact product source `b67b9b5a1019d84afdb2fa5533aa712003bd3b6c`, 8 assets; START 1924/1924, Windows/Windows 7/macOS Intel+ARM and Defender/integrity all PASS; publisher #47541771131 SUCCESS. r6 removes duplicate top-level personnel entries: **Personnel** is the single visible entry, with local **Registry / Planning / Timesheet / Reports** navigation; Driver schedule remains under Personnel → Planning. Legacy/core/service routes are preserved. DB/schema, plan/fact, calculations, storage/backup, report content, filename helpers and official forms are unchanged.
+> **Release state — 2026-12-05:** Stable/Latest is **v10.28-r3**. Current Test is **v10.28-r7**, exact product source `3395ca9bdc08f9c9c5f332912d53664323b1e6c3`, 8 assets; START 1929/1929, Windows/Windows 7/macOS Intel+ARM and Defender/integrity all PASS; publisher #47552575001 SUCCESS. r7 aligns the **Sections** menu with the personnel sidebar: ordinary navigation now has one canonical **Personnel** → Registry route; duplicate **Timesheet** and **Driver schedule** section entries are removed from that menu, while legacy/core/service routes and the underlying functions remain available through Personnel/compatibility routes. DB/schema, plan/fact, calculations, storage/backup, report content, filename helpers and official forms are unchanged.
 <!-- TAXO_RELEASE_STATE_END -->
 
 This tree is the current English documentation for Taxo. The canonical business-data language is Ukrainian; localization changes display text only.
