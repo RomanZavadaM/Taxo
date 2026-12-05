@@ -12,9 +12,13 @@ Taxo is a desktop system for transport companies: staff and vehicles, schedules 
 
 **Stable / Latest:** [Taxo 10.28-r3](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r3), exact product source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 unchanged assets, prerelease=false, GitHub Latest; promotion #47406626938 succeeded.
 
-**Current Test:** no newer separate Current Test; 10.28-r3 is the current Stable/Latest.
+**Current Test:** [Taxo 10.28-r6](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r6), exact product source `b67b9b5a1019d84afdb2fa5533aa712003bd3b6c`, 8 assets, prerelease=true; START 1924/1924, Windows/Windows 7/macOS Intel+ARM and Defender/integrity PASS; publisher #47541771131 SUCCESS. Stable/Latest remains v10.28-r3.
 
 **Previous Stable / rollback:** v10.27-r4 remains immutable.
+
+## What 10.28-r6 changes
+
+10.28-r6 is a bounded Issue #164 UX step. The top-level personnel area now has one obvious visible entry, **Personnel**, with local **Registry / Planning / Timesheet / Reports** navigation inside it. The existing Driver schedule remains available through **Personnel → Planning**. Legacy/core/service routes are retained internally for compatibility. DB/schema, plan/fact, work-time calculations, storage/backup, report contents, filename helpers and official forms are unchanged. Issue #164 remains open for later simple/advanced-mode and manual UI acceptance work.
 
 ## What 10.28-r3 changes
 
@@ -59,13 +63,13 @@ There is no database-schema, plan/fact, storage or user-data change in r1. The p
 
 ## Language support
 
-Taxo 10.27-r4 provides the application interface in **Ukrainian, English, German, Spanish, French, Korean, Japanese and Simplified Chinese**. The language selector is available from the application menu; the choice is saved and takes effect after restarting Taxo.
+Taxo 10.28-r6 provides the application interface in **Ukrainian, English, German, Spanish, French, Korean, Japanese and Simplified Chinese**. The language selector is available from the application menu; the choice is saved and takes effect after restarting Taxo.
 
 Ukrainian remains the canonical language of persisted business values. Localization is display-only: it does not rewrite SQLite values, plan/fact data or user files. The Windows and Windows 7 installers support the same eight languages. Current user and administrator documentation is maintained in all project languages.
 
-## Downloads — Stable 10.27-r4
+## Downloads — Stable 10.28-r3
 
-[START ZIP](https://github.com/RomanZavadaM/Taxo/releases/download/v10.27-r4/Taxo_v10_27_candidate_r4_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.27-r4/SHA256SUMS_v10_27_r4.txt) · [Full release](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4)
+[START ZIP](https://github.com/RomanZavadaM/Taxo/releases/download/v10.28-r3/Taxo_v10_28_candidate_r3_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.28-r3/SHA256SUMS_v10_28_r3.txt) · [Full release](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r3)
 
 ## Data and documentation
 
