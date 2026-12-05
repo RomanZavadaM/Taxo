@@ -14,6 +14,7 @@ def read(path):
 def test_p5_uses_one_format_selector_one_save_and_one_open_last():
     source = read("src/taxo/personnel_v91.py")
     assert 'self.personnel_p5_format = core.tk.StringVar(value="PDF — для друку")' in source
+    assert 'core.ttk.Label(b,text="Формат:")' in source
     assert 'values=("PDF — для друку","Excel — для редагування")' in source
     assert 'text="Зберегти…"' in source
     assert 'text="Відкрити останній"' in source
@@ -56,6 +57,8 @@ def test_control_340_save_wording_matches_visible_report_name():
     assert "Зберегти Контроль №340 у PDF" in release_source
     assert "PDF Контролю №340" in release_source
     assert "PDF Контролю №340" in extension_source
+    catalog = read("src/taxo/localization_catalogs.py")
+    assert '("Зберегти Контроль №340 у PDF",' in catalog
 
 
 def test_feature_loss_gate_documents_intentional_button_consolidation():
