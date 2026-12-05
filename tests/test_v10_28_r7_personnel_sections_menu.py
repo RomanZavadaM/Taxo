@@ -8,6 +8,21 @@ FUNCTION_REGISTRY = (ROOT / "src" / "taxo" / "function_registry.py").read_text("
 
 
 class TestTaxo1028R7PersonnelSectionsMenu(unittest.TestCase):
+    def test_candidate_identity_is_r7_before_full_marker_finalization(self):
+        self.assertEqual(
+            (ROOT / "VERSION.txt").read_text("utf-8"),
+            "Version: 10.28-r7\n",
+        )
+        self.assertIn('APP_VERSION = "10.28-r7"', MAIN)
+        self.assertEqual(
+            (ROOT / ".release" / "full-current").read_text("utf-8"),
+            "10.28-r6\n",
+        )
+        self.assertEqual(
+            (ROOT / ".release" / "stable-current").read_text("utf-8"),
+            "10.28-r3\n",
+        )
+
     def test_sections_menu_has_one_canonical_personnel_route(self):
         self.assertIn(
             'if label in ("Працівники", "Табель", "Графік водіїв"):',
