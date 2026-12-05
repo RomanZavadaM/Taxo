@@ -1,8 +1,12 @@
 # 인사 작업
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **릴리스 상태 — 2026-12-04:** Stable/Latest는 **v10.28-r3**입니다. Current Test는 **v10.28-r4**, exact product source `2e08336a507d2599d666b3354870964e8a7f40df`, 8 assets이며 START 1918/1918, Windows/Windows 7/macOS Intel+ARM, Defender/integrity가 모두 PASS입니다. r4는 아키텍처 전용 변경으로 duration-value helper를 `src/taxo/duration_values.py`로 이동했으며 사용자 동작, DB/schema, plan/fact, storage/backup, 사용자 데이터와 공식 우크라이나어 출력은 변경하지 않습니다.
+> **릴리스 상태 — 2026-12-05:** Stable/Latest는 **v10.28-r3**입니다. Current Test는 **v10.28-r5**, exact product source `0e225accbfcf37a19fffc6e6608a8e1e351967e7`, 8 assets이며 START 1918/1918, Windows/Windows 7/macOS Intel+ARM, Defender/integrity가 모두 PASS이고 publisher #47532974349 SUCCESS입니다. r5는 보고서 UX를 **형식 선택 → 하나의 «저장…» 동작**으로 통일합니다. P-5, 차량 문서 상태, 근무시간 보고서에 적용되며 P-5의 «마지막 파일 열기»도 선택한 형식을 따릅니다. Control №340 명칭도 통일했습니다. 계산, DB/schema, plan/fact, storage/backup, 파일명 helper와 navigation route는 변경하지 않습니다.
 <!-- TAXO_RELEASE_STATE_END -->
+
+## Current Test 10.28-r5의 P-5
+
+인사 → 보고서에서 **PDF — 인쇄용** 또는 **Excel — 편집용**을 선택하고 하나의 **저장…** 버튼을 사용합니다. **마지막 파일 열기**는 선택한 형식을 따릅니다. P-5 데이터, plan/fact 대체 규칙과 보고서 내용은 변경되지 않습니다.
 
 직원을 한 번만 입력합니다. 고용 기본정보와 특수 역할은 분리되고 역할에는 유효기간이 있어 이력을 보존합니다.
 

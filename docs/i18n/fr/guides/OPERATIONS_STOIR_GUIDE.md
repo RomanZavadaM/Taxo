@@ -1,7 +1,7 @@
 # Exploitation et STOIR
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **État des versions — 04.12.2026 :** Stable/Latest est **v10.28-r3**. Current Test est **v10.28-r4**, source produit exacte `2e08336a507d2599d666b3354870964e8a7f40df`, 8 assets ; START 1918/1918, Windows/Windows 7/macOS Intel+ARM et Defender/intégrité sont PASS. r4 est uniquement architectural : les helpers de durée ont été déplacés vers `src/taxo/duration_values.py` ; comportement utilisateur, DB/schéma, plan/fact, storage/backup, données utilisateur et sorties ukrainiennes officielles sont inchangés.
+> **État des versions — 05.12.2026 :** Stable/Latest est **v10.28-r3**. Current Test est **v10.28-r5**, source exacte `0e225accbfcf37a19fffc6e6608a8e1e351967e7`, 8 assets ; START 1918/1918, Windows/Windows 7/macOS Intel+ARM et Defender/intégrité sont PASS ; publisher #47532974349 SUCCESS. r5 unifie les rapports : **choisir le format → une seule action « Enregistrer… »** pour P-5, l’état des documents véhicule et les rapports de temps ; P-5 a une seule action « Ouvrir le dernier » ; le libellé Contrôle №340 est harmonisé. Calculs, DB/schéma, plan/fact, storage/backup, helpers de nom et routes de navigation restent inchangés.
 <!-- TAXO_RELEASE_STATE_END -->
 
 Exploitation couvre itinéraires, paires conducteur–véhicule, feuilles de route, ordres et documents préparés.

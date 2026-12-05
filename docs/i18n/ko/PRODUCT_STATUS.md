@@ -1,17 +1,25 @@
 # Taxo 제품 상태
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **릴리스 상태 — 2026-12-04:** Stable/Latest는 **v10.28-r3**입니다. Current Test는 **v10.28-r4**, exact product source `2e08336a507d2599d666b3354870964e8a7f40df`, 8 assets이며 START 1918/1918, Windows/Windows 7/macOS Intel+ARM, Defender/integrity가 모두 PASS입니다. r4는 아키텍처 전용 변경으로 duration-value helper를 `src/taxo/duration_values.py`로 이동했으며 사용자 동작, DB/schema, plan/fact, storage/backup, 사용자 데이터와 공식 우크라이나어 출력은 변경하지 않습니다.
+> **릴리스 상태 — 2026-12-05:** Stable/Latest는 **v10.28-r3**입니다. Current Test는 **v10.28-r5**, exact product source `0e225accbfcf37a19fffc6e6608a8e1e351967e7`, 8 assets이며 START 1918/1918, Windows/Windows 7/macOS Intel+ARM, Defender/integrity가 모두 PASS이고 publisher #47532974349 SUCCESS입니다. r5는 보고서 UX를 **형식 선택 → 하나의 «저장…» 동작**으로 통일합니다. P-5, 차량 문서 상태, 근무시간 보고서에 적용되며 P-5의 «마지막 파일 열기»도 선택한 형식을 따릅니다. Control №340 명칭도 통일했습니다. 계산, DB/schema, plan/fact, storage/backup, 파일명 helper와 navigation route는 변경하지 않습니다.
 <!-- TAXO_RELEASE_STATE_END -->
 
-**Stable / Latest:** 10.28-r3, exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 변경 없는 8 assets, prerelease=false, GitHub Latest; promotion #47406626938 SUCCESS. **Current Test:** 더 최신 버전 없음.
+## 10.28-r5 — 보고서 UX 및 용어
+- P-5: 형식 선택 + 하나의 **저장…** + 하나의 **마지막 파일 열기**.
+- 차량 문서 상태: 형식 선택 + 하나의 **저장…**.
+- 선택한 직원 및 legacy 근무시간 보고서: 형식 선택 + 하나의 **저장…**.
+- Control №340 저장 명칭을 통일했습니다.
+- 내용/계산, DB/schema, plan/fact, storage/backup, 파일명 helper와 navigation route는 변경되지 않습니다.
+- Stable/Latest는 v10.28-r3, r5는 Current Test입니다.
+
+**Stable / Latest:** 10.28-r3, exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 변경 없는 8 assets, prerelease=false, GitHub Latest; promotion #47406626938 SUCCESS. **Current Test:** v10.28-r5, exact source `0e225accbfcf37a19fffc6e6608a8e1e351967e7`, 8 assets, prerelease=true; START 1918/1918 + platform/security PASS; publisher #47532974349 SUCCESS.
 
 ## 10.28-r4 — duration-value 아키텍처
 - 7개의 duration helper를 `main.py`에서 `src/taxo/duration_values.py`로 이동했습니다.
 - 기존 `main.<name>` 접근은 import/re-export로 유지됩니다.
 - `main.py`: 15,473 → **15,414**줄.
 - UI/업무 동작, DB/schema, plan/fact, storage/backup, 사용자 데이터, 공식 우크라이나어 출력은 변경되지 않습니다.
-- Stable/Latest는 v10.28-r3, r4는 Current Test입니다.
+- Stable/Latest는 v10.28-r3이며 r4는 이전 Test, r5는 Current Test입니다.
 
 ## 10.28-r3 — 경로 일정 아키텍처
 - `time_to_minutes`, `parse_hhmm`, `ROUTE_POINT_TYPES`, `parse_route_schedule_text`, `route_schedule_to_text`를 함께 `src/taxo/route_schedule.py`로 이동했습니다.

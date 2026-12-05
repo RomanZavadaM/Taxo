@@ -1,17 +1,18 @@
 # Taxo 文档 — 简体中文
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **版本状态 — 2026-12-04：** Stable/Latest 为 **v10.28-r3**。Current Test 为 **v10.28-r4**，exact product source `2e08336a507d2599d666b3354870964e8a7f40df`，共 8 个 assets；START 1918/1918、Windows/Windows 7/macOS Intel+ARM、Defender/integrity 均 PASS。r4 仅为架构调整：duration-value helper 移到 `src/taxo/duration_values.py`；用户行为、DB/schema、plan/fact、storage/backup、用户数据和官方乌克兰语输出均未改变。
+> **版本状态 — 2026-12-05：** Stable/Latest 为 **v10.28-r3**。Current Test 为 **v10.28-r5**，exact product source `0e225accbfcf37a19fffc6e6608a8e1e351967e7`，共 8 个 assets；START 1918/1918、Windows/Windows 7/macOS Intel+ARM、Defender/integrity 均 PASS，publisher #47532974349 SUCCESS。r5 将报表 UX 统一为 **选择格式 → 一个“保存…”操作**，适用于 P-5、车辆文档状态和工时报表；P-5 的“打开上一个”按当前所选格式工作；Control №340 用语也统一。计算、DB/schema、plan/fact、storage/backup、文件名 helper 和 navigation route 均未改变。
 <!-- TAXO_RELEASE_STATE_END -->
 
 此目录包含 Taxo 当前的简体中文文档。业务数据的规范语言仍为乌克兰语；本地化只改变显示文本。
 
+- r5 是 Issue #164 的 UX 调整：P-5、车辆文档状态和工时报表使用格式选择 + 一个保存操作，并统一 Control №340 用语。
 - r4 是 Issue #290 的纯架构调整：duration-value helper 移到 `src/taxo/duration_values.py`；`main.py` 15,473 → 15,414 行；行为和数据契约不变。
 - r3 是 Issue #290 的纯架构调整：route schedule/time helpers 移至 `src/taxo/route_schedule.py`；`main.py` 15,580 → 15,473 行；行为、DB/schema 和 storage 均未改变。
 
 ## 当前版本状态
 - **Stable / Latest：** 10.28-r3，exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`，8 个未变更 assets，prerelease=false，GitHub Latest；promotion #47406626938 SUCCESS。
-- **Current Test：** v10.28-r4，exact source `2e08336a507d2599d666b3354870964e8a7f40df`，8 个 assets，prerelease=true；Stable/Latest 保持 v10.28-r3。
+- **Current Test：** v10.28-r5，exact source `0e225accbfcf37a19fffc6e6608a8e1e351967e7`，8 assets，prerelease=true；START 1918/1918 + platform/security PASS；publisher #47532974349 SUCCESS。
 - r1 从已准备 DOCX 的建议文件名中移除内部 snapshot ID，并使用可读时间 + 编辑 revision。
 - Issue #164 继续用于更广泛的 UX/文件名工作；Issue #556 继续用于手动 DPI/导航验收。
 - 上一 Test：10.28-r2。

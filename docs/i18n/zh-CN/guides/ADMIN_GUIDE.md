@@ -1,7 +1,7 @@
 # Taxo 管理指南
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **版本状态 — 2026-12-04：** Stable/Latest 为 **v10.28-r3**。Current Test 为 **v10.28-r4**，exact product source `2e08336a507d2599d666b3354870964e8a7f40df`，共 8 个 assets；START 1918/1918、Windows/Windows 7/macOS Intel+ARM、Defender/integrity 均 PASS。r4 仅为架构调整：duration-value helper 移到 `src/taxo/duration_values.py`；用户行为、DB/schema、plan/fact、storage/backup、用户数据和官方乌克兰语输出均未改变。
+> **版本状态 — 2026-12-05：** Stable/Latest 为 **v10.28-r3**。Current Test 为 **v10.28-r5**，exact product source `0e225accbfcf37a19fffc6e6608a8e1e351967e7`，共 8 个 assets；START 1918/1918、Windows/Windows 7/macOS Intel+ARM、Defender/integrity 均 PASS，publisher #47532974349 SUCCESS。r5 将报表 UX 统一为 **选择格式 → 一个“保存…”操作**，适用于 P-5、车辆文档状态和工时报表；P-5 的“打开上一个”按当前所选格式工作；Control №340 用语也统一。计算、DB/schema、plan/fact、storage/backup、文件名 helper 和 navigation route 均未改变。
 <!-- TAXO_RELEASE_STATE_END -->
 
 工作空间包含所有可变数据，并与程序文件分离。可以使用本地、SMB/NAS 或同步文件夹，但根据工作空间锁同一时间只能由一个 Taxo 实例占用。

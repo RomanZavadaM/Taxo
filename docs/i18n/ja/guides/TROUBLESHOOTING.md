@@ -1,7 +1,7 @@
 # トラブルシューティング
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **リリース状態 — 2026-12-04:** Stable/Latest は **v10.28-r3** です。Current Test は **v10.28-r4**、exact product source `2e08336a507d2599d666b3354870964e8a7f40df`、8 assets で、START 1918/1918、Windows/Windows 7/macOS Intel+ARM、Defender/integrity はすべて PASS です。r4 はアーキテクチャのみの変更で、duration-value helper を `src/taxo/duration_values.py` に移しました。ユーザー動作、DB/schema、plan/fact、storage/backup、ユーザーデータ、公式ウクライナ語出力は変更していません。
+> **リリース状態 — 2026-12-05:** Stable/Latest は **v10.28-r3** です。Current Test は **v10.28-r5**、exact product source `0e225accbfcf37a19fffc6e6608a8e1e351967e7`、8 assets で、START 1918/1918、Windows/Windows 7/macOS Intel+ARM、Defender/integrity はすべて PASS、publisher #47532974349 SUCCESS です。r5 はレポート UX を **形式を選択 → 1つの「保存…」操作**に統一します。P-5、車両文書状態、勤務時間レポートが対象で、P-5 の「最後を開く」も選択形式に従います。Control №340 の表記も統一しました。計算、DB/schema、plan/fact、storage/backup、ファイル名 helper、navigation route は変更していません。
 <!-- TAXO_RELEASE_STATE_END -->
 
 **起動しない:** 完全パッケージを展開/インストールし、START.bat を ZIP 内から実行しません。

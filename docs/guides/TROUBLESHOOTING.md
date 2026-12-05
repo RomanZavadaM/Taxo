@@ -1,9 +1,9 @@
 # Типові проблеми — Taxo
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **Стан релізів — 04.12.2026:** Stable/Latest — **v10.28-r3**. Current Test — **v10.28-r4**, exact product source `2e08336a507d2599d666b3354870964e8a7f40df`, 8 assets; START 1918/1918, Windows/Windows 7/macOS Intel+ARM та Defender/integrity — PASS. r4 — лише архітектурне винесення duration-value helpers у `src/taxo/duration_values.py`; поведінка користувача, DB/schema, plan/fact, storage/backup, робочі дані й офіційні українські форми не змінені.
+> **Стан релізів — 05.12.2026:** Stable/Latest — **v10.28-r3**. Current Test — **v10.28-r5**, exact product source `0e225accbfcf37a19fffc6e6608a8e1e351967e7`, 8 assets; START 1918/1918, Windows/Windows 7/macOS Intel+ARM та Defender/integrity — PASS; publisher #47532974349 SUCCESS. r5 уніфікує звіти: **вибір формату → одна дія «Зберегти…»** для П-5, звіту документів ТЗ і робочих report bars; у П-5 одна дія «Відкрити останній»; назву Контролю №340 вирівняно. Розрахунки, DB/schema, plan/fact, storage/backup, filename helpers та navigation routes не змінені.
 <!-- TAXO_RELEASE_STATE_END -->
-> **Актуально 04.12.2026:** Stable/Latest — **10.28-r3**, exact product source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 unchanged assets, prerelease=false, GitHub Latest; START 1912/1912 + Windows/Win7/macOS + Defender/integrity PASS; promotion publisher #47406626938 SUCCESS. Current Test — v10.28-r4; Stable/Latest — v10.28-r3.
+> **Актуально 05.12.2026:** Stable/Latest — **10.28-r3**, exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 assets, prerelease=false, GitHub Latest. Current Test — **10.28-r5**, exact source `0e225accbfcf37a19fffc6e6608a8e1e351967e7`, 8 assets, prerelease=true; START 1918/1918 + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; publisher #47532974349 SUCCESS.
 
 
 > **r10 / architecture:** якщо проблема з'явилася саме у введенні або збереженні одометра/пробігу шляхівки, зафіксуйте введені значення, очікуваний результат і версію. r10 не змінює schema або бізнес-правила; це допомагає відрізнити regression extraction від старої проблеми даних.

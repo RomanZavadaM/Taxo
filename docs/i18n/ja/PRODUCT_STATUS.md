@@ -1,17 +1,25 @@
 # Taxo 製品ステータス
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **リリース状態 — 2026-12-04:** Stable/Latest は **v10.28-r3** です。Current Test は **v10.28-r4**、exact product source `2e08336a507d2599d666b3354870964e8a7f40df`、8 assets で、START 1918/1918、Windows/Windows 7/macOS Intel+ARM、Defender/integrity はすべて PASS です。r4 はアーキテクチャのみの変更で、duration-value helper を `src/taxo/duration_values.py` に移しました。ユーザー動作、DB/schema、plan/fact、storage/backup、ユーザーデータ、公式ウクライナ語出力は変更していません。
+> **リリース状態 — 2026-12-05:** Stable/Latest は **v10.28-r3** です。Current Test は **v10.28-r5**、exact product source `0e225accbfcf37a19fffc6e6608a8e1e351967e7`、8 assets で、START 1918/1918、Windows/Windows 7/macOS Intel+ARM、Defender/integrity はすべて PASS、publisher #47532974349 SUCCESS です。r5 はレポート UX を **形式を選択 → 1つの「保存…」操作**に統一します。P-5、車両文書状態、勤務時間レポートが対象で、P-5 の「最後を開く」も選択形式に従います。Control №340 の表記も統一しました。計算、DB/schema、plan/fact、storage/backup、ファイル名 helper、navigation route は変更していません。
 <!-- TAXO_RELEASE_STATE_END -->
 
-**Stable / Latest:** 10.28-r3、exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`、変更なしの 8 assets、prerelease=false、GitHub Latest。promotion #47406626938 SUCCESS。**Current Test:** より新しいものはありません。
+## 10.28-r5 — レポート UX と用語
+- P-5: 形式選択 + 1つの **保存…** + 1つの **最後を開く**。
+- 車両文書状態: 形式選択 + 1つの **保存…**。
+- 選択した従業員および legacy 勤務時間レポート: 形式選択 + 1つの **保存…**。
+- Control №340 の保存表記を統一しました。
+- 内容/計算、DB/schema、plan/fact、storage/backup、ファイル名 helper、navigation route は変更していません。
+- Stable/Latest は v10.28-r3、r5 は Current Test です。
+
+**Stable / Latest:** 10.28-r3、exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`、変更なしの 8 assets、prerelease=false、GitHub Latest。promotion #47406626938 SUCCESS。**Current Test:** v10.28-r5、exact source `0e225accbfcf37a19fffc6e6608a8e1e351967e7`、8 assets、prerelease=true。START 1918/1918 + platform/security PASS、publisher #47532974349 SUCCESS。
 
 ## 10.28-r4 — duration-value アーキテクチャ
 - 7 個の duration helper を `main.py` から `src/taxo/duration_values.py` へ移動しました。
 - 既存の `main.<name>` アクセスは import/re-export で維持します。
 - `main.py`: 15,473 → **15,414** 行。
 - UI/業務動作、DB/schema、plan/fact、storage/backup、ユーザーデータ、公式ウクライナ語出力は変更していません。
-- Stable/Latest は v10.28-r3、r4 は Current Test です。
+- Stable/Latest は v10.28-r3、r4 は以前の Test、r5 が Current Test です。
 
 ## 10.28-r3 — ルートスケジュールのアーキテクチャ
 - `time_to_minutes`、`parse_hhmm`、`ROUTE_POINT_TYPES`、`parse_route_schedule_text`、`route_schedule_to_text` をまとめて `src/taxo/route_schedule.py` へ移動しました。

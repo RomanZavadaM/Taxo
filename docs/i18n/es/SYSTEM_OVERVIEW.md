@@ -1,8 +1,12 @@
 # Visión general de Taxo
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **Estado de versión — 04.12.2026:** Stable/Latest es **v10.28-r3**. Current Test es **v10.28-r4**, fuente exacta `2e08336a507d2599d666b3354870964e8a7f40df`, 8 assets; START 1918/1918, Windows/Windows 7/macOS Intel+ARM y Defender/integridad están PASS. r4 es solo arquitectura: los helpers de duración se movieron a `src/taxo/duration_values.py`; no cambian comportamiento de usuario, DB/esquema, plan/fact, storage/backup, datos ni formularios oficiales ucranianos.
+> **Estado de versión — 05.12.2026:** Stable/Latest es **v10.28-r3**. Current Test es **v10.28-r5**, fuente exacta `0e225accbfcf37a19fffc6e6608a8e1e351967e7`, 8 assets; START 1918/1918, Windows/Windows 7/macOS Intel+ARM y Defender/integridad están PASS; publisher #47532974349 SUCCESS. r5 unifica los informes: **elegir formato → una acción «Guardar…»** para P-5, estado de documentos del vehículo e informes de jornada; P-5 usa una sola acción «Abrir el último»; se unifica el nombre Control №340. No cambian cálculos, DB/esquema, plan/fact, storage/backup, helpers de nombre ni rutas de navegación.
 <!-- TAXO_RELEASE_STATE_END -->
+
+## Current Test 10.28-r5 — guardado unificado de informes
+
+Para P-5, **Estado de documentos de vehículos** y los informes de jornada, primero se elige **PDF — para imprimir** o **Excel — para editar**, y después se usa una sola acción **Guardar…**. En P-5, **Abrir el último** abre el último archivo del formato seleccionado. Los diálogos usan de forma coherente «Control №340». El contenido y los cálculos no cambian.
 
 Taxo es un sistema de escritorio para una empresa de transporte. Reúne personal, vehículos, horarios, tiempo de trabajo, hojas de ruta, órdenes, correspondencia, instrucciones, documentos, mantenimiento, tacógrafo, informes y copias de seguridad.
 
@@ -31,5 +35,5 @@ Las sugerencias automáticas y el reconocimiento deben verificarse por una perso
 Los helpers de horario de ruta/tiempo pertenecen ahora a `src/taxo/route_schedule.py`; el acceso histórico `main.<name>` se conserva mediante import/re-export. Los nombres sugeridos de DOCX/PDF de r1/r2 son legibles y no muestran IDs internos. DB/esquema, plan/fact, workspace/almacenamiento, datos de usuario y formularios oficiales ucranianos no cambian.
 
 
-## Current Test 10.28-r4 — límite de arquitectura
+## Historical Test 10.28-r4 — límite de arquitectura
 Las conversiones de duración ahora pertenecen a `src/taxo/duration_values.py`; el acceso histórico `main.<name>` se conserva. `main.py` tiene 15.414 líneas. UI/negocio y contratos de datos/almacenamiento no cambian.

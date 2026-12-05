@@ -1,8 +1,12 @@
 # Taxo user manual
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **Release state — 2026-12-04:** Stable/Latest is **v10.28-r3**. Current Test is **v10.28-r4**, exact product source `2e08336a507d2599d666b3354870964e8a7f40df`, 8 assets; START 1918/1918, Windows/Windows 7/macOS Intel+ARM and Defender/integrity all PASS. r4 is architecture-only: duration-value helpers moved to `src/taxo/duration_values.py`; user behavior, DB/schema, plan/fact, storage/backup, user data and official Ukrainian output forms are unchanged.
+> **Release state — 2026-12-05:** Stable/Latest is **v10.28-r3**. Current Test is **v10.28-r5**, exact product source `0e225accbfcf37a19fffc6e6608a8e1e351967e7`, 8 assets; START 1918/1918, Windows/Windows 7/macOS Intel+ARM and Defender/integrity all PASS; publisher #47532974349 SUCCESS. r5 unifies report UX: **choose format → one “Save…” action** for P-5, vehicle-document status and work-report bars; P-5 has one “Open last” action; Control №340 wording is aligned. Calculations, DB/schema, plan/fact, storage/backup, filename helpers and navigation routes are unchanged.
 <!-- TAXO_RELEASE_STATE_END -->
+
+## Current Test 10.28-r5 — unified report saving
+
+For P-5, **Vehicle document status**, and work-timesheet reports, first choose **PDF — for printing** or **Excel — for editing**, then use one **Save…** action. In P-5, **Open last** opens the latest file for the currently selected format. Control №340 save dialogs no longer call the document “analysis №340”. Report contents and calculations are unchanged.
 
 This manual is for dispatchers, working-time staff, HR staff, vehicle/route staff and tachograph reviewers.
 

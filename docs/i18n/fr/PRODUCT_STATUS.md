@@ -1,17 +1,25 @@
 # Taxo — état du produit
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **État des versions — 04.12.2026 :** Stable/Latest est **v10.28-r3**. Current Test est **v10.28-r4**, source produit exacte `2e08336a507d2599d666b3354870964e8a7f40df`, 8 assets ; START 1918/1918, Windows/Windows 7/macOS Intel+ARM et Defender/intégrité sont PASS. r4 est uniquement architectural : les helpers de durée ont été déplacés vers `src/taxo/duration_values.py` ; comportement utilisateur, DB/schéma, plan/fact, storage/backup, données utilisateur et sorties ukrainiennes officielles sont inchangés.
+> **État des versions — 05.12.2026 :** Stable/Latest est **v10.28-r3**. Current Test est **v10.28-r5**, source exacte `0e225accbfcf37a19fffc6e6608a8e1e351967e7`, 8 assets ; START 1918/1918, Windows/Windows 7/macOS Intel+ARM et Defender/intégrité sont PASS ; publisher #47532974349 SUCCESS. r5 unifie les rapports : **choisir le format → une seule action « Enregistrer… »** pour P-5, l’état des documents véhicule et les rapports de temps ; P-5 a une seule action « Ouvrir le dernier » ; le libellé Contrôle №340 est harmonisé. Calculs, DB/schéma, plan/fact, storage/backup, helpers de nom et routes de navigation restent inchangés.
 <!-- TAXO_RELEASE_STATE_END -->
 
-**Stable / Latest :** 10.28-r3, source exacte `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 assets inchangés, prerelease=false, GitHub Latest ; promotion #47406626938 SUCCESS. **Current Test :** aucun plus récent.
+## 10.28-r5 — UX des rapports et terminologie
+- P-5 : un sélecteur de format + une action **Enregistrer…** + une action **Ouvrir le dernier**.
+- État des documents véhicule : sélecteur de format + une action **Enregistrer…**.
+- Rapports de temps de la personne sélectionnée et legacy : sélecteur + une action **Enregistrer…**.
+- Le libellé Contrôle №340 est harmonisé dans les dialogues.
+- Contenu/calculs, DB/schéma, plan/fact, storage/backup, helpers de nom et routes de navigation restent inchangés.
+- Stable/Latest reste v10.28-r3 ; r5 est Current Test.
+
+**Stable / Latest :** 10.28-r3, source exacte `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 assets inchangés, prerelease=false, GitHub Latest ; promotion #47406626938 SUCCESS. **Current Test :** v10.28-r5, source exacte `0e225accbfcf37a19fffc6e6608a8e1e351967e7`, 8 assets, prerelease=true ; START 1918/1918 + contrôles plateforme/sécurité PASS ; publisher #47532974349 SUCCESS.
 
 ## 10.28-r4 — architecture des durées
 - Sept helpers de durée ont été déplacés de `main.py` vers `src/taxo/duration_values.py`.
 - L’accès historique `main.<name>` reste disponible par import/re-export.
 - `main.py` : 15 473 → **15 414** lignes.
 - Aucun changement UI/métier, DB/schéma, plan/fact, storage/backup, données utilisateur ou sorties ukrainiennes officielles.
-- Stable/Latest reste v10.28-r3 ; r4 est Current Test.
+- Stable/Latest reste v10.28-r3 ; r4 est le Test précédent et r5 est Current Test.
 
 ## 10.28-r3 — architecture du planning de route
 - `time_to_minutes`, `parse_hhmm`, `ROUTE_POINT_TYPES`, `parse_route_schedule_text` et `route_schedule_to_text` ont été déplacés ensemble vers `src/taxo/route_schedule.py` ;

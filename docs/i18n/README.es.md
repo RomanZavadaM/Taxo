@@ -1,7 +1,7 @@
 # Taxo / Driver Worktime
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **Estado de versión — 04.12.2026:** Stable/Latest es **v10.28-r3**. Current Test es **v10.28-r4**, fuente exacta `2e08336a507d2599d666b3354870964e8a7f40df`, 8 assets; START 1918/1918 y todos los controles de plataforma/seguridad PASS. r4 es solo arquitectura y mueve helpers de duración a `src/taxo/duration_values.py`.
+> **Estado de versión — 05.12.2026:** Stable/Latest es **v10.28-r3**. Current Test es **v10.28-r5**, fuente exacta `0e225accbfcf37a19fffc6e6608a8e1e351967e7`, 8 assets; START 1918/1918, Windows/Windows 7/macOS Intel+ARM y Defender/integridad están PASS; publisher #47532974349 SUCCESS. r5 unifica los informes: **elegir formato → una acción «Guardar…»** para P-5, estado de documentos del vehículo e informes de jornada; P-5 usa una sola acción «Abrir el último»; se unifica el nombre Control №340. No cambian cálculos, DB/esquema, plan/fact, storage/backup, helpers de nombre ni rutas de navegación.
 <!-- TAXO_RELEASE_STATE_END -->
 
 🇺🇦 [Українська](../../README.md) · 🇬🇧 [English](README.en.md) · 🇩🇪 [Deutsch](README.de.md) · 🇪🇸 [Español](README.es.md) · 🇫🇷 [Français](README.fr.md) · 🇰🇷 [한국어](README.ko.md) · 🇯🇵 [日本語](README.ja.md) · 🇨🇳 [简体中文](README.zh-CN.md)

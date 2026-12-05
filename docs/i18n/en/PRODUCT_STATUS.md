@@ -1,17 +1,25 @@
 # Taxo product status
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **Release state — 2026-12-04:** Stable/Latest is **v10.28-r3**. Current Test is **v10.28-r4**, exact product source `2e08336a507d2599d666b3354870964e8a7f40df`, 8 assets; START 1918/1918, Windows/Windows 7/macOS Intel+ARM and Defender/integrity all PASS. r4 is architecture-only: duration-value helpers moved to `src/taxo/duration_values.py`; user behavior, DB/schema, plan/fact, storage/backup, user data and official Ukrainian output forms are unchanged.
+> **Release state — 2026-12-05:** Stable/Latest is **v10.28-r3**. Current Test is **v10.28-r5**, exact product source `0e225accbfcf37a19fffc6e6608a8e1e351967e7`, 8 assets; START 1918/1918, Windows/Windows 7/macOS Intel+ARM and Defender/integrity all PASS; publisher #47532974349 SUCCESS. r5 unifies report UX: **choose format → one “Save…” action** for P-5, vehicle-document status and work-report bars; P-5 has one “Open last” action; Control №340 wording is aligned. Calculations, DB/schema, plan/fact, storage/backup, filename helpers and navigation routes are unchanged.
 <!-- TAXO_RELEASE_STATE_END -->
 
-**Stable / Latest:** 10.28-r3, exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 unchanged assets, prerelease=false, GitHub Latest; promotion #47406626938 SUCCESS. **Current Test:** none newer.
+## 10.28-r5 — report UX and terminology
+- P-5: one format selector + one **Save…** + one **Open last**.
+- Vehicle-document status: one format selector + one **Save…**.
+- Selected-person and legacy work report bars: one format selector + one **Save…**.
+- Control №340 save wording is aligned.
+- Report contents/calculations, DB/schema, plan/fact, storage/backup, filename helpers and navigation routes are unchanged.
+- Stable/Latest remains v10.28-r3; r5 is the Current Test prerelease.
+
+**Stable / Latest:** 10.28-r3, exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 assets, prerelease=false, GitHub Latest. **Current Test:** v10.28-r5, exact source `0e225accbfcf37a19fffc6e6608a8e1e351967e7`, 8 assets, prerelease=true; START 1918/1918 + platform/security PASS; publisher #47532974349 SUCCESS.
 
 ## 10.28-r4 — duration-value architecture
 - Seven duration conversion helpers moved from `main.py` to `src/taxo/duration_values.py`.
 - Historical `main.<name>` access is preserved by import/re-export.
 - `main.py`: 15,473 → **15,414** lines; no-growth guard 15,414.
 - No UI/business behavior, DB/schema, plan/fact, storage/backup, user-data or official-output change.
-- Stable/Latest remains v10.28-r3; r4 is the Current Test prerelease.
+- Stable/Latest remains v10.28-r3; r4 is the previous Test and r5 is the Current Test prerelease.
 
 ## 10.28-r3 — route-schedule architecture
 - `time_to_minutes`, `parse_hhmm`, `ROUTE_POINT_TYPES`, `parse_route_schedule_text` and `route_schedule_to_text` moved together to `src/taxo/route_schedule.py`;

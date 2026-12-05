@@ -19,19 +19,28 @@
 - Stable promotion publisher #47406626938 — SUCCESS;
 - попередній Stable / rollback: **v10.27-r4**.
 
-### Current Test — 10.28-r4
+### Current Test — 10.28-r5
 
-**[Taxo 10.28-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r4)** — поточний Test prerelease.
+**[Taxo 10.28-r5](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r5)** — поточний Test prerelease.
 
-- exact immutable product source: `2e08336a507d2599d666b3354870964e8a7f40df`;
+- exact immutable product source: `0e225accbfcf37a19fffc6e6608a8e1e351967e7`;
 - 8 canonical assets;
 - START — **1918/1918 PASS**;
 - Windows / Windows 7 / macOS Intel+ARM — SUCCESS;
 - Windows/Win7 Defender та post-scan integrity — PASS;
-- publisher #47425411982 — SUCCESS;
+- publisher #47532974349 — SUCCESS;
 - Stable/Latest навмисно лишається **v10.28-r3**.
 
-r4 — вузький architecture-only крок Issue #290: сім перетворень тривалості винесені в `src/taxo/duration_values.py`; `main.py` 15 473 → **15 414**. UI/business behavior, DB/schema, plan/fact, storage/backup, робочі дані та офіційні українські форми не змінені.
+r5 — вузький UX-крок Issue #164: у П-5, звіті стану документів ТЗ та двох табельних report bars окремі PDF/Excel дії замінені на **вибір формату → одну кнопку «Зберегти…»**. У П-5 є одна дія **«Відкрити останній»** для вибраного формату. Формулювання Контролю №340 приведене до однієї назви. Розрахунки, зміст звітів, DB/schema, plan/fact, storage/backup, filename helpers і навігаційні маршрути не змінені.
+
+## Що змінилось у 10.28-r5
+
+- **П-5:** формат `PDF — для друку` / `Excel — для редагування` → одна дія **«Зберегти…»**; одна дія **«Відкрити останній»** відкриває останній файл вибраного формату.
+- **Стан документів транспортних засобів:** один selector формату + одна дія **«Зберегти…»**.
+- **Робочий табель / звіт вибраного працівника:** той самий selector + одна дія **«Зберегти…»**.
+- **Контроль №340:** діалог і user-facing назви більше не називають документ «аналізом №340».
+
+Це UX-only slice #164. Дубльовані входи «Працівники / Табель / Графіки / Звіти» в r5 **не прибиралися** і лишаються окремим наступним UX-кроком.
 
 ## Що змінилось у 10.28-r4
 
