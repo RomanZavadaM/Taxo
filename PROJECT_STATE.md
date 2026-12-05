@@ -2,6 +2,20 @@
 
 **Підтверджено 04.12.2026: Stable/Latest = v10.28-r3; Current Test = v10.28-r4.**
 
+## 10.28-r5 release checkpoint — IN PROGRESS
+- product UX slice #164 is merged;
+- exact-source candidate: `0e225accbfcf37a19fffc6e6608a8e1e351967e7`;
+- `APP_VERSION/VERSION/full-current = 10.28-r5`, stable marker remains 10.28-r3;
+- published Current Test is still v10.28-r4 until r5 publisher succeeds;
+- PR-head full gate passed: START 1918/1918, Windows/Win7/macOS Intel+ARM, Defender/integrity;
+- post-merge exact-source gate is running;
+- no r6 code may start before r5 release/recovery closeout.
+
+### r5 scope
+- unified report-format/save flow for P-5, vehicle documents, selected-person and legacy work reports;
+- Control №340 terminology normalized;
+- no calculation/data/storage/navigation-route change.
+
 ## Current Test 10.28-r4
 - exact immutable product source: `2e08336a507d2599d666b3354870964e8a7f40df`
 - 8 canonical assets; prerelease=true
