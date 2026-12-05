@@ -29,7 +29,7 @@ class BriefingEventR4PrepTests(unittest.TestCase):
         start = (root / "START.bat").read_text("utf-8")
         self.assertIn("Taxo 10.28-r7 - START", start)
         self.assertIn("briefing_event_ui.py", start)
-        self.assertEqual((root / ".release" / "full-current").read_text("utf-8"), "10.28-r6\n")
+        self.assertEqual((root / ".release" / "full-current").read_text("utf-8"), "10.28-r7\n")
         self.assertEqual((root / ".release" / "stable-current").read_text("utf-8"), "10.28-r3\n")
 
     def setUp(self):
