@@ -84,3 +84,13 @@ def test_feature_loss_gate_documents_intentional_button_consolidation():
     assert '("src/taxo/vehicle_documents_report_ui.py", "Button", "Excel")' in source
     assert '("main.py", "Button", "PDF")' in source
     assert '("main.py", "Button", "Excel")' in source
+
+
+def test_release_notes_capture_r5_scope():
+    notes = read("docs/releases/RELEASE_NOTES_v10.28-r5.md")
+    assert "Taxo 10.28-r5" in notes
+    assert "П-5" in notes
+    assert "Стан документів транспортних засобів" in notes
+    assert "Контроль №340" in notes
+    assert "DB/schema" in notes
+    assert "Stable/Latest" in notes
