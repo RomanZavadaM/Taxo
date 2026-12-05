@@ -7,12 +7,16 @@ MAIN = (ROOT / "main.py").read_text("utf-8")
 PERSONNEL = (ROOT / "src" / "taxo" / "personnel_v91.py").read_text("utf-8")
 REGISTRY = (ROOT / "src" / "taxo" / "function_registry.py").read_text("utf-8")
 VERSION = (ROOT / "VERSION.txt").read_text("utf-8").strip()
+FULL_CURRENT = (ROOT / ".release" / "full-current").read_text("utf-8").strip()
+STABLE_CURRENT = (ROOT / ".release" / "stable-current").read_text("utf-8").strip()
 
 
 class TestTaxo1028R6PersonnelNavigation(unittest.TestCase):
     def test_revision_identity_is_r6(self):
         self.assertEqual(VERSION, "Version: 10.28-r6")
         self.assertIn('APP_VERSION = "10.28-r6"', MAIN)
+        self.assertEqual(FULL_CURRENT, "10.28-r6")
+        self.assertEqual(STABLE_CURRENT, "10.28-r3")
 
     def test_visible_shell_collapses_duplicate_personnel_routes(self):
         self.assertIn('for duplicate_label, duplicate_tab in (', PERSONNEL)

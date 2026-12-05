@@ -101,7 +101,7 @@ class CorrespondenceStateR4DomainTests(unittest.TestCase):
         self.assertIn("Taxo 10.28-r6", start)
         self.assertEqual(
             (root / ".release" / "full-current").read_text("utf-8"),
-            "10.28-r5\n",
+            "10.28-r6\n",
         )
 
     def setUp(self):

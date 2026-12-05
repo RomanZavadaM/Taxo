@@ -49,6 +49,13 @@ Regression для r6 окремо перевіряє:
 - збереження старих core routes;
 - актуальні маршрути у Function Registry.
 
-Фінальні START/Windows/Windows 7/macOS та security/integrity результати записуються після проходження candidate gate.
+Candidate PR #851, final head `a922a38ec954d54a2b75d2e8c6654032e6579fcf`:
+- START #47538736556 — **1924/1924 PASS**;
+- Windows #47538736609 — **SUCCESS**;
+- Windows 7 #47538736545 — **SUCCESS**;
+- macOS #47538736592 — **ARM64 + x86_64 SUCCESS**;
+- platform build/security gates — **PASS**.
 
-Stable/Latest під час підготовки r6 лишається **v10.28-r3**; опублікований Current Test до завершення r6 — **v10.28-r5**.
+Release-finalization окремо синхронізує `.release/full-current = 10.28-r6` і повторно проходить exact-source gate перед immutable publication.
+
+Stable/Latest лишається **v10.28-r3**; 10.28-r6 публікується лише як **Current Test prerelease**.
