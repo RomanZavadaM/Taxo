@@ -7,7 +7,7 @@
 ## П-5 у Current Test 10.28-r5
 
 У «Персонал → Звіти» для П-5 виберіть формат **PDF — для друку** або **Excel — для редагування** і натисніть одну кнопку **«Зберегти…»**. **«Відкрити останній»** працює для поточного вибраного формату. Дані, правила підстановки plan/fact і зміст П-5 не змінені.
-> **Актуально 04.12.2026:** Stable/Latest — **10.28-r3**, exact product source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 unchanged assets, prerelease=false, GitHub Latest; START 1912/1912 + Windows/Win7/macOS + Defender/integrity PASS; promotion publisher #47406626938 SUCCESS. Current Test — v10.28-r4; Stable/Latest — v10.28-r3.
+> **Актуально 05.12.2026:** Stable/Latest — **10.28-r3**, exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 assets, prerelease=false, GitHub Latest. Current Test — **10.28-r5**, exact source `0e225accbfcf37a19fffc6e6608a8e1e351967e7`, 8 assets, prerelease=true; START 1918/1918 + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; publisher #47532974349 SUCCESS.
 
 > **Stable 10.28-r3:** кадрова логіка цього розділу не змінювалася. Захист редагування учасників наказу, доданий у 10.27-r4, не змінює кадрові дані.
 

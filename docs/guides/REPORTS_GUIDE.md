@@ -7,7 +7,7 @@
 ## Current Test 10.28-r5 — єдиний потік збереження звітів
 
 Для П-5, звіту **«Стан документів транспортних засобів»** і табельних звітів формат тепер спочатку вибирається як **PDF — для друку** або **Excel — для редагування**, після чого використовується одна дія **«Зберегти…»**. У П-5 кнопка **«Відкрити останній»** відкриває останній файл саме вибраного формату. Контроль №340 у діалогах збереження більше не називається «аналізом №340». Зміст і розрахунки звітів не змінені.
-> **Актуально 04.12.2026:** Stable/Latest — **10.28-r3**, exact product source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 unchanged assets, prerelease=false, GitHub Latest; START 1912/1912 + Windows/Win7/macOS + Defender/integrity PASS; promotion publisher #47406626938 SUCCESS. Current Test — v10.28-r4; Stable/Latest — v10.28-r3.
+> **Актуально 05.12.2026:** Stable/Latest — **10.28-r3**, exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 assets, prerelease=false, GitHub Latest. Current Test — **10.28-r5**, exact source `0e225accbfcf37a19fffc6e6608a8e1e351967e7`, 8 assets, prerelease=true; START 1918/1918 + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; publisher #47532974349 SUCCESS.
 
 > **Stable 10.28-r3:** формули звітів і правила друкованих документів не змінено; r4 стосується лише захисту редагування учасника наказу.
 

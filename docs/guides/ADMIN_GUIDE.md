@@ -4,7 +4,7 @@
 > **Стан релізів — 05.12.2026:** Stable/Latest — **v10.28-r3**. Current Test — **v10.28-r5**, exact product source `0e225accbfcf37a19fffc6e6608a8e1e351967e7`, 8 assets; START 1918/1918, Windows/Windows 7/macOS Intel+ARM та Defender/integrity — PASS; publisher #47532974349 SUCCESS. r5 уніфікує звіти: **вибір формату → одна дія «Зберегти…»** для П-5, звіту документів ТЗ і робочих report bars; у П-5 одна дія «Відкрити останній»; назву Контролю №340 вирівняно. Розрахунки, DB/schema, plan/fact, storage/backup, filename helpers та navigation routes не змінені.
 <!-- TAXO_RELEASE_STATE_END -->
 
-> **Актуально 04.12.2026:** Stable/Latest — **10.28-r3**, exact product source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 unchanged assets, prerelease=false, GitHub Latest; START 1912/1912 + Windows/Win7/macOS + Defender/integrity PASS; promotion publisher #47406626938 SUCCESS. Current Test — v10.28-r4; Stable/Latest — v10.28-r3.
+> **Актуально 05.12.2026:** Stable/Latest — **10.28-r3**, exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 assets, prerelease=false, GitHub Latest. Current Test — **10.28-r5**, exact source `0e225accbfcf37a19fffc6e6608a8e1e351967e7`, 8 assets, prerelease=true; START 1918/1918 + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; publisher #47532974349 SUCCESS.
 >
 > Runtime UI та Windows/Windows 7 installer підтримують uk/en/de/es/fr/ko/ja/zh-CN. Українська лишається канонічною мовою persisted business values; локалізація є display-only.
 
@@ -119,7 +119,7 @@ Taxo відокремлює програму від робочих даних. �
 Завантажуйте пакети лише з [офіційного релізу](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r1). Перевіряйте SHA256 за `SHA256SUMS_v10_27_r1.txt`. Перед оновленням зробіть резервну копію робочого сховища; бази даних користувача не входять у пакет програми.
 
 
-Поточний Stable 10.28-r3 має 8 canonical release assets; робочі дані не входять у реліз. Перевірте відновлення сховища готових документів, історії сканів/паперового підпису та логічних папок. Окремого новішого Test немає; попередній Stable 10.27-r4 лишається rollback checkpoint.
+Поточний Stable 10.28-r3 має 8 canonical release assets; робочі дані не входять у реліз. Перевірте відновлення сховища готових документів, історії сканів/паперового підпису та логічних папок. Current Test — v10.28-r5; Stable/Latest лишається v10.28-r3, а 10.27-r4 — rollback checkpoint.
 
 ## Stable 10.28-r3 — що важливо після оновлення
 
