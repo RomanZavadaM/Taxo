@@ -97,11 +97,11 @@ class TccWorkerAssignmentR9Test(unittest.TestCase):
 
     def test_candidate_identity_is_r9(self):
         version = (ROOT / "VERSION.txt").read_text("utf-8")
-        self.assertIn("Version: 10.28-r6", version)
+        self.assertIn("Version: 10.28-r7", version)
         main = (ROOT / "main.py").read_text("utf-8")
-        self.assertIn('APP_VERSION = "10.28-r6"', main)
+        self.assertIn('APP_VERSION = "10.28-r7"', main)
         start = (ROOT / "START.bat").read_text("utf-8")
-        self.assertIn("10.28-r6", start)
+        self.assertIn("10.28-r7", start)
 
     def test_statement_keeps_required_person_fields_and_clear_missing_message(self):
         self.assertIn("Номер військово-облікової спеціальності", statement.HEADERS)
