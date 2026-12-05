@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""10.28-r6 — consistent report save UX for Issue #164."""
+"""10.28-r5 — consistent report save UX for Issue #164."""
 
 from pathlib import Path
 
@@ -87,8 +87,8 @@ def test_feature_loss_gate_documents_intentional_button_consolidation():
 
 
 def test_release_notes_capture_r5_scope():
-    notes = read("docs/releases/RELEASE_NOTES_v10.28-r6.md")
-    assert "Taxo 10.28-r6" in notes
+    notes = read("docs/releases/RELEASE_NOTES_v10.28-r5.md")
+    assert "Taxo 10.28-r5" in notes
     assert "П-5" in notes
     assert "Стан документів транспортних засобів" in notes
     assert "Контроль №340" in notes
