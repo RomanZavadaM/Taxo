@@ -1,8 +1,12 @@
 # Berichte und Drucken
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **Release-Stand — 04.12.2026:** Stable/Latest ist **v10.28-r3**. Current Test ist **v10.28-r4**, exakte Produktquelle `2e08336a507d2599d666b3354870964e8a7f40df`, 8 Assets; START 1918/1918, Windows/Windows 7/macOS Intel+ARM sowie Defender/Integrität sind PASS. r4 ist ausschließlich Architektur: Dauerwert-Helfer wurden nach `src/taxo/duration_values.py` verschoben; Benutzerverhalten, DB/Schema, Plan/Fakt, Storage/Backup, Benutzerdaten und offizielle ukrainische Ausgabedokumente bleiben unverändert.
+> **Release-Stand — 05.12.2026:** Stable/Latest ist **v10.28-r3**. Current Test ist **v10.28-r5**, exakte Produktquelle `0e225accbfcf37a19fffc6e6608a8e1e351967e7`, 8 Assets; START 1918/1918, Windows/Windows 7/macOS Intel+ARM sowie Defender/Integrität sind PASS; Publisher #47532974349 SUCCESS. r5 vereinheitlicht Berichte: **Format wählen → eine Aktion „Speichern…“** für P-5, Fahrzeugdokumentstatus und Arbeitszeitberichte; P-5 hat eine Aktion „Letzte Datei öffnen“; die Bezeichnung Kontrolle №340 wurde vereinheitlicht. Berechnungen, DB/Schema, Plan/Ist, Storage/Backup, Dateinamen-Helfer und Navigationsrouten bleiben unverändert.
 <!-- TAXO_RELEASE_STATE_END -->
+
+## Current Test 10.28-r5 — einheitliches Speichern von Berichten
+
+Für P-5, **Status der Fahrzeugdokumente** und Arbeitszeitberichte wird zuerst **PDF — zum Drucken** oder **Excel — zur Bearbeitung** gewählt und danach nur **Speichern…** verwendet. In P-5 öffnet **Letzte Datei öffnen** die zuletzt erzeugte Datei des gewählten Formats. Die Speicherdialoge verwenden einheitlich „Kontrolle №340“. Berichtsinhalte und Berechnungen bleiben unverändert.
 
 Taxo erstellt PDF und/oder Excel für Zeiterfassung, Dienstpläne, Personal, Fahrer-Arbeits-/Ruhezeit, 60-Tage-Register, Fahrtenblätter, Tätigkeitsbescheinigungen, Fahrzeugdokumentstatus und operative Nachweise.
 
