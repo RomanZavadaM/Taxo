@@ -1,6 +1,6 @@
-# Test publish trigger FINAL RETRY: Taxo 10.28-r5 exact product source 0e225accbfcf37a19fffc6e6608a8e1e351967e7; full package; source-resolution retry.
+# Test publish trigger FINAL: Taxo 10.28-r6 exact product source b67b9b5a1019d84afdb2fa5533aa712003bd3b6c; full package; exact-source issue #164 navigation checkpoint.
 name: Publish current Taxo release
-# Test publish trigger: Taxo 10.28-r5 exact source 0e225accbfcf37a19fffc6e6608a8e1e351967e7; full package.
+# Test publish trigger: Taxo 10.28-r6 exact source b67b9b5a1019d84afdb2fa5533aa712003bd3b6c; full package.
 # Stable promotion: Taxo 10.28-r3 exact product source 18a3109524e5ca935d05e89f65baf6f9171d1747; reuse existing 8 verified assets.
 
 on:
