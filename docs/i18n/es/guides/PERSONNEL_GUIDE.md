@@ -1,8 +1,12 @@
 # Trabajo con personal
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **Estado de versión — 04.12.2026:** Stable/Latest es **v10.28-r3**. Current Test es **v10.28-r4**, fuente exacta `2e08336a507d2599d666b3354870964e8a7f40df`, 8 assets; START 1918/1918, Windows/Windows 7/macOS Intel+ARM y Defender/integridad están PASS. r4 es solo arquitectura: los helpers de duración se movieron a `src/taxo/duration_values.py`; no cambian comportamiento de usuario, DB/esquema, plan/fact, storage/backup, datos ni formularios oficiales ucranianos.
+> **Estado de versión — 05.12.2026:** Stable/Latest es **v10.28-r3**. Current Test es **v10.28-r5**, fuente exacta `0e225accbfcf37a19fffc6e6608a8e1e351967e7`, 8 assets; START 1918/1918, Windows/Windows 7/macOS Intel+ARM y Defender/integridad están PASS; publisher #47532974349 SUCCESS. r5 unifica los informes: **elegir formato → una acción «Guardar…»** para P-5, estado de documentos del vehículo e informes de jornada; P-5 usa una sola acción «Abrir el último»; se unifica el nombre Control №340. No cambian cálculos, DB/esquema, plan/fact, storage/backup, helpers de nombre ni rutas de navegación.
 <!-- TAXO_RELEASE_STATE_END -->
+
+## P-5 en Current Test 10.28-r5
+
+En Personal → Informes, elija **PDF — para imprimir** o **Excel — para editar** y use una sola acción **Guardar…**. **Abrir el último** sigue el formato seleccionado. Los datos P-5, reglas plan/fact y contenido no cambian.
 
 Introduzca cada empleado una vez. Datos laborales y roles especiales están separados y los roles tienen fechas para preservar historia.
 
