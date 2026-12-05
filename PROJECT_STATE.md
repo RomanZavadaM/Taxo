@@ -1,6 +1,6 @@
 # PROJECT_STATE — Taxo
 
-**Підтверджено 05.12.2026: Stable/Latest = v10.28-r3; Current Test = v10.28-r7. Recovery r7 IN PROGRESS.**
+**Підтверджено 05.12.2026: Stable/Latest = v10.28-r3; Current Test = v10.28-r7. Recovery r7 TEST — CLOSED / COMPLETE.**
 
 ## Current Test 10.28-r7
 - exact immutable product source: `3395ca9bdc08f9c9c5f332912d53664323b1e6c3`;
@@ -20,11 +20,16 @@
 - DB/schema, plan/fact, work-time calculations, storage/backup, report contents, filename helpers and official forms unchanged;
 - #164 remains OPEN; #556 and #290 remain separate.
 
-## Recovery 10.28-r7 TEST — IN PROGRESS
-- Product/release source is complete and immutable.
-- Public multilingual docs sync is being completed.
-- Private `profile/taxo` + separate Drive recovery checkpoint + full read-back remain required.
-- No 10.28-r8 product work before recovery closure.
+## Recovery 10.28-r7 TEST — CLOSED / COMPLETE
+- Public multilingual docs foundation: PR #862 → `7a2774111074a3f5f57c6a7aabe0f99e68a0e834`.
+- Private readiness anchor after repeated Drive verification: `0a1e325841b129a84e8c94223852a514f5b39670`.
+- Drive checkpoint: `50_CURRENT_DOCS_2026-12-05_10.28-r7_TEST` / `1LMVJ3DwY9T9riuOs-bXAfHHOImwUD6wP`.
+- Exactly 10 standard recovery documents.
+- First and repeated full source-vs-Drive read-backs: **10/10 PASS**; repeated TAXO_PROFILE **160/160**, WORKLOG **2329/2329** non-empty paragraphs.
+- Stable/Latest remains v10.28-r3; Current Test remains v10.28-r7; product source/tag/8 assets unchanged during recovery.
+- Recovery is **CLOSED / COMPLETE**.
+- Same-folder post-marker refresh/final mirror follows as verification only.
+- No 10.28-r8 product work started during closeout.
 
 ## Previous recovery 10.28-r6 TEST — CLOSED / COMPLETE
 - Public multilingual docs #855/#856 completed.

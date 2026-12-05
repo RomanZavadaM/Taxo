@@ -1,6 +1,6 @@
 # CHECKPOINT_CURRENT — Taxo
 
-**05.12.2026 — Stable/Latest v10.28-r3; Current Test v10.28-r7. Recovery r7 closeout IN PROGRESS.**
+**05.12.2026 — Stable/Latest v10.28-r3; Current Test v10.28-r7. Recovery r7 TEST — CLOSED / COMPLETE.**
 
 ## Exact anchors
 - Stable: `v10.28-r3` / `18a3109524e5ca935d05e89f65baf6f9171d1747` / 8 assets / prerelease=false / GitHub Latest.
@@ -23,11 +23,16 @@
 - no calculations/data/storage/report-content/filename/official-form change;
 - #164 remains OPEN; #556/#290 are separate.
 
-## Recovery 10.28-r7 TEST — IN PROGRESS
-- Public multilingual docs closeout is in progress.
-- Next: private `profile/taxo` sync → separate Drive checkpoint → full read-back → final marker.
-- Product source/tag/8 assets must remain unchanged.
-- No 10.28-r8 product work before closure.
+## Recovery 10.28-r7 TEST — CLOSED / COMPLETE
+- Public docs foundation: PR #862 → `7a2774111074a3f5f57c6a7aabe0f99e68a0e834`.
+- Private readiness anchor: `0a1e325841b129a84e8c94223852a514f5b39670`.
+- Drive: `50_CURRENT_DOCS_2026-12-05_10.28-r7_TEST` / `1LMVJ3DwY9T9riuOs-bXAfHHOImwUD6wP`.
+- Exactly 10 standard recovery documents.
+- First full read-back: **10/10 PASS**.
+- Repeated full read-back after TAXO_PROFILE refresh: **10/10 PASS**; TAXO_PROFILE **160/160**, WORKLOG **2329/2329**.
+- Stable/Latest = `v10.28-r3`; Current Test = `v10.28-r7`; exact product source/tag/8 assets unchanged.
+- CLOSED / COMPLETE.
+- Required same-folder post-marker refresh/final 10/10 is mirror verification only.
 
 ## Previous recovery
 - 10.28-r6 TEST — **CLOSED / COMPLETE**; public #855/#856; private `a0a84c7eb77af38df17a1050b2569f9e7f7fc135`; Drive checkpoint #49; final 10/10 + TAXO_PROFILE 159/159 PASS.
