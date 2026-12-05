@@ -1,10 +1,10 @@
 # Reports and printing
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **Release state — 2026-12-05:** Stable/Latest is **v10.28-r3**. Current Test is **v10.28-r5**, exact product source `0e225accbfcf37a19fffc6e6608a8e1e351967e7`, 8 assets; START 1918/1918, Windows/Windows 7/macOS Intel+ARM and Defender/integrity all PASS; publisher #47532974349 SUCCESS. r5 unifies report UX: **choose format → one “Save…” action** for P-5, vehicle-document status and work-report bars; P-5 has one “Open last” action; Control №340 wording is aligned. Calculations, DB/schema, plan/fact, storage/backup, filename helpers and navigation routes are unchanged.
+> **Release state — 2026-12-05:** Stable/Latest is **v10.28-r3**. Current Test is **v10.28-r6**, exact product source `b67b9b5a1019d84afdb2fa5533aa712003bd3b6c`, 8 assets; START 1924/1924, Windows/Windows 7/macOS Intel+ARM and Defender/integrity all PASS; publisher #47541771131 SUCCESS. r6 removes duplicate top-level personnel entries: **Personnel** is the single visible entry, with local **Registry / Planning / Timesheet / Reports** navigation; Driver schedule remains under Personnel → Planning. Legacy/core/service routes are preserved. DB/schema, plan/fact, calculations, storage/backup, report content, filename helpers and official forms are unchanged.
 <!-- TAXO_RELEASE_STATE_END -->
 
-## Current Test 10.28-r5 — unified report saving
+## Current Test 10.28-r6 — unified report saving
 
 For P-5, **Vehicle document status**, and work-timesheet reports, first choose **PDF — for printing** or **Excel — for editing**, then use one **Save…** action. In P-5, **Open last** opens the latest file for the currently selected format. Control №340 save dialogs no longer call the document “analysis №340”. Report contents and calculations are unchanged.
 

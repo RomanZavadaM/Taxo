@@ -1,10 +1,15 @@
 # Working with personnel
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **Release state — 2026-12-05:** Stable/Latest is **v10.28-r3**. Current Test is **v10.28-r5**, exact product source `0e225accbfcf37a19fffc6e6608a8e1e351967e7`, 8 assets; START 1918/1918, Windows/Windows 7/macOS Intel+ARM and Defender/integrity all PASS; publisher #47532974349 SUCCESS. r5 unifies report UX: **choose format → one “Save…” action** for P-5, vehicle-document status and work-report bars; P-5 has one “Open last” action; Control №340 wording is aligned. Calculations, DB/schema, plan/fact, storage/backup, filename helpers and navigation routes are unchanged.
+> **Release state — 2026-12-05:** Stable/Latest is **v10.28-r3**. Current Test is **v10.28-r6**, exact product source `b67b9b5a1019d84afdb2fa5533aa712003bd3b6c`, 8 assets; START 1924/1924, Windows/Windows 7/macOS Intel+ARM and Defender/integrity all PASS; publisher #47541771131 SUCCESS. r6 removes duplicate top-level personnel entries: **Personnel** is the single visible entry, with local **Registry / Planning / Timesheet / Reports** navigation; Driver schedule remains under Personnel → Planning. Legacy/core/service routes are preserved. DB/schema, plan/fact, calculations, storage/backup, report content, filename helpers and official forms are unchanged.
 <!-- TAXO_RELEASE_STATE_END -->
 
-## P-5 in Current Test 10.28-r5
+## Personnel navigation in Current Test 10.28-r6
+
+Use the single top-level **Personnel** entry. Inside it, switch between **Registry / Planning / Timesheet / Reports**. The existing Driver schedule remains available through **Personnel → Planning**. Legacy/core/service routes are preserved internally for compatibility; employee data, plan/fact rules and calculations are unchanged.
+
+
+## P-5 in Current Test 10.28-r6
 
 In Personnel → Reports, choose **PDF — for printing** or **Excel — for editing** and use one **Save…** button. **Open last** follows the selected format. P-5 data, plan/fact substitution rules and report contents are unchanged.
 
