@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
-"""Pre-version 10.28-r8 probe: vehicle document report at a small scaled viewport."""
+"""10.28-r8: vehicle document report remains reachable in a small scaled viewport."""
+from pathlib import Path
 import tkinter as tk
 from tkinter import ttk
 from types import SimpleNamespace
@@ -53,6 +54,25 @@ class _App(tk.Tk):
 
 
 class VehicleDocumentReportSmallViewportProbeTests(TestCase):
+    def test_candidate_identity_is_r8_before_full_marker_finalization(self):
+        root = Path(__file__).resolve().parents[1]
+        self.assertEqual(
+            (root / "VERSION.txt").read_text("utf-8"),
+            "Version: 10.28-r8\n",
+        )
+        self.assertIn(
+            'APP_VERSION = "10.28-r8"',
+            (root / "main.py").read_text("utf-8"),
+        )
+        self.assertEqual(
+            (root / ".release" / "full-current").read_text("utf-8"),
+            "10.28-r7\n",
+        )
+        self.assertEqual(
+            (root / ".release" / "stable-current").read_text("utf-8"),
+            "10.28-r3\n",
+        )
+
     def test_controls_fit_900x540_under_large_tk_scaling(self):
         app = _App()
         original_scaling = float(app.tk.call("tk", "scaling"))
