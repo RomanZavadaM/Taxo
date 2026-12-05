@@ -1,7 +1,7 @@
 # Personalverwaltung
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **Release-Stand — 05.12.2026:** Stable/Latest ist **v10.28-r3**. Current Test ist **v10.28-r6**, exakte Produktquelle `b67b9b5a1019d84afdb2fa5533aa712003bd3b6c`, 8 Assets; START 1924/1924, Windows/Windows 7/macOS Intel+ARM sowie Defender/Integrität sind PASS; Publisher #47541771131 SUCCESS. r6 entfernt doppelte Top-Level-Einstiege im Personalbereich: sichtbar bleibt nur **„Personal“**, mit lokaler Navigation **Register / Planung / Zeiterfassung / Berichte**; der Fahrerplan bleibt unter Personal → Planung erreichbar. Legacy/Core/Service-Routen bleiben erhalten. DB/Schema, Plan/Ist, Berechnungen, Storage/Backup, Berichtsinhalte, Dateinamen-Helfer und offizielle Formulare bleiben unverändert.
+> **Release-Stand — 05.12.2026:** Stable/Latest ist **v10.28-r3**. Current Test ist **v10.28-r7**, exakte Produktquelle `3395ca9bdc08f9c9c5f332912d53664323b1e6c3`, 8 Assets; START 1929/1929, Windows/Windows 7/macOS Intel+ARM sowie Defender/Integrität sind PASS; Publisher #47552575001 SUCCESS. r7 gleicht das Menü **„Bereiche“** an die Personal-Navigation an: in der normalen Navigation bleibt ein kanonischer Weg **„Personal“** → Register; doppelte Einträge **„Zeiterfassung“** und **„Fahrerplan“** werden nur aus diesem Menü entfernt, während Legacy/Core/Service-Routen und die Funktionen über Personal/Kompatibilitätswege erhalten bleiben. DB/Schema, Plan/Ist, Berechnungen, Storage/Backup, Berichtsinhalte, Dateinamen-Helfer und offizielle Formulare bleiben unverändert.
 <!-- TAXO_RELEASE_STATE_END -->
 
 ## Personalnavigation im Current Test 10.28-r6

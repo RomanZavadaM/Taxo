@@ -1,7 +1,7 @@
 # 인사 작업
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **릴리스 상태 — 2026-12-05:** Stable/Latest는 **v10.28-r3**입니다. Current Test는 **v10.28-r6**, exact product source `b67b9b5a1019d84afdb2fa5533aa712003bd3b6c`, 8 assets이며 START 1924/1924, Windows/Windows 7/macOS Intel+ARM, Defender/integrity가 모두 PASS이고 publisher #47541771131 SUCCESS입니다. r6는 인사 영역의 중복 최상위 진입점을 제거합니다. 보이는 진입점은 **«직원»** 하나이며 내부에서 **등록부 / 계획 / 근무표 / 보고서**로 이동합니다. 운전자 일정은 직원 → 계획에서 계속 열 수 있습니다. legacy/core/service route는 유지됩니다. DB/schema, plan/fact, 계산, storage/backup, 보고서 내용, 파일명 helper, 공식 양식은 변경되지 않습니다.
+> **릴리스 상태 — 2026-12-05:** Stable/Latest는 **v10.28-r3**입니다. Current Test는 **v10.28-r7**, exact product source `3395ca9bdc08f9c9c5f332912d53664323b1e6c3`, 8 assets이며 START 1929/1929, Windows/Windows 7/macOS Intel+ARM, Defender/integrity가 모두 PASS이고 publisher #47552575001 SUCCESS입니다. r7는 **«섹션»** 메뉴를 인사 navigation과 맞춥니다. 일반 navigation에는 **«직원»** → 등록부의 단일 canonical route만 남고, 중복된 **«근무표»** 및 **«운전자 일정»** section entry는 이 메뉴에서만 제거됩니다. legacy/core/service route와 실제 기능은 직원/compatibility route를 통해 유지됩니다. DB/schema, plan/fact, 계산, storage/backup, 보고서 내용, 파일명 helper, 공식 양식은 변경되지 않습니다.
 <!-- TAXO_RELEASE_STATE_END -->
 
 ## Current Test 10.28-r6의 인사 탐색
