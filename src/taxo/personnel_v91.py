@@ -2062,18 +2062,29 @@ def install(core, base_app):
                     elif label == "Сервіс":
                         service = submenu
                 if sections is not None:
-                    sections.insert_command(1, label="Персонал", accelerator="Alt+2", command=lambda: self.show_tab(self.tab_personnel))
-                    # Після додавання нового верхнього розділу зсуваємо підписи
-                    # Alt+... так, щоб вони відповідали фактичним індексам вкладок.
+                    # 10.28-r7: mirror the r6 sidebar contract in the section
+                    # menu as well. Keep legacy tabs/callbacks alive for
+                    # compatibility/service routes, but expose one personnel
+                    # entry in the ordinary section navigation.
+                    section_end = sections.index("end")
+                    for item_index in range(section_end if section_end is not None else -1, -1, -1):
+                        if sections.type(item_index) != "command":
+                            continue
+                        label = sections.entrycget(item_index, "label")
+                        if label in ("Працівники", "Табель", "Графік водіїв"):
+                            sections.delete(item_index)
+                    sections.insert_command(
+                        1,
+                        label="Працівники",
+                        accelerator="Alt+2",
+                        command=self.show_personnel_overview,
+                    )
+                    # Після консолідації верхнього розділу зсуваємо підписи
+                    # Alt+... так, щоб вони відповідали фактичним індексам меню.
                     menu_end = sections.index("end")
                     for item_index in range((menu_end or -1) + 1):
                         if sections.type(item_index) == "command":
                             sections.entryconfigure(item_index, accelerator=f"Alt+{item_index+1}")
-                    self.bind_all(
-                        "<Alt-Key-9>",
-                        lambda _event: (self.main_notebook.select(8), "break")[1],
-                        add="+",
-                    )
                 if service is not None:
                     service_end = service.index("end")
                     for item_index in range((service_end or -1) + 1):
