@@ -1,7 +1,7 @@
 # Taxo / Driver Worktime
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **Release-Stand — 04.12.2026:** Stable/Latest ist **v10.28-r3**. Current Test ist **v10.28-r4**, exakte Quelle `2e08336a507d2599d666b3354870964e8a7f40df`, 8 Assets; START 1918/1918 und alle Plattform-/Security-Gates PASS. r4 ist ausschließlich Architektur und verschiebt Dauerwert-Helfer nach `src/taxo/duration_values.py`.
+> **Release-Stand — 05.12.2026:** Stable/Latest ist **v10.28-r3**. Current Test ist **v10.28-r5**, exakte Produktquelle `0e225accbfcf37a19fffc6e6608a8e1e351967e7`, 8 Assets; START 1918/1918, Windows/Windows 7/macOS Intel+ARM sowie Defender/Integrität sind PASS; Publisher #47532974349 SUCCESS. r5 vereinheitlicht Berichte: **Format wählen → eine Aktion „Speichern…“** für P-5, Fahrzeugdokumentstatus und Arbeitszeitberichte; P-5 hat eine Aktion „Letzte Datei öffnen“; die Bezeichnung Kontrolle №340 wurde vereinheitlicht. Berechnungen, DB/Schema, Plan/Ist, Storage/Backup, Dateinamen-Helfer und Navigationsrouten bleiben unverändert.
 <!-- TAXO_RELEASE_STATE_END -->
 
 🇺🇦 [Українська](../../README.md) · 🇬🇧 [English](README.en.md) · 🇩🇪 [Deutsch](README.de.md) · 🇪🇸 [Español](README.es.md) · 🇫🇷 [Français](README.fr.md) · 🇰🇷 [한국어](README.ko.md) · 🇯🇵 [日本語](README.ja.md) · 🇨🇳 [简体中文](README.zh-CN.md)
