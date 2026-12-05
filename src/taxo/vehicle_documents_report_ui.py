@@ -83,11 +83,24 @@ def open_vehicle_documents_report(
     report_format = tk.StringVar(value="PDF — для друку")
     cache = {"rows": [], "date": date.today()}
 
-    ttk.Label(top, text="Стан документів на дату:").pack(side="left")
-    ttk.Entry(top, textvariable=report_date, width=12).pack(side="left", padx=(5, 3))
-    calendar_button(top, report_date).pack(side="left", padx=(0, 10))
-    ttk.Checkbutton(top, text="Тільки авто в експлуатації", variable=active_only).pack(side="left", padx=8)
-    ttk.Checkbutton(top, text="Тільки проблемні / попередження", variable=only_issues).pack(side="left", padx=8)
+    date_row = ttk.Frame(top)
+    date_row.pack(fill="x")
+    filters_row = ttk.Frame(top)
+    filters_row.pack(fill="x", pady=(6, 0))
+
+    ttk.Label(date_row, text="Стан документів на дату:").pack(side="left")
+    ttk.Entry(date_row, textvariable=report_date, width=12).pack(side="left", padx=(5, 3))
+    calendar_button(date_row, report_date).pack(side="left", padx=(0, 10))
+    ttk.Checkbutton(
+        filters_row,
+        text="Тільки авто в експлуатації",
+        variable=active_only,
+    ).pack(side="left", padx=(0, 12))
+    ttk.Checkbutton(
+        filters_row,
+        text="Тільки проблемні / попередження",
+        variable=only_issues,
+    ).pack(side="left")
 
     table_frame = ttk.Frame(win, padding=(10, 0, 10, 6))
     table_frame.pack(fill="both", expand=True)
@@ -117,7 +130,9 @@ def open_vehicle_documents_report(
 
     footer = ttk.Frame(win, padding=(10, 4, 10, 10))
     footer.pack(fill="x")
-    ttk.Label(footer, textvariable=summary).pack(side="left")
+    ttk.Label(footer, textvariable=summary, anchor="w").pack(fill="x", pady=(0, 4))
+    footer_actions = ttk.Frame(footer)
+    footer_actions.pack(fill="x")
 
     def load_rows(show_error=True):
         try:
@@ -202,9 +217,14 @@ def open_vehicle_documents_report(
                 parent=win,
             )
 
-    ttk.Button(footer, text="Закрити", command=win.destroy).pack(side="right", padx=(10, 3))
     ttk.Button(
-        footer,
+        footer_actions, text="Оновити", command=refresh
+    ).pack(side="left", padx=(0, 3))
+    ttk.Button(
+        footer_actions, text="Закрити", command=win.destroy
+    ).pack(side="right", padx=(10, 3))
+    ttk.Button(
+        footer_actions,
         text="Зберегти…",
         style="Accent.TButton",
         command=lambda: export_report(
@@ -212,14 +232,13 @@ def open_vehicle_documents_report(
         ),
     ).pack(side="right", padx=3)
     ttk.Combobox(
-        footer,
+        footer_actions,
         textvariable=report_format,
         values=("PDF — для друку", "Excel — для редагування"),
         state="readonly",
         width=22,
     ).pack(side="right", padx=(3, 6))
-    ttk.Label(footer, text="Формат:").pack(side="right", padx=(8, 3))
-    ttk.Button(footer, text="Оновити", command=refresh).pack(side="right", padx=3)
+    ttk.Label(footer_actions, text="Формат:").pack(side="right", padx=(8, 3))
 
     active_only.trace_add("write", lambda *_args: refresh())
     only_issues.trace_add("write", lambda *_args: refresh())
