@@ -2972,3 +2972,17 @@
 - TAXO_PROFILE was updated with checkpoint identity/result, refreshed in the same #51 folder, and repeated full read-back passed **10/10**; readiness profile source `95d1db52411b1ed5088102ec2b8faa2e6acceec3` is exact **153/153** non-empty paragraphs; WORKLOG remains **2351/2351**.
 - This docs-only marker closes recovery r8 as **CLOSED / COMPLETE**. After merge, refresh HANDOFF_CURRENT / PROJECT_STATE / WORKLOG / CHECKPOINT_CURRENT plus TAXO_PROFILE in the same #51 folder and run the final full 10/10 mirror verification; that verification does not reopen recovery.
 - Stable/Latest remains v10.28-r3; Current Test remains v10.28-r8; exact product source/tag/8 assets unchanged. No r9 product work started.
+
+## 2026-12-06 — Taxo 10.28-r9 Test: worklog segment architecture extraction
+
+- Fresh reconciliation after r8 recovery rejected stale #164/#556 candidates already completed in live code and selected one bounded Issue #290 behavior-preserving extraction.
+- PR #870 moved 12 pure worklog-segment normalization/integrity helpers from `main.py` to `src/taxo/worklog_segments.py`; `main.py` 15 414 → 15 172 lines; compatibility preserved by import/re-export. No Tk/SQL/workspace paths or product behavior change.
+- One new architecture-test assertion was corrected: work intervals overlapped by 15 minutes while drive intervals only touched; product behavior was not weakened.
+- Final pre-version head `3e289699599166fa42c0b2e48a8b7f7c90c7fe3d`: START #47684139806 — 1938/1938 PASS; Windows #47684139751 / Win7 #47684139741 / macOS #47684139867 — SUCCESS; Defender/integrity PASS. PR #870 merged as `4afb05cec2d15d982b3e38a370d5cdd83ca73e7d`.
+- Candidate PR #871 exposed 111 historical version guards, then 40 residual identity assertions. They were synchronized without changing product logic or moving `.release/full-current` early.
+- Final candidate head `8bc7e47c8636e76019b6466e038fa020e6f8b625`: START #47687881550 — 1938/1938 PASS; Windows #47687881545 / Win7 #47687881573 / macOS #47687881588 — SUCCESS; Defender/integrity PASS. PR #871 merged as `5901c0f63e131094ea076044d93cf5cf1c5fd9fa`.
+- Finalization PR #872 changed only `.release/full-current=r9`, 34 dependent marker guards and release evidence; merged as exact product source `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`.
+- Exact-source gate: START #47689400026 — 1938/1938 PASS; Windows #47689400004 / Win7 #47689399986 / macOS #47689399989 — SUCCESS; Defender/integrity PASS.
+- Publisher-trigger PR #873 passed its protected checks and merged as `4a3ccc704a3b21a141943d54011e5ababc007edd`; publisher #47690626094 SUCCESS.
+- `v10.28-r9`: prerelease=true, exact tag target `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`, exactly 8 canonical assets. Stable/Latest remains `v10.28-r3`.
+- Public multilingual documentation/recovery closeout started; no r10 product work before recovery closure.
