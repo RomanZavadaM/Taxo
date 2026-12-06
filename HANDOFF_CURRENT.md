@@ -1,6 +1,6 @@
 # HANDOFF_CURRENT — Taxo
 
-**06.12.2026 — Stable/Latest = v10.28-r3; Current Test = v10.28-r8. Recovery r8 TEST — IN PROGRESS.**
+**06.12.2026 — Stable/Latest = v10.28-r3; Current Test = v10.28-r8. Recovery r8 TEST — CLOSED / COMPLETE.**
 
 ## Підтверджена база
 - Stable/Latest: `v10.28-r3`, exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 assets, prerelease=false, GitHub Latest.
@@ -25,12 +25,18 @@
 - Issue #556 remains **OPEN** for physical/manual DPI 100/125/150%, 1024×768 / 1366×768, open→change→cancel→save→reopen, keyboard/focus, scroll reachability and a common unsaved-changes policy;
 - #164 and #290 were not mixed into r8.
 
-## Recovery 10.28-r8 TEST — IN PROGRESS
-- Product/release checkpoint is complete and immutable.
-- Public multilingual documentation sync is being completed on `docs/10.28-r8-recovery`.
-- Next: merge public docs → sync private `profile/taxo` → create separate Drive checkpoint #51 → full read-back → final public/private recovery marker.
-- Stable/Latest remains `v10.28-r3`; Current Test remains `v10.28-r8`; exact product source/tag/8 assets must not change during recovery.
-- Do not start a new r9 product slice before recovery closure.
+## Recovery 10.28-r8 TEST — CLOSED / COMPLETE
+- Product/release checkpoint is immutable: `v10.28-r8`, exact source `1c033aaacb8f725de4b4c70b57b6499303db5765`, 8 assets, prerelease=true.
+- Public multilingual docs foundation: PR #868 → `3ed1950aba37bb499330e3f72be575514d73ffb9`.
+- Private readiness source: `95d1db52411b1ed5088102ec2b8faa2e6acceec3`.
+- Drive checkpoint #51: `51_CURRENT_DOCS_2026-12-06_10.28-r8_TEST` / `1QXtixFs0tGFm6VD6cinkv0RZaH6Pxgkk`; historical #50 was not modified.
+- Folder contains exactly 10 standard recovery documents.
+- First full source-vs-Drive read-back: **10/10 PASS**.
+- Repeated full read-back after TAXO_PROFILE refresh: **10/10 PASS**; readiness TAXO_PROFILE refresh is exact **153/153** and WORKLOG remains **2351/2351** non-empty paragraphs.
+- Stable/Latest remains `v10.28-r3`; Current Test remains `v10.28-r8`; product source/tag/8 assets unchanged during recovery.
+- Recovery is **CLOSED / COMPLETE**.
+- Required next: same-folder post-marker refresh of HANDOFF_CURRENT / PROJECT_STATE / WORKLOG / CHECKPOINT_CURRENT plus TAXO_PROFILE, then final full 10/10 mirror verification. This is mirror verification only and does not reopen recovery.
+- No r9 product work is started by this closeout.
 
 ## Previous recovery
 - 10.28-r7 TEST recovery is **CLOSED / COMPLETE**: public #862/#863, Drive checkpoint `50_CURRENT_DOCS_2026-12-05_10.28-r7_TEST` / `1LMVJ3DwY9T9riuOs-bXAfHHOImwUD6wP`, final full 10/10 read-back PASS.
