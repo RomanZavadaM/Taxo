@@ -2962,3 +2962,13 @@
 - r8 changes layout only in «Стан документів транспортних засобів»: date/calendar, filters, summary and actions are separated into rows. DB/schema, plan/fact, document-expiry rules, PDF/XLSX content, filename helper, storage/backup and official forms are unchanged.
 - Issue #556 remains OPEN for physical/manual DPI 100/125/150%, 1024×768 / 1366×768, full open→change→cancel→save→reopen, keyboard/focus, scroll reachability and common unsaved-changes policy. #164/#290 were not mixed into r8.
 - Public multilingual docs/recovery closeout started on `docs/10.28-r8-recovery`; no r9 product work before recovery closure.
+
+### 2026-12-06 — r8 Drive #51 repeated 10/10 PASS; recovery close marker
+
+- Created separate checkpoint `51_CURRENT_DOCS_2026-12-06_10.28-r8_TEST` / `1QXtixFs0tGFm6VD6cinkv0RZaH6Pxgkk`; historical #50 was not modified.
+- Folder contains exactly 10 standard recovery documents: TAXO_PROFILE, HANDOFF_CURRENT, PROJECT_STATE, WORKLOG, CHECKPOINT_CURRENT, RELEASE_INDEX, PRODUCT_STATUS, START_HERE, README, DOCUMENT_STORAGE_AND_AI_CLASSIFICATION.
+- Initial copied documents inherited one trailing legacy paragraph `.`; it was removed before comparison.
+- First full source-vs-Drive read-back passed **10/10** against public docs foundation `3ed1950aba37bb499330e3f72be575514d73ffb9` and the then-current private profile.
+- TAXO_PROFILE was updated with checkpoint identity/result, refreshed in the same #51 folder, and repeated full read-back passed **10/10**; readiness profile source `95d1db52411b1ed5088102ec2b8faa2e6acceec3` is exact **153/153** non-empty paragraphs; WORKLOG remains **2351/2351**.
+- This docs-only marker closes recovery r8 as **CLOSED / COMPLETE**. After merge, refresh HANDOFF_CURRENT / PROJECT_STATE / WORKLOG / CHECKPOINT_CURRENT plus TAXO_PROFILE in the same #51 folder and run the final full 10/10 mirror verification; that verification does not reopen recovery.
+- Stable/Latest remains v10.28-r3; Current Test remains v10.28-r8; exact product source/tag/8 assets unchanged. No r9 product work started.
