@@ -1,8 +1,15 @@
 # Taxo 製品ステータス
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **リリース状態 — 2026-12-06:** Stable/Latest **v10.28-r3**、Current Test **v10.28-r9**、source `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`、8 assets。START 1938/1938 + platform/security PASS、publisher #47690626094 SUCCESS。r9: Issue #290、pure helper 12個 → `src/taxo/worklog_segments.py`、`main.py` 15,414 → 15,172。UI/DB/storage/forms/user behavior 変更なし、#290 OPEN。
+> **リリース状態 — 2026-12-06:** Stable/Latest は **v10.28-r3** です。Current Test は **v10.28-r9**、exact product source `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`、8 assets で、START 1938/1938、Windows/Windows 7/macOS Intel+ARM、Defender/integrity はすべて PASS、publisher #47690626094 SUCCESS です。r9 は Issue #290 の限定的な architecture extraction で、作業区間の正規化・整合性に関する 12 個の pure helper を `main.py` から `src/taxo/worklog_segments.py` へ移しました。`main.py` は 15,414 → 15,172 行です。UI、DB/schema、plan/fact、storage/backup、公式フォーム、ユーザー動作は変更していません。Issue #290 は OPEN のままです。
 <!-- TAXO_RELEASE_STATE_END -->
+
+## 10.28-r9 — 作業区間アーキテクチャ
+- 12 個の pure な正規化・整合性 helper を `main.py` から `src/taxo/worklog_segments.py` へ移しました。
+- 旧 `main.<name>` / `core.<name>` アクセスは import/re-export で維持されます。
+- `main.py`: 15,414 → 15,172 行。
+- UI、DB/schema、plan/fact、storage/backup、ユーザーデータ、公式フォームは変更していません。
+- Issue #290 は OPEN のままです。
 
 ## 10.28-r5 — レポート UX と用語
 - P-5: 形式選択 + 1つの **保存…** + 1つの **最後を開く**。
@@ -12,7 +19,7 @@
 - 内容/計算、DB/schema、plan/fact、storage/backup、ファイル名 helper、navigation route は変更していません。
 - Stable/Latest は v10.28-r3、r5 は Current Test です。
 
-**Stable / Latest:** 10.28-r3、exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`、変更なしの 8 assets、prerelease=false、GitHub Latest。promotion #47406626938 SUCCESS。**Current Test:** v10.28-r8、exact source `1c033aaacb8f725de4b4c70b57b6499303db5765`、8 assets、prerelease=true。START 1931/1931 + platform/security PASS、publisher #47681414488 SUCCESS。
+**Stable / Latest:** 10.28-r3、exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`、変更なしの 8 assets、prerelease=false、GitHub Latest。promotion #47406626938 SUCCESS。**Current Test:** v10.28-r9、exact source `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`、8 assets、prerelease=true。START 1938/1938 + platform/security PASS、publisher #47690626094 SUCCESS。
 
 ## 10.28-r4 — duration-value アーキテクチャ
 - 7 個の duration helper を `main.py` から `src/taxo/duration_values.py` へ移動しました。

@@ -1,7 +1,7 @@
 # 運行と STOIR
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **リリース状態 — 2026-12-06:** Stable/Latest **v10.28-r3**、Current Test **v10.28-r9**、source `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`、8 assets。START 1938/1938 + platform/security PASS、publisher #47690626094 SUCCESS。r9: Issue #290、pure helper 12個 → `src/taxo/worklog_segments.py`、`main.py` 15,414 → 15,172。UI/DB/storage/forms/user behavior 変更なし、#290 OPEN。
+> **リリース状態 — 2026-12-06:** Stable/Latest は **v10.28-r3** です。Current Test は **v10.28-r9**、exact product source `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`、8 assets で、START 1938/1938、Windows/Windows 7/macOS Intel+ARM、Defender/integrity はすべて PASS、publisher #47690626094 SUCCESS です。r9 は Issue #290 の限定的な architecture extraction で、作業区間の正規化・整合性に関する 12 個の pure helper を `main.py` から `src/taxo/worklog_segments.py` へ移しました。`main.py` は 15,414 → 15,172 行です。UI、DB/schema、plan/fact、storage/backup、公式フォーム、ユーザー動作は変更していません。Issue #290 は OPEN のままです。
 <!-- TAXO_RELEASE_STATE_END -->
 
 運行領域はルート、運転者–車両ペア、運行票、命令、準備文書を扱います。
