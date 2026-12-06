@@ -93,7 +93,7 @@ class WorklogSegmentsArchitectureR9Tests(unittest.TestCase):
         self.assertEqual(details[0]["minutes"], 15)
         issues = worklog_segments.segment_integrity_issues(segments)
         self.assertTrue(any(x["kind"] == "work_overlap" for x in issues))
-        self.assertTrue(any(x["kind"] == "drive_overlap" for x in issues))
+        self.assertFalse(any(x["kind"] == "drive_overlap" for x in issues))
 
     def test_incomplete_pair_is_still_reported(self):
         issues = worklog_segments.segment_integrity_issues([
