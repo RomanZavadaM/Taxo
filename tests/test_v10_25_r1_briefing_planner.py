@@ -16,10 +16,10 @@ import workspace
 class BriefingPlanningR1PrepTests(unittest.TestCase):
     def test_candidate_identity_and_package_guard(self):
         root = Path(__file__).resolve().parents[1]
-        self.assertEqual((root / "VERSION.txt").read_text("utf-8"), "Version: 10.28-r9\n")
-        self.assertIn('APP_VERSION = "10.28-r9"', (root / "main.py").read_text("utf-8"))
+        self.assertEqual((root / "VERSION.txt").read_text("utf-8"), "Version: 10.28-r10\n")
+        self.assertIn('APP_VERSION = "10.28-r10"', (root / "main.py").read_text("utf-8"))
         start = (root / "START.bat").read_text("utf-8")
-        self.assertIn("Taxo 10.28-r9 - START", start)
+        self.assertIn("Taxo 10.28-r10 - START", start)
         self.assertIn("briefing_planner.py", start)
         self.assertEqual((root / ".release" / "full-current").read_text("utf-8"), "10.28-r9\n")
         self.assertEqual((root / ".release" / "stable-current").read_text("utf-8"), "10.28-r3\n")
