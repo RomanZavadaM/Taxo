@@ -1,7 +1,7 @@
 # Taxo 系统概览
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **版本状态 — 2026-12-06：** Stable/Latest 为 **v10.28-r3**。Current Test 为 **v10.28-r8**，exact product source `1c033aaacb8f725de4b4c70b57b6499303db5765`，共 8 个 assets；START 1931/1931、Windows/Windows 7/macOS Intel+ARM、Defender/integrity 均 PASS，publisher #47681414488 SUCCESS。r8 修复了小 viewport 下 **“车辆文档状态”** 报表控件被裁切的已确认问题，将日期、筛选器、摘要和操作分别放在独立行中。报表数据、PDF/XLSX 内容、DB/schema、plan/fact、文件名 helper 和 storage/backup 均未改变。Issue #556 仍保持 OPEN，用于实体/手动 DPI 和更广泛的 UI 验收。
+> **版本状态 — 2026-12-06：** Stable/Latest **v10.28-r3**；Current Test **v10.28-r9**，source `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`，8 assets；START 1938/1938 + 平台/安全 PASS；publisher #47690626094 SUCCESS。r9：Issue #290，12 个 pure helper → `src/taxo/worklog_segments.py`；`main.py` 15,414 → 15,172。UI/DB/storage/forms/user behavior 无变化；#290 OPEN。
 <!-- TAXO_RELEASE_STATE_END -->
 
 ## Current Test 10.28-r8 — 小 viewport 下的车辆文档报表
