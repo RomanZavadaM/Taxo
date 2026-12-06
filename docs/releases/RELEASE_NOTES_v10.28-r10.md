@@ -33,3 +33,17 @@ Evidence:
 Після повного candidate gate окремий release-finalization PR синхронізує `.release/full-current = 10.28-r10` і лише залежні release guards. Його merge commit має стати immutable exact product source і повторно пройти START/Windows/Windows 7/macOS Intel+ARM + Defender/integrity перед guarded publisher.
 
 Issue #290 лишається **OPEN** після цього bounded extraction.
+
+
+## Candidate gate / finalization
+
+Final candidate head `b4facfa2f680216590316eaab3bf00f6fd34f452` passed the full candidate gate:
+
+- START #47702237961 — **1944/1944 PASS**;
+- Windows #47702237880 — **SUCCESS**, Defender + post-scan integrity PASS;
+- Windows 7 #47702237878 — **SUCCESS**, Defender + post-scan integrity PASS;
+- macOS #47702237943 — **ARM64 + x86_64 SUCCESS**.
+
+The first minimal candidate bump exposed **114** historical version-identity assertions. They were synchronized from the proven candidate whitelist of PR #871 without product-logic changes and without moving `.release/full-current`.
+
+This release-finalization branch changes `.release/full-current: 10.28-r9 → 10.28-r10` and only the dependent marker guards. Stable remains `10.28-r3`. The finalization merge commit must become the immutable exact product source and pass a fresh full exact-source gate before any publisher run.
