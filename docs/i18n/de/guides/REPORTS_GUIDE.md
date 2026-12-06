@@ -1,10 +1,15 @@
 # Berichte und Drucken
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **Release-Stand — 05.12.2026:** Stable/Latest ist **v10.28-r3**. Current Test ist **v10.28-r7**, exakte Produktquelle `3395ca9bdc08f9c9c5f332912d53664323b1e6c3`, 8 Assets; START 1929/1929, Windows/Windows 7/macOS Intel+ARM sowie Defender/Integrität sind PASS; Publisher #47552575001 SUCCESS. r7 gleicht das Menü **„Bereiche“** an die Personal-Navigation an: in der normalen Navigation bleibt ein kanonischer Weg **„Personal“** → Register; doppelte Einträge **„Zeiterfassung“** und **„Fahrerplan“** werden nur aus diesem Menü entfernt, während Legacy/Core/Service-Routen und die Funktionen über Personal/Kompatibilitätswege erhalten bleiben. DB/Schema, Plan/Ist, Berechnungen, Storage/Backup, Berichtsinhalte, Dateinamen-Helfer und offizielle Formulare bleiben unverändert.
+> **Release-Stand — 06.12.2026:** Stable/Latest ist **v10.28-r3**. Current Test ist **v10.28-r8**, exakte Produktquelle `1c033aaacb8f725de4b4c70b57b6499303db5765`, 8 Assets; START 1931/1931, Windows/Windows 7/macOS Intel+ARM sowie Defender/Integrität sind PASS; Publisher #47681414488 SUCCESS. r8 behebt ein bestätigtes Abschneiden von Bedienelementen im Bericht **„Status der Fahrzeugdokumente“** bei kleinem Viewport, indem Datum, Filter, Zusammenfassung und Aktionen in getrennte Zeilen gelegt werden. Berichtsdaten, PDF/XLSX-Inhalt, DB/Schema, Plan/Ist, Dateinamen-Helfer und Storage/Backup bleiben unverändert. Issue #556 bleibt für physische/manuelle DPI- und breitere UI-Abnahme OPEN.
 <!-- TAXO_RELEASE_STATE_END -->
 
-## Current Test 10.28-r6 — einheitliches Speichern von Berichten
+## Current Test 10.28-r8 — Fahrzeugdokumentbericht bei kleinem Viewport
+
+Im Bericht **„Status der Fahrzeugdokumente“** stehen Datum, zwei Filter, Zusammenfassung und Aktionen jetzt in getrennten Zeilen, sodass die bestätigten Bedienelemente im deterministischen Tk-Stress-Viewport 900×540 erreichbar bleiben. Berichtsdaten, Fristregeln, PDF/XLSX-Inhalt, Dateinamen-Helfer und Storage ändern sich nicht; #556 bleibt für physische DPI- und breitere manuelle UI-Abnahme offen.
+
+
+## 10.28-r5 — einheitliches Speichern von Berichten
 
 Für P-5, **Status der Fahrzeugdokumente** und Arbeitszeitberichte wird zuerst **PDF — zum Drucken** oder **Excel — zur Bearbeitung** gewählt und danach nur **Speichern…** verwendet. In P-5 öffnet **Letzte Datei öffnen** die zuletzt erzeugte Datei des gewählten Formats. Die Speicherdialoge verwenden einheitlich „Kontrolle №340“. Berichtsinhalte und Berechnungen bleiben unverändert.
 

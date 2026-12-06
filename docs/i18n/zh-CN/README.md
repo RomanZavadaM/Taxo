@@ -1,7 +1,7 @@
 # Taxo 文档 — 简体中文
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **版本状态 — 2026-12-05：** Stable/Latest 为 **v10.28-r3**。Current Test 为 **v10.28-r7**，exact product source `3395ca9bdc08f9c9c5f332912d53664323b1e6c3`，共 8 个 assets；START 1929/1929、Windows/Windows 7/macOS Intel+ARM、Defender/integrity 均 PASS，publisher #47552575001 SUCCESS。r7 使 **“分区”** 菜单与人员 navigation 保持一致：普通 navigation 仅保留 **“员工”** → 登记这一条 canonical route；重复的 **“工时表”** 和 **“驾驶员排班”** section entry 仅从该菜单移除，legacy/core/service route 和实际功能仍可通过员工/compatibility route 使用。DB/schema、plan/fact、计算、storage/backup、报表内容、文件名 helper 和官方表单均未改变。
+> **版本状态 — 2026-12-06：** Stable/Latest 为 **v10.28-r3**。Current Test 为 **v10.28-r8**，exact product source `1c033aaacb8f725de4b4c70b57b6499303db5765`，共 8 个 assets；START 1931/1931、Windows/Windows 7/macOS Intel+ARM、Defender/integrity 均 PASS，publisher #47681414488 SUCCESS。r8 修复了小 viewport 下 **“车辆文档状态”** 报表控件被裁切的已确认问题，将日期、筛选器、摘要和操作分别放在独立行中。报表数据、PDF/XLSX 内容、DB/schema、plan/fact、文件名 helper 和 storage/backup 均未改变。Issue #556 仍保持 OPEN，用于实体/手动 DPI 和更广泛的 UI 验收。
 <!-- TAXO_RELEASE_STATE_END -->
 
 此目录包含 Taxo 当前的简体中文文档。业务数据的规范语言仍为乌克兰语；本地化只改变显示文本。
@@ -12,7 +12,7 @@
 
 ## 当前版本状态
 - **Stable / Latest：** 10.28-r3，exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`，8 个未变更 assets，prerelease=false，GitHub Latest；promotion #47406626938 SUCCESS。
-- **Current Test：** v10.28-r6，exact source `b67b9b5a1019d84afdb2fa5533aa712003bd3b6c`，8 assets，prerelease=true；START 1924/1924 + platform/security PASS；publisher #47541771131 SUCCESS。
+- **Current Test：** v10.28-r8，exact source `1c033aaacb8f725de4b4c70b57b6499303db5765`，8 assets，prerelease=true；START 1931/1931 + platform/security PASS；publisher #47681414488 SUCCESS。
 - r1 从已准备 DOCX 的建议文件名中移除内部 snapshot ID，并使用可读时间 + 编辑 revision。
 - Issue #164 继续用于更广泛的 UX/文件名工作；Issue #556 继续用于手动 DPI/导航验收。
 - 上一 Test：10.28-r2。

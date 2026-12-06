@@ -1,6 +1,13 @@
 # Taxo — стан продукту
 
-**Актуально 05.12.2026:** Stable/Latest — **v10.28-r3**, exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 assets, prerelease=false, GitHub Latest. Current Test — **v10.28-r7**, exact source `3395ca9bdc08f9c9c5f332912d53664323b1e6c3`, 8 assets, prerelease=true; START 1929/1929 + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; publisher #47552575001 SUCCESS.
+**Актуально 05.12.2026:** Stable/Latest — **v10.28-r3**, exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 assets, prerelease=false, GitHub Latest. Current Test — **v10.28-r8**, exact source `1c033aaacb8f725de4b4c70b57b6499303db5765`, 8 assets, prerelease=true; START 1931/1931 + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; publisher #47681414488 SUCCESS.
+
+## 10.28-r8 — звіт документів ТЗ на малому viewport
+- Issue #556, bounded UI layout slice.
+- Дата/календар, два фільтри, summary та actions рознесені по окремих рядках.
+- Deterministic live-Tk 900×540 stress guard — PASS; це не physical 150% DPI acceptance.
+- DB/schema, plan/fact, report data/content, filename helper, storage/backup та official forms не змінені.
+- #556 лишається OPEN; #164/#290 не змішувались.
 
 ## 10.28-r7 — єдиний кадровий маршрут у меню «Розділи»
 - Issue #164, bounded UX navigation slice.

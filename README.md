@@ -19,19 +19,28 @@
 - Stable promotion publisher #47406626938 — SUCCESS;
 - попередній Stable / rollback: **v10.27-r4**.
 
-### Current Test — 10.28-r7
+### Current Test — 10.28-r8
 
-**[Taxo 10.28-r7](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r7)** — поточний Test prerelease.
+**[Taxo 10.28-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r8)** — поточний Test prerelease.
 
-- exact immutable product source: `3395ca9bdc08f9c9c5f332912d53664323b1e6c3`;
+- exact immutable product source: `1c033aaacb8f725de4b4c70b57b6499303db5765`;
 - 8 canonical assets;
-- START #47548536547 — **1929/1929 PASS**;
-- Windows #47548536597 / Windows 7 #47548536613 / macOS #47548536540 — SUCCESS;
+- START #47563680029 — **1931/1931 PASS**;
+- Windows #47563680023 / Windows 7 #47563680043 / macOS #47563680025 — SUCCESS;
 - Windows/Win7 Defender та post-scan integrity — PASS;
-- publisher #47552575001 — SUCCESS;
+- publisher #47681414488 — SUCCESS;
 - Stable/Latest навмисно лишається **v10.28-r3**.
 
-r7 — вузький UX-крок Issue #164: меню **«Розділи»** тепер повторює кадровий контракт r6 і має один канонічний ordinary route **«Працівники» → Реєстр**. Дубльовані section entries **«Табель»** і **«Графік водіїв»** прибрані саме з цього меню; legacy/core/service routes, табель і графік фізично збережені та доступні через Personnel/compatibility routes. DB/schema, plan/fact, розрахунки робочого часу, storage/backup, зміст звітів, filename helpers та офіційні форми не змінені.
+r8 — вузький UI-крок Issue #556: у вікні **«Стан документів транспортних засобів»** дата, фільтри, підсумок і дії рознесені по окремих рядках, щоб підтверджені елементи керування не обрізались у deterministic Tk stress viewport 900×540. Це не є заявою про фізичний Windows 150% DPI PASS. Дані звіту, PDF/XLSX content, DB/schema, plan/fact, filename helper та storage/backup не змінені.
+
+## Що змінилось у 10.28-r8
+
+- **Звіт документів ТЗ:** дата/календар, два фільтри, підсумок і action-row тепер не конкурують за одну горизонтальну смугу.
+- **Regression guard:** deterministic live-Tk stress viewport 900×540 з enlarged Tk metrics.
+- **Без зміни даних:** правила строків документів, PDF/XLSX content, filename helper, DB/schema, plan/fact та storage/backup не змінені.
+- **Межа #556:** physical/manual DPI 100/125/150%, 1024×768 / 1366×768, keyboard/focus та unsaved-change policy ще не закриті.
+
+Issue #556 **лишається OPEN**.
 
 ## Що змінилось у 10.28-r7
 

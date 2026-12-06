@@ -1,7 +1,7 @@
 # Робота з персоналом — Taxo Stable 10.28-r3
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **Стан релізів — 05.12.2026:** Stable/Latest — **v10.28-r3**. Current Test — **v10.28-r7**, exact product source `3395ca9bdc08f9c9c5f332912d53664323b1e6c3`, 8 assets; START 1929/1929, Windows/Windows 7/macOS Intel+ARM та Defender/integrity — PASS; publisher #47552575001 SUCCESS. r7 вирівнює меню **«Розділи»** з кадровим sidebar: у звичайній навігації лишається один канонічний **«Працівники»** → Реєстр; дубльовані section entries **«Табель»** і **«Графік водіїв»** прибрані з цього меню, але legacy/core/service routes, табель і графік лишаються доступні через Personnel/compatibility routes. DB/schema, plan/fact, розрахунки, storage/backup, report content, filename helpers та офіційні форми не змінені.
+> **Стан релізів — 06.12.2026:** Stable/Latest — **v10.28-r3**. Current Test — **v10.28-r8**, exact product source `1c033aaacb8f725de4b4c70b57b6499303db5765`, 8 assets; START 1931/1931, Windows/Windows 7/macOS Intel+ARM та Defender/integrity — PASS; publisher #47681414488 SUCCESS. r8 виправляє підтверджене обрізання елементів у звіті **«Стан документів транспортних засобів»** на малому viewport: дата, фільтри, підсумок і дії рознесені по окремих рядках. Дані звіту, PDF/XLSX content, DB/schema, plan/fact, filename helper і storage/backup не змінені. Issue #556 лишається OPEN для фізичного/manual DPI та ширшого UI acceptance.
 <!-- TAXO_RELEASE_STATE_END -->
 
 ## Навігація персоналу у Current Test 10.28-r6
@@ -12,7 +12,7 @@
 ## П-5 у Current Test 10.28-r6
 
 У «Персонал → Звіти» для П-5 виберіть формат **PDF — для друку** або **Excel — для редагування** і натисніть одну кнопку **«Зберегти…»**. **«Відкрити останній»** працює для поточного вибраного формату. Дані, правила підстановки plan/fact і зміст П-5 не змінені.
-> **Актуально 05.12.2026:** Stable/Latest — **10.28-r3**, exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 assets, prerelease=false, GitHub Latest. Current Test — **10.28-r6**, exact source `b67b9b5a1019d84afdb2fa5533aa712003bd3b6c`, 8 assets, prerelease=true; START 1924/1924 + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; publisher #47541771131 SUCCESS.
+> **Актуально 05.12.2026:** Stable/Latest — **10.28-r3**, exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 assets, prerelease=false, GitHub Latest. Current Test — **v10.28-r8**, exact source `1c033aaacb8f725de4b4c70b57b6499303db5765`, 8 assets, prerelease=true; START 1931/1931 + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; publisher #47681414488 SUCCESS.
 
 > **Stable 10.28-r3:** кадрова логіка цього розділу не змінювалася. Захист редагування учасників наказу, доданий у 10.27-r4, не змінює кадрові дані.
 

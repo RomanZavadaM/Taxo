@@ -1,10 +1,10 @@
 # Адміністрування, робоче сховище і резервні копії — Taxo Stable 10.28-r3
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **Стан релізів — 05.12.2026:** Stable/Latest — **v10.28-r3**. Current Test — **v10.28-r7**, exact product source `3395ca9bdc08f9c9c5f332912d53664323b1e6c3`, 8 assets; START 1929/1929, Windows/Windows 7/macOS Intel+ARM та Defender/integrity — PASS; publisher #47552575001 SUCCESS. r7 вирівнює меню **«Розділи»** з кадровим sidebar: у звичайній навігації лишається один канонічний **«Працівники»** → Реєстр; дубльовані section entries **«Табель»** і **«Графік водіїв»** прибрані з цього меню, але legacy/core/service routes, табель і графік лишаються доступні через Personnel/compatibility routes. DB/schema, plan/fact, розрахунки, storage/backup, report content, filename helpers та офіційні форми не змінені.
+> **Стан релізів — 06.12.2026:** Stable/Latest — **v10.28-r3**. Current Test — **v10.28-r8**, exact product source `1c033aaacb8f725de4b4c70b57b6499303db5765`, 8 assets; START 1931/1931, Windows/Windows 7/macOS Intel+ARM та Defender/integrity — PASS; publisher #47681414488 SUCCESS. r8 виправляє підтверджене обрізання елементів у звіті **«Стан документів транспортних засобів»** на малому viewport: дата, фільтри, підсумок і дії рознесені по окремих рядках. Дані звіту, PDF/XLSX content, DB/schema, plan/fact, filename helper і storage/backup не змінені. Issue #556 лишається OPEN для фізичного/manual DPI та ширшого UI acceptance.
 <!-- TAXO_RELEASE_STATE_END -->
 
-> **Актуально 05.12.2026:** Stable/Latest — **10.28-r3**, exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 assets, prerelease=false, GitHub Latest. Current Test — **10.28-r6**, exact source `b67b9b5a1019d84afdb2fa5533aa712003bd3b6c`, 8 assets, prerelease=true; START 1924/1924 + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; publisher #47541771131 SUCCESS.
+> **Актуально 05.12.2026:** Stable/Latest — **10.28-r3**, exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 assets, prerelease=false, GitHub Latest. Current Test — **v10.28-r8**, exact source `1c033aaacb8f725de4b4c70b57b6499303db5765`, 8 assets, prerelease=true; START 1931/1931 + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; publisher #47681414488 SUCCESS.
 >
 > Runtime UI та Windows/Windows 7 installer підтримують uk/en/de/es/fr/ko/ja/zh-CN. Українська лишається канонічною мовою persisted business values; локалізація є display-only.
 
@@ -119,7 +119,7 @@ Taxo відокремлює програму від робочих даних. �
 Завантажуйте пакети лише з [офіційного релізу](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r1). Перевіряйте SHA256 за `SHA256SUMS_v10_27_r1.txt`. Перед оновленням зробіть резервну копію робочого сховища; бази даних користувача не входять у пакет програми.
 
 
-Поточний Stable 10.28-r3 має 8 canonical release assets; робочі дані не входять у реліз. Перевірте відновлення сховища готових документів, історії сканів/паперового підпису та логічних папок. Current Test — v10.28-r6; Stable/Latest лишається v10.28-r3, а 10.27-r4 — rollback checkpoint.
+Поточний Stable 10.28-r3 має 8 canonical release assets; робочі дані не входять у реліз. Перевірте відновлення сховища готових документів, історії сканів/паперового підпису та логічних папок. Current Test — v10.28-r8; Stable/Latest лишається v10.28-r3, а 10.27-r4 — rollback checkpoint.
 
 ## Stable 10.28-r3 — що важливо після оновлення
 

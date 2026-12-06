@@ -1,7 +1,7 @@
 # Taxo / Driver Worktime
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **リリース状態 — 2026-12-05:** Stable/Latest は **v10.28-r3** です。Current Test は **v10.28-r7**、exact product source `3395ca9bdc08f9c9c5f332912d53664323b1e6c3`、8 assets で、START 1929/1929、Windows/Windows 7/macOS Intel+ARM、Defender/integrity はすべて PASS、publisher #47552575001 SUCCESS です。r7 は **「セクション」** メニューを人事 navigation と統一します。通常 navigation には **「従業員」** → 登録 の canonical route だけを残し、重複した **「勤務表」** と **「運転者スケジュール」** の section entry はこのメニューからのみ削除します。legacy/core/service route と実機能は従業員/compatibility route 経由で保持されます。DB/schema、plan/fact、計算、storage/backup、レポート内容、ファイル名 helper、公式フォームは変更していません。
+> **リリース状態 — 2026-12-06:** Stable/Latest は **v10.28-r3** です。Current Test は **v10.28-r8**、exact product source `1c033aaacb8f725de4b4c70b57b6499303db5765`、8 assets で、START 1931/1931、Windows/Windows 7/macOS Intel+ARM、Defender/integrity はすべて PASS、publisher #47681414488 SUCCESS です。r8 は小さい viewport で **車両書類の状態** レポートのコントロールが切れることを確認した問題を修正し、日付、フィルター、概要、操作を別々の行に配置します。レポートデータ、PDF/XLSX 内容、DB/schema、plan/fact、ファイル名 helper、storage/backup は変更していません。Issue #556 は実機/手動 DPI とより広い UI 受け入れ確認のため OPEN のままです。
 <!-- TAXO_RELEASE_STATE_END -->
 
 🇺🇦 [Українська](../../README.md) · 🇬🇧 [English](README.en.md) · 🇩🇪 [Deutsch](README.de.md) · 🇪🇸 [Español](README.es.md) · 🇫🇷 [Français](README.fr.md) · 🇰🇷 [한국어](README.ko.md) · 🇯🇵 [日本語](README.ja.md) · 🇨🇳 [简体中文](README.zh-CN.md)
@@ -12,7 +12,7 @@ Taxo は運送事業者向けのデスクトップシステムです。従業員
 
 **Stable / Latest:** [Taxo 10.28-r3](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r3)、exact product source `18a3109524e5ca935d05e89f65baf6f9171d1747`、変更なしの 8 assets、prerelease=false、GitHub Latest。promotion #47406626938 SUCCESS。
 
-**Current Test:** [Taxo 10.28-r6](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r6)、exact product source `b67b9b5a1019d84afdb2fa5533aa712003bd3b6c`、8 assets、prerelease=true。START 1924/1924、Windows/Windows 7/macOS Intel+ARM、Defender/integrity は PASS、publisher #47541771131 SUCCESS。Stable/Latest は v10.28-r3 のままです。
+**Current Test:** [Taxo v10.28-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r8)、exact product source `1c033aaacb8f725de4b4c70b57b6499303db5765`、8 assets、prerelease=true。START 1931/1931、Windows/Windows 7/macOS Intel+ARM、Defender/integrity は PASS、publisher #47681414488 SUCCESS。Stable/Latest は v10.28-r3 のままです。
 
 **以前の Stable / rollback:** v10.27-r4 は immutable のままです。
 

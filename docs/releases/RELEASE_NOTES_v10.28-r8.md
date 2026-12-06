@@ -63,3 +63,24 @@ Release-candidate PR #865, final head `5decce8849db1d75b587e8d28a0c613dab4b485c`
 ## Release finalization
 
 Окремий finalization синхронізує `.release/full-current = 10.28-r8` і залежні release guards. Stable/Latest лишається **v10.28-r3**. Merge commit finalization PR є immutable exact product source; після merge він має окремо пройти exact-source START/Windows/Windows 7/macOS + Defender/integrity gate перед публікацією Current Test `v10.28-r8`.
+
+## Exact-source gate і публікація
+
+Release-finalization PR #866 merged as immutable exact product source `1c033aaacb8f725de4b4c70b57b6499303db5765` with `.release/full-current = 10.28-r8` and Stable marker unchanged at `10.28-r3`.
+
+Exact-source evidence:
+- START #47563680029 — **1931/1931 PASS**;
+- Windows #47563680023 — **SUCCESS**, Defender + post-scan integrity PASS;
+- Windows 7 #47563680043 — **SUCCESS**, Defender + post-scan integrity PASS;
+- macOS #47563680025 — **ARM64 + x86_64 SUCCESS**.
+
+Publisher-trigger PR #867 merged as `8ccca867f1b850aaf7320acb733a1f3038f59c83` with an explicit `exact product source 1c033aaacb8f725de4b4c70b57b6499303db5765` resolver token. Publisher #47681414488 completed **SUCCESS**.
+
+Published release:
+- tag: `v10.28-r8`;
+- target: `1c033aaacb8f725de4b4c70b57b6499303db5765`;
+- prerelease: `true`;
+- exactly **8 canonical assets**;
+- Stable/Latest remains `v10.28-r3`.
+
+Issue #556 remains **OPEN** for physical/manual DPI and the broader UI acceptance matrix.

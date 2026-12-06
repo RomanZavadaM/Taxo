@@ -1,7 +1,7 @@
 # Trabajo con personal
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **Estado de versión — 05.12.2026:** Stable/Latest es **v10.28-r3**. Current Test es **v10.28-r7**, fuente exacta `3395ca9bdc08f9c9c5f332912d53664323b1e6c3`, 8 assets; START 1929/1929, Windows/Windows 7/macOS Intel+ARM y Defender/integridad están PASS; publisher #47552575001 SUCCESS. r7 alinea el menú **«Secciones»** con la navegación de personal: queda una ruta canónica **«Personal»** → Registro; las entradas duplicadas **«Parte de horas»** y **«Horario de conductores»** se eliminan solo de ese menú, mientras las rutas legacy/core/service y las funciones siguen disponibles mediante Personal/rutas de compatibilidad. No cambian DB/esquema, plan/fact, cálculos, storage/backup, contenido de informes, helpers de nombre ni formularios oficiales.
+> **Estado de versión — 06.12.2026:** Stable/Latest es **v10.28-r3**. Current Test es **v10.28-r8**, fuente exacta `1c033aaacb8f725de4b4c70b57b6499303db5765`, 8 assets; START 1931/1931, Windows/Windows 7/macOS Intel+ARM y Defender/integridad están PASS; publisher #47681414488 SUCCESS. r8 corrige un recorte confirmado en el informe **«Estado de documentos del vehículo»** con viewport pequeño, colocando fecha, filtros, resumen y acciones en filas separadas. Los datos del informe, el contenido PDF/XLSX, DB/esquema, plan/fact, el helper de nombre y storage/backup no cambian. Issue #556 sigue OPEN para DPI físico/manual y una aceptación UI más amplia.
 <!-- TAXO_RELEASE_STATE_END -->
 
 ## Navegación de personal en Current Test 10.28-r6
