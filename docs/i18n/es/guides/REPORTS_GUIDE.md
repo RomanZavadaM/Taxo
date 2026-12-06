@@ -1,10 +1,10 @@
 # Informes e impresión
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **Estado de versión — 06.12.2026:** Stable/Latest **v10.28-r3**; Current Test **v10.28-r9**, fuente `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`, 8 assets; START 1938/1938 + plataforma/seguridad PASS; publisher #47690626094 SUCCESS. r9: Issue #290, 12 pure helpers → `src/taxo/worklog_segments.py`; `main.py` 15.414 → 15.172. Sin cambios UI/DB/storage/formularios/comportamiento; #290 OPEN.
+> **Estado de versión — 06.12.2026:** Stable/Latest es **v10.28-r3**. Current Test es **v10.28-r9**, fuente exacta `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`, 8 assets; START 1938/1938, Windows/Windows 7/macOS Intel+ARM y Defender/integridad están PASS; publisher #47690626094 SUCCESS. r9 es un paso de arquitectura acotado de Issue #290: 12 helpers puros de normalización/integridad de segmentos de trabajo pasaron de `main.py` a `src/taxo/worklog_segments.py`; `main.py` 15.414 → 15.172 líneas. No cambian UI, DB/esquema, plan/fact, storage/backup, formularios oficiales ni comportamiento del usuario. Issue #290 sigue OPEN.
 <!-- TAXO_RELEASE_STATE_END -->
 
-## Current Test 10.28-r8 — informe de documentos del vehículo en viewport pequeño
+## Current Test v10.28-r9 — informe de documentos del vehículo en viewport pequeño
 
 En **«Estado de documentos del vehículo»**, la fecha, los dos filtros, el resumen y las acciones usan ahora filas separadas, por lo que los controles confirmados siguen siendo accesibles en el viewport de estrés Tk determinista de 900×540. No cambian los datos, las reglas de vencimiento, el contenido PDF/XLSX, el helper de nombre ni storage; #556 sigue abierto para DPI físico y una aceptación UI manual más amplia.
 
