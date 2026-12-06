@@ -2986,3 +2986,12 @@
 - Publisher-trigger PR #873 passed its protected checks and merged as `4a3ccc704a3b21a141943d54011e5ababc007edd`; publisher #47690626094 SUCCESS.
 - `v10.28-r9`: prerelease=true, exact tag target `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`, exactly 8 canonical assets. Stable/Latest remains `v10.28-r3`.
 - Public multilingual documentation/recovery closeout started; no r10 product work before recovery closure.
+
+### 2026-12-06 — r9 Drive #52 repeated 10/10 PASS; recovery close marker
+
+- Created separate checkpoint `52_CURRENT_DOCS_2026-12-06_10.28-r9_TEST` / `12X2sLDIv8wgPMOlCR2Eg5uNKf6LrGKlR`; historical #51 was not modified.
+- Folder contains exactly 10 standard recovery documents: TAXO_PROFILE, HANDOFF_CURRENT, PROJECT_STATE, WORKLOG, CHECKPOINT_CURRENT, RELEASE_INDEX, PRODUCT_STATUS, START_HERE, README, DOCUMENT_STORAGE_AND_AI_CLASSIFICATION.
+- First full source-vs-Drive read-back passed **10/10** against public docs foundation `9dbb0ec2b201fa742bf0b566619cff61616aaea3`.
+- TAXO_PROFILE was updated with checkpoint identity/result, refreshed in the same #52 folder, and repeated full read-back passed **10/10**; readiness profile source `01ed0dbf2facb41205334e18e8f6023a86688ca2` is exact **154/154** non-empty paragraphs; WORKLOG remains **2371/2371**.
+- This docs-only marker closes recovery r9 as **CLOSED / COMPLETE**. After merge, refresh HANDOFF_CURRENT / PROJECT_STATE / WORKLOG / CHECKPOINT_CURRENT plus TAXO_PROFILE in the same #52 folder and run the final full 10/10 mirror verification; that verification does not reopen recovery.
+- Stable/Latest remains v10.28-r3; Current Test remains v10.28-r9; exact product source/tag/8 assets unchanged. No r10 product work started.

@@ -1,6 +1,6 @@
 # HANDOFF_CURRENT — Taxo
 
-**06.12.2026 — Stable/Latest = v10.28-r3; Current Test = v10.28-r9. Recovery r9 TEST — IN PROGRESS.**
+**06.12.2026 — Stable/Latest = v10.28-r3; Current Test = v10.28-r9. Recovery r9 TEST — CLOSED / COMPLETE.**
 
 ## Підтверджена база
 - Stable/Latest: `v10.28-r3`, exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 assets, prerelease=false, GitHub Latest.
@@ -24,12 +24,18 @@
 - no DB/schema, plan/fact, UI, storage/backup, official-form or user-behavior change;
 - Issue #290 remains **OPEN**; #164/#556 were not mixed.
 
-## Recovery 10.28-r9 TEST — IN PROGRESS
-- Product/release checkpoint is complete and immutable.
-- Public multilingual documentation sync is being completed on `docs/10.28-r9-recovery`.
-- Next: merge public docs → private `profile/taxo` → Drive checkpoint #52 → full read-back → final marker.
-- Stable remains r3; Current Test remains r9; exact product source/tag/8 assets must not change.
-- No r10 product work before recovery closure.
+## Recovery 10.28-r9 TEST — CLOSED / COMPLETE
+- Product/release checkpoint is immutable: `v10.28-r9`, exact source `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`, 8 assets, prerelease=true.
+- Public multilingual docs foundation: PR #874 → `9dbb0ec2b201fa742bf0b566619cff61616aaea3`.
+- Private readiness source: `01ed0dbf2facb41205334e18e8f6023a86688ca2`.
+- Drive checkpoint #52: `52_CURRENT_DOCS_2026-12-06_10.28-r9_TEST` / `12X2sLDIv8wgPMOlCR2Eg5uNKf6LrGKlR`; historical #51 was not modified.
+- Folder contains exactly 10 standard recovery documents.
+- First full source-vs-Drive read-back: **10/10 PASS**.
+- Repeated full read-back after TAXO_PROFILE refresh: **10/10 PASS**; readiness TAXO_PROFILE refresh is exact **154/154** and WORKLOG remains **2371/2371** non-empty paragraphs.
+- Stable/Latest remains `v10.28-r3`; Current Test remains `v10.28-r9`; product source/tag/8 assets unchanged during recovery.
+- Recovery is **CLOSED / COMPLETE**.
+- Required next: same-folder post-marker refresh of HANDOFF_CURRENT / PROJECT_STATE / WORKLOG / CHECKPOINT_CURRENT plus TAXO_PROFILE, then final full 10/10 mirror verification. This is mirror verification only and does not reopen recovery.
+- No r10 product work is started by this closeout.
 
 ## Previous recovery
 ### 10.28-r8 TEST — CLOSED / COMPLETE
