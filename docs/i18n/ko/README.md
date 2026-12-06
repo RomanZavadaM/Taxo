@@ -1,7 +1,7 @@
 # Taxo 문서 — 한국어
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **릴리스 상태 — 2026-12-06:** Stable/Latest는 **v10.28-r3**입니다. Current Test는 **v10.28-r9**, exact product source `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`, 8 assets이며 START 1938/1938, Windows/Windows 7/macOS Intel+ARM, Defender/integrity 모두 PASS이고 publisher #47690626094 SUCCESS입니다. r9은 Issue #290의 제한된 아키텍처 추출로 순수 helper 12개를 `main.py`에서 `src/taxo/worklog_segments.py`로 이동했습니다. `main.py`는 15,414 → 15,172줄입니다. UI, DB/schema, plan/fact, storage/backup, 공식 양식 및 사용자 동작은 변경되지 않았습니다. Issue #290은 OPEN 상태를 유지합니다.
+> **릴리스 상태 — 2026-12-06:** Stable/Latest는 **v10.28-r3**입니다. Current Test는 **v10.28-r9**, exact product source `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`, 8 assets이며 START 1938/1938, Windows/Windows 7/macOS Intel+ARM, Defender/integrity가 모두 PASS이고 publisher #47690626094 SUCCESS입니다. r9은 Issue #290의 제한된 architecture extraction으로, 근무 구간 정규화/무결성 관련 pure helper 12개를 `main.py`에서 `src/taxo/worklog_segments.py`로 이동했습니다. `main.py`는 15,414 → 15,172줄입니다. UI, DB/schema, plan/fact, storage/backup, 공식 양식, 사용자 동작은 변경되지 않았습니다. Issue #290은 OPEN 상태를 유지합니다.
 <!-- TAXO_RELEASE_STATE_END -->
 
 이 트리는 Taxo의 현재 한국어 문서입니다. 업무 데이터의 기준 언어는 우크라이나어이며, 현지화는 표시만 바꿉니다.
@@ -12,7 +12,7 @@
 
 ## 현재 릴리스 상태
 - **Stable / Latest:** 10.28-r3, exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 변경 없는 8 assets, prerelease=false, GitHub Latest; promotion #47406626938 SUCCESS.
-- **Current Test:** v10.28-r8, exact source `1c033aaacb8f725de4b4c70b57b6499303db5765`, 8 assets, prerelease=true; START 1931/1931 + platform/security PASS; publisher #47681414488 SUCCESS.
+- **Current Test:** v10.28-r9, exact source `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`, 8 assets, prerelease=true; START 1938/1938 + platform/security PASS; publisher #47690626094 SUCCESS.
 - r1은 준비된 DOCX 제안 파일명에서 내부 snapshot ID를 제거하고 읽기 쉬운 시간 + 편집 revision을 사용합니다.
 - Issue #164는 더 넓은 UX/파일명 작업을 위해 열려 있고, Issue #556은 수동 DPI/탐색 검증을 위해 열려 있습니다.
 - 이전 Test: 10.28-r2.

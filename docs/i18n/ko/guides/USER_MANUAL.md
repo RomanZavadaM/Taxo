@@ -1,7 +1,7 @@
 # Taxo 사용자 설명서
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **릴리스 상태 — 2026-12-06:** Stable/Latest **v10.28-r3**, Current Test **v10.28-r9**, source `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`, 8 assets; START 1938/1938 + 플랫폼/보안 PASS; publisher #47690626094 SUCCESS. r9: Issue #290, pure helper 12개 → `src/taxo/worklog_segments.py`; `main.py` 15,414 → 15,172. UI/DB/storage/forms/user behavior 변경 없음; #290 OPEN.
+> **릴리스 상태 — 2026-12-06:** Stable/Latest는 **v10.28-r3**입니다. Current Test는 **v10.28-r9**, exact product source `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`, 8 assets이며 START 1938/1938, Windows/Windows 7/macOS Intel+ARM, Defender/integrity가 모두 PASS이고 publisher #47690626094 SUCCESS입니다. r9은 Issue #290의 제한된 architecture extraction으로, 근무 구간 정규화/무결성 관련 pure helper 12개를 `main.py`에서 `src/taxo/worklog_segments.py`로 이동했습니다. `main.py`는 15,414 → 15,172줄입니다. UI, DB/schema, plan/fact, storage/backup, 공식 양식, 사용자 동작은 변경되지 않았습니다. Issue #290은 OPEN 상태를 유지합니다.
 <!-- TAXO_RELEASE_STATE_END -->
 
 ## Current Test 10.28-r6 — 보고서 저장 흐름 통일

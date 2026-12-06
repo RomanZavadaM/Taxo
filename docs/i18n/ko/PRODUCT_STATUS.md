@@ -1,8 +1,15 @@
 # Taxo 제품 상태
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **릴리스 상태 — 2026-12-06:** Stable/Latest **v10.28-r3**, Current Test **v10.28-r9**, source `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`, 8 assets; START 1938/1938 + 플랫폼/보안 PASS; publisher #47690626094 SUCCESS. r9: Issue #290, pure helper 12개 → `src/taxo/worklog_segments.py`; `main.py` 15,414 → 15,172. UI/DB/storage/forms/user behavior 변경 없음; #290 OPEN.
+> **릴리스 상태 — 2026-12-06:** Stable/Latest는 **v10.28-r3**입니다. Current Test는 **v10.28-r9**, exact product source `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`, 8 assets이며 START 1938/1938, Windows/Windows 7/macOS Intel+ARM, Defender/integrity가 모두 PASS이고 publisher #47690626094 SUCCESS입니다. r9은 Issue #290의 제한된 architecture extraction으로, 근무 구간 정규화/무결성 관련 pure helper 12개를 `main.py`에서 `src/taxo/worklog_segments.py`로 이동했습니다. `main.py`는 15,414 → 15,172줄입니다. UI, DB/schema, plan/fact, storage/backup, 공식 양식, 사용자 동작은 변경되지 않았습니다. Issue #290은 OPEN 상태를 유지합니다.
 <!-- TAXO_RELEASE_STATE_END -->
+
+## 10.28-r9 — 근무 구간 아키텍처
+- pure 정규화/무결성 helper 12개를 `main.py`에서 `src/taxo/worklog_segments.py`로 이동했습니다.
+- 기존 `main.<name>` / `core.<name>` 접근은 import/re-export로 유지됩니다.
+- `main.py`: 15,414 → 15,172줄.
+- UI, DB/schema, plan/fact, storage/backup, 사용자 데이터, 공식 양식은 변경되지 않았습니다.
+- Issue #290은 OPEN 상태를 유지합니다.
 
 ## 10.28-r5 — 보고서 UX 및 용어
 - P-5: 형식 선택 + 하나의 **저장…** + 하나의 **마지막 파일 열기**.
@@ -12,7 +19,7 @@
 - 내용/계산, DB/schema, plan/fact, storage/backup, 파일명 helper와 navigation route는 변경되지 않습니다.
 - Stable/Latest는 v10.28-r3, r5는 Current Test입니다.
 
-**Stable / Latest:** 10.28-r3, exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 변경 없는 8 assets, prerelease=false, GitHub Latest; promotion #47406626938 SUCCESS. **Current Test:** v10.28-r8, exact source `1c033aaacb8f725de4b4c70b57b6499303db5765`, 8 assets, prerelease=true; START 1931/1931 + platform/security PASS; publisher #47681414488 SUCCESS.
+**Stable / Latest:** 10.28-r3, exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 변경 없는 8 assets, prerelease=false, GitHub Latest; promotion #47406626938 SUCCESS. **Current Test:** v10.28-r9, exact source `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`, 8 assets, prerelease=true; START 1938/1938 + platform/security PASS; publisher #47690626094 SUCCESS.
 
 ## 10.28-r4 — duration-value 아키텍처
 - 7개의 duration helper를 `main.py`에서 `src/taxo/duration_values.py`로 이동했습니다.
