@@ -8,7 +8,7 @@ Taxo — настільна інформаційна система для об�
 
 r9 не змінює функції користувача. Це bounded Issue #290 extraction: 12 чистих helper-функцій частин зміни винесено в `src/taxo/worklog_segments.py`, а `main.py` зменшено 15 414 → 15 172 рядки. DB/schema, plan/fact, UI, storage/backup та official forms незмінні. Exact product source: `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`; 8 assets; publisher #47690626094 SUCCESS. Issue #290 лишається відкритим.
 
-## Historical Current Test 10.28-r8
+## Historical 10.28-r8
 
 r8 виправляє лише компонування вікна «Стан документів транспортних засобів» для малого viewport; дані, звітні правила та storage не змінені. Issue #556 лишається відкритим для physical/manual DPI та ширшого UI acceptance.
 
