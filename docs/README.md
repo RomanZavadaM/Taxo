@@ -1,9 +1,11 @@
 # Документація Taxo
 
-## Актуальний стан — 05.12.2026
+## Актуальний стан — 06.12.2026
 
 - **Stable / Latest:** 10.28-r3, exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 assets, prerelease=false, GitHub Latest.
-- **Current Test:** 10.28-r8, exact source `1c033aaacb8f725de4b4c70b57b6499303db5765`, 8 assets, prerelease=true; START 1931/1931 + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; publisher #47681414488 SUCCESS.
+- **Current Test:** 10.28-r9, exact source `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`, 8 assets, prerelease=true; START 1938/1938 + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; publisher #47690626094 SUCCESS.
+- r9 — Issue #290 architecture: 12 pure worklog-segment helpers винесено в `src/taxo/worklog_segments.py`; `main.py` 15 414 → 15 172; user behavior не змінено.
+- r8 — historical Issue #556 UI: vehicle-document report small-viewport layout.
 - r7 — Issue #164 UX navigation: меню «Розділи» має один canonical route Працівники → Реєстр; duplicate ordinary Табель / Графік водіїв прибрані з цього меню; underlying personnel/service routes збережені.
 - r6 — historical Test: один видимий верхньорівневий «Працівники» + внутрішні Реєстр / Планування / Табель / Звіти; driver schedule через Працівники → Планування.
 - r1/r2 прибрали внутрішні ID із suggested filename prepared DOCX/PDF та залишили читабельний timestamp + revision.
