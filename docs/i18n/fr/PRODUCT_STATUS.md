@@ -1,8 +1,15 @@
 # Taxo — état du produit
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **État des versions — 06.12.2026 :** Stable/Latest **v10.28-r3** ; Current Test **v10.28-r9**, source `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`, 8 assets ; START 1938/1938 + plateforme/sécurité PASS ; publisher #47690626094 SUCCESS. r9 : Issue #290, 12 pure helpers → `src/taxo/worklog_segments.py` ; `main.py` 15 414 → 15 172. Aucun changement UI/DB/storage/formulaires/comportement ; #290 OPEN.
+> **État des versions — 06.12.2026 :** Stable/Latest est **v10.28-r3**. Current Test est **v10.28-r9**, source exacte `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`, 8 assets ; START 1938/1938, Windows/Windows 7/macOS Intel+ARM et Defender/intégrité sont PASS ; publisher #47690626094 SUCCESS. r9 est une extraction d’architecture limitée de l’Issue #290 : 12 helpers purs de normalisation/intégrité des segments de travail ont été déplacés de `main.py` vers `src/taxo/worklog_segments.py` ; `main.py` 15 414 → 15 172 lignes. Aucun changement de UI, DB/schéma, plan/fact, storage/backup, formulaires officiels ou comportement utilisateur. Issue #290 reste OPEN.
 <!-- TAXO_RELEASE_STATE_END -->
+
+## 10.28-r9 — architecture des segments de travail
+- 12 helpers purs de normalisation/intégrité ont été déplacés de `main.py` vers `src/taxo/worklog_segments.py`.
+- Les accès historiques `main.<name>` / `core.<name>` restent disponibles via import/re-export.
+- `main.py` : 15 414 → 15 172 lignes.
+- Aucun changement de UI, DB/schéma, plan/fact, storage/backup, données utilisateur ou formulaires officiels.
+- Issue #290 reste OPEN.
 
 ## 10.28-r5 — UX des rapports et terminologie
 - P-5 : un sélecteur de format + une action **Enregistrer…** + une action **Ouvrir le dernier**.
@@ -12,7 +19,7 @@
 - Contenu/calculs, DB/schéma, plan/fact, storage/backup, helpers de nom et routes de navigation restent inchangés.
 - Stable/Latest reste v10.28-r3 ; r5 est Current Test.
 
-**Stable / Latest :** 10.28-r3, source exacte `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 assets inchangés, prerelease=false, GitHub Latest ; promotion #47406626938 SUCCESS. **Current Test :** v10.28-r8, source exacte `1c033aaacb8f725de4b4c70b57b6499303db5765`, 8 assets, prerelease=true ; START 1931/1931 + contrôles plateforme/sécurité PASS ; publisher #47681414488 SUCCESS.
+**Stable / Latest :** 10.28-r3, source exacte `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 assets inchangés, prerelease=false, GitHub Latest ; promotion #47406626938 SUCCESS. **Current Test :** v10.28-r9, source exacte `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`, 8 assets, prerelease=true ; START 1938/1938 + contrôles plateforme/sécurité PASS ; publisher #47690626094 SUCCESS.
 
 ## 10.28-r4 — architecture des durées
 - Sept helpers de durée ont été déplacés de `main.py` vers `src/taxo/duration_values.py`.

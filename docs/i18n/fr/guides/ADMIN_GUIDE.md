@@ -1,7 +1,7 @@
 # Administration Taxo
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **État des versions — 06.12.2026 :** Stable/Latest est **v10.28-r3**. Current Test est **v10.28-r9**, source exacte `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`, 8 assets ; START 1938/1938, Windows/Windows 7/macOS Intel+ARM et Defender/intégrité sont PASS ; publisher #47690626094 SUCCESS. r9 est une extraction d’architecture limitée de l’Issue #290 : 12 helpers purs ont été déplacés de `main.py` vers `src/taxo/worklog_segments.py`; `main.py` 15 414 → 15 172 lignes. UI, DB/schéma, plan/fact, storage/backup, formulaires officiels et comportement utilisateur sont inchangés. Issue #290 reste OPEN.
+> **État des versions — 06.12.2026 :** Stable/Latest est **v10.28-r3**. Current Test est **v10.28-r9**, source exacte `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`, 8 assets ; START 1938/1938, Windows/Windows 7/macOS Intel+ARM et Defender/intégrité sont PASS ; publisher #47690626094 SUCCESS. r9 est une extraction d’architecture limitée de l’Issue #290 : 12 helpers purs de normalisation/intégrité des segments de travail ont été déplacés de `main.py` vers `src/taxo/worklog_segments.py` ; `main.py` 15 414 → 15 172 lignes. Aucun changement de UI, DB/schéma, plan/fact, storage/backup, formulaires officiels ou comportement utilisateur. Issue #290 reste OPEN.
 <!-- TAXO_RELEASE_STATE_END -->
 
 Le workspace contient toutes les données modifiables et reste séparé du programme. Il peut être local, SMB/NAS ou synchronisé ; une seule instance doit le posséder selon le verrou.
