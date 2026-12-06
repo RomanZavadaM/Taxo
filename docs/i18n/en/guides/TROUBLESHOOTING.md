@@ -1,7 +1,7 @@
 # Troubleshooting
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **Release state — 2026-12-06:** Stable/Latest is **v10.28-r3**. Current Test is **v10.28-r9**, exact source `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`, 8 assets; START 1938/1938 + platform/security PASS; publisher #47690626094 SUCCESS. r9: Issue #290, 12 pure helpers → `src/taxo/worklog_segments.py`; `main.py` 15,414 → 15,172. No UI/DB/storage/forms/user-behavior change; #290 OPEN.
+> **Release state — 2026-12-06:** Stable/Latest is **v10.28-r3**. Current Test is **v10.28-r9**, exact product source `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`, 8 assets; START 1938/1938, Windows/Windows 7/macOS Intel+ARM and Defender/integrity all PASS; publisher #47690626094 SUCCESS. r9 is a bounded Issue #290 architecture extraction: 12 pure worklog-segment normalization/integrity helpers moved from `main.py` to `src/taxo/worklog_segments.py`; `main.py` 15,414 → 15,172 lines. UI, DB/schema, plan/fact, storage/backup, official forms and user behavior are unchanged. Issue #290 remains OPEN.
 <!-- TAXO_RELEASE_STATE_END -->
 
 ## Taxo does not start

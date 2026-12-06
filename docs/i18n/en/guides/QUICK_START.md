@@ -1,11 +1,11 @@
 # Quick start — Taxo
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **Release state — 2026-12-06:** Stable/Latest is **v10.28-r3**. Current Test is **v10.28-r9**, exact source `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`, 8 assets; START 1938/1938 and all platform/security gates PASS; publisher #47690626094 SUCCESS. r9: Issue #290, 12 pure helpers moved from `main.py` to `src/taxo/worklog_segments.py`; `main.py` 15,414 → 15,172. UI/DB/storage/official forms/user behavior unchanged; #290 OPEN.
+> **Release state — 2026-12-06:** Stable/Latest is **v10.28-r3**. Current Test is **v10.28-r9**, exact product source `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`, 8 assets; START 1938/1938, Windows/Windows 7/macOS Intel+ARM and Defender/integrity all PASS; publisher #47690626094 SUCCESS. r9 is a bounded Issue #290 architecture extraction: 12 pure worklog-segment normalization/integrity helpers moved from `main.py` to `src/taxo/worklog_segments.py`; `main.py` 15,414 → 15,172 lines. UI, DB/schema, plan/fact, storage/backup, official forms and user behavior are unchanged. Issue #290 remains OPEN.
 <!-- TAXO_RELEASE_STATE_END -->
 
 ## Choose a package
-For ordinary work use **Stable/Latest 10.28-r3**. Current Test is v10.28-r8; Stable/Latest remains v10.28-r3.
+For ordinary work use **Stable/Latest 10.28-r3**. Current Test is v10.28-r9; Stable/Latest remains v10.28-r3.
 
 Windows has installed and portable packages; Windows 7 SP1 x64 uses the dedicated Windows7_x64 package. macOS has arm64 and x86_64 portable packages. START.bat is mainly for source testing and requires the documented Python environment.
 

@@ -1,8 +1,15 @@
 # Taxo product status
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **Release state — 2026-12-06:** Stable/Latest is **v10.28-r3**. Current Test is **v10.28-r9**, exact source `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`, 8 assets; START 1938/1938 + platform/security PASS; publisher #47690626094 SUCCESS. r9: Issue #290, 12 pure helpers → `src/taxo/worklog_segments.py`; `main.py` 15,414 → 15,172. No UI/DB/storage/forms/user-behavior change; #290 OPEN.
+> **Release state — 2026-12-06:** Stable/Latest is **v10.28-r3**. Current Test is **v10.28-r9**, exact product source `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`, 8 assets; START 1938/1938, Windows/Windows 7/macOS Intel+ARM and Defender/integrity all PASS; publisher #47690626094 SUCCESS. r9 is a bounded Issue #290 architecture extraction: 12 pure worklog-segment normalization/integrity helpers moved from `main.py` to `src/taxo/worklog_segments.py`; `main.py` 15,414 → 15,172 lines. UI, DB/schema, plan/fact, storage/backup, official forms and user behavior are unchanged. Issue #290 remains OPEN.
 <!-- TAXO_RELEASE_STATE_END -->
+
+## 10.28-r9 — worklog-segment architecture extraction
+- 12 pure normalization/integrity helpers moved from `main.py` to `src/taxo/worklog_segments.py`.
+- Old `main.<name>` / `core.<name>` access is preserved through import/re-export.
+- `main.py`: 15,414 → 15,172 lines.
+- No UI, DB/schema, plan/fact, storage/backup, user-data or official-form change.
+- Issue #290 remains OPEN.
 
 ## 10.28-r5 — report UX and terminology
 - P-5: one format selector + one **Save…** + one **Open last**.
@@ -12,7 +19,7 @@
 - Report contents/calculations, DB/schema, plan/fact, storage/backup, filename helpers and navigation routes are unchanged.
 - Stable/Latest remains v10.28-r3; r5 is the Current Test prerelease.
 
-**Stable / Latest:** 10.28-r3, exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 assets, prerelease=false, GitHub Latest. **Current Test:** v10.28-r8, exact source `1c033aaacb8f725de4b4c70b57b6499303db5765`, 8 assets, prerelease=true; START 1931/1931 + platform/security PASS; publisher #47681414488 SUCCESS.
+**Stable / Latest:** 10.28-r3, exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 assets, prerelease=false, GitHub Latest. **Current Test:** v10.28-r9, exact source `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`, 8 assets, prerelease=true; START 1938/1938 + platform/security PASS; publisher #47690626094 SUCCESS.
 
 ## 10.28-r4 — duration-value architecture
 - Seven duration conversion helpers moved from `main.py` to `src/taxo/duration_values.py`.
