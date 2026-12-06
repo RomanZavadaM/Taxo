@@ -1,39 +1,32 @@
 # CHECKPOINT_CURRENT — Taxo
 
-**06.12.2026 — Stable/Latest v10.28-r3; Current Test v10.28-r8. Recovery r8 TEST — CLOSED / COMPLETE.**
+**06.12.2026 — Stable/Latest v10.28-r3; Current Test v10.28-r9. Recovery r9 closeout IN PROGRESS.**
 
 ## Exact anchors
 - Stable: `v10.28-r3` / `18a3109524e5ca935d05e89f65baf6f9171d1747` / 8 assets / prerelease=false / GitHub Latest.
-- Current Test: `v10.28-r8` / `1c033aaacb8f725de4b4c70b57b6499303db5765` / 8 assets / prerelease=true.
-- Pre-version PR #864 → `f38ae0d77fbeff8f2caed9a1b32f052800bd913d`.
-- Candidate PR #865 final head `5decce8849db1d75b587e8d28a0c613dab4b485c` → merge `c0c7a69a335952f893ac81ef969c40cd10e810ec`.
-- Release-finalization PR #866 → exact product source `1c033aaacb8f725de4b4c70b57b6499303db5765`.
-- Publisher trigger PR #867 → `8ccca867f1b850aaf7320acb733a1f3038f59c83`.
-- START #47563680029 — **1931/1931 PASS**.
-- Windows #47563680023 / Win7 #47563680043 / macOS #47563680025 — **SUCCESS**.
+- Current Test: `v10.28-r9` / `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2` / 8 assets / prerelease=true.
+- Architecture PR #870 → `4afb05cec2d15d982b3e38a370d5cdd83ca73e7d`.
+- Candidate PR #871 final head `8bc7e47c8636e76019b6466e038fa020e6f8b625` → merge `5901c0f63e131094ea076044d93cf5cf1c5fd9fa`.
+- Release-finalization PR #872 → exact product source `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`.
+- Publisher trigger PR #873 → `4a3ccc704a3b21a141943d54011e5ababc007edd`.
+- START #47689400026 — **1938/1938 PASS**.
+- Windows #47689400004 / Win7 #47689399986 / macOS #47689399989 — **SUCCESS**.
 - Windows/Win7 Defender + post-scan integrity — **PASS**.
-- Test publisher #47681414488 — **SUCCESS**.
-- markers: stable `10.28-r3`; full `10.28-r8`.
+- Test publisher #47690626094 — **SUCCESS**.
+- markers: stable `10.28-r3`; full `10.28-r9`.
 
-## r8 UI slice — Issue #556
-- report «Стан документів транспортних засобів»: small-viewport layout fixed;
-- date/calendar, filters, summary, actions separated into rows;
-- deterministic Tk stress viewport 900×540 protected by live regression;
-- no physical DPI acceptance claim;
-- no data/calculation/storage/report-content/filename/official-form change;
-- #556 remains OPEN; #164/#290 are separate.
+## r9 architecture slice — Issue #290
+- 12 pure worklog segment helpers extracted to `src/taxo/worklog_segments.py`;
+- `main.py` 15 414 → 15 172 lines;
+- no UI/business/DB/storage/official-form change;
+- #290 remains OPEN.
 
-## Recovery 10.28-r8 TEST — CLOSED / COMPLETE
-- Public docs foundation: #868 → `3ed1950aba37bb499330e3f72be575514d73ffb9`.
-- Private readiness source: `95d1db52411b1ed5088102ec2b8faa2e6acceec3`.
-- Drive #51: `51_CURRENT_DOCS_2026-12-06_10.28-r8_TEST` / `1QXtixFs0tGFm6VD6cinkv0RZaH6Pxgkk`; exactly 10 standard documents.
-- First full read-back: **10/10 PASS**.
-- Repeated full read-back after TAXO_PROFILE refresh: **10/10 PASS**; readiness profile exact **153/153**, WORKLOG **2351/2351**.
-- Stable/Latest = `v10.28-r3`; Current Test = `v10.28-r8`; product source/tag/8 assets unchanged.
-- Recovery status: **CLOSED / COMPLETE**.
-- Required same-folder post-marker refresh/final 10/10 is mirror verification only.
-- No r9 product work is started by this marker.
+## Recovery 10.28-r9 TEST — IN PROGRESS
+- Public multilingual docs closeout is in progress.
+- Next: private `profile/taxo` sync → Drive checkpoint #52 → full read-back → final marker.
+- Product source/tag/8 assets must remain unchanged.
+- No r10 product work before closure.
 
 ## Previous recovery
-- 10.28-r7 TEST — **CLOSED / COMPLETE**; public #862/#863; Drive checkpoint #50; final 10/10 PASS.
-- 10.28-r6 TEST — **CLOSED / COMPLETE**; public #855/#856; Drive checkpoint #49; final 10/10 PASS.
+- 10.28-r8 TEST — **CLOSED / COMPLETE**; public #868/#869; Drive #51; final 10/10 PASS.
+- 10.28-r7 TEST — **CLOSED / COMPLETE**; public #862/#863; Drive #50; final 10/10 PASS.
