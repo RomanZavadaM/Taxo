@@ -2995,3 +2995,12 @@
 - TAXO_PROFILE was updated with checkpoint identity/result, refreshed in the same #52 folder, and repeated full read-back passed **10/10**; readiness profile source `01ed0dbf2facb41205334e18e8f6023a86688ca2` is exact **154/154** non-empty paragraphs; WORKLOG remains **2371/2371**.
 - This docs-only marker closes recovery r9 as **CLOSED / COMPLETE**. After merge, refresh HANDOFF_CURRENT / PROJECT_STATE / WORKLOG / CHECKPOINT_CURRENT plus TAXO_PROFILE in the same #52 folder and run the final full 10/10 mirror verification; that verification does not reopen recovery.
 - Stable/Latest remains v10.28-r3; Current Test remains v10.28-r9; exact product source/tag/8 assets unchanged. No r10 product work started.
+
+
+### 2026-12-06 — r9 final Drive mirror reconciled in public recovery docs
+
+- Post-marker same-folder refresh in Drive checkpoint #52 was already completed after public close `21ed430c629b552ddb14ce896978bd006a58700f`.
+- Final full source-vs-Drive read-back passed **10/10**; final TAXO_PROFILE mirror passed **159/159** non-empty paragraphs.
+- This docs-only reconciliation removes stale «Required next» wording from public recovery docs; it does not change product code, version identity, release tag, assets, Stable/Latest or Current Test.
+- Recovery `10.28-r9 TEST` remains **CLOSED / COMPLETE**.
+- Next safe product step is a fresh live backlog audit followed by one bounded `10.28-r10` slice; no r10 product work is started by this reconciliation.
