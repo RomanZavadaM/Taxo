@@ -16,7 +16,7 @@
 - **Promotion:** PR #829 → `628720b4567133e53ea97a3f184a0cf1fbc8c617`; publisher #47406626938 SUCCESS; existing tag/product source/assets reused without rebuild.
 - **Exact product proof:** START 1912/1912 PASS; Windows/Win7/macOS Intel/ARM SUCCESS; Defender/integrity PASS.
 - **Previous Stable / rollback:** [10.27-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4).
-- **Current Test:** [10.28-r7](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r7), exact source `1c033aaacb8f725de4b4c70b57b6499303db5765`, 8 assets, prerelease=true; START 1931/1931 + platform/security PASS; publisher #47681414488 SUCCESS.
+- **Current Test:** [10.28-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r8), exact source `1c033aaacb8f725de4b4c70b57b6499303db5765`, 8 assets, prerelease=true; START 1931/1931 + platform/security PASS; publisher #47681414488 SUCCESS.
 
 - [Поточний стан](../../PROJECT_STATE.md)
 - [Поточна контрольна точка](CHECKPOINT_CURRENT.md)
