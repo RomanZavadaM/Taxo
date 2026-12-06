@@ -1,7 +1,7 @@
 # Taxo-Benutzerhandbuch
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **Release-Stand — 06.12.2026:** Stable/Latest **v10.28-r3**; Current Test **v10.28-r9**, Quelle `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`, 8 Assets; START 1938/1938 + Plattform/Security PASS; Publisher #47690626094 SUCCESS. r9: Issue #290, 12 pure Helper → `src/taxo/worklog_segments.py`; `main.py` 15.414 → 15.172. Keine UI/DB/Storage/Formular/Nutzeränderung; #290 OPEN.
+> **Release-Stand — 06.12.2026:** Stable/Latest ist **v10.28-r3**. Current Test ist **v10.28-r9**, exakte Produktquelle `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`, 8 Assets; START 1938/1938, Windows/Windows 7/macOS Intel+ARM sowie Defender/Integrität sind PASS; Publisher #47690626094 SUCCESS. r9 ist ein begrenzter Architektur-Schritt für Issue #290: 12 reine Helfer für Normalisierung/Integrität von Arbeitssegmenten wurden aus `main.py` nach `src/taxo/worklog_segments.py` verschoben; `main.py` 15.414 → 15.172 Zeilen. UI, DB/Schema, Plan/Ist, Storage/Backup, offizielle Formulare und Nutzerverhalten bleiben unverändert. Issue #290 bleibt OPEN.
 <!-- TAXO_RELEASE_STATE_END -->
 
 ## Current Test 10.28-r6 — einheitliches Speichern von Berichten
