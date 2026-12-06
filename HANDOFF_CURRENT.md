@@ -34,8 +34,10 @@
 - Repeated full read-back after TAXO_PROFILE refresh: **10/10 PASS**; readiness TAXO_PROFILE refresh is exact **154/154** and WORKLOG remains **2371/2371** non-empty paragraphs.
 - Stable/Latest remains `v10.28-r3`; Current Test remains `v10.28-r9`; product source/tag/8 assets unchanged during recovery.
 - Recovery is **CLOSED / COMPLETE**.
-- Required next: same-folder post-marker refresh of HANDOFF_CURRENT / PROJECT_STATE / WORKLOG / CHECKPOINT_CURRENT plus TAXO_PROFILE, then final full 10/10 mirror verification. This is mirror verification only and does not reopen recovery.
-- No r10 product work is started by this closeout.
+- Same-folder post-marker refresh of HANDOFF_CURRENT / PROJECT_STATE / WORKLOG / CHECKPOINT_CURRENT plus TAXO_PROFILE is complete.
+- Final full source-vs-Drive read-back: **10/10 PASS**; final TAXO_PROFILE mirror: **159/159 PASS**.
+- Recovery remains **CLOSED / COMPLETE**; product source/tag/8 assets are unchanged.
+- Next safe product step: fresh live backlog audit and one bounded `10.28-r10` slice. No r10 product work has been started yet.
 
 ## Previous recovery
 ### 10.28-r8 TEST — CLOSED / COMPLETE
