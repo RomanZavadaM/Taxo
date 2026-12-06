@@ -1,6 +1,6 @@
 # Збереження, класифікація та AI-сортування документів Taxo
 
-**Актуально 06.12.2026:** Stable/Latest — **10.28-r3**; Current Test — **10.28-r8** (`1c033aaacb8f725de4b4c70b57b6499303db5765`, 8 assets, prerelease=true; START 1931/1931 + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; publisher #47681414488 SUCCESS). r8 не змінює document/storage model: це bounded UI layout slice #556; усі source families, ownership, integrity, backup/restore та ANALYZE → PROPOSE → REVIEW → explicit APPLY лишаються чинними.
+**Актуально 06.12.2026:** Stable/Latest — **10.28-r3**; Current Test — **10.28-r9** (`29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`, 8 assets, prerelease=true; START 1938/1938 + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; publisher #47690626094 SUCCESS). r9 не змінює document/storage model: це bounded architecture-only extraction #290; source families, ownership, integrity, backup/restore та ANALYZE → PROPOSE → REVIEW → explicit APPLY лишаються чинними.
 
 > **Stable 10.28-r3:** storage/document model не змінювався у 10.28-r1/r2/r3. Захист редагування учасників наказу, доданий у 10.27-r4, збережений. Issue #289 лишається completed; source families r5–r9 і всі правила ANALYZE → PROPOSE → REVIEW → explicit APPLY чинні.
 
