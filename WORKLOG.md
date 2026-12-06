@@ -2949,3 +2949,16 @@
 - Recovery status is **CLOSED / COMPLETE**.
 - Required same-folder post-marker refresh/final 10/10 follows as mirror verification only.
 - No 10.28-r8 product work started during recovery closeout.
+
+## 2026-12-06 — Taxo 10.28-r8 Test: vehicle-document report small viewport
+
+- Fresh recovery from START_HERE/live GitHub reconciled stale chat state: PR #865 had already advanced beyond the remembered `83b3486...` head.
+- Pre-version PR #864 reproduced the confirmed clipping with a deterministic live-Tk 900×540 stress guard and merged the layout-only fix as `f38ae0d77fbeff8f2caed9a1b32f052800bd913d`; pre-version gate: START #47560110137 — 1930/1930 PASS; Windows #47560110116 / Win7 #47560110093 / macOS #47560110088 — SUCCESS; Defender/integrity PASS.
+- Candidate PR #865 final head `5decce8849db1d75b587e8d28a0c613dab4b485c` passed START #47562040171 — 1931/1931, Windows #47562040122, Win7 #47562040115 and macOS #47562040134; merged as `c0c7a69a335952f893ac81ef969c40cd10e810ec`.
+- Release-finalization PR #866 synchronized `.release/full-current = 10.28-r8` and merged as immutable exact product source `1c033aaacb8f725de4b4c70b57b6499303db5765`.
+- Exact-source gate: START #47563680029 — 1931/1931 PASS; Windows #47563680023 / Win7 #47563680043 / macOS #47563680025 — SUCCESS; Windows/Win7 Defender + post-scan integrity PASS.
+- Publisher-trigger PR #867 merged as `8ccca867f1b850aaf7320acb733a1f3038f59c83` with the explicit exact-source resolver token; publisher #47681414488 — SUCCESS.
+- `v10.28-r8` is published as prerelease=true with exactly 8 canonical assets and tag target `1c033aaacb8f725de4b4c70b57b6499303db5765`. Stable/Latest remains `v10.28-r3` at `18a3109524e5ca935d05e89f65baf6f9171d1747`.
+- r8 changes layout only in «Стан документів транспортних засобів»: date/calendar, filters, summary and actions are separated into rows. DB/schema, plan/fact, document-expiry rules, PDF/XLSX content, filename helper, storage/backup and official forms are unchanged.
+- Issue #556 remains OPEN for physical/manual DPI 100/125/150%, 1024×768 / 1366×768, full open→change→cancel→save→reopen, keyboard/focus, scroll reachability and common unsaved-changes policy. #164/#290 were not mixed into r8.
+- Public multilingual docs/recovery closeout started on `docs/10.28-r8-recovery`; no r9 product work before recovery closure.

@@ -1,10 +1,14 @@
-# Огляд системи Taxo — Stable 10.28-r3 / Current Test 10.28-r7
+# Огляд системи Taxo — Stable 10.28-r3 / Current Test 10.28-r8
 
-> **Актуально 05.12.2026:** Stable/Latest — **10.28-r3** (`18a3109524e5ca935d05e89f65baf6f9171d1747`); Current Test — **10.28-r7** (`3395ca9bdc08f9c9c5f332912d53664323b1e6c3`), 8 assets, prerelease=true; exact-source START 1929/1929 + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; publisher #47552575001 SUCCESS.
+> **Актуально 05.12.2026:** Stable/Latest — **10.28-r3** (`18a3109524e5ca935d05e89f65baf6f9171d1747`); Current Test — **10.28-r7** (`1c033aaacb8f725de4b4c70b57b6499303db5765`), 8 assets, prerelease=true; exact-source START 1931/1931 + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; publisher #47681414488 SUCCESS.
 
 Taxo — настільна інформаційна система для обліку роботи водіїв, планування змін, оформлення супровідних документів, контролю робочого часу та вибіркової роботи з аналоговими тахокартами.
 
-## Current Test 10.28-r7
+## Current Test 10.28-r8
+
+r8 виправляє лише компонування вікна «Стан документів транспортних засобів» для малого viewport; дані, звітні правила та storage не змінені. Issue #556 лишається відкритим для physical/manual DPI та ширшого UI acceptance.
+
+## Historical Current Test 10.28-r7
 r7 доводить ordinary personnel navigation до одного маршруту: меню **«Розділи»** має **Працівники → Реєстр**, без дубльованих entries **Табель** і **Графік водіїв**. Underlying tabs/callbacks, Personnel routes та service/compatibility routes не видалені. Sidebar-контракт r6 — Працівники → Реєстр / Планування / Табель / Звіти, графік водіїв через Планування — збережений. Дані, DB/schema, plan/fact, розрахунки, storage/backup, reports, filenames та official forms не змінені.
 
 ## Historical Current Test 10.28-r6
