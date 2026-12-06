@@ -1,7 +1,7 @@
 # Taxo documentation — English
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **Release state — 2026-12-06:** Stable/Latest is **v10.28-r3**. Current Test is **v10.28-r8**, exact product source `1c033aaacb8f725de4b4c70b57b6499303db5765`, 8 assets; START 1931/1931, Windows/Windows 7/macOS Intel+ARM and Defender/integrity all PASS; publisher #47681414488 SUCCESS. r8 fixes confirmed clipping in the **Vehicle document status** report on a small viewport by placing date, filters, summary and actions on separate rows. Report data, PDF/XLSX content, DB/schema, plan/fact, filename helper and storage/backup are unchanged. Issue #556 remains OPEN for physical/manual DPI and broader UI acceptance.
+> **Release state — 2026-12-06:** Stable/Latest is **v10.28-r3**. Current Test is **v10.28-r9**, exact product source `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`, 8 assets; START 1938/1938, Windows/Windows 7/macOS Intel+ARM and Defender/integrity all PASS; publisher #47690626094 SUCCESS. r9 is a bounded Issue #290 architecture extraction: 12 pure worklog-segment normalization/integrity helpers moved from `main.py` to `src/taxo/worklog_segments.py`; `main.py` 15,414 → 15,172 lines. UI, DB/schema, plan/fact, storage/backup, official forms and user behavior are unchanged. Issue #290 remains OPEN.
 <!-- TAXO_RELEASE_STATE_END -->
 
 This tree is the current English documentation for Taxo. The canonical business-data language is Ukrainian; localization changes display text only.
@@ -12,7 +12,7 @@ This tree is the current English documentation for Taxo. The canonical business-
 
 ## Current release state
 - **Stable / Latest:** 10.28-r3, exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 unchanged assets, prerelease=false, GitHub Latest; promotion #47406626938 SUCCESS.
-- **Current Test:** v10.28-r8, exact source `1c033aaacb8f725de4b4c70b57b6499303db5765`, 8 assets, prerelease=true; START 1931/1931 + platform/security PASS; publisher #47681414488 SUCCESS.
+- **Current Test:** v10.28-r9, exact source `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`, 8 assets, prerelease=true; START 1938/1938 + platform/security PASS; publisher #47690626094 SUCCESS.
 - r1 removes internal snapshot ID from the prepared-DOCX suggested filename and uses readable timestamp + edit revision.
 - Issue #164 remains open for the broader UX/report-naming program; Issue #556 remains open for manual DPI/navigation acceptance.
 - Previous Test: 10.28-r2.

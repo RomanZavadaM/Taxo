@@ -1,10 +1,14 @@
-# Огляд системи Taxo — Stable 10.28-r3 / Current Test 10.28-r8
+# Огляд системи Taxo — Stable 10.28-r3 / Current Test 10.28-r9
 
 > **Актуально 06.12.2026:** Stable/Latest — **10.28-r3** (`18a3109524e5ca935d05e89f65baf6f9171d1747`); Current Test — **10.28-r8** (`1c033aaacb8f725de4b4c70b57b6499303db5765`), 8 assets, prerelease=true; exact-source START 1931/1931 + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; publisher #47681414488 SUCCESS.
 
 Taxo — настільна інформаційна система для обліку роботи водіїв, планування змін, оформлення супровідних документів, контролю робочого часу та вибіркової роботи з аналоговими тахокартами.
 
-## Current Test 10.28-r8
+## Current Test 10.28-r9
+
+r9 не змінює функції користувача. Це bounded Issue #290 extraction: 12 чистих helper-функцій частин зміни винесено в `src/taxo/worklog_segments.py`, а `main.py` зменшено 15 414 → 15 172 рядки. DB/schema, plan/fact, UI, storage/backup та official forms незмінні. Exact product source: `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`; 8 assets; publisher #47690626094 SUCCESS. Issue #290 лишається відкритим.
+
+## Historical Current Test 10.28-r8
 
 r8 виправляє лише компонування вікна «Стан документів транспортних засобів» для малого viewport; дані, звітні правила та storage не змінені. Issue #556 лишається відкритим для physical/manual DPI та ширшого UI acceptance.
 

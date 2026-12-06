@@ -1,7 +1,7 @@
 # Taxo 문서 — 한국어
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **릴리스 상태 — 2026-12-06:** Stable/Latest는 **v10.28-r3**입니다. Current Test는 **v10.28-r8**, exact product source `1c033aaacb8f725de4b4c70b57b6499303db5765`, 8 assets이며 START 1931/1931, Windows/Windows 7/macOS Intel+ARM, Defender/integrity가 모두 PASS이고 publisher #47681414488 SUCCESS입니다. r8은 작은 viewport에서 **차량 문서 상태** 보고서의 컨트롤이 잘리던 확인된 문제를 수정해 날짜, 필터, 요약, 작업을 각각 별도 행에 배치합니다. 보고서 데이터, PDF/XLSX 내용, DB/schema, plan/fact, 파일명 helper, storage/backup은 변경되지 않았습니다. Issue #556은 실제/수동 DPI 및 더 넓은 UI 검수를 위해 OPEN 상태를 유지합니다.
+> **릴리스 상태 — 2026-12-06:** Stable/Latest는 **v10.28-r3**입니다. Current Test는 **v10.28-r9**, exact product source `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`, 8 assets이며 START 1938/1938, Windows/Windows 7/macOS Intel+ARM, Defender/integrity 모두 PASS이고 publisher #47690626094 SUCCESS입니다. r9은 Issue #290의 제한된 아키텍처 추출로 순수 helper 12개를 `main.py`에서 `src/taxo/worklog_segments.py`로 이동했습니다. `main.py`는 15,414 → 15,172줄입니다. UI, DB/schema, plan/fact, storage/backup, 공식 양식 및 사용자 동작은 변경되지 않았습니다. Issue #290은 OPEN 상태를 유지합니다.
 <!-- TAXO_RELEASE_STATE_END -->
 
 이 트리는 Taxo의 현재 한국어 문서입니다. 업무 데이터의 기준 언어는 우크라이나어이며, 현지화는 표시만 바꿉니다.

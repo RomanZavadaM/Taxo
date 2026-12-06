@@ -1,7 +1,7 @@
 # Taxo / Driver Worktime
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **Release-Stand — 06.12.2026:** Stable/Latest ist **v10.28-r3**. Current Test ist **v10.28-r8**, exakte Produktquelle `1c033aaacb8f725de4b4c70b57b6499303db5765`, 8 Assets; START 1931/1931, Windows/Windows 7/macOS Intel+ARM sowie Defender/Integrität sind PASS; Publisher #47681414488 SUCCESS. r8 behebt ein bestätigtes Abschneiden von Bedienelementen im Bericht **„Status der Fahrzeugdokumente“** bei kleinem Viewport, indem Datum, Filter, Zusammenfassung und Aktionen in getrennte Zeilen gelegt werden. Berichtsdaten, PDF/XLSX-Inhalt, DB/Schema, Plan/Ist, Dateinamen-Helfer und Storage/Backup bleiben unverändert. Issue #556 bleibt für physische/manuelle DPI- und breitere UI-Abnahme OPEN.
+> **Release-Stand — 06.12.2026:** Stable/Latest ist **v10.28-r3**. Current Test ist **v10.28-r9**, exakte Produktquelle `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`, 8 Assets; START 1938/1938, Windows/Windows 7/macOS Intel+ARM sowie Defender/Integrität sind PASS; Publisher #47690626094 SUCCESS. r9 ist ein begrenzter Architektur-Schritt für Issue #290: 12 reine Helfer für Normalisierung/Integrität von Arbeitssegmenten wurden aus `main.py` nach `src/taxo/worklog_segments.py` verschoben; `main.py` 15.414 → 15.172 Zeilen. UI, DB/Schema, Plan/Ist, Storage/Backup, offizielle Formulare und Nutzerverhalten bleiben unverändert. Issue #290 bleibt OPEN.
 <!-- TAXO_RELEASE_STATE_END -->
 
 🇺🇦 [Українська](../../README.md) · 🇬🇧 [English](README.en.md) · 🇩🇪 [Deutsch](README.de.md) · 🇪🇸 [Español](README.es.md) · 🇫🇷 [Français](README.fr.md) · 🇰🇷 [한국어](README.ko.md) · 🇯🇵 [日本語](README.ja.md) · 🇨🇳 [简体中文](README.zh-CN.md)
@@ -12,7 +12,7 @@ Taxo ist ein Desktop-System für Transportunternehmen: Personal und Fahrzeuge, D
 
 **Stable / Latest:** [Taxo 10.28-r3](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r3), exakte Produktquelle `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 unveränderte Assets, prerelease=false, GitHub Latest; Promotion #47406626938 SUCCESS.
 
-**Current Test:** [Taxo v10.28-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r8), exakte Produktquelle `1c033aaacb8f725de4b4c70b57b6499303db5765`, 8 Assets, prerelease=true; START 1931/1931, Windows/Windows 7/macOS Intel+ARM sowie Defender/Integrität PASS; Publisher #47681414488 SUCCESS. Stable/Latest bleibt v10.28-r3.
+**Current Test:** [Taxo v10.28-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r9), exakte Produktquelle `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`, 8 Assets, prerelease=true; START 1938/1938, Windows/Windows 7/macOS Intel+ARM sowie Defender/Integrität PASS; Publisher #47690626094 SUCCESS. Stable/Latest bleibt v10.28-r3.
 
 **Vorheriger Stable / Rollback:** v10.27-r4 bleibt unveränderlich.
 

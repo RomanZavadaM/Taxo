@@ -1,7 +1,7 @@
 # Taxo / Driver Worktime
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **リリース状態 — 2026-12-06:** Stable/Latest は **v10.28-r3** です。Current Test は **v10.28-r8**、exact product source `1c033aaacb8f725de4b4c70b57b6499303db5765`、8 assets で、START 1931/1931、Windows/Windows 7/macOS Intel+ARM、Defender/integrity はすべて PASS、publisher #47681414488 SUCCESS です。r8 は小さい viewport で **車両書類の状態** レポートのコントロールが切れることを確認した問題を修正し、日付、フィルター、概要、操作を別々の行に配置します。レポートデータ、PDF/XLSX 内容、DB/schema、plan/fact、ファイル名 helper、storage/backup は変更していません。Issue #556 は実機/手動 DPI とより広い UI 受け入れ確認のため OPEN のままです。
+> **リリース状態 — 2026-12-06:** Stable/Latest **v10.28-r3**、Current Test **v10.28-r9**、source `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`、8 assets。START 1938/1938 + platform/security PASS、publisher #47690626094 SUCCESS。r9: Issue #290、pure helper 12個 → `src/taxo/worklog_segments.py`、`main.py` 15,414 → 15,172。UI/DB/storage/forms/user behavior 変更なし、#290 OPEN。
 <!-- TAXO_RELEASE_STATE_END -->
 
 🇺🇦 [Українська](../../README.md) · 🇬🇧 [English](README.en.md) · 🇩🇪 [Deutsch](README.de.md) · 🇪🇸 [Español](README.es.md) · 🇫🇷 [Français](README.fr.md) · 🇰🇷 [한국어](README.ko.md) · 🇯🇵 [日本語](README.ja.md) · 🇨🇳 [简体中文](README.zh-CN.md)

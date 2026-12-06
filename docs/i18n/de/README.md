@@ -1,7 +1,7 @@
 # Taxo-Dokumentation — Deutsch
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **Release-Stand — 06.12.2026:** Stable/Latest ist **v10.28-r3**. Current Test ist **v10.28-r8**, exakte Produktquelle `1c033aaacb8f725de4b4c70b57b6499303db5765`, 8 Assets; START 1931/1931, Windows/Windows 7/macOS Intel+ARM sowie Defender/Integrität sind PASS; Publisher #47681414488 SUCCESS. r8 behebt ein bestätigtes Abschneiden von Bedienelementen im Bericht **„Status der Fahrzeugdokumente“** bei kleinem Viewport, indem Datum, Filter, Zusammenfassung und Aktionen in getrennte Zeilen gelegt werden. Berichtsdaten, PDF/XLSX-Inhalt, DB/Schema, Plan/Ist, Dateinamen-Helfer und Storage/Backup bleiben unverändert. Issue #556 bleibt für physische/manuelle DPI- und breitere UI-Abnahme OPEN.
+> **Release-Stand — 06.12.2026:** Stable/Latest ist **v10.28-r3**. Current Test ist **v10.28-r9**, exakte Produktquelle `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`, 8 Assets; START 1938/1938, Windows/Windows 7/macOS Intel+ARM sowie Defender/Integrität sind PASS; Publisher #47690626094 SUCCESS. r9 ist ein begrenzter Architektur-Schritt für Issue #290: 12 reine Helfer für Normalisierung/Integrität von Arbeitssegmenten wurden aus `main.py` nach `src/taxo/worklog_segments.py` verschoben; `main.py` 15.414 → 15.172 Zeilen. UI, DB/Schema, Plan/Ist, Storage/Backup, offizielle Formulare und Nutzerverhalten bleiben unverändert. Issue #290 bleibt OPEN.
 <!-- TAXO_RELEASE_STATE_END -->
 
 Dieser Baum enthält die aktuelle deutsche Dokumentation für Taxo. Die kanonische Sprache der Geschäftsdaten bleibt Ukrainisch; die Lokalisierung verändert nur die Anzeige.
@@ -12,7 +12,7 @@ Dieser Baum enthält die aktuelle deutsche Dokumentation für Taxo. Die kanonisc
 
 ## Aktueller Release-Stand
 - **Stable / Latest:** 10.28-r3, exakte Quelle `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 unveränderte Assets, prerelease=false, GitHub Latest; Promotion #47406626938 SUCCESS.
-- **Current Test:** v10.28-r8, exakte Quelle `1c033aaacb8f725de4b4c70b57b6499303db5765`, 8 Assets, prerelease=true; START 1931/1931 + Plattform-/Security-Gates PASS; Publisher #47681414488 SUCCESS.
+- **Current Test:** v10.28-r9, exakte Quelle `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`, 8 Assets, prerelease=true; START 1938/1938 + Plattform-/Security-Gates PASS; Publisher #47690626094 SUCCESS.
 - r1 entfernt die interne Snapshot-ID aus dem vorgeschlagenen DOCX-Dateinamen und verwendet Zeitstempel + Bearbeitungsrevision.
 - Issue #164 bleibt offen; Issue #556 bleibt für manuelle DPI-/Navigationsprüfung offen.
 - Vorheriger Test: 10.28-r2.

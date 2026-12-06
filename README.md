@@ -19,19 +19,28 @@
 - Stable promotion publisher #47406626938 — SUCCESS;
 - попередній Stable / rollback: **v10.27-r4**.
 
-### Current Test — 10.28-r8
+### Current Test — 10.28-r9
 
-**[Taxo 10.28-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r8)** — поточний Test prerelease.
+**[Taxo 10.28-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r9)** — поточний Test prerelease.
 
-- exact immutable product source: `1c033aaacb8f725de4b4c70b57b6499303db5765`;
+- exact immutable product source: `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`;
 - 8 canonical assets;
-- START #47563680029 — **1931/1931 PASS**;
-- Windows #47563680023 / Windows 7 #47563680043 / macOS #47563680025 — SUCCESS;
+- START #47689400026 — **1938/1938 PASS**;
+- Windows #47689400004 / Windows 7 #47689399986 / macOS #47689399989 — SUCCESS;
 - Windows/Win7 Defender та post-scan integrity — PASS;
-- publisher #47681414488 — SUCCESS;
+- publisher #47690626094 — SUCCESS;
 - Stable/Latest навмисно лишається **v10.28-r3**.
 
-r8 — вузький UI-крок Issue #556: у вікні **«Стан документів транспортних засобів»** дата, фільтри, підсумок і дії рознесені по окремих рядках, щоб підтверджені елементи керування не обрізались у deterministic Tk stress viewport 900×540. Це не є заявою про фізичний Windows 150% DPI PASS. Дані звіту, PDF/XLSX content, DB/schema, plan/fact, filename helper та storage/backup не змінені.
+r9 — вузький architecture-only крок Issue #290: 12 чистих helper-функцій нормалізації та перевірки частин зміни винесено з `main.py` у `src/taxo/worklog_segments.py`. Старі `main.<name>` / `core.<name>` callers збережені через import/re-export. `main.py` 15 414 → 15 172 рядки. UI, DB/schema, plan/fact, storage/backup, official forms і користувацька поведінка не змінені.
+
+## Що змінилось у 10.28-r9
+
+- **Розділення main.py:** 12 pure helpers частин зміни винесено у `src/taxo/worklog_segments.py`.
+- **Сумісність:** старі `main.<name>` / `core.<name>` лишилися через import/re-export.
+- **Розмір:** `main.py` 15 414 → **15 172** рядки.
+- **Межа:** без зміни UI, DB/schema, plan/fact, storage/backup, official forms або user behavior.
+
+Issue #290 **лишається OPEN**.
 
 ## Що змінилось у 10.28-r8
 

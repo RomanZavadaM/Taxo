@@ -1,7 +1,7 @@
 # Taxo 管理ガイド
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **リリース状態 — 2026-12-06:** Stable/Latest は **v10.28-r3** です。Current Test は **v10.28-r8**、exact product source `1c033aaacb8f725de4b4c70b57b6499303db5765`、8 assets で、START 1931/1931、Windows/Windows 7/macOS Intel+ARM、Defender/integrity はすべて PASS、publisher #47681414488 SUCCESS です。r8 は小さい viewport で **車両書類の状態** レポートのコントロールが切れることを確認した問題を修正し、日付、フィルター、概要、操作を別々の行に配置します。レポートデータ、PDF/XLSX 内容、DB/schema、plan/fact、ファイル名 helper、storage/backup は変更していません。Issue #556 は実機/手動 DPI とより広い UI 受け入れ確認のため OPEN のままです。
+> **リリース状態 — 2026-12-06:** Stable/Latest は **v10.28-r3**。Current Test は **v10.28-r9**、source `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`、8 assets、START 1938/1938 と全 platform/security gate PASS、publisher #47690626094 SUCCESS。r9: Issue #290、pure helper 12個を `main.py` から `src/taxo/worklog_segments.py` へ移動、15,414 → 15,172行。UI/DB/storage/公式帳票/ユーザー動作は変更なし、#290 OPEN。
 <!-- TAXO_RELEASE_STATE_END -->
 
 ワークスペースにはすべての変更可能データがあり、プログラムファイルと分離します。ローカル、SMB/NAS、同期フォルダーを利用できますが、ロック規則に従い同時に一つの Taxo だけが所有します。

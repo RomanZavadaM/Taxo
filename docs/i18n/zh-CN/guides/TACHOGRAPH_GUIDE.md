@@ -1,7 +1,7 @@
 # 行车记录仪指南
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **版本状态 — 2026-12-06：** Stable/Latest 为 **v10.28-r3**。Current Test 为 **v10.28-r8**，exact product source `1c033aaacb8f725de4b4c70b57b6499303db5765`，共 8 个 assets；START 1931/1931、Windows/Windows 7/macOS Intel+ARM、Defender/integrity 均 PASS，publisher #47681414488 SUCCESS。r8 修复了小 viewport 下 **“车辆文档状态”** 报表控件被裁切的已确认问题，将日期、筛选器、摘要和操作分别放在独立行中。报表数据、PDF/XLSX 内容、DB/schema、plan/fact、文件名 helper 和 storage/backup 均未改变。Issue #556 仍保持 OPEN，用于实体/手动 DPI 和更广泛的 UI 验收。
+> **版本状态 — 2026-12-06：** Stable/Latest 为 **v10.28-r3**。Current Test 为 **v10.28-r9**，source `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`，8 assets；START 1938/1938 及全部平台/安全 gate PASS，publisher #47690626094 SUCCESS。r9：Issue #290，将 12 个 pure helper 从 `main.py` 移到 `src/taxo/worklog_segments.py`，15,414 → 15,172 行。UI/DB/storage/官方表单/用户行为无变化；#290 OPEN。
 <!-- TAXO_RELEASE_STATE_END -->
 
 Taxo 将模拟行车记录仪纸盘扫描件作为独立来源域处理。

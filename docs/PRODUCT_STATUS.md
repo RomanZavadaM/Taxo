@@ -2,6 +2,15 @@
 
 **Актуально 05.12.2026:** Stable/Latest — **v10.28-r3**, exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 assets, prerelease=false, GitHub Latest. Current Test — **v10.28-r8**, exact source `1c033aaacb8f725de4b4c70b57b6499303db5765`, 8 assets, prerelease=true; START 1931/1931 + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; publisher #47681414488 SUCCESS.
 
+## 10.28-r9 — worklog segment architecture extraction
+- Issue #290 bounded behavior-preserving slice.
+- 12 pure worklog segment normalization/integrity helpers moved to `src/taxo/worklog_segments.py`.
+- `main.py` 15 414 → 15 172 lines; old call paths preserved via import/re-export.
+- START 1938/1938 and full Windows/Win7/macOS + Defender/integrity gates PASS.
+- Exact product source: `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`; 8 assets; publisher #47690626094 SUCCESS.
+- No UI/business behavior, DB/schema, plan/fact, storage/backup or official-output change.
+- #290 remains OPEN.
+
 ## 10.28-r8 — звіт документів ТЗ на малому viewport
 - Issue #556, bounded UI layout slice.
 - Дата/календар, два фільтри, summary та actions рознесені по окремих рядках.

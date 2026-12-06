@@ -1,31 +1,38 @@
 # HANDOFF_CURRENT — Taxo
 
-**06.12.2026 — Stable/Latest = v10.28-r3; Current Test = v10.28-r8. Recovery r8 TEST — CLOSED / COMPLETE.**
+**06.12.2026 — Stable/Latest = v10.28-r3; Current Test = v10.28-r9. Recovery r9 TEST — IN PROGRESS.**
 
 ## Підтверджена база
 - Stable/Latest: `v10.28-r3`, exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 assets, prerelease=false, GitHub Latest.
-- Current Test: `v10.28-r8`, exact immutable product source `1c033aaacb8f725de4b4c70b57b6499303db5765`, 8 assets, prerelease=true.
-- Pre-version PR #864 merged as `f38ae0d77fbeff8f2caed9a1b32f052800bd913d`.
-- Candidate PR #865 final head `5decce8849db1d75b587e8d28a0c613dab4b485c`, merged as `c0c7a69a335952f893ac81ef969c40cd10e810ec`.
-- Release-finalization PR #866 merged as exact product source `1c033aaacb8f725de4b4c70b57b6499303db5765`.
-- Publisher-trigger PR #867 merged as release-maintenance main `8ccca867f1b850aaf7320acb733a1f3038f59c83`.
-- Exact-source START #47563680029 — **1931/1931 PASS**.
-- Exact-source Windows #47563680023 — SUCCESS; Defender + post-scan integrity PASS.
-- Exact-source Win7 #47563680043 — SUCCESS; Defender + post-scan integrity PASS.
-- Exact-source macOS #47563680025 — ARM64 + x86_64 SUCCESS.
-- Test publisher #47681414488 — **SUCCESS**; release `v10.28-r8` has exactly 8 canonical assets and tag target `1c033aaacb8f725de4b4c70b57b6499303db5765`.
-- `.release/full-current = 10.28-r8`; `.release/stable-current = 10.28-r3`.
+- Current Test: `v10.28-r9`, exact immutable product source `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`, 8 assets, prerelease=true.
+- Architecture PR #870 merged as `4afb05cec2d15d982b3e38a370d5cdd83ca73e7d`.
+- Candidate PR #871 final head `8bc7e47c8636e76019b6466e038fa020e6f8b625`, merged as `5901c0f63e131094ea076044d93cf5cf1c5fd9fa`.
+- Release-finalization PR #872 merged as exact product source `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`.
+- Publisher-trigger PR #873 merged as `4a3ccc704a3b21a141943d54011e5ababc007edd`.
+- Exact-source START #47689400026 — **1938/1938 PASS**.
+- Exact-source Windows #47689400004 — SUCCESS; Defender + post-scan integrity PASS.
+- Exact-source Win7 #47689399986 — SUCCESS; Defender + post-scan integrity PASS.
+- Exact-source macOS #47689399989 — ARM64 + x86_64 SUCCESS.
+- Test publisher #47690626094 — **SUCCESS**; `v10.28-r9` has exactly 8 canonical assets and tag target `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`.
+- `.release/full-current = 10.28-r9`; `.release/stable-current = 10.28-r3`.
 
-## 10.28-r8 scope — Issue #556
-- confirmed small-viewport clipping in **«Стан документів транспортних засобів»** is fixed by layout only;
-- date/calendar, filters, summary and action controls use separate rows;
-- deterministic live-Tk stress guard covers 900×540 with enlarged Tk metrics;
-- this is **not** a physical Windows 150% DPI acceptance claim;
-- DB/schema, plan/fact, document-expiry rules, PDF/XLSX content, filename helper, storage/backup and official forms are unchanged;
-- Issue #556 remains **OPEN** for physical/manual DPI 100/125/150%, 1024×768 / 1366×768, open→change→cancel→save→reopen, keyboard/focus, scroll reachability and a common unsaved-changes policy;
-- #164 and #290 were not mixed into r8.
+## 10.28-r9 scope — Issue #290
+- 12 pure worklog segment normalization/integrity helpers moved from `main.py` to `src/taxo/worklog_segments.py`;
+- historical `main.<name>` / `core.<name>` access remains by import/re-export;
+- `main.py`: 15 414 → **15 172** lines;
+- new module has no Tk, SQL, workspace paths or import of `main`;
+- no DB/schema, plan/fact, UI, storage/backup, official-form or user-behavior change;
+- Issue #290 remains **OPEN**; #164/#556 were not mixed.
 
-## Recovery 10.28-r8 TEST — CLOSED / COMPLETE
+## Recovery 10.28-r9 TEST — IN PROGRESS
+- Product/release checkpoint is complete and immutable.
+- Public multilingual documentation sync is being completed on `docs/10.28-r9-recovery`.
+- Next: merge public docs → private `profile/taxo` → Drive checkpoint #52 → full read-back → final marker.
+- Stable remains r3; Current Test remains r9; exact product source/tag/8 assets must not change.
+- No r10 product work before recovery closure.
+
+## Previous recovery
+### 10.28-r8 TEST — CLOSED / COMPLETE
 - Product/release checkpoint is immutable: `v10.28-r8`, exact source `1c033aaacb8f725de4b4c70b57b6499303db5765`, 8 assets, prerelease=true.
 - Public multilingual docs foundation: PR #868 → `3ed1950aba37bb499330e3f72be575514d73ffb9`.
 - Private readiness source: `95d1db52411b1ed5088102ec2b8faa2e6acceec3`.

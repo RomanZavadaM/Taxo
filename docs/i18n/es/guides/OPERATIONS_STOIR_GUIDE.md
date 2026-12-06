@@ -1,7 +1,7 @@
 # Operaciones y STOIR
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **Estado de versión — 06.12.2026:** Stable/Latest es **v10.28-r3**. Current Test es **v10.28-r8**, fuente exacta `1c033aaacb8f725de4b4c70b57b6499303db5765`, 8 assets; START 1931/1931, Windows/Windows 7/macOS Intel+ARM y Defender/integridad están PASS; publisher #47681414488 SUCCESS. r8 corrige un recorte confirmado en el informe **«Estado de documentos del vehículo»** con viewport pequeño, colocando fecha, filtros, resumen y acciones en filas separadas. Los datos del informe, el contenido PDF/XLSX, DB/esquema, plan/fact, el helper de nombre y storage/backup no cambian. Issue #556 sigue OPEN para DPI físico/manual y una aceptación UI más amplia.
+> **Estado de versión — 06.12.2026:** Stable/Latest es **v10.28-r3**. Current Test es **v10.28-r9**, fuente exacta `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`, 8 assets; START 1938/1938, Windows/Windows 7/macOS Intel+ARM y Defender/integridad están PASS; publisher #47690626094 SUCCESS. r9 es un paso de arquitectura acotado de Issue #290: 12 helpers puros de normalización/integridad de segmentos de trabajo pasaron de `main.py` a `src/taxo/worklog_segments.py`; `main.py` 15.414 → 15.172 líneas. No cambian UI, DB/esquema, plan/fact, storage/backup, formularios oficiales ni comportamiento del usuario. Issue #290 sigue OPEN.
 <!-- TAXO_RELEASE_STATE_END -->
 
 Operaciones cubre rutas, pares conductor–vehículo, hojas de ruta, órdenes y documentos preparados.

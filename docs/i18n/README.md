@@ -1,7 +1,7 @@
 # Переклади README Taxo
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **Стан релізів — 06.12.2026:** Stable/Latest — **v10.28-r3**. Current Test — **v10.28-r8**, exact product source `1c033aaacb8f725de4b4c70b57b6499303db5765`, 8 assets; START 1931/1931, Windows/Windows 7/macOS Intel+ARM та Defender/integrity — PASS; publisher #47681414488 SUCCESS. r8 виправляє підтверджене обрізання елементів у звіті **«Стан документів транспортних засобів»** на малому viewport: дата, фільтри, підсумок і дії рознесені по окремих рядках. Дані звіту, PDF/XLSX content, DB/schema, plan/fact, filename helper і storage/backup не змінені. Issue #556 лишається OPEN для фізичного/manual DPI та ширшого UI acceptance.
+> **Стан релізів — 06.12.2026:** Stable/Latest — **v10.28-r3**. Current Test — **v10.28-r9**, exact product source `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`, 8 assets; START 1938/1938, Windows/Windows 7/macOS Intel+ARM та Defender/integrity — PASS; publisher #47690626094 SUCCESS. r9 — bounded Issue #290 architecture extraction: 12 чистих helper-функцій нормалізації/перевірки частин зміни винесено з `main.py` у `src/taxo/worklog_segments.py`; `main.py` 15 414 → 15 172 рядки. UI, DB/schema, plan/fact, storage/backup, official forms і користувацька поведінка не змінені. Issue #290 лишається OPEN.
 <!-- TAXO_RELEASE_STATE_END -->
 
 Головний README і повна робоча документація Taxo ведуться українською.

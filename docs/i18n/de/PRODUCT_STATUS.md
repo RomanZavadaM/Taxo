@@ -1,8 +1,15 @@
 # Taxo — Produktstatus
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **Release-Stand — 06.12.2026:** Stable/Latest ist **v10.28-r3**. Current Test ist **v10.28-r8**, exakte Produktquelle `1c033aaacb8f725de4b4c70b57b6499303db5765`, 8 Assets; START 1931/1931, Windows/Windows 7/macOS Intel+ARM sowie Defender/Integrität sind PASS; Publisher #47681414488 SUCCESS. r8 behebt ein bestätigtes Abschneiden von Bedienelementen im Bericht **„Status der Fahrzeugdokumente“** bei kleinem Viewport, indem Datum, Filter, Zusammenfassung und Aktionen in getrennte Zeilen gelegt werden. Berichtsdaten, PDF/XLSX-Inhalt, DB/Schema, Plan/Ist, Dateinamen-Helfer und Storage/Backup bleiben unverändert. Issue #556 bleibt für physische/manuelle DPI- und breitere UI-Abnahme OPEN.
+> **Release-Stand — 06.12.2026:** Stable/Latest ist **v10.28-r3**. Current Test ist **v10.28-r9**, exakte Produktquelle `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`, 8 Assets; START 1938/1938, Windows/Windows 7/macOS Intel+ARM sowie Defender/Integrität sind PASS; Publisher #47690626094 SUCCESS. r9 ist ein begrenzter Architektur-Schritt für Issue #290: 12 reine Helfer für Normalisierung/Integrität von Arbeitssegmenten wurden aus `main.py` nach `src/taxo/worklog_segments.py` verschoben; `main.py` 15.414 → 15.172 Zeilen. UI, DB/Schema, Plan/Ist, Storage/Backup, offizielle Formulare und Nutzerverhalten bleiben unverändert. Issue #290 bleibt OPEN.
 <!-- TAXO_RELEASE_STATE_END -->
+
+## 10.28-r9 — Architektur der Arbeitssegmente
+- 12 reine Normalisierungs-/Integritätshelfer wurden aus `main.py` nach `src/taxo/worklog_segments.py` verschoben.
+- Alte `main.<name>` / `core.<name>` Zugriffe bleiben durch Import/Re-Export erhalten.
+- `main.py`: 15.414 → 15.172 Zeilen.
+- Keine Änderung an UI, DB/Schema, Plan/Ist, Storage/Backup, Nutzerdaten oder offiziellen Formularen.
+- Issue #290 bleibt OPEN.
 
 ## 10.28-r5 — Berichts-UX und Begriffe
 - P-5: ein Formatwähler + einmal **Speichern…** + einmal **Letzte Datei öffnen**.
@@ -12,7 +19,7 @@
 - Inhalte/Berechnungen, DB/Schema, Plan/Ist, Storage/Backup, Dateinamen-Helfer und Navigationsrouten bleiben unverändert.
 - Stable/Latest bleibt v10.28-r3; r5 ist Current Test.
 
-**Stable / Latest:** 10.28-r3, exakte Quelle `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 unveränderte Assets, prerelease=false, GitHub Latest; Promotion #47406626938 SUCCESS. **Current Test:** v10.28-r8, exakte Quelle `1c033aaacb8f725de4b4c70b57b6499303db5765`, 8 Assets, prerelease=true; START 1931/1931 + Plattform-/Security-Gates PASS; Publisher #47681414488 SUCCESS.
+**Stable / Latest:** 10.28-r3, exakte Quelle `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 unveränderte Assets, prerelease=false, GitHub Latest; Promotion #47406626938 SUCCESS. **Current Test:** v10.28-r9, exakte Quelle `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`, 8 Assets, prerelease=true; START 1938/1938 + Plattform-/Security-Gates PASS; Publisher #47690626094 SUCCESS.
 
 ## 10.28-r4 — Architektur der Dauerwerte
 - Sieben Hilfsfunktionen für Dauerwerte wurden aus `main.py` nach `src/taxo/duration_values.py` verschoben.

@@ -1,36 +1,30 @@
 # PROJECT_STATE — Taxo
 
-**Підтверджено 06.12.2026: Stable/Latest = v10.28-r3; Current Test = v10.28-r8. Recovery r8 TEST — CLOSED / COMPLETE.**
+**Підтверджено 06.12.2026: Stable/Latest = v10.28-r3; Current Test = v10.28-r9. Recovery r9 TEST — IN PROGRESS.**
 
-## Current Test 10.28-r8
-- exact immutable product source: `1c033aaacb8f725de4b4c70b57b6499303db5765`;
+## Current Test 10.28-r9
+- exact immutable product source: `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`;
 - 8 canonical assets; prerelease=true;
-- START #47563680029 — **1931/1931 PASS**;
-- Windows #47563680023 / Win7 #47563680043 / macOS #47563680025 — SUCCESS;
+- START #47689400026 — **1938/1938 PASS**;
+- Windows #47689400004 / Win7 #47689399986 / macOS #47689399989 — SUCCESS;
 - Windows/Win7 Defender + post-scan integrity — PASS;
-- publisher #47681414488 — SUCCESS;
-- `.release/full-current = 10.28-r8`;
+- publisher #47690626094 — SUCCESS;
+- `.release/full-current = 10.28-r9`;
 - `.release/stable-current = 10.28-r3`.
 
-### r8 scope — Issue #556
-- small-viewport clipping in «Стан документів транспортних засобів» fixed by layout only;
-- date/calendar, two filters, summary and actions are placed on separate rows;
-- deterministic live-Tk 900×540 stress guard with enlarged Tk metrics is green;
-- no physical Windows 150% DPI claim;
-- DB/schema, plan/fact, document-expiry rules, PDF/XLSX content, filename helper, storage/backup and official forms unchanged;
-- #556 remains OPEN for physical/manual DPI, 1024×768 / 1366×768, open→change→cancel→save→reopen, keyboard/focus, scroll reachability and common unsaved-changes policy;
-- #164 and #290 remain separate.
+### r9 scope — Issue #290
+- 12 pure worklog segment helpers extracted to `src/taxo/worklog_segments.py`;
+- `main.py` 15 414 → **15 172** lines;
+- compatibility preserved via import/re-export;
+- no Tk/SQL/workspace-path/main dependency in new module;
+- no UI/business behavior, DB/schema, plan/fact, storage/backup or official-form change;
+- #290 remains OPEN; #164/#556 remain separate.
 
-## Recovery 10.28-r8 TEST — CLOSED / COMPLETE
-- Public multilingual docs foundation: PR #868 → `3ed1950aba37bb499330e3f72be575514d73ffb9`.
-- Private readiness source: `95d1db52411b1ed5088102ec2b8faa2e6acceec3`.
-- Separate Drive checkpoint #51: `51_CURRENT_DOCS_2026-12-06_10.28-r8_TEST` / `1QXtixFs0tGFm6VD6cinkv0RZaH6Pxgkk`; exactly 10 standard documents.
-- First and repeated full source-vs-Drive read-backs: **10/10 PASS**.
-- Readiness TAXO_PROFILE exact refresh: **153/153** non-empty paragraphs; WORKLOG **2351/2351**.
-- Product source/tag/8 assets unchanged; Stable remains r3 and Current Test remains r8.
-- Recovery is **CLOSED / COMPLETE**.
-- Required post-marker same-folder mirror refresh/final 10/10 is verification only; it does not reopen recovery.
-- No r9 product work is started by this marker.
+## Recovery 10.28-r9 TEST — IN PROGRESS
+- Product/release source is complete and immutable.
+- Public multilingual docs sync is in progress.
+- Private `profile/taxo` + Drive checkpoint #52 + full read-back remain required.
+- No r10 product work before closure.
 
 ## Previous recovery 10.28-r7 TEST — CLOSED / COMPLETE
 - Public multilingual docs #862/#863 completed.

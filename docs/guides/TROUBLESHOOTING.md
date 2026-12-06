@@ -1,7 +1,7 @@
 # Типові проблеми — Taxo
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **Стан релізів — 06.12.2026:** Stable/Latest — **v10.28-r3**. Current Test — **v10.28-r8**, exact product source `1c033aaacb8f725de4b4c70b57b6499303db5765`, 8 assets; START 1931/1931, Windows/Windows 7/macOS Intel+ARM та Defender/integrity — PASS; publisher #47681414488 SUCCESS. r8 виправляє підтверджене обрізання елементів у звіті **«Стан документів транспортних засобів»** на малому viewport: дата, фільтри, підсумок і дії рознесені по окремих рядках. Дані звіту, PDF/XLSX content, DB/schema, plan/fact, filename helper і storage/backup не змінені. Issue #556 лишається OPEN для фізичного/manual DPI та ширшого UI acceptance.
+> **Стан релізів — 06.12.2026:** Stable/Latest — **v10.28-r3**. Current Test — **v10.28-r9**, exact source `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`, 8 assets; START 1938/1938 + platform/security PASS; publisher #47690626094 SUCCESS. r9: Issue #290, 12 pure helpers → `src/taxo/worklog_segments.py`; `main.py` 15 414 → 15 172. Без змін UI/DB/storage/forms/user behavior; #290 OPEN.
 <!-- TAXO_RELEASE_STATE_END -->
 > **Актуально 05.12.2026:** Stable/Latest — **10.28-r3**, exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 assets, prerelease=false, GitHub Latest. Current Test — **v10.28-r8**, exact source `1c033aaacb8f725de4b4c70b57b6499303db5765`, 8 assets, prerelease=true; START 1931/1931 + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; publisher #47681414488 SUCCESS.
 
