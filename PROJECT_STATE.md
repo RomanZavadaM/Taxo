@@ -28,8 +28,9 @@
 - Readiness TAXO_PROFILE exact refresh: **154/154** non-empty paragraphs; WORKLOG **2371/2371**.
 - Product source/tag/8 assets unchanged; Stable remains r3 and Current Test remains r9.
 - Recovery is **CLOSED / COMPLETE**.
-- Required post-marker same-folder mirror refresh/final 10/10 is verification only; it does not reopen recovery.
-- No r10 product work is started by this marker.
+- Same-folder post-marker mirror refresh is complete; final full source-vs-Drive read-back **10/10 PASS** and final TAXO_PROFILE mirror **159/159 PASS**.
+- Recovery remains **CLOSED / COMPLETE**; product source/tag/8 assets are unchanged.
+- Next safe product step: fresh live backlog audit and one bounded `10.28-r10` slice. No r10 product work has been started yet.
 
 ## Previous recovery 10.28-r7 TEST — CLOSED / COMPLETE
 - Public multilingual docs #862/#863 completed.
