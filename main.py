@@ -150,7 +150,7 @@ from worklog_segments import (
 )
 
 
-APP_VERSION = "10.28-r8"
+APP_VERSION = "10.28-r9"
 COPYRIGHT_OWNER = "Roman Zavada (Роман Завада)"
 COPYRIGHT_NOTICE = "© 2026 Roman Zavada. All rights reserved."
 LICENSE_LABEL = "Proprietary / All rights reserved"
