@@ -1,10 +1,10 @@
 # 报表与打印
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **版本状态 — 2026-12-06：** Stable/Latest **v10.28-r3**；Current Test **v10.28-r9**，source `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`，8 assets；START 1938/1938 + 平台/安全 PASS；publisher #47690626094 SUCCESS。r9：Issue #290，12 个 pure helper → `src/taxo/worklog_segments.py`；`main.py` 15,414 → 15,172。UI/DB/storage/forms/user behavior 无变化；#290 OPEN。
+> **版本状态 — 2026-12-06：** Stable/Latest 为 **v10.28-r3**。Current Test 为 **v10.28-r9**，exact product source `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`，共 8 个 assets；START 1938/1938、Windows/Windows 7/macOS Intel+ARM、Defender/integrity 均 PASS，publisher #47690626094 SUCCESS。r9 是 Issue #290 的有限架构拆分：将 12 个工作区段规范化/完整性 pure helper 从 `main.py` 移至 `src/taxo/worklog_segments.py`；`main.py` 从 15,414 行降至 15,172 行。UI、DB/schema、plan/fact、storage/backup、官方表单及用户行为均未改变。Issue #290 仍为 OPEN。
 <!-- TAXO_RELEASE_STATE_END -->
 
-## Current Test 10.28-r8 — 小 viewport 下的车辆文档报表
+## Current Test v10.28-r9 — 小 viewport 下的车辆文档报表
 
 在 **“车辆文档状态”** 窗口中，日期、两个筛选器、摘要和操作现在分别占用独立行，因此在 deterministic Tk 900×540 stress viewport 中已确认的控件仍可访问。报表数据、文档到期规则、PDF/XLSX 内容、文件名 helper 和 storage 均未改变；#556 继续保持开放，用于实体 DPI 和更广泛的手动 UI 验收。
 

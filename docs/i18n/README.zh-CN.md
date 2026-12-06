@@ -1,7 +1,7 @@
 # Taxo / Driver Worktime
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **版本状态 — 2026-12-06：** Stable/Latest **v10.28-r3**；Current Test **v10.28-r9**，source `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`，8 assets；START 1938/1938 + 平台/安全 PASS；publisher #47690626094 SUCCESS。r9：Issue #290，12 个 pure helper → `src/taxo/worklog_segments.py`；`main.py` 15,414 → 15,172。UI/DB/storage/forms/user behavior 无变化；#290 OPEN。
+> **版本状态 — 2026-12-06：** Stable/Latest 为 **v10.28-r3**。Current Test 为 **v10.28-r9**，exact product source `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`，共 8 个 assets；START 1938/1938、Windows/Windows 7/macOS Intel+ARM、Defender/integrity 均 PASS，publisher #47690626094 SUCCESS。r9 是 Issue #290 的有限架构拆分：将 12 个工作区段规范化/完整性 pure helper 从 `main.py` 移至 `src/taxo/worklog_segments.py`；`main.py` 从 15,414 行降至 15,172 行。UI、DB/schema、plan/fact、storage/backup、官方表单及用户行为均未改变。Issue #290 仍为 OPEN。
 <!-- TAXO_RELEASE_STATE_END -->
 
 🇺🇦 [Українська](../../README.md) · 🇬🇧 [English](README.en.md) · 🇩🇪 [Deutsch](README.de.md) · 🇪🇸 [Español](README.es.md) · 🇫🇷 [Français](README.fr.md) · 🇰🇷 [한국어](README.ko.md) · 🇯🇵 [日本語](README.ja.md) · 🇨🇳 [简体中文](README.zh-CN.md)
@@ -12,7 +12,7 @@ Taxo 是面向运输企业的桌面系统：员工与车辆、排班与工作时
 
 **Stable / Latest：** [Taxo 10.28-r3](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r3)，exact product source `18a3109524e5ca935d05e89f65baf6f9171d1747`，8 个未变更 assets，prerelease=false，GitHub Latest；promotion #47406626938 SUCCESS。
 
-**Current Test：** [Taxo v10.28-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r8)，exact product source `1c033aaacb8f725de4b4c70b57b6499303db5765`，8 个 assets，prerelease=true；START 1931/1931、Windows/Windows 7/macOS Intel+ARM、Defender/integrity 均 PASS，publisher #47681414488 SUCCESS。Stable/Latest 仍为 v10.28-r3。
+**Current Test：** [Taxo v10.28-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r9)，exact product source `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`，8 个 assets，prerelease=true；START 1938/1938、Windows/Windows 7/macOS Intel+ARM、Defender/integrity 均 PASS，publisher #47690626094 SUCCESS。Stable/Latest 仍为 v10.28-r3。
 
 **上一 Stable / rollback：** v10.27-r4 保持 immutable。
 

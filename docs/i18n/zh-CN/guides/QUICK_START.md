@@ -1,10 +1,10 @@
 # 快速开始 — Taxo
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **版本状态 — 2026-12-06：** Stable/Latest 为 **v10.28-r3**。Current Test 为 **v10.28-r9**，source `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`，8 assets；START 1938/1938 及全部平台/安全 gate PASS，publisher #47690626094 SUCCESS。r9：Issue #290，将 12 个 pure helper 从 `main.py` 移到 `src/taxo/worklog_segments.py`，15,414 → 15,172 行。UI/DB/storage/官方表单/用户行为无变化；#290 OPEN。
+> **版本状态 — 2026-12-06：** Stable/Latest 为 **v10.28-r3**。Current Test 为 **v10.28-r9**，exact product source `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`，共 8 个 assets；START 1938/1938、Windows/Windows 7/macOS Intel+ARM、Defender/integrity 均 PASS，publisher #47690626094 SUCCESS。r9 是 Issue #290 的有限架构拆分：将 12 个工作区段规范化/完整性 pure helper 从 `main.py` 移至 `src/taxo/worklog_segments.py`；`main.py` 从 15,414 行降至 15,172 行。UI、DB/schema、plan/fact、storage/backup、官方表单及用户行为均未改变。Issue #290 仍为 OPEN。
 <!-- TAXO_RELEASE_STATE_END -->
 
-日常工作请使用 **Stable/Latest 10.28-r3**。Current Test 为 v10.28-r8，Stable/Latest 仍为 v10.28-r3。
+日常工作请使用 **Stable/Latest 10.28-r3**。Current Test 为 v10.28-r9，Stable/Latest 仍为 v10.28-r3。
 
 Windows 提供 Setup 和 Portable；Windows 7 SP1 x64 使用专用 Windows7_x64 包；macOS 提供 arm64/x86_64 包。START.bat 主要用于源码测试。不要直接在 ZIP 中运行 START.bat，应先完整解压。
 

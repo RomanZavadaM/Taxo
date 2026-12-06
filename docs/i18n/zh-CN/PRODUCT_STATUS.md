@@ -1,8 +1,15 @@
 # Taxo 产品状态
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **版本状态 — 2026-12-06：** Stable/Latest **v10.28-r3**；Current Test **v10.28-r9**，source `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`，8 assets；START 1938/1938 + 平台/安全 PASS；publisher #47690626094 SUCCESS。r9：Issue #290，12 个 pure helper → `src/taxo/worklog_segments.py`；`main.py` 15,414 → 15,172。UI/DB/storage/forms/user behavior 无变化；#290 OPEN。
+> **版本状态 — 2026-12-06：** Stable/Latest 为 **v10.28-r3**。Current Test 为 **v10.28-r9**，exact product source `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`，共 8 个 assets；START 1938/1938、Windows/Windows 7/macOS Intel+ARM、Defender/integrity 均 PASS，publisher #47690626094 SUCCESS。r9 是 Issue #290 的有限架构拆分：将 12 个工作区段规范化/完整性 pure helper 从 `main.py` 移至 `src/taxo/worklog_segments.py`；`main.py` 从 15,414 行降至 15,172 行。UI、DB/schema、plan/fact、storage/backup、官方表单及用户行为均未改变。Issue #290 仍为 OPEN。
 <!-- TAXO_RELEASE_STATE_END -->
+
+## 10.28-r9 — 工作区段架构
+- 12 个 pure 规范化/完整性 helper 从 `main.py` 移至 `src/taxo/worklog_segments.py`。
+- 旧的 `main.<name>` / `core.<name>` 访问通过 import/re-export 保持兼容。
+- `main.py`：15,414 → 15,172 行。
+- UI、DB/schema、plan/fact、storage/backup、用户数据及官方表单均未改变。
+- Issue #290 仍为 OPEN。
 
 ## 10.28-r5 — 报表 UX 与术语
 - P-5：格式选择 + 一个 **保存…** + 一个 **打开上一个**。
@@ -12,7 +19,7 @@
 - 内容/计算、DB/schema、plan/fact、storage/backup、文件名 helper 和 navigation route 均未改变。
 - Stable/Latest 仍为 v10.28-r3，r5 为 Current Test。
 
-**Stable / Latest：** 10.28-r3，exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`，8 个未变 assets，prerelease=false，GitHub Latest；promotion #47406626938 SUCCESS。**Current Test：** v10.28-r8，exact source `1c033aaacb8f725de4b4c70b57b6499303db5765`，8 assets，prerelease=true；START 1931/1931 + platform/security PASS；publisher #47681414488 SUCCESS。
+**Stable / Latest：** 10.28-r3，exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`，8 个未变 assets，prerelease=false，GitHub Latest；promotion #47406626938 SUCCESS。**Current Test：** v10.28-r9，exact source `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`，8 assets，prerelease=true；START 1938/1938 + platform/security PASS；publisher #47690626094 SUCCESS。
 
 ## 10.28-r4 — duration-value 架构
 - 7 个 duration helper 从 `main.py` 移到 `src/taxo/duration_values.py`。
