@@ -1,7 +1,7 @@
 # 문제 해결
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **릴리스 상태 — 2026-12-06:** Stable/Latest는 **v10.28-r3**입니다. Current Test는 **v10.28-r8**, exact product source `1c033aaacb8f725de4b4c70b57b6499303db5765`, 8 assets이며 START 1931/1931, Windows/Windows 7/macOS Intel+ARM, Defender/integrity가 모두 PASS이고 publisher #47681414488 SUCCESS입니다. r8은 작은 viewport에서 **차량 문서 상태** 보고서의 컨트롤이 잘리던 확인된 문제를 수정해 날짜, 필터, 요약, 작업을 각각 별도 행에 배치합니다. 보고서 데이터, PDF/XLSX 내용, DB/schema, plan/fact, 파일명 helper, storage/backup은 변경되지 않았습니다. Issue #556은 실제/수동 DPI 및 더 넓은 UI 검수를 위해 OPEN 상태를 유지합니다.
+> **릴리스 상태 — 2026-12-06:** Stable/Latest는 **v10.28-r3**. Current Test는 **v10.28-r9**, source `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`, 8 assets, START 1938/1938 및 플랫폼/보안 gate 전체 PASS, publisher #47690626094 SUCCESS입니다. r9: Issue #290, pure helper 12개를 `main.py`에서 `src/taxo/worklog_segments.py`로 이동; 15,414 → 15,172줄. UI/DB/storage/공식 양식/사용자 동작 변경 없음; #290 OPEN.
 <!-- TAXO_RELEASE_STATE_END -->
 
 **시작되지 않음:** 전체 패키지를 설치/압축해제하고 START.bat를 ZIP 안에서 실행하지 않습니다.

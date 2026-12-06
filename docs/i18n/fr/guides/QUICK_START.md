@@ -1,7 +1,7 @@
 # Démarrage rapide — Taxo
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **État des versions — 06.12.2026 :** Stable/Latest est **v10.28-r3**. Current Test est **v10.28-r8**, source exacte `1c033aaacb8f725de4b4c70b57b6499303db5765`, 8 assets ; START 1931/1931, Windows/Windows 7/macOS Intel+ARM et Defender/intégrité sont PASS ; publisher #47681414488 SUCCESS. r8 corrige un rognage confirmé dans le rapport **« État des documents du véhicule »** sur un petit viewport en plaçant la date, les filtres, le résumé et les actions sur des lignes séparées. Les données du rapport, le contenu PDF/XLSX, DB/schéma, plan/fact, le helper de nom et storage/backup sont inchangés. Issue #556 reste OPEN pour DPI physique/manuel et une validation UI plus large.
+> **État des versions — 06.12.2026 :** Stable/Latest est **v10.28-r3**. Current Test est **v10.28-r9**, source `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`, 8 assets ; START 1938/1938 et tous les gates plateforme/sécurité PASS ; publisher #47690626094 SUCCESS. r9 : Issue #290, 12 helpers purs déplacés de `main.py` vers `src/taxo/worklog_segments.py`; 15 414 → 15 172 lignes. UI/DB/storage/formulaires/comportement inchangés ; #290 OPEN.
 <!-- TAXO_RELEASE_STATE_END -->
 
 Pour le travail normal, utilisez **Stable/Latest 10.28-r3**. Current Test est v10.28-r8 ; Stable/Latest reste v10.28-r3.
