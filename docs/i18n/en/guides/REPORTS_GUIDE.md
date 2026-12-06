@@ -1,7 +1,7 @@
 # Reports and printing
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **Release state — 2026-12-06:** Stable/Latest is **v10.28-r3**. Current Test is **v10.28-r8**, exact product source `1c033aaacb8f725de4b4c70b57b6499303db5765`, 8 assets; START 1931/1931, Windows/Windows 7/macOS Intel+ARM and Defender/integrity all PASS; publisher #47681414488 SUCCESS. r8 fixes confirmed clipping in the **Vehicle document status** report on a small viewport by placing date, filters, summary and actions on separate rows. Report data, PDF/XLSX content, DB/schema, plan/fact, filename helper and storage/backup are unchanged. Issue #556 remains OPEN for physical/manual DPI and broader UI acceptance.
+> **Release state — 2026-12-06:** Stable/Latest is **v10.28-r3**. Current Test is **v10.28-r9**, exact source `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`, 8 assets; START 1938/1938 + platform/security PASS; publisher #47690626094 SUCCESS. r9: Issue #290, 12 pure helpers → `src/taxo/worklog_segments.py`; `main.py` 15,414 → 15,172. No UI/DB/storage/forms/user-behavior change; #290 OPEN.
 <!-- TAXO_RELEASE_STATE_END -->
 
 ## Current Test 10.28-r8 — vehicle-document report on small viewports
