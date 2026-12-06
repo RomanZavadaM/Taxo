@@ -58,7 +58,7 @@ class CorrespondenceCasesR5DomainTests(unittest.TestCase):
         self.assertIn("correspondence_cases.py", start)
         self.assertEqual(
             (root / ".release" / "full-current").read_text("utf-8"),
-            "10.28-r8\n",
+            "10.28-r9\n",
         )
 
     def setUp(self):
