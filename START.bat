@@ -46,6 +46,7 @@ if not exist "src\taxo\attestation_period.py" goto :package_incomplete
 if not exist "src\taxo\route_schedule.py" goto :package_incomplete
 if not exist "src\taxo\duration_values.py" goto :package_incomplete
 if not exist "src\taxo\worklog_segments.py" goto :package_incomplete
+if not exist "src\taxo\datetime_intervals.py" goto :package_incomplete
 if not exist "src\taxo\localization.py" goto :package_incomplete
 if not exist "src\taxo\localization_catalogs.py" goto :package_incomplete
 if not exist "src\taxo\localization_feature.py" goto :package_incomplete
