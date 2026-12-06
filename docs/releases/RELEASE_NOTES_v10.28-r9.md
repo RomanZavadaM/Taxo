@@ -64,3 +64,26 @@ Final candidate head `8bc7e47c8636e76019b6466e038fa020e6f8b625` passed the full 
 The first candidate bump exposed **111** historical version-identity guards. After targeted synchronization, a second gate exposed **40** residual identity assertions where VERSION checks sat adjacent to the protected `.release/full-current` marker. Those were corrected without changing product logic. No product regression was found.
 
 This release-finalization branch changes `.release/full-current: 10.28-r8 → 10.28-r9` and only the dependent marker guards. Stable remains `10.28-r3`. The finalization merge commit must become the immutable exact product source and pass a fresh full exact-source gate before any publisher run.
+
+## Exact-source gate і публікація
+
+Final candidate head `8bc7e47c8636e76019b6466e038fa020e6f8b625` passed the full candidate gate and PR #871 merged as `5901c0f63e131094ea076044d93cf5cf1c5fd9fa`.
+
+Release-finalization PR #872 synchronized `.release/full-current = 10.28-r9` plus only dependent marker guards and merged as immutable exact product source `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`.
+
+Exact-source evidence:
+- START #47689400026 — **1938/1938 PASS**;
+- Windows #47689400004 — **SUCCESS**, Defender + post-scan integrity PASS;
+- Windows 7 #47689399986 — **SUCCESS**, Defender + post-scan integrity PASS;
+- macOS #47689399989 — **ARM64 + x86_64 SUCCESS**.
+
+Publisher-trigger PR #873 passed its own protected checks, merged as `4a3ccc704a3b21a141943d54011e5ababc007edd` with the exact-source resolver token, and publisher #47690626094 completed **SUCCESS**.
+
+Published release:
+- tag: `v10.28-r9`;
+- exact target: `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`;
+- prerelease: `true`;
+- exactly **8 canonical assets**;
+- Stable/Latest remains `v10.28-r3`.
+
+Issue #290 remains **OPEN** for later bounded behavior-preserving extractions.
