@@ -113,7 +113,6 @@ class R7TachographCatalogSourceTests(unittest.TestCase):
         self.assertEqual(main.APP_VERSION, "10.28-r9")
         self.assertEqual(
             (ROOT / "VERSION.txt").read_text("utf-8"),
-            "Version: 10.28-r8\n",
             "Version: 10.28-r9\n",
         )
         self.assertEqual(
