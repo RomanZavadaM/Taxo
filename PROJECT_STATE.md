@@ -19,6 +19,18 @@
 ### r1 boundary
 No DB/schema, plan/fact, timesheet calculations, schedule data, storage/backup or official-form change.
 
+
+## Recovery 10.29-r1 Stable — CLOSED / COMPLETE
+- Final post-promotion docs foundation: PR #888 → `88b5a0233ba9c4c9a552cccd7a207775a4a75b46`.
+- Drive checkpoint #54: `54_CURRENT_DOCS_2026-12-07_10.29-r1_STABLE` / `1EjA5qnl9gogYVl1HAyDHQreelR-9OI0S`.
+- Historical #53 remains unchanged.
+- Folder count: exactly **10** standard recovery documents.
+- First complete source-vs-Drive read-back: **10/10 PASS**.
+- Counts: TAXO_PROFILE 199/199 before checkpoint record; HANDOFF 25/25; PROJECT_STATE 376/376; WORKLOG 2421/2421; CHECKPOINT 24/24; RELEASE_INDEX 120/120; PRODUCT_STATUS 263/263; START_HERE 89/89; README 232/232; DOCUMENT_STORAGE_AND_AI_CLASSIFICATION 274/274.
+- After private checkpoint record, TAXO_PROFILE same-folder refresh exposed one trailing "." Google Docs artifact; it was explicitly removed and exact re-read passed **227/227**.
+- Required post-marker same-folder refresh of HANDOFF / PROJECT_STATE / WORKLOG / CHECKPOINT + TAXO_PROFILE and final full 10/10 verification follows as close evidence; it does not reopen recovery.
+- No 10.29-r2 product work starts before fresh live reconciliation.
+
 ## Historical Current Test 10.28-r10
 
 - exact immutable product source: `19d4ce48f0bfd5df5a71e6eb5fef955a8b4d92eb`;

@@ -1,6 +1,6 @@
 # CHECKPOINT_CURRENT — Taxo
 
-**07.12.2026 — Stable/Latest v10.29-r1. Stable promotion COMPLETE; final recovery synchronization in progress.**
+**07.12.2026 — Stable/Latest v10.29-r1. Release and recovery CLOSED / COMPLETE.**
 
 ## Exact anchors
 - Stable/Latest: `v10.29-r1` / exact product source `f91b204013de3eed8ce475dd88cfb422e39dffdf` / exactly 8 unchanged assets / prerelease=false / GitHub Latest.
@@ -23,6 +23,12 @@
 - regression guards now fail if those primary routes are hidden;
 - no DB/schema/plan-fact/storage/official-form change.
 
-## Recovery
-- New separate Stable Drive checkpoint must be **#54**; historical #53 must remain unchanged.
-- Exactly 10 standard recovery docs + source-vs-Drive full 10/10 verification required before recovery close.
+## Recovery 10.29-r1 Stable — CLOSED / COMPLETE
+- Final Stable docs: PR #888 → `88b5a0233ba9c4c9a552cccd7a207775a4a75b46`.
+- Drive #54: `54_CURRENT_DOCS_2026-12-07_10.29-r1_STABLE` / `1EjA5qnl9gogYVl1HAyDHQreelR-9OI0S`.
+- Historical Drive #53 remains unchanged.
+- Exactly **10** standard recovery docs.
+- First complete source-vs-Drive read-back: **10/10 PASS**.
+- First counts: profile 199/199; handoff 25/25; state 376/376; worklog 2421/2421; checkpoint 24/24; release index 120/120; product status 263/263; START_HERE 89/89; README 232/232; storage/AI 274/274.
+- TAXO_PROFILE after private checkpoint record was refreshed; one trailing Google Docs "." artifact was removed; profile exact read-back **227/227 PASS**.
+- Post-marker same-folder refresh/full 10/10 is required as final close evidence and does not reopen recovery.

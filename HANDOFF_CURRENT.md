@@ -1,6 +1,6 @@
 # HANDOFF_CURRENT — Taxo
 
-**07.12.2026 — Stable/Latest = v10.29-r1. Stable promotion COMPLETE; final docs/recovery synchronization in progress.**
+**07.12.2026 — Stable/Latest = v10.29-r1. Release, multilingual docs and recovery close are COMPLETE.**
 
 ## Підтверджена база
 - Stable/Latest: `v10.29-r1`, exact immutable product source `f91b204013de3eed8ce475dd88cfb422e39dffdf`, exactly 8 canonical assets, prerelease=false, draft=false, GitHub Latest.
@@ -25,5 +25,14 @@
 - no DB/schema, plan/fact, timesheet calculations, schedule data, storage/backup or official-form change;
 - Issues #164/#556 remain OPEN for wider/manual UX acceptance; #290 remains separate/open.
 
+## Recovery 10.29-r1 Stable — CLOSED / COMPLETE
+- Final post-promotion public docs: PR #888 → `88b5a0233ba9c4c9a552cccd7a207775a4a75b46`.
+- Separate Drive checkpoint #54: `54_CURRENT_DOCS_2026-12-07_10.29-r1_STABLE` / `1EjA5qnl9gogYVl1HAyDHQreelR-9OI0S`.
+- Historical Drive #53 remains unchanged.
+- #54 contains exactly **10** standard recovery documents.
+- First full source-vs-Drive read-back: **10/10 PASS**.
+- TAXO_PROFILE was refreshed from private source after recording #54; trailing Google Docs "." artifact was detected, removed, and profile re-read passed **227/227 exact**.
+- Public recovery close marker is this PR. The required post-marker same-folder refresh/read-back is an evidence-only verification step and does not reopen recovery.
+
 ## Наступна одна дія
-Finish Stable multilingual docs merge, create separate Drive checkpoint **#54** with exactly 10 standard recovery documents, verify source-vs-Drive 10/10, then close recovery. Do not modify historical Drive #53.
+Fresh reconciliation from `START_HERE.md` before any new product revision. Do not start 10.29-r2 from stale context; first re-check live main, PRs, Actions, releases, markers, Issues #61/#164/#290/#556 and private profile.
