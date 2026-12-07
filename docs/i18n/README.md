@@ -1,7 +1,7 @@
 # Переклади README Taxo
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **Стан релізів — 06.12.2026:** Stable/Latest — **v10.28-r3**. Current Test — **v10.28-r9**, exact product source `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`, 8 assets; START 1938/1938, Windows/Windows 7/macOS Intel+ARM та Defender/integrity — PASS; publisher #47690626094 SUCCESS. r9 — bounded Issue #290 architecture extraction: 12 чистих helper-функцій нормалізації/перевірки частин зміни винесено з `main.py` у `src/taxo/worklog_segments.py`; `main.py` 15 414 → 15 172 рядки. UI, DB/schema, plan/fact, storage/backup, official forms і користувацька поведінка не змінені. Issue #290 лишається OPEN.
+> **Стан релізів — 07.12.2026:** Stable/Latest — **v10.28-r3**. Current Test — **v10.28-r10**, exact product source `19d4ce48f0bfd5df5a71e6eb5fef955a8b4d92eb`, 8 assets; START 1944/1944, Windows/Windows 7/macOS Intel+ARM та Defender/integrity — PASS; publisher #47789161383 SUCCESS. r10 — bounded Issue #290 architecture extraction: два pure datetime interval helpers `_merge_dt_intervals` / `_subtract_dt_intervals` винесено з `main.py` у `src/taxo/datetime_intervals.py`; `main.py` 15 172 → 15 141. UI, DB/schema, plan/fact, attestation rules, storage/backup, official forms і user behavior не змінені. Issue #290 лишається OPEN.
 <!-- TAXO_RELEASE_STATE_END -->
 
 Головний README і повна робоча документація Taxo ведуться українською.
