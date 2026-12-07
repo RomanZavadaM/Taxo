@@ -155,7 +155,7 @@ from datetime_intervals import (
 )
 
 
-APP_VERSION = "10.28-r10"
+APP_VERSION = "10.29-r1"
 COPYRIGHT_OWNER = "Roman Zavada (Роман Завада)"
 COPYRIGHT_NOTICE = "© 2026 Roman Zavada. All rights reserved."
 LICENSE_LABEL = "Proprietary / All rights reserved"
