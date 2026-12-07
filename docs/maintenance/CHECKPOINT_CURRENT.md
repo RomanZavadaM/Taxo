@@ -40,3 +40,11 @@
 - 7 package assets renamed in place to `Taxo_v10_29_r1_...` with unchanged asset IDs/SHA-256; no rebuild/tag move.
 - Checksum manifest regenerated for new filenames: asset id `846147814`, SHA-256 `4e50647b380cc222ebaff855b40936d94d5d8695faa18807be2a9664f03da31a`.
 - Historical recovery #54 stays unchanged; final post-maintenance recovery will be separate Drive checkpoint #55 with full 10/10 read-back.
+
+## Recovery #55 — CLOSED / COMPLETE
+- Drive: `55_CURRENT_DOCS_2026-12-07_10.29-r1_STABLE_MAINTENANCE` / `1dN16JexUy2u4JW2P49HCQm0xRyfVvWbP`; historical #54 unchanged.
+- Exactly 10 standard recovery docs.
+- First full source-vs-Drive read-back: **10/10 PASS**.
+- First counts: profile 246/246; handoff 42/42; state 394/394; worklog 2441/2441; checkpoint 37/37; release index 120/120; product status 265/265; START 89/89; README 233/233; storage/AI 274/274.
+- TAXO_PROFILE refreshed after private #55 record; trailing "." artifact removed; exact re-read **254/254 PASS**.
+- Public close marker is this checkpoint update; final post-marker same-folder 10/10 verification follows as evidence only.
