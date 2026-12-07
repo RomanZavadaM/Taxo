@@ -1,6 +1,6 @@
 # Огляд системи Taxo — Stable/Latest 10.29-r1
 
-> **Актуально 07.12.2026:** **Stable/Latest — 10.29-r1** (`f91b204013de3eed8ce475dd88cfb422e39dffdf`), 8 unchanged assets, prerelease=false, GitHub Latest; exact-source START 1949/1949 + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; Stable promotion publisher #47826029577 SUCCESS. Previous Stable / rollback — 10.28-r3.
+> **Актуально 07.12.2026:** **Stable/Latest — 10.29-r1** (`f91b204013de3eed8ce475dd88cfb422e39dffdf`), 8 assets, prerelease=false, GitHub Latest; exact-source START 1949/1949 + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; Stable promotion publisher #47826029577 SUCCESS. Previous Stable / rollback — 10.28-r3.
 
 > **Stable assets:** після release-maintenance опубліковані файли 10.29-r1 мають чисті назви без `candidate`; version/tag/exact product source незмінні, 7 ZIP/EXE assets не перебудовувались і зберегли ID/SHA-256, checksum-маніфест оновлено під нові filenames.
 

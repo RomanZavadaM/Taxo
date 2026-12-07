@@ -1,6 +1,8 @@
 # Taxo — стан продукту
 
-**Актуально 07.12.2026:** **Stable/Latest — v10.29-r1**, exact source `f91b204013de3eed8ce475dd88cfb422e39dffdf`, exactly 8 unchanged assets, prerelease=false, GitHub Latest; START **1949/1949 PASS** + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; Test publisher #47823128673 and Stable promotion publisher #47826029577 SUCCESS. Previous Stable / rollback — **v10.28-r3**.
+**Актуально 07.12.2026:** **Stable/Latest — v10.29-r1**, exact source `f91b204013de3eed8ce475dd88cfb422e39dffdf`, exactly 8 assets, prerelease=false, GitHub Latest; START **1949/1949 PASS** + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; Test publisher #47823128673 and Stable promotion publisher #47826029577 SUCCESS. Previous Stable / rollback — **v10.28-r3**.
+
+> **Stable assets:** після release-maintenance опубліковані файли 10.29-r1 мають чисті назви без `candidate`; version/tag/exact product source незмінні, 7 ZIP/EXE assets не перебудовувались і зберегли ID/SHA-256, checksum-маніфест оновлено під нові filenames.
 
 ## 10.29-r1 — Stable / відновлення основної навігації
 - Owner-reported regression from r6/r7 repaired.
@@ -40,7 +42,6 @@
 ## 10.28-r7 — єдиний кадровий маршрут у меню «Розділи»
 > Historical decision superseded by 10.29-r1 after owner acceptance identified feature/navigation loss.
 
-> **Stable assets:** після release-maintenance опубліковані файли 10.29-r1 мають чисті назви без `candidate`; version/tag/exact product source незмінні, 7 ZIP/EXE assets не перебудовувались і зберегли ID/SHA-256, checksum-маніфест оновлено під нові filenames.
 - Issue #164, bounded UX navigation slice.
 - Меню «Розділи»: один canonical route **Працівники → Реєстр**.
 - Ordinary section entries **Табель** і **Графік водіїв** прибрані лише з цього меню.
