@@ -1,51 +1,35 @@
 # PROJECT_STATE — Taxo
 
-**Підтверджено 06.12.2026: Stable/Latest = v10.28-r3; Current Test = v10.28-r9. Recovery r9 TEST — CLOSED / COMPLETE.**
+**Підтверджено 07.12.2026: Stable/Latest = v10.28-r3; Current Test = v10.28-r10. Recovery r10 TEST — IN PROGRESS.**
 
-## Current Test 10.28-r9
-- exact immutable product source: `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`;
+## Current Test 10.28-r10
+- exact immutable product source: `19d4ce48f0bfd5df5a71e6eb5fef955a8b4d92eb`;
 - 8 canonical assets; prerelease=true;
-- START #47689400026 — **1938/1938 PASS**;
-- Windows #47689400004 / Win7 #47689399986 / macOS #47689399989 — SUCCESS;
+- START #47786821260 — **1944/1944 PASS**;
+- Windows #47786821269 / Win7 #47786821231 / macOS #47786821243 — SUCCESS;
 - Windows/Win7 Defender + post-scan integrity — PASS;
-- publisher #47690626094 — SUCCESS;
-- `.release/full-current = 10.28-r9`;
+- publisher #47789161383 — SUCCESS;
+- publisher-trigger PR #880 merge: `c5eb89346d1ed2582843419f802968817156adef`;
+- `.release/full-current = 10.28-r10`;
 - `.release/stable-current = 10.28-r3`.
 
-### r9 scope — Issue #290
-- 12 pure worklog segment helpers extracted to `src/taxo/worklog_segments.py`;
-- `main.py` 15 414 → **15 172** lines;
-- compatibility preserved via import/re-export;
-- no Tk/SQL/workspace-path/main dependency in new module;
-- no UI/business behavior, DB/schema, plan/fact, storage/backup or official-form change;
+### r10 scope — Issue #290
+- `_merge_dt_intervals` and `_subtract_dt_intervals` extracted to `src/taxo/datetime_intervals.py`;
+- `main.py` 15 172 → **15 141** lines;
+- compatibility preserved by import/re-export;
+- new module has no Tk/SQL/workspace-path/main dependency or mutable application state;
+- no UI/business behavior, DB/schema, plan/fact, attestation-rule, storage/backup or official-form change;
 - #290 remains OPEN; #164/#556 remain separate.
 
-## Recovery 10.28-r9 TEST — CLOSED / COMPLETE
-- Public multilingual docs foundation: PR #874 → `9dbb0ec2b201fa742bf0b566619cff61616aaea3`.
-- Private readiness source: `01ed0dbf2facb41205334e18e8f6023a86688ca2`.
-- Separate Drive checkpoint #52: `52_CURRENT_DOCS_2026-12-06_10.28-r9_TEST` / `12X2sLDIv8wgPMOlCR2Eg5uNKf6LrGKlR`; exactly 10 standard documents.
-- First and repeated full source-vs-Drive read-backs: **10/10 PASS**.
-- Readiness TAXO_PROFILE exact refresh: **154/154** non-empty paragraphs; WORKLOG **2371/2371**.
-- Product source/tag/8 assets unchanged; Stable remains r3 and Current Test remains r9.
-- Recovery is **CLOSED / COMPLETE**.
-- Required post-marker same-folder mirror refresh/final 10/10 is verification only; it does not reopen recovery.
-- No r10 product work is started by this marker.
+## Recovery 10.28-r10 TEST — IN PROGRESS
+- Product/release checkpoint is complete and immutable.
+- Public multilingual docs foundation is the current operation.
+- Next: private profile/history → separate Drive checkpoint #53 → first/repeated 10/10 read-back → public CLOSED marker → final same-folder mirror 10/10.
+- No 10.29-r1 product work before recovery closure.
 
-## Previous recovery 10.28-r7 TEST — CLOSED / COMPLETE
-- Public multilingual docs #862/#863 completed.
-- Drive checkpoint: `50_CURRENT_DOCS_2026-12-05_10.28-r7_TEST` / `1LMVJ3DwY9T9riuOs-bXAfHHOImwUD6wP`.
-- Final full source-vs-Drive read-back **10/10 PASS**; product source/tag/8 assets unchanged.
-
-## Previous recovery 10.28-r6 TEST — CLOSED / COMPLETE
-- Public multilingual docs #855/#856 completed.
-- Final private anchor: `a0a84c7eb77af38df17a1050b2569f9e7f7fc135`.
-- Drive checkpoint: `49_CURRENT_DOCS_2026-12-05_10.28-r6_TEST` / `1uLIHnKruU9eOkCDHEbUKoWwlpbpNEu2S`.
-- Final full read-back **10/10 PASS**; TAXO_PROFILE source-vs-Drive **159/159 PASS**.
-
-## Previous recovery 10.28-r5 TEST — CLOSED / COMPLETE
-- Public multilingual docs #848/#849/#850 completed.
-- Private recovery anchor: `ca54a5bf292f422388b47230403ffbfaf064113c`.
-- Drive checkpoint: `48_CURRENT_DOCS_2026-12-05_10.28-r5_TEST`; full read-back **10/10 PASS**.
+## Previous recovery 10.28-r9 TEST — CLOSED / COMPLETE
+- Public #874/#875; Drive checkpoint #52; final full source-vs-Drive read-back **10/10 PASS**.
+- Exact r9 product source `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`; 8 assets; publisher #47690626094 SUCCESS.
 
 ## Поточний Stable
 - `v10.28-r3`
@@ -57,7 +41,7 @@
 - promotion PR #829 → `628720b4567133e53ea97a3f184a0cf1fbc8c617`; publisher #47406626938 SUCCESS
 - previous Stable / rollback: `v10.27-r4`
 - `.release/stable-current = 10.28-r3`
-- `.release/full-current = 10.28-r3`
+- `.release/full-current = 10.28-r10`
 
 ## Stable 10.28-r3 scope
 - r1: prepared DOCX suggested filename no longer exposes internal snapshot ID.
@@ -89,6 +73,9 @@ r6 exact navigation remains for correspondence/employee/vehicle documents. r7 ta
 - New r3 module has no Tk dependency and no import of `main`.
 - r3 `main.py`: 15 580 → **15 473** lines; regression tightens no-growth budget to 15 473.
 - No UI/business behavior, DB/schema, plan/fact, storage/backup, user-data or official-output change.
+- 10.28-r4: duration-value helpers → `src/taxo/duration_values.py`; `main.py` 15 473 → 15 414.
+- 10.28-r9: 12 worklog-segment helpers → `src/taxo/worklog_segments.py`; `main.py` 15 414 → 15 172.
+- 10.28-r10: `_merge_dt_intervals` + `_subtract_dt_intervals` → `src/taxo/datetime_intervals.py`; `main.py` 15 172 → 15 141.
 - Issue #290 remains OPEN for later bounded extractions.
 
 ## Inventory boundaries

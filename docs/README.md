@@ -1,9 +1,10 @@
 # Документація Taxo
 
-## Актуальний стан — 06.12.2026
+## Актуальний стан — 07.12.2026
 
 - **Stable / Latest:** 10.28-r3, exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 assets, prerelease=false, GitHub Latest.
-- **Current Test:** 10.28-r9, exact source `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`, 8 assets, prerelease=true; START 1938/1938 + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; publisher #47690626094 SUCCESS.
+- **Current Test:** 10.28-r10, exact source `19d4ce48f0bfd5df5a71e6eb5fef955a8b4d92eb`, 8 assets, prerelease=true; START 1944/1944 + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; publisher #47789161383 SUCCESS.
+- r10 — Issue #290 architecture: `_merge_dt_intervals` + `_subtract_dt_intervals` → `src/taxo/datetime_intervals.py`; `main.py` 15 172 → 15 141; user behavior не змінено.
 - r9 — Issue #290 architecture: 12 pure worklog-segment helpers винесено в `src/taxo/worklog_segments.py`; `main.py` 15 414 → 15 172; user behavior не змінено.
 - r8 — historical Issue #556 UI: vehicle-document report small-viewport layout.
 - r7 — Issue #164 UX navigation: меню «Розділи» має один canonical route Працівники → Реєстр; duplicate ordinary Табель / Графік водіїв прибрані з цього меню; underlying personnel/service routes збережені.
@@ -35,6 +36,7 @@
 - [HANDOFF_CURRENT](../HANDOFF_CURRENT.md)
 - [PROJECT_STATE](../PROJECT_STATE.md)
 - [Release index](releases/RELEASE_INDEX.md)
+- [Release notes 10.28-r10 — Test](releases/RELEASE_NOTES_v10.28-r10.md)
 - [Release notes 10.28-r7 — Test](releases/RELEASE_NOTES_v10.28-r7.md)
 - [Release notes 10.28-r6 — historical Test](releases/RELEASE_NOTES_v10.28-r6.md)
 - [Release notes 10.28-r5 — historical Test](releases/RELEASE_NOTES_v10.28-r5.md)

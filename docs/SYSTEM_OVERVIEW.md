@@ -1,12 +1,16 @@
-# Огляд системи Taxo — Stable 10.28-r3 / Current Test 10.28-r9
+# Огляд системи Taxo — Stable 10.28-r3 / Current Test 10.28-r10
 
-> **Актуально 06.12.2026:** Stable/Latest — **10.28-r3** (`18a3109524e5ca935d05e89f65baf6f9171d1747`); Current Test — **10.28-r8** (`1c033aaacb8f725de4b4c70b57b6499303db5765`), 8 assets, prerelease=true; exact-source START 1931/1931 + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; publisher #47681414488 SUCCESS.
+> **Актуально 07.12.2026:** Stable/Latest — **10.28-r3** (`18a3109524e5ca935d05e89f65baf6f9171d1747`); Current Test — **10.28-r10** (`19d4ce48f0bfd5df5a71e6eb5fef955a8b4d92eb`), 8 assets, prerelease=true; exact-source START 1944/1944 + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; publisher #47789161383 SUCCESS.
 
 Taxo — настільна інформаційна система для обліку роботи водіїв, планування змін, оформлення супровідних документів, контролю робочого часу та вибіркової роботи з аналоговими тахокартами.
 
-## Current Test 10.28-r9
+## Current Test 10.28-r10
 
-r9 не змінює функції користувача. Це bounded Issue #290 extraction: 12 чистих helper-функцій частин зміни винесено в `src/taxo/worklog_segments.py`, а `main.py` зменшено 15 414 → 15 172 рядки. DB/schema, plan/fact, UI, storage/backup та official forms незмінні. Exact product source: `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`; 8 assets; publisher #47690626094 SUCCESS. Issue #290 лишається відкритим.
+r10 не змінює функції користувача. Це bounded Issue #290 extraction: `_merge_dt_intervals` + `_subtract_dt_intervals` винесено в `src/taxo/datetime_intervals.py`, а `main.py` зменшено 15 172 → 15 141 рядок. DB/schema, plan/fact, UI, attestation rules, storage/backup та official forms незмінні. Exact product source: `19d4ce48f0bfd5df5a71e6eb5fef955a8b4d92eb`; 8 assets; publisher #47789161383 SUCCESS. Issue #290 лишається відкритим.
+
+## Historical Current Test 10.28-r9
+
+r9 був bounded Issue #290 extraction: 12 чистих helper-функцій частин зміни винесено в `src/taxo/worklog_segments.py`; `main.py` 15 414 → 15 172. Exact product source: `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`; 8 assets; publisher #47690626094 SUCCESS.
 
 ## Historical Current Test 10.28-r8
 
