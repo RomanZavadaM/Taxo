@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""10.28-r10 — behavior-preserving datetime interval extraction guard."""
+"""10.29-r1 — behavior-preserving datetime interval extraction guard."""
 import inspect
 import unittest
 from datetime import datetime, timedelta
@@ -19,14 +19,14 @@ EXTRACTED_NAMES = (
 
 class DatetimeIntervalsArchitectureR10Tests(unittest.TestCase):
     def test_candidate_identity_stays_pre_version_until_full_gate(self):
-        self.assertIn(main.APP_VERSION, ("10.28-r9", "10.28-r10"))
+        self.assertIn(main.APP_VERSION, ("10.28-r9", "10.29-r1"))
         self.assertIn(
             (ROOT / "VERSION.txt").read_text("utf-8"),
-            ("Version: 10.28-r9\n", "Version: 10.28-r10\n"),
+            ("Version: 10.28-r9\n", "Version: 10.29-r1\n"),
         )
         self.assertIn(
             (ROOT / ".release" / "full-current").read_text("utf-8"),
-            ("10.28-r9\n", "10.28-r10\n"),
+            ("10.28-r9\n", "10.29-r1\n"),
         )
         self.assertEqual(
             (ROOT / ".release" / "stable-current").read_text("utf-8"),
