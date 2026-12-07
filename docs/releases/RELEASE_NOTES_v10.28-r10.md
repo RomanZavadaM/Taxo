@@ -47,3 +47,26 @@ Final candidate head `b4facfa2f680216590316eaab3bf00f6fd34f452` passed the full 
 The first minimal candidate bump exposed **114** historical version-identity assertions. They were synchronized from the proven candidate whitelist of PR #871 without product-logic changes and without moving `.release/full-current`.
 
 This release-finalization branch changes `.release/full-current: 10.28-r9 → 10.28-r10` and only the dependent marker guards. Stable remains `10.28-r3`. The finalization merge commit must become the immutable exact product source and pass a fresh full exact-source gate before any publisher run.
+
+
+## Published Test prerelease
+
+Release-finalization PR #879 merged as immutable exact product source `19d4ce48f0bfd5df5a71e6eb5fef955a8b4d92eb`.
+
+Fresh exact-source evidence:
+- START #47786821260 — **1944/1944 PASS**;
+- Windows #47786821269 — **SUCCESS**, Defender + post-scan integrity PASS;
+- Windows 7 #47786821231 — **SUCCESS**, Defender + post-scan integrity PASS;
+- macOS #47786821243 — **ARM64 + x86_64 SUCCESS**.
+
+Guarded publisher-trigger PR #880 passed its protected checks and merged as `c5eb89346d1ed2582843419f802968817156adef`. Publisher #47789161383 completed **SUCCESS**.
+
+Published release:
+- tag: `v10.28-r10`;
+- exact target: `19d4ce48f0bfd5df5a71e6eb5fef955a8b4d92eb`;
+- prerelease=true, draft=false;
+- exactly **8 canonical assets**;
+- `.release/full-current = 10.28-r10`;
+- Stable/Latest remains `v10.28-r3`.
+
+Recovery documentation is a separate docs-only checkpoint; it does not move the release tag or product source. Issue #290 remains **OPEN**.

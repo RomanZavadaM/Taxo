@@ -1,5 +1,7 @@
 # Maintenance / контрольні матеріали Taxo
 
+- **10.28-r10 architecture / Issue #290:** `_merge_dt_intervals` + `_subtract_dt_intervals` → `src/taxo/datetime_intervals.py`; `main.py` 15 172 → 15 141; Current Test r10; no UI/DB/storage/forms behavior change.
+
 - [ARCHITECTURE_INVENTORY_v10.28-r9.md](ARCHITECTURE_INVENTORY_v10.28-r9.md) — Issue #290 worklog-segment extraction; main 15 414 → 15 172; Current Test r9.
 
 - **10.28-r8 UI / Issue #556:** vehicle-document status small-viewport layout; date/filters/summary/actions separated into rows; deterministic Tk 900×540 guard; report data/storage unchanged; #556 remains OPEN.
@@ -18,7 +20,7 @@
 - **Promotion:** PR #829 → `628720b4567133e53ea97a3f184a0cf1fbc8c617`; publisher #47406626938 SUCCESS; existing tag/product source/assets reused without rebuild.
 - **Exact product proof:** START 1912/1912 PASS; Windows/Win7/macOS Intel/ARM SUCCESS; Defender/integrity PASS.
 - **Previous Stable / rollback:** [10.27-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4).
-- **Current Test:** [10.28-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r9), exact source `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`, 8 assets, prerelease=true; START 1938/1938 + platform/security PASS; publisher #47690626094 SUCCESS.
+- **Current Test:** [10.28-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r10), exact source `19d4ce48f0bfd5df5a71e6eb5fef955a8b4d92eb`, 8 assets, prerelease=true; START 1944/1944 + platform/security PASS; publisher #47789161383 SUCCESS.
 
 - [Поточний стан](../../PROJECT_STATE.md)
 - [Поточна контрольна точка](CHECKPOINT_CURRENT.md)
@@ -31,7 +33,7 @@
 
 ## Поточна лінія — Issue #290
 
-r10 виніс одометр/пробіг шляхівки у `waybill_odometer.py`; 10.27-r1 — форматування дати/часу в `waybill_datetime.py`; 10.27-r2 — helpers періоду підтвердження діяльності в `attestation_period.py`; 10.28-r3 — route schedule у `route_schedule.py`; 10.28-r4 — duration helpers у `duration_values.py`; 10.28-r9 — 12 pure worklog-segment helpers у `worklog_segments.py`. Поточний r9 `main.py`: **15 172** рядки; compatibility збережено import/re-export.
+r10 виніс одометр/пробіг шляхівки у `waybill_odometer.py`; 10.27-r1 — форматування дати/часу в `waybill_datetime.py`; 10.27-r2 — helpers періоду підтвердження діяльності в `attestation_period.py`; 10.28-r3 — route schedule у `route_schedule.py`; 10.28-r4 — duration helpers у `duration_values.py`; 10.28-r9 — 12 pure worklog-segment helpers у `worklog_segments.py`; 10.28-r10 — два pure datetime interval helpers у `datetime_intervals.py`. Поточний r10 `main.py`: **15 141** рядок; compatibility збережено import/re-export.
 
 Issue #290 лишається OPEN для наступних малих behavior-preserving extraction після повного recovery. Issue #289 завершений; Stable/Latest = 10.28-r3.
 
