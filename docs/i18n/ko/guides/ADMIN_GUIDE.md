@@ -1,7 +1,7 @@
 # Taxo 관리 가이드
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **릴리스 상태 — 2026-12-06:** Stable/Latest는 **v10.28-r3**입니다. Current Test는 **v10.28-r9**, exact product source `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`, 8 assets이며 START 1938/1938, Windows/Windows 7/macOS Intel+ARM, Defender/integrity 모두 PASS이고 publisher #47690626094 SUCCESS입니다. r9은 Issue #290의 제한된 아키텍처 추출로 순수 helper 12개를 `main.py`에서 `src/taxo/worklog_segments.py`로 이동했습니다. `main.py`는 15,414 → 15,172줄입니다. UI, DB/schema, plan/fact, storage/backup, 공식 양식 및 사용자 동작은 변경되지 않았습니다. Issue #290은 OPEN 상태를 유지합니다.
+> **릴리스 상태 — 2026-12-07:** Stable/Latest는 **v10.28-r3**입니다. Current Test는 **v10.28-r10**, exact product source `19d4ce48f0bfd5df5a71e6eb5fef955a8b4d92eb`, 8 assets이며 START 1944/1944, Windows/Windows 7/macOS Intel+ARM, Defender/integrity 모두 PASS이고 publisher #47789161383 SUCCESS입니다. r10은 Issue #290의 제한된 아키텍처 추출로 `_merge_dt_intervals`, `_subtract_dt_intervals` 두 개를 `main.py`에서 `src/taxo/datetime_intervals.py`로 이동했습니다. `main.py`는 15,172 → 15,141줄입니다. UI, DB/schema, plan/fact, attestation 규칙, storage/backup, 공식 양식 및 사용자 동작은 변경되지 않았습니다. Issue #290은 OPEN 상태를 유지합니다.
 <!-- TAXO_RELEASE_STATE_END -->
 
 작업공간은 모든 변경 데이터를 포함하며 프로그램 파일과 분리합니다. 로컬, SMB/NAS, 동기화 폴더를 사용할 수 있지만 잠금 규칙에 따라 동시에 하나의 Taxo만 소유해야 합니다.
