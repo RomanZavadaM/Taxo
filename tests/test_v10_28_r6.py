@@ -21,7 +21,7 @@ class TestTaxo1028R6PersonnelNavigation(unittest.TestCase):
             or 'APP_VERSION = "10.29-r1"' in MAIN
         )
         self.assertIn(FULL_CURRENT, ("10.28-r6", "10.28-r7", "10.28-r8", "10.29-r1"))
-        self.assertEqual(STABLE_CURRENT, "10.28-r3")
+        self.assertEqual(STABLE_CURRENT, "10.29-r1")
 
     def test_visible_shell_keeps_direct_personnel_related_routes(self):
         for marker in (
