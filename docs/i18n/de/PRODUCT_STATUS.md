@@ -1,7 +1,7 @@
 # Taxo — Produktstatus
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **Release-Stand — 07.12.2026:** Stable/Latest ist **v10.28-r3**. Current Test ist **v10.28-r10**, exakte Produktquelle `19d4ce48f0bfd5df5a71e6eb5fef955a8b4d92eb`, 8 Assets; START 1944/1944, Windows/Windows 7/macOS Intel+ARM sowie Defender/Integrität sind PASS; Publisher #47789161383 SUCCESS. r10 ist ein begrenzter Architektur-Schritt für Issue #290: die zwei reinen Datetime-Intervall-Helfer `_merge_dt_intervals` und `_subtract_dt_intervals` wurden aus `main.py` nach `src/taxo/datetime_intervals.py` verschoben; `main.py` 15.172 → 15.141 Zeilen. UI, DB/Schema, Plan/Ist, Attestierungsregeln, Storage/Backup, offizielle Formulare und Nutzerverhalten bleiben unverändert. Issue #290 bleibt OPEN.
+> **Release-Stand — 07.12.2026:** Stable/Latest ist **v10.28-r3**. Current Test ist **v10.29-r1**, exakte Produktquelle `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 8 Assets; exact-source START **1949/1949 PASS**, Windows/Windows 7/macOS Intel+ARM SUCCESS, Defender/Integrität PASS; Publisher #47823128673 SUCCESS. r1 behebt die in 10.28-r6/r7 eingeführte Navigationsregression: die direkten Hauptpunkte **Zeiterfassung**, **Dienstpläne** und **Berichte** sind wieder vorhanden. **Mitarbeiter → Register / Planung / Zeiterfassung / Berichte** bleibt als zusätzlicher Weg erhalten. Regressionstests verlangen jetzt ausdrücklich die Hauptzugänge. DB/Schema, Plan/Ist, Storage/Backup und offizielle Formulare bleiben unverändert. Issues #164/#556 bleiben für den breiteren UX-/manuellen Abnahmerahmen OPEN.
 <!-- TAXO_RELEASE_STATE_END -->
 
 ## 10.28-r9 — Architektur der Arbeitssegmente

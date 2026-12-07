@@ -1,7 +1,7 @@
 # 運行と STOIR
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **リリース状態 — 2026-12-07:** Stable/Latest は **v10.28-r3**。Current Test は **v10.28-r10**、exact product source `19d4ce48f0bfd5df5a71e6eb5fef955a8b4d92eb`、8 assets、START 1944/1944、Windows/Windows 7/macOS Intel+ARM、Defender/integrity はすべて PASS、publisher #47789161383 SUCCESS。r10 は Issue #290 の限定的なアーキテクチャ抽出で、`_merge_dt_intervals` と `_subtract_dt_intervals` を `main.py` から `src/taxo/datetime_intervals.py` へ移動し、`main.py` は 15,172 → 15,141 行。UI/DB/schema/plan/fact/attestation rules/storage/backup/公式帳票/ユーザー動作は変更なし。Issue #290 は OPEN のままです。
+> **リリース状態 — 2026-12-07:** Stable/Latest は **v10.28-r3**。Current Test は **v10.29-r1**、exact product source `f91b204013de3eed8ce475dd88cfb422e39dffdf`、8 assets、exact-source START **1949/1949 PASS**、Windows/Windows 7/macOS Intel+ARM SUCCESS、Defender/integrity PASS、publisher #47823128673 SUCCESS。r1 は 10.28-r6/r7 で導入されたナビゲーション回帰を修正し、トップレベルの **タイムシート**、**スケジュール**、**レポート**への直接入口を復元します。**従業員 → 登録 / 計画 / タイムシート / レポート**は追加経路として維持されます。回帰テストは主要入口の存在を必須条件として確認します。DB/schema、plan/fact、storage/backup、公式帳票は変更ありません。Issues #164/#556 は広範な UX/手動受入れのため OPEN のままです。
 <!-- TAXO_RELEASE_STATE_END -->
 
 運行領域はルート、運転者–車両ペア、運行票、命令、準備文書を扱います。

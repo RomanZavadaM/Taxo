@@ -1,7 +1,7 @@
 # Exploitation et STOIR
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **État des versions — 07.12.2026 :** Stable/Latest est **v10.28-r3**. Current Test est **v10.28-r10**, source exacte `19d4ce48f0bfd5df5a71e6eb5fef955a8b4d92eb`, 8 assets ; START 1944/1944, Windows/Windows 7/macOS Intel+ARM et Defender/intégrité sont PASS ; publisher #47789161383 SUCCESS. r10 est une extraction d’architecture limitée de l’Issue #290 : `_merge_dt_intervals` et `_subtract_dt_intervals` ont été déplacés de `main.py` vers `src/taxo/datetime_intervals.py` ; `main.py` 15 172 → 15 141 lignes. Aucun changement de UI, DB/schéma, plan/fact, règles d’attestation, storage/backup, formulaires officiels ou comportement utilisateur. Issue #290 reste OPEN.
+> **État des versions — 07.12.2026 :** Stable/Latest reste **v10.28-r3**. Current Test est **v10.29-r1**, source exacte `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 8 assets ; START exact-source **1949/1949 PASS**, Windows/Windows 7/macOS Intel+ARM SUCCESS, Defender/intégrité PASS ; publisher #47823128673 SUCCESS. r1 corrige la régression de navigation introduite en 10.28-r6/r7 : les accès principaux directs **Feuille de temps**, **Plannings** et **Rapports** sont rétablis. **Employés → Registre / Planification / Feuille de temps / Rapports** reste un chemin supplémentaire. Les tests de régression exigent désormais la présence de ces accès principaux. DB/schéma, plan/fact, storage/backup et formulaires officiels restent inchangés. Issues #164/#556 restent OPEN pour l’acceptation UX/manuelle plus large.
 <!-- TAXO_RELEASE_STATE_END -->
 
 Exploitation couvre itinéraires, paires conducteur–véhicule, feuilles de route, ordres et documents préparés.

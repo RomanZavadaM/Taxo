@@ -1,7 +1,7 @@
 # 行车记录仪指南
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **版本状态 — 2026-12-07：** Stable/Latest 为 **v10.28-r3**。Current Test 为 **v10.28-r10**，exact product source `19d4ce48f0bfd5df5a71e6eb5fef955a8b4d92eb`，共 8 个 assets；START 1944/1944、Windows/Windows 7/macOS Intel+ARM、Defender/integrity 均 PASS，publisher #47789161383 SUCCESS。r10 是 Issue #290 的有限架构拆分：将 `_merge_dt_intervals` 和 `_subtract_dt_intervals` 从 `main.py` 移到 `src/taxo/datetime_intervals.py`；`main.py` 从 15,172 行降至 15,141 行。UI、DB/schema、plan/fact、attestation 规则、storage/backup、官方表单和用户行为均未改变。Issue #290 仍保持 OPEN。
+> **版本状态 — 2026-12-07：** Stable/Latest 仍为 **v10.28-r3**。Current Test 为 **v10.29-r1**，exact product source `f91b204013de3eed8ce475dd88cfb422e39dffdf`，共 8 个 assets；exact-source START **1949/1949 PASS**，Windows/Windows 7/macOS Intel+ARM SUCCESS，Defender/integrity PASS；publisher #47823128673 SUCCESS。r1 修复了 10.28-r6/r7 引入的导航回归：恢复顶层直接入口 **工时表**、**排班**、**报表**。**员工 → 登记 / 计划 / 工时表 / 报表**仍作为附加路径保留。回归测试现在明确要求这些主要入口必须存在。DB/schema、plan/fact、storage/backup 和官方表单均未改变。Issues #164/#556 继续保持 OPEN，用于更广泛的 UX/人工验收。
 <!-- TAXO_RELEASE_STATE_END -->
 
 Taxo 将模拟行车记录仪纸盘扫描件作为独立来源域处理。

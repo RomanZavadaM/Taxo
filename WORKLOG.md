@@ -3021,3 +3021,17 @@
 - Recovery status is **CLOSED / COMPLETE**.
 - After this marker merges, refresh HANDOFF_CURRENT / PROJECT_STATE / WORKLOG / CHECKPOINT_CURRENT plus TAXO_PROFILE in the same #53 folder and run final full 10/10 mirror verification; that is verification only and does not reopen recovery.
 - No 10.29-r1 product work was started during recovery closeout.
+
+
+## 2026-12-07 — Taxo 10.29-r1 navigation regression repair / Current Test
+
+- Owner visually compared Stable 10.28-r3 with Current Test 10.28-r10 and found missing primary sidebar entries.
+- Root cause: 10.28-r6 intentionally destroyed direct «Табель обліку», «Графіки», «Звіти» buttons; 10.28-r7 reinforced the same contract in «Розділи» and regression tests. Green CI therefore protected the wrong UX behavior.
+- PR #883 reversed that contract without removing the newer Personnel internal navigation. Function Registry now protects direct routes and r6/r7 tests fail if primary entries are hidden again.
+- Candidate PR #884 finalized machine identity 10.29-r1. Candidate gate: START **1949/1949 PASS**; Windows, Win7, macOS Intel+ARM SUCCESS; Defender/integrity PASS.
+- Candidate head `efc59165f380042176674dfe11c95245a28af90e` and merged product source `f91b204013de3eed8ce475dd88cfb422e39dffdf` have identical Git trees.
+- Exact-source main gate on `f91b204013de3eed8ce475dd88cfb422e39dffdf`: START #47821912050; Windows #47821911996; Win7 #47821912169; macOS #47821911955 — all SUCCESS; Defender/integrity PASS.
+- Main-menu set was explicitly compared to Stable 10.28-r3: Працівники, Табель обліку, Графіки, Транспорт, Експлуатація, СТОІР, Кореспонденція, Маршрути, Документи, Тахограф, Звіти, Налаштування — no loss.
+- Publisher PR #885 merged as `d7f33788918e777e4abf74c412effe7558a91feb`; publisher #47823128673 SUCCESS.
+- Release `v10.29-r1`: exact target `f91b204013de3eed8ce475dd88cfb422e39dffdf`, exactly 8 canonical assets, prerelease=true, draft=false.
+- Stable/Latest remains v10.28-r3 until the owner-requested promotion after multilingual documentation synchronization.

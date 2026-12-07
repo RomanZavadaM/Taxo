@@ -1,10 +1,15 @@
-# Огляд системи Taxo — Stable 10.28-r3 / Current Test 10.28-r10
+# Огляд системи Taxo — Stable 10.28-r3 / Current Test 10.29-r1
 
-> **Актуально 07.12.2026:** Stable/Latest — **10.28-r3** (`18a3109524e5ca935d05e89f65baf6f9171d1747`); Current Test — **10.28-r10** (`19d4ce48f0bfd5df5a71e6eb5fef955a8b4d92eb`), 8 assets, prerelease=true; exact-source START 1944/1944 + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; publisher #47789161383 SUCCESS.
+> **Актуально 07.12.2026:** Stable/Latest — **10.28-r3** (`18a3109524e5ca935d05e89f65baf6f9171d1747`); Current Test — **10.29-r1** (`f91b204013de3eed8ce475dd88cfb422e39dffdf`), 8 assets, prerelease=true; exact-source START **1949/1949 PASS** + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; publisher #47823128673 SUCCESS.
 
 Taxo — настільна інформаційна система для обліку роботи водіїв, планування змін, оформлення супровідних документів, контролю робочого часу та вибіркової роботи з аналоговими тахокартами.
 
-## Current Test 10.28-r10
+## Current Test 10.29-r1
+
+r1 restores direct top-level **«Табель обліку»**, **«Графіки»** and **«Звіти»** after owner acceptance identified the r6/r7 consolidation as a navigation regression. Personnel **Реєстр / Планування / Табель / Звіти** remains as an additional path. The primary menu set was compared with Stable 10.28-r3 and no section is missing. Regression guards now require the direct routes to remain available. DB/schema, plan/fact, calculations, storage/backup and official forms are unchanged.
+
+## Historical Current Test 10.28-r10
+
 
 r10 не змінює функції користувача. Це bounded Issue #290 extraction: `_merge_dt_intervals` + `_subtract_dt_intervals` винесено в `src/taxo/datetime_intervals.py`, а `main.py` зменшено 15 172 → 15 141 рядок. DB/schema, plan/fact, UI, attestation rules, storage/backup та official forms незмінні. Exact product source: `19d4ce48f0bfd5df5a71e6eb5fef955a8b4d92eb`; 8 assets; publisher #47789161383 SUCCESS. Issue #290 лишається відкритим.
 
@@ -17,9 +22,11 @@ r9 був bounded Issue #290 extraction: 12 чистих helper-функцій �
 r8 виправляє лише компонування вікна «Стан документів транспортних засобів» для малого viewport; дані, звітні правила та storage не змінені. Issue #556 лишається відкритим для physical/manual DPI та ширшого UI acceptance.
 
 ## Historical Current Test 10.28-r7
+> Superseded by 10.29-r1 for navigation: removing direct Timesheet/Driver schedule routes is no longer the active UX contract.
 r7 доводить ordinary personnel navigation до одного маршруту: меню **«Розділи»** має **Працівники → Реєстр**, без дубльованих entries **Табель** і **Графік водіїв**. Underlying tabs/callbacks, Personnel routes та service/compatibility routes не видалені. Sidebar-контракт r6 — Працівники → Реєстр / Планування / Табель / Звіти, графік водіїв через Планування — збережений. Дані, DB/schema, plan/fact, розрахунки, storage/backup, reports, filenames та official forms не змінені.
 
 ## Historical Current Test 10.28-r6
+> Superseded by 10.29-r1 for navigation: hiding direct Timesheet/Schedules/Reports is now treated as regression.
 r6 прибрав дубльовані верхньорівневі кадрові кнопки sidebar і залишив один **«Працівники»** з локальною навігацією **Реєстр / Планування / Табель / Звіти**. Графік водіїв лишився доступним через Працівники → Планування; legacy/core/service routes збережені.
 
 ## Historical Current Test 10.28-r5

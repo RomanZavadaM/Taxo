@@ -3,15 +3,12 @@
 ## Актуальний стан — 07.12.2026
 
 - **Stable / Latest:** 10.28-r3, exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 assets, prerelease=false, GitHub Latest.
-- **Current Test:** 10.28-r10, exact source `19d4ce48f0bfd5df5a71e6eb5fef955a8b4d92eb`, 8 assets, prerelease=true; START 1944/1944 + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; publisher #47789161383 SUCCESS.
-- r10 — Issue #290 architecture: `_merge_dt_intervals` + `_subtract_dt_intervals` → `src/taxo/datetime_intervals.py`; `main.py` 15 172 → 15 141; user behavior не змінено.
-- r9 — Issue #290 architecture: 12 pure worklog-segment helpers винесено в `src/taxo/worklog_segments.py`; `main.py` 15 414 → 15 172; user behavior не змінено.
-- r8 — historical Issue #556 UI: vehicle-document report small-viewport layout.
-- r7 — Issue #164 UX navigation: меню «Розділи» має один canonical route Працівники → Реєстр; duplicate ordinary Табель / Графік водіїв прибрані з цього меню; underlying personnel/service routes збережені.
-- r6 — historical Test: один видимий верхньорівневий «Працівники» + внутрішні Реєстр / Планування / Табель / Звіти; driver schedule через Працівники → Планування.
-- r1/r2 прибрали внутрішні ID із suggested filename prepared DOCX/PDF та залишили читабельний timestamp + revision.
-- r4 — architecture-only Issue #290: duration-value helpers → `src/taxo/duration_values.py`; `main.py` 15 473 → 15 414; behavior/data contracts unchanged.
-- r3 — architecture-only Issue #290: route schedule/time helpers винесені у `src/taxo/route_schedule.py`; `main.py` 15 580 → 15 473; поведінка, DB/schema і storage не змінені.
+- **Current Test:** 10.29-r1, exact source `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 8 assets, prerelease=true; START **1949/1949 PASS** + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; publisher #47823128673 SUCCESS.
+- r1 — owner-reported navigation regression repair: direct **Табель обліку / Графіки / Звіти** restored; Personnel local navigation preserved; regression tests now require primary routes.
+- explicit menu comparison against Stable r3 found no missing primary section.
+- r10/r9/r4/r3 remain historical Issue #290 architecture slices; their behavior/data boundaries are unchanged.
+- r8 remains historical Issue #556 small-viewport work.
+- r7/r6 remain historical Issue #164 decisions, but their “hide duplicate primary routes” UX contract was **superseded by 10.29-r1**.
 - Stable localization boundary: uk/en/de/es/fr/ko/ja/zh-CN, display-only.
 - Історичні release notes/audits не переписуються як поточний стан.
 
@@ -36,7 +33,8 @@
 - [HANDOFF_CURRENT](../HANDOFF_CURRENT.md)
 - [PROJECT_STATE](../PROJECT_STATE.md)
 - [Release index](releases/RELEASE_INDEX.md)
-- [Release notes 10.28-r10 — Test](releases/RELEASE_NOTES_v10.28-r10.md)
+- [Release notes 10.29-r1 — Current Test](releases/RELEASE_NOTES_v10.29-r1.md)
+- [Release notes 10.28-r10 — historical Test](releases/RELEASE_NOTES_v10.28-r10.md)
 - [Release notes 10.28-r7 — Test](releases/RELEASE_NOTES_v10.28-r7.md)
 - [Release notes 10.28-r6 — historical Test](releases/RELEASE_NOTES_v10.28-r6.md)
 - [Release notes 10.28-r5 — historical Test](releases/RELEASE_NOTES_v10.28-r5.md)

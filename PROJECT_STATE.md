@@ -1,8 +1,25 @@
 # PROJECT_STATE — Taxo
 
-**Підтверджено 07.12.2026: Stable/Latest = v10.28-r3; Current Test = v10.28-r10. Recovery r10 TEST — CLOSED / COMPLETE.**
+**Підтверджено 07.12.2026: Stable/Latest = v10.28-r3; Current Test = v10.29-r1. Owner requested Stable promotion after documentation sync.**
 
-## Current Test 10.28-r10
+## Current Test 10.29-r1
+- exact immutable product source: `f91b204013de3eed8ce475dd88cfb422e39dffdf`;
+- 8 canonical assets; prerelease=true; draft=false;
+- START #47821912050 — **1949/1949 PASS**;
+- Windows #47821911996 / Win7 #47821912169 / macOS #47821911955 — SUCCESS;
+- Windows/Win7 Defender + post-scan integrity — PASS;
+- publisher #47823128673 — SUCCESS;
+- product PR #883 repaired the r6/r7 navigation regression; candidate PR #884 finalized 10.29-r1;
+- direct primary routes **Табель обліку / Графіки / Звіти** restored; Personnel internal routes preserved;
+- critical main-menu set equals Stable r3: no primary section lost;
+- `.release/full-current = 10.29-r1`; `.release/stable-current = 10.28-r3`;
+- Issues #164/#556 remain OPEN for wider/manual acceptance.
+
+### r1 boundary
+No DB/schema, plan/fact, timesheet calculations, schedule data, storage/backup or official-form change.
+
+## Historical Current Test 10.28-r10
+
 - exact immutable product source: `19d4ce48f0bfd5df5a71e6eb5fef955a8b4d92eb`;
 - 8 canonical assets; prerelease=true;
 - START #47786821260 — **1944/1944 PASS**;
@@ -10,7 +27,7 @@
 - Windows/Win7 Defender + post-scan integrity — PASS;
 - publisher #47789161383 — SUCCESS;
 - publisher-trigger PR #880 merge: `c5eb89346d1ed2582843419f802968817156adef`;
-- `.release/full-current = 10.28-r10`;
+- `.release/full-current = 10.29-r1`;
 - `.release/stable-current = 10.28-r3`.
 
 ### r10 scope — Issue #290

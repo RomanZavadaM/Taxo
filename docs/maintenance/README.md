@@ -1,5 +1,7 @@
 # Maintenance / контрольні матеріали Taxo
 
+- **10.29-r1 UI regression repair / Issues #164/#556:** restored direct Табель обліку / Графіки / Звіти; Personnel local routes preserved; primary-menu set matches Stable r3; 1949/1949 + full platform/security gate PASS.
+
 - **10.28-r10 architecture / Issue #290:** `_merge_dt_intervals` + `_subtract_dt_intervals` → `src/taxo/datetime_intervals.py`; `main.py` 15 172 → 15 141; Current Test r10; no UI/DB/storage/forms behavior change.
 
 - [ARCHITECTURE_INVENTORY_v10.28-r9.md](ARCHITECTURE_INVENTORY_v10.28-r9.md) — Issue #290 worklog-segment extraction; main 15 414 → 15 172; Current Test r9.
@@ -10,8 +12,8 @@
 
 - [Fresh audit #164 / #556 — 05.12.2026](AUDIT_164_556_2026-12-05.md) — що реально закрито, що лишилося OPEN, і два bounded candidates.
 
-- **10.28-r7 UX / Issue #164:** menu «Розділи» → one canonical Працівники → Реєстр route; duplicate ordinary Табель / Графік водіїв entries removed from that menu; underlying routes preserved.
-- **10.28-r6 historical UX / Issue #164:** one visible top-level «Працівники» entry; internal Реєстр / Планування / Табель / Звіти; driver schedule via Працівники → Планування.
+- **10.28-r7 UX / Issue #164 (historical; navigation decision superseded by 10.29-r1):** menu «Розділи» → one canonical Працівники → Реєстр route; duplicate ordinary Табель / Графік водіїв entries removed from that menu; underlying routes preserved.
+- **10.28-r6 historical UX / Issue #164 (superseded by 10.29-r1):** one visible top-level «Працівники» entry; internal Реєстр / Планування / Табель / Звіти; driver schedule via Працівники → Планування.
 - **10.28-r5 historical UX / Issue #164:** report format/save flow unified.
 
 ## Актуальний стан
@@ -20,7 +22,7 @@
 - **Promotion:** PR #829 → `628720b4567133e53ea97a3f184a0cf1fbc8c617`; publisher #47406626938 SUCCESS; existing tag/product source/assets reused without rebuild.
 - **Exact product proof:** START 1912/1912 PASS; Windows/Win7/macOS Intel/ARM SUCCESS; Defender/integrity PASS.
 - **Previous Stable / rollback:** [10.27-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4).
-- **Current Test:** [10.28-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r10), exact source `19d4ce48f0bfd5df5a71e6eb5fef955a8b4d92eb`, 8 assets, prerelease=true; START 1944/1944 + platform/security PASS; publisher #47789161383 SUCCESS.
+- **Current Test:** [10.29-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r1), exact source `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 8 assets, prerelease=true; START 1949/1949 + platform/security PASS; publisher #47823128673 SUCCESS.
 
 - [Поточний стан](../../PROJECT_STATE.md)
 - [Поточна контрольна точка](CHECKPOINT_CURRENT.md)
