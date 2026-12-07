@@ -1,7 +1,7 @@
 # Taxo 用户手册
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **版本状态 — 2026-12-06：** Stable/Latest **v10.28-r3**；Current Test **v10.28-r9**，source `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`，8 assets；START 1938/1938 + 平台/安全 PASS；publisher #47690626094 SUCCESS。r9：Issue #290，12 个 pure helper → `src/taxo/worklog_segments.py`；`main.py` 15,414 → 15,172。UI/DB/storage/forms/user behavior 无变化；#290 OPEN。
+> **版本状态 — 2026-12-07：** Stable/Latest 为 **v10.28-r3**。Current Test 为 **v10.28-r10**，exact product source `19d4ce48f0bfd5df5a71e6eb5fef955a8b4d92eb`，共 8 个 assets；START 1944/1944、Windows/Windows 7/macOS Intel+ARM、Defender/integrity 均 PASS，publisher #47789161383 SUCCESS。r10 是 Issue #290 的有限架构拆分：将 `_merge_dt_intervals` 和 `_subtract_dt_intervals` 从 `main.py` 移到 `src/taxo/datetime_intervals.py`；`main.py` 从 15,172 行降至 15,141 行。UI、DB/schema、plan/fact、attestation 规则、storage/backup、官方表单和用户行为均未改变。Issue #290 仍保持 OPEN。
 <!-- TAXO_RELEASE_STATE_END -->
 
 ## Current Test 10.28-r6 — 统一报表保存流程
