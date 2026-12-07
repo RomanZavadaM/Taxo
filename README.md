@@ -6,18 +6,14 @@
 
 ## Поточний стан
 
-### Stable / Latest — 10.28-r3
+### Previous Stable / rollback — 10.28-r3
 
-**[Taxo 10.29-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r1)** — затверджений власником Stable/Latest від 04.12.2026.
+**[Taxo 10.28-r3](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r3)** — попередній Stable, затверджений 04.12.2026.
 
 - exact immutable product source: `18a3109524e5ca935d05e89f65baf6f9171d1747`;
-- 8 canonical assets — ті самі перевірені файли, що були опубліковані у Test;
-- `prerelease=false`, `draft=false`, GitHub Latest;
-- exact-source START — **1912/1912 PASS**;
-- Windows, Windows 7, macOS Intel/ARM — SUCCESS;
-- Windows/Win7 Defender та post-scan integrity — PASS;
-- Stable promotion publisher #47406626938 — SUCCESS;
-- попередній Stable / rollback: **v10.27-r4**.
+- 8 canonical assets;
+- historical Stable promotion publisher #47406626938 — SUCCESS;
+- використовується як rollback-контрольна точка після promotion 10.29-r1.
 
 ### Stable / Latest — 10.29-r1
 
@@ -323,9 +319,9 @@ r6 зберігає read-only модель r5 для **кореспонденц�
 
 ## Попередній Test 10.26-r8
 
-[Сторінка Test-релізу v10.26-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r8) — для перевірки документів факту ТО/ремонту у СТОІР та їх появи в єдиному read-only каталозі. Для щоденної роботи використовуйте поточний Stable/Latest 10.28-r3.
+[Сторінка Test-релізу v10.26-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r8) — для перевірки документів факту ТО/ремонту у СТОІР та їх появи в єдиному read-only каталозі. Для щоденної роботи використовуйте поточний Stable/Latest 10.29-r1.
 
-## Завантаження Stable 10.28-r3
+## Завантаження Stable 10.29-r1
 
 **Windows 10/11 x64:** [інсталятор](https://github.com/RomanZavadaM/Taxo/releases/download/v10.29-r1/Taxo_v10_29_candidate_r1_Setup_Windows_x64.exe) · [portable](https://github.com/RomanZavadaM/Taxo/releases/download/v10.29-r1/Taxo_v10_29_candidate_r1_Windows_x64_Portable.zip)
 
@@ -333,7 +329,7 @@ r6 зберігає read-only модель r5 для **кореспонденц�
 
 **macOS:** [Apple Silicon](https://github.com/RomanZavadaM/Taxo/releases/download/v10.29-r1/Taxo_v10_29_candidate_r1_macOS_arm64_Portable.zip) · [Intel](https://github.com/RomanZavadaM/Taxo/releases/download/v10.29-r1/Taxo_v10_29_candidate_r1_macOS_x86_64_Portable.zip)
 
-**START / source:** [START ZIP](https://github.com/RomanZavadaM/Taxo/releases/download/v10.29-r1/Taxo_v10_29_candidate_r1_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.28-r3/SHA256SUMS_v10_29_r1.txt)
+**START / source:** [START ZIP](https://github.com/RomanZavadaM/Taxo/releases/download/v10.29-r1/Taxo_v10_29_candidate_r1_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.29-r1/SHA256SUMS_v10_29_r1.txt)
 
 ## Дані й оновлення
 
