@@ -1,7 +1,9 @@
 # Taxo / Driver Worktime
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **版本状态 — 2026-12-07：** **Stable/Latest = v10.29-r1**，exact product source `f91b204013de3eed8ce475dd88cfb422e39dffdf`，保持相同的 8 个 canonical assets。START **1949/1949 PASS**，Windows/Windows 7/macOS Intel+ARM SUCCESS，Defender/integrity PASS。Test publisher #47823128673 与 Stable promotion publisher #47826029577 均 SUCCESS；promotion 未 rebuild、未移动 tag，并复用同一 tag/source/assets。Previous Stable / rollback 为 **v10.28-r3**。r1 恢复顶层直接入口 **工时表 / 排班 / 报表**，同时保留 **员工 → 登记 / 计划 / 工时表 / 报表**作为附加路径。DB/schema、plan/fact、storage/backup 和官方表单均未改变。Issues #164/#556 继续 OPEN，用于更广泛的人工 UX 验收。
+> **版本状态 — 2026-12-07：** **Stable/Latest = v10.29-r1**，exact product source `f91b204013de3eed8ce475dd88cfb422e39dffdf`，8 个 canonical assets。START **1949/1949 PASS**，Windows/Windows 7/macOS Intel+ARM SUCCESS，Defender/integrity PASS。Test publisher #47823128673 与 Stable promotion publisher #47826029577 均 SUCCESS；promotion 未 rebuild、未移动 tag，并复用同一 tag/source/assets。Previous Stable / rollback 为 **v10.28-r3**。r1 恢复顶层直接入口 **工时表 / 排班 / 报表**，同时保留 **员工 → 登记 / 计划 / 工时表 / 报表**作为附加路径。DB/schema、plan/fact、storage/backup 和官方表单均未改变。Issues #164/#556 继续 OPEN，用于更广泛的人工 UX 验收。
+
+> **Stable assets：** 已发布的 10.29-r1 文件使用不含内部 `candidate` 标记的清晰名称；version/tag/product source 未改变，软件包未重新构建。
 <!-- TAXO_RELEASE_STATE_END -->
 
 🇺🇦 [Українська](../../README.md) · 🇬🇧 [English](README.en.md) · 🇩🇪 [Deutsch](README.de.md) · 🇪🇸 [Español](README.es.md) · 🇫🇷 [Français](README.fr.md) · 🇰🇷 [한국어](README.ko.md) · 🇯🇵 [日本語](README.ja.md) · 🇨🇳 [简体中文](README.zh-CN.md)
@@ -10,9 +12,8 @@ Taxo 是面向运输企业的桌面系统：员工与车辆、排班与工作时
 
 ## 当前状态
 
-**Stable / Latest：** [Taxo 10.28-r3](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r3)，exact product source `18a3109524e5ca935d05e89f65baf6f9171d1747`，8 个未变更 assets，prerelease=false，GitHub Latest；promotion #47406626938 SUCCESS。
+**Stable / Latest：** [Taxo 10.29-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r1)，exact product source `f91b204013de3eed8ce475dd88cfb422e39dffdf`，8 个未变更 assets，prerelease=false，GitHub Latest；promotion #47826029577 SUCCESS。
 
-**Current Test：** [Taxo v10.28-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r8)，exact product source `1c033aaacb8f725de4b4c70b57b6499303db5765`，8 个 assets，prerelease=true；START 1931/1931、Windows/Windows 7/macOS Intel+ARM、Defender/integrity 均 PASS，publisher #47681414488 SUCCESS。Stable/Latest 仍为 v10.28-r3。
 
 **上一 Stable / rollback：** v10.27-r4 保持 immutable。
 
@@ -84,7 +85,7 @@ r2 不改变业务行为：`parse_attestation_period` 与 `format_attestation_pe
 
 ## 下载 — Stable 10.28-r3
 
-[START ZIP](https://github.com/RomanZavadaM/Taxo/releases/download/v10.28-r3/Taxo_v10_28_candidate_r3_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.28-r3/SHA256SUMS_v10_28_r3.txt) · [完整发布页](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r3)
+[START ZIP](https://github.com/RomanZavadaM/Taxo/releases/download/v10.29-r1/Taxo_v10_29_r1_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.28-r3/SHA256SUMS_v10_29_r1.txt) · [完整发布页](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r1)
 
 ## 数据与文档
 

@@ -4,7 +4,7 @@
 
 ## Stable/Latest 10.29-r1
 - exact immutable product source: `f91b204013de3eed8ce475dd88cfb422e39dffdf`;
-- 8 canonical assets; prerelease=false; draft=false; GitHub Latest;
+- 8 canonical assets with clean Stable filenames (`Taxo_v10_29_r1_...`); prerelease=false; draft=false; GitHub Latest;
 - START #47821912050 — **1949/1949 PASS**;
 - Windows #47821911996 / Win7 #47821912169 / macOS #47821911955 — SUCCESS;
 - Windows/Win7 Defender + post-scan integrity — PASS;
@@ -15,6 +15,15 @@
 - `.release/full-current = 10.29-r1`; `.release/stable-current = 10.29-r1`;
 - Issues #164/#556 remain OPEN for wider/manual acceptance.
 - Stable PR #887 → `d2d605f9af3af9a4ad857c141b21e8df6d9069a9`; promotion publisher #47826029577 SUCCESS; existing tag/source/8 assets reused without rebuild or tag move.
+
+### Stable asset naming maintenance — 07.12.2026
+- Owner-approved one-time maintenance exception: product version remains **10.29-r1**; no r2 is issued for this filename-only correction.
+- PR #890 → `c8c7edf98ad1a31be53503aed301a303afd6e2ba`; START **1953/1953 PASS** + Windows/Win7/macOS protected gate SUCCESS.
+- Maintenance publisher #47853783486 SUCCESS.
+- 7 ZIP/EXE/START assets renamed in place from `Taxo_v10_29_candidate_r1_...` to `Taxo_v10_29_r1_...`; same asset IDs and SHA-256, no rebuild.
+- `SHA256SUMS_v10_29_r1.txt` regenerated for the new filenames only: asset id `846147814`, SHA-256 `4e50647b380cc222ebaff855b40936d94d5d8695faa18807be2a9664f03da31a`.
+- Tag target/source remains `f91b204013de3eed8ce475dd88cfb422e39dffdf`; markers remain stable/full = 10.29-r1.
+- New post-maintenance recovery checkpoint must be #55; historical #54 remains unchanged.
 
 ### r1 boundary
 No DB/schema, plan/fact, timesheet calculations, schedule data, storage/backup or official-form change.

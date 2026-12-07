@@ -1,7 +1,9 @@
 # Taxo / Driver Worktime
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **リリース状態 — 2026-12-07:** **Stable/Latest = v10.29-r1**、exact product source `f91b204013de3eed8ce475dd88cfb422e39dffdf`、同じ 8 個の canonical assets。START **1949/1949 PASS**、Windows/Windows 7/macOS Intel+ARM SUCCESS、Defender/integrity PASS。Test publisher #47823128673 と Stable promotion publisher #47826029577 はともに SUCCESS。promotion は同じ tag/source/assets を再利用し、rebuild や tag move は行っていません。Previous Stable / rollback は **v10.28-r3**。r1 はトップレベルの **タイムシート / スケジュール / レポート**への直接入口を復元し、**従業員 → 登録 / 計画 / タイムシート / レポート**も追加経路として維持します。DB/schema、plan/fact、storage/backup、公式帳票は変更ありません。Issues #164/#556 は広範な手動 UX 受入れのため OPEN のままです。
+> **リリース状態 — 2026-12-07:** **Stable/Latest = v10.29-r1**、exact product source `f91b204013de3eed8ce475dd88cfb422e39dffdf`、8 個の canonical assets。START **1949/1949 PASS**、Windows/Windows 7/macOS Intel+ARM SUCCESS、Defender/integrity PASS。Test publisher #47823128673 と Stable promotion publisher #47826029577 はともに SUCCESS。promotion は同じ tag/source/assets を再利用し、rebuild や tag move は行っていません。Previous Stable / rollback は **v10.28-r3**。r1 はトップレベルの **タイムシート / スケジュール / レポート**への直接入口を復元し、**従業員 → 登録 / 計画 / タイムシート / レポート**も追加経路として維持します。DB/schema、plan/fact、storage/backup、公式帳票は変更ありません。Issues #164/#556 は広範な手動 UX 受入れのため OPEN のままです。
+
+> **Stable assets:** 公開済み 10.29-r1 ファイルは内部用 `candidate` 表記のない整理された名前を使用します。version/tag/product source は変更されず、パッケージの再ビルドも行っていません。
 <!-- TAXO_RELEASE_STATE_END -->
 
 🇺🇦 [Українська](../../README.md) · 🇬🇧 [English](README.en.md) · 🇩🇪 [Deutsch](README.de.md) · 🇪🇸 [Español](README.es.md) · 🇫🇷 [Français](README.fr.md) · 🇰🇷 [한국어](README.ko.md) · 🇯🇵 [日本語](README.ja.md) · 🇨🇳 [简体中文](README.zh-CN.md)
@@ -10,11 +12,10 @@ Taxo は運送事業者向けのデスクトップシステムです。従業員
 
 ## 現在の状態
 
-**Stable / Latest:** [Taxo 10.28-r3](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r3)、exact product source `18a3109524e5ca935d05e89f65baf6f9171d1747`、変更なしの 8 assets、prerelease=false、GitHub Latest。promotion #47406626938 SUCCESS。
+**Stable / Latest:** [Taxo 10.29-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r1)、exact product source `f91b204013de3eed8ce475dd88cfb422e39dffdf`、変更なしの 8 assets、prerelease=false、GitHub Latest。promotion #47826029577 SUCCESS。
 
-**Current Test:** [Taxo v10.28-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r8)、exact product source `1c033aaacb8f725de4b4c70b57b6499303db5765`、8 assets、prerelease=true。START 1931/1931、Windows/Windows 7/macOS Intel+ARM、Defender/integrity は PASS、publisher #47681414488 SUCCESS。Stable/Latest は v10.28-r3 のままです。
 
-**以前の Stable / rollback:** v10.27-r4 は immutable のままです。
+**以前の Stable / rollback:** v10.28-r3 は immutable のままです。
 
 ## 10.28-r6 の変更
 
@@ -73,7 +74,7 @@ Taxo 10.28-r6 はアプリケーション UI を **ウクライナ語、英語�
 
 ## ダウンロード — Stable 10.28-r3
 
-[START ZIP](https://github.com/RomanZavadaM/Taxo/releases/download/v10.28-r3/Taxo_v10_28_candidate_r3_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.28-r3/SHA256SUMS_v10_28_r3.txt) · [完全なリリース](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r3)
+[START ZIP](https://github.com/RomanZavadaM/Taxo/releases/download/v10.29-r1/Taxo_v10_29_r1_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.28-r3/SHA256SUMS_v10_29_r1.txt) · [完全なリリース](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r1)
 
 ## データと文書
 

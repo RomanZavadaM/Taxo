@@ -1,7 +1,9 @@
 # Taxo 产品状态
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **版本状态 — 2026-12-07：** **Stable/Latest = v10.29-r1**，exact product source `f91b204013de3eed8ce475dd88cfb422e39dffdf`，保持相同的 8 个 canonical assets。START **1949/1949 PASS**，Windows/Windows 7/macOS Intel+ARM SUCCESS，Defender/integrity PASS。Test publisher #47823128673 与 Stable promotion publisher #47826029577 均 SUCCESS；promotion 未 rebuild、未移动 tag，并复用同一 tag/source/assets。Previous Stable / rollback 为 **v10.28-r3**。r1 恢复顶层直接入口 **工时表 / 排班 / 报表**，同时保留 **员工 → 登记 / 计划 / 工时表 / 报表**作为附加路径。DB/schema、plan/fact、storage/backup 和官方表单均未改变。Issues #164/#556 继续 OPEN，用于更广泛的人工 UX 验收。
+> **版本状态 — 2026-12-07：** **Stable/Latest = v10.29-r1**，exact product source `f91b204013de3eed8ce475dd88cfb422e39dffdf`，8 个 canonical assets。START **1949/1949 PASS**，Windows/Windows 7/macOS Intel+ARM SUCCESS，Defender/integrity PASS。Test publisher #47823128673 与 Stable promotion publisher #47826029577 均 SUCCESS；promotion 未 rebuild、未移动 tag，并复用同一 tag/source/assets。Previous Stable / rollback 为 **v10.28-r3**。r1 恢复顶层直接入口 **工时表 / 排班 / 报表**，同时保留 **员工 → 登记 / 计划 / 工时表 / 报表**作为附加路径。DB/schema、plan/fact、storage/backup 和官方表单均未改变。Issues #164/#556 继续 OPEN，用于更广泛的人工 UX 验收。
+
+> **Stable assets：** release maintenance 后，已发布的 10.29-r1 文件使用不含 `candidate` 的清晰名称；version/tag/exact product source 不变，7 个 ZIP/EXE asset 未重新构建并保留 ID/SHA-256，仅 checksum manifest 按新文件名更新。
 <!-- TAXO_RELEASE_STATE_END -->
 
 ## 10.28-r5 — 报表 UX 与术语
@@ -12,7 +14,7 @@
 - 内容/计算、DB/schema、plan/fact、storage/backup、文件名 helper 和 navigation route 均未改变。
 - Stable/Latest 仍为 v10.28-r3，r5 为 Current Test。
 
-**Stable / Latest：** **10.29-r1**，exact source `f91b204013de3eed8ce475dd88cfb422e39dffdf`，8 个未变更 assets，prerelease=false，GitHub Latest；Stable promotion #47826029577 SUCCESS。 **Previous Stable / rollback：** 10.28-r3。
+**Stable / Latest：** **10.29-r1**，exact source `f91b204013de3eed8ce475dd88cfb422e39dffdf`，8 assets，prerelease=false，GitHub Latest；Stable promotion #47826029577 SUCCESS。 **Previous Stable / rollback：** 10.28-r3。
 
 ## 10.28-r4 — duration-value 架构
 - 7 个 duration helper 从 `main.py` 移到 `src/taxo/duration_values.py`。

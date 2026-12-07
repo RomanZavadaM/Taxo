@@ -13,9 +13,19 @@
 - Pre-Stable multilingual docs PR #886 → `9c243670eaeec0d750146e4ebce4de2e40a9d195`, 105 living docs, validation #47824253120 SUCCESS.
 - Stable PR #887 merged as `d2d605f9af3af9a4ad857c141b21e8df6d9069a9`; all protected START/Windows/Win7/macOS checks SUCCESS.
 - Stable promotion publisher #47826029577 — **SUCCESS**; it executed only “Promote existing current release to stable”; rebuild/download/new-publish steps were skipped.
-- Tag target remains `f91b204013de3eed8ce475dd88cfb422e39dffdf`; all 8 asset IDs and SHA-256 digests unchanged from Test.
+- Tag target remains `f91b204013de3eed8ce475dd88cfb422e39dffdf`; after owner-approved release maintenance, 7 ZIP/EXE assets keep the same asset IDs/SHA-256 and only `SHA256SUMS_v10_29_r1.txt` was regenerated for the clean filenames.
 - `.release/stable-current = 10.29-r1`; `.release/full-current = 10.29-r1`.
 - Previous Stable / rollback: `v10.28-r3`.
+
+## Stable asset naming maintenance — COMPLETE
+- Owner explicitly approved a one-time exception: keep **10.29-r1** instead of issuing r2 for filename-only release maintenance.
+- PR #890 merged as `c8c7edf98ad1a31be53503aed301a303afd6e2ba` after protected gate: START #47852559330 — **1953/1953 PASS**; Windows #47852558885 / Win7 #47852558828 / macOS #47852558858 — SUCCESS.
+- Maintenance publisher #47853783486 — **SUCCESS**.
+- Stable release remains `v10.29-r1`, target `f91b204013de3eed8ce475dd88cfb422e39dffdf`, prerelease=false, GitHub Latest.
+- Published package names are now clean: `Taxo_v10_29_r1_...` (no service marker `candidate`).
+- 7 package assets were renamed in place: asset IDs, sizes and SHA-256 digests are unchanged; no rebuild and no tag move.
+- Checksum manifest was regenerated because its filename entries changed; current asset id `846147814`, SHA-256 `4e50647b380cc222ebaff855b40936d94d5d8695faa18807be2a9664f03da31a`.
+- Current README download links use the clean Stable filenames.
 
 ## 10.29-r1 scope
 - restored direct **Табель обліку / Графіки / Звіти** after r6/r7 navigation regression;
@@ -35,4 +45,4 @@
 - Public recovery close marker is this PR. The required post-marker same-folder refresh/read-back is an evidence-only verification step and does not reopen recovery.
 
 ## Наступна одна дія
-Fresh reconciliation from `START_HERE.md` before any new product revision. Do not start 10.29-r2 from stale context; first re-check live main, PRs, Actions, releases, markers, Issues #61/#164/#290/#556 and private profile.
+Finish the post-maintenance documentation/recovery mirror in a **new Drive checkpoint #55**; historical #54 remains unchanged. After #55 full 10/10 read-back, next chat starts with fresh reconciliation from `START_HERE.md` before any new product revision.

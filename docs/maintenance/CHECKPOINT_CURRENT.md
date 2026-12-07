@@ -3,7 +3,7 @@
 **07.12.2026 — Stable/Latest v10.29-r1. Release and recovery CLOSED / COMPLETE.**
 
 ## Exact anchors
-- Stable/Latest: `v10.29-r1` / exact product source `f91b204013de3eed8ce475dd88cfb422e39dffdf` / exactly 8 unchanged assets / prerelease=false / GitHub Latest.
+- Stable/Latest: `v10.29-r1` / exact product source `f91b204013de3eed8ce475dd88cfb422e39dffdf` / exactly 8 assets with clean Stable filenames / prerelease=false / GitHub Latest.
 - Product repair PR #883 → `03f7e9af91971b7896c8edbb7884f5d89e7a385e`.
 - Candidate PR #884 → exact source `f91b204013de3eed8ce475dd88cfb422e39dffdf`.
 - Exact-source START #47821912050 — **1949/1949 PASS**.
@@ -32,3 +32,11 @@
 - First counts: profile 199/199; handoff 25/25; state 376/376; worklog 2421/2421; checkpoint 24/24; release index 120/120; product status 263/263; START_HERE 89/89; README 232/232; storage/AI 274/274.
 - TAXO_PROFILE after private checkpoint record was refreshed; one trailing Google Docs "." artifact was removed; profile exact read-back **227/227 PASS**.
 - Post-marker same-folder refresh/full 10/10 is required as final close evidence and does not reopen recovery.
+
+## Post-Stable asset-name maintenance
+- Owner-approved one-time no-version-bump maintenance; product remains **10.29-r1**.
+- PR #890 → `c8c7edf98ad1a31be53503aed301a303afd6e2ba`; START 1953/1953 + Windows/Win7/macOS gate SUCCESS.
+- Publisher #47853783486 SUCCESS.
+- 7 package assets renamed in place to `Taxo_v10_29_r1_...` with unchanged asset IDs/SHA-256; no rebuild/tag move.
+- Checksum manifest regenerated for new filenames: asset id `846147814`, SHA-256 `4e50647b380cc222ebaff855b40936d94d5d8695faa18807be2a9664f03da31a`.
+- Historical recovery #54 stays unchanged; final post-maintenance recovery will be separate Drive checkpoint #55 with full 10/10 read-back.

@@ -3063,3 +3063,16 @@
 - That refresh produced a single trailing "." Google Docs artifact. It was detected by read-back, removed explicitly, and TAXO_PROFILE then matched **227/227 exact**.
 - This public checkpoint marks recovery **CLOSED / COMPLETE**. Required post-marker same-folder refresh and full 10/10 read-back are final mirror evidence only and do not reopen recovery.
 - Stable/Latest remains v10.29-r1; exact product source/tag/8 assets unchanged; no 10.29-r2 product work started.
+
+
+## 2026-12-07 — Stable 10.29-r1 asset-name maintenance
+
+- Owner reported confusion because Stable release filenames still contained the internal marker `candidate`, making Portable easy to confuse with START/source.
+- Owner explicitly approved a one-time exception to keep version **10.29-r1** rather than issue 10.29-r2 for packaging-name-only maintenance.
+- Maintenance PR #890 merged as `c8c7edf98ad1a31be53503aed301a303afd6e2ba` after START #47852559330 — **1953/1953 PASS**; Windows #47852558885, Win7 #47852558828, macOS #47852558858 — SUCCESS.
+- Publisher #47853783486 SUCCESS. Release remains `v10.29-r1`, target `f91b204013de3eed8ce475dd88cfb422e39dffdf`, Stable/Latest.
+- 7 package assets were renamed in place to clean `Taxo_v10_29_r1_...` names. Their asset IDs, sizes and SHA-256 digests are unchanged; no rebuild and no tag move.
+- `SHA256SUMS_v10_29_r1.txt` was regenerated because only filenames inside the manifest changed; current asset id `846147814`, digest `4e50647b380cc222ebaff855b40936d94d5d8695faa18807be2a9664f03da31a`.
+- Root README direct download links now point to the clean names. Multilingual current-doc audit also removes stale operational references that still called 10.28-r3/r8/r9 current.
+- Historical release notes remain historical; product logic/UI/DB/schema/plan-fact/storage/official forms are unchanged.
+- Post-maintenance recovery uses a new Drive checkpoint #55; #54 stays immutable as the pre-maintenance Stable recovery snapshot.

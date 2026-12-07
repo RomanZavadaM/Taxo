@@ -1,6 +1,8 @@
 # Taxo — стан продукту
 
-**Актуально 07.12.2026:** **Stable/Latest — v10.29-r1**, exact source `f91b204013de3eed8ce475dd88cfb422e39dffdf`, exactly 8 unchanged assets, prerelease=false, GitHub Latest; START **1949/1949 PASS** + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; Test publisher #47823128673 and Stable promotion publisher #47826029577 SUCCESS. Previous Stable / rollback — **v10.28-r3**.
+**Актуально 07.12.2026:** **Stable/Latest — v10.29-r1**, exact source `f91b204013de3eed8ce475dd88cfb422e39dffdf`, exactly 8 assets, prerelease=false, GitHub Latest; START **1949/1949 PASS** + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; Test publisher #47823128673 and Stable promotion publisher #47826029577 SUCCESS. Previous Stable / rollback — **v10.28-r3**.
+
+> **Stable assets:** після release-maintenance опубліковані файли 10.29-r1 мають чисті назви без `candidate`; version/tag/exact product source незмінні, 7 ZIP/EXE assets не перебудовувались і зберегли ID/SHA-256, checksum-маніфест оновлено під нові filenames.
 
 ## 10.29-r1 — Stable / відновлення основної навігації
 - Owner-reported regression from r6/r7 repaired.
@@ -8,7 +10,7 @@
 - Personnel **Реєстр / Планування / Табель / Звіти** remains available as an additional route.
 - r6/r7 guards inverted so hiding primary entries is now a regression failure.
 - Main-menu set explicitly compared with Stable r3: no primary section lost.
-- Exact source `f91b204013de3eed8ce475dd88cfb422e39dffdf`; 8 unchanged assets; START 1949/1949; platform/security PASS; Test publisher #47823128673; Stable publisher #47826029577; no rebuild/tag move.
+- Exact source `f91b204013de3eed8ce475dd88cfb422e39dffdf`; 8 assets; START 1949/1949; platform/security PASS; Test publisher #47823128673; Stable publisher #47826029577; no rebuild/tag move.
 - DB/schema, plan/fact, calculations, storage/backup and official forms unchanged.
 - #164/#556 remain OPEN for wider/manual acceptance.
 
@@ -39,6 +41,7 @@
 
 ## 10.28-r7 — єдиний кадровий маршрут у меню «Розділи»
 > Historical decision superseded by 10.29-r1 after owner acceptance identified feature/navigation loss.
+
 - Issue #164, bounded UX navigation slice.
 - Меню «Розділи»: один canonical route **Працівники → Реєстр**.
 - Ordinary section entries **Табель** і **Графік водіїв** прибрані лише з цього меню.
@@ -73,14 +76,15 @@
 - Stable/Latest лишається v10.28-r3; r4 — Test prerelease.
 
 ## Версії
-- **Stable / Latest:** [v10.28-r3](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r3)
-- exact immutable source: `18a3109524e5ca935d05e89f65baf6f9171d1747`
-- 8 canonical assets; IDs/SHA-256 не змінені під час promotion
-- exact-source START **1912/1912 PASS**
-- Windows / Windows 7 / macOS Intel+ARM — SUCCESS
-- Windows/Win7 Defender + post-scan integrity — PASS
-- **Previous Stable / rollback:** [v10.27-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4)
-- Previous Test: v10.28-r2
+- **Stable / Latest:** [v10.29-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r1)
+- exact immutable product source: `f91b204013de3eed8ce475dd88cfb422e39dffdf`
+- 8 canonical assets; Stable filenames очищені від службового `candidate`
+- 7 ZIP/EXE assets зберегли ті самі asset ID і SHA-256; перебудови не було
+- `SHA256SUMS_v10_29_r1.txt` оновлений тільки через зміну filenames
+- exact-source START **1949/1949 PASS**
+- Windows / Windows 7 / macOS Intel+ARM — SUCCESS; Defender/integrity — PASS
+- **Previous Stable / rollback:** [v10.28-r3](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r3)
+- Новішого Current Test після Stable 10.29-r1 немає.
 
 ## Поточний функціональний стан
 

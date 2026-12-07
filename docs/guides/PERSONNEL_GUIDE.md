@@ -1,20 +1,17 @@
-# Робота з персоналом — Taxo Stable 10.28-r3
+# Робота з персоналом — Taxo Stable 10.29-r1
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **Стан релізів — 07.12.2026:** **Stable/Latest = v10.29-r1**, exact product source `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 8 незмінних canonical assets. START **1949/1949 PASS**; Windows/Windows 7/macOS Intel+ARM — SUCCESS; Defender/integrity — PASS. Test publisher #47823128673 і Stable promotion publisher #47826029577 — SUCCESS; promotion перевикористав той самий tag/source/assets без rebuild або tag move. Попередній Stable / rollback — **v10.28-r3**. r1 повертає прямі **«Табель обліку» / «Графіки» / «Звіти»**, зберігаючи **Працівники → Реєстр / Планування / Табель / Звіти** як додатковий шлях. DB/schema, plan/fact, storage/backup та офіційні форми не змінені. Issues #164/#556 лишаються OPEN для ширшого/manual UX acceptance.
+> **Стан релізів — 07.12.2026:** **Stable/Latest = v10.29-r1**, exact product source `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 8 canonical assets. START **1949/1949 PASS**; Windows/Windows 7/macOS Intel+ARM — SUCCESS; Defender/integrity — PASS. Test publisher #47823128673 і Stable promotion publisher #47826029577 — SUCCESS; promotion перевикористав той самий tag/source/assets без rebuild або tag move. Попередній Stable / rollback — **v10.28-r3**. r1 повертає прямі **«Табель обліку» / «Графіки» / «Звіти»**, зберігаючи **Працівники → Реєстр / Планування / Табель / Звіти** як додатковий шлях. DB/schema, plan/fact, storage/backup та офіційні форми не змінені. Issues #164/#556 лишаються OPEN для ширшого/manual UX acceptance.
 <!-- TAXO_RELEASE_STATE_END -->
 
-## Навігація персоналу у Current Test 10.28-r6
 
 Використовуйте один верхньорівневий вхід **«Працівники»**. Усередині перемикайтесь між **Реєстр / Планування / Табель / Звіти**. Чинний спеціалізований **«Графік водіїв»** відкривається через **Працівники → Планування**. Legacy/core/service routes збережені внутрішньо для сумісності; кадрові дані, plan/fact і розрахунки не змінені.
 
 
-## П-5 у Current Test 10.28-r6
 
 У «Персонал → Звіти» для П-5 виберіть формат **PDF — для друку** або **Excel — для редагування** і натисніть одну кнопку **«Зберегти…»**. **«Відкрити останній»** працює для поточного вибраного формату. Дані, правила підстановки plan/fact і зміст П-5 не змінені.
-> **Актуально 05.12.2026:** Stable/Latest — **10.28-r3**, exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 assets, prerelease=false, GitHub Latest. Current Test — **v10.28-r8**, exact source `1c033aaacb8f725de4b4c70b57b6499303db5765`, 8 assets, prerelease=true; START 1931/1931 + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; publisher #47681414488 SUCCESS.
 
-> **Stable 10.28-r3:** кадрова логіка цього розділу не змінювалася. Захист редагування учасників наказу, доданий у 10.27-r4, не змінює кадрові дані.
+> **Stable 10.29-r1:** кадрова логіка цього розділу не змінювалася. Захист редагування учасників наказу, доданий у 10.27-r4, не змінює кадрові дані.
 
 ## Для чого цей розділ
 
@@ -274,9 +271,9 @@ PDF розбиває місяць на дві частини для читабе
 
 Починаючи з 10.26-r6, записи `employee_documents` read-only відображаються у загальному каталозі «Документи». Ідентифікація працівника виконується за стабільним Taxo ID, тому однакові ПІБ не зливають різних людей. **«Перейти до джерела»** відкриває саме вибраний запис документа працівника за його ID; за потреби реєстр показує й архівний запис. Каталог не змінює картку працівника, не переносить файл і не створює другу копію в іншому сховищі.
 
-## Stable 10.28-r3 — що важливо після оновлення
+## Stable 10.29-r1 — що важливо після оновлення
 
-- Stable/Latest — **v10.28-r3**, exact product source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 перевірених assets.
-- Порівняно з v10.27-r4, r1/r2 дають читабельні suggested filename підготовлених DOCX/PDF без внутрішніх ID; r3 лише переносить route schedule/time helpers у `src/taxo/route_schedule.py`.
-- r3 не змінює UI/business behavior, DB/schema, plan/fact, workspace/storage, файли користувача чи офіційні українські вихідні форми.
-- Дані workspace лишаються поза release. Перед оновленням зробіть backup; міграція даних для 10.28-r3 не потрібна.
+- Stable/Latest — **v10.29-r1**, exact product source `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 8 canonical assets.
+- Повернуто прямі **«Табель обліку» / «Графіки» / «Звіти»**; внутрішні **Працівники → Реєстр / Планування / Табель / Звіти** лишаються додатковим шляхом.
+- Опубліковані Stable-пакети мають чисті назви `Taxo_v10_29_r1_...` без службового `candidate`. 7 ZIP/EXE/START assets не перебудовувались і зберегли asset ID/SHA-256; checksum-маніфест оновлено тільки через нові filenames.
+- Дані workspace не входять у release. Перед оновленням зробіть backup; міграція даних для 10.29-r1 не потрібна.
