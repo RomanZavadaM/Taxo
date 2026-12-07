@@ -30,3 +30,13 @@ DB/schema, plan/fact, розрахунки табеля, дані графікі
 Після повного Test gate, перевірки втрат інтерфейсу та синхронізації документації власник прямо схвалив promotion цієї ж ревізії у Stable/Latest.
 
 Promotion використовує **той самий immutable release `v10.29-r1`**, exact source `f91b204013de3eed8ce475dd88cfb422e39dffdf` і ті самі 8 перевірених assets. Нової компіляції та переміщення tag немає. Попередній Stable / rollback після promotion — **v10.28-r3**.
+
+
+## Stable promotion result
+- Stable PR #887 merged as `d2d605f9af3af9a4ad857c141b21e8df6d9069a9`.
+- Stable promotion publisher #47826029577 — **SUCCESS**.
+- Existing release `v10.29-r1` changed to `prerelease=false`, `draft=false`, GitHub Latest.
+- Exact tag target remains `f91b204013de3eed8ce475dd88cfb422e39dffdf`.
+- Exactly 8 existing assets were reused; asset IDs and SHA-256 digests are unchanged from the Test release.
+- No rebuild and no tag move.
+- Previous Stable / rollback: `v10.28-r3`.

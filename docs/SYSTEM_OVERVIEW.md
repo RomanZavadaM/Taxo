@@ -1,10 +1,10 @@
-# Огляд системи Taxo — Stable 10.28-r3 / Current Test 10.29-r1
+# Огляд системи Taxo — Stable/Latest 10.29-r1
 
-> **Актуально 07.12.2026:** Stable/Latest — **10.28-r3** (`18a3109524e5ca935d05e89f65baf6f9171d1747`); Current Test — **10.29-r1** (`f91b204013de3eed8ce475dd88cfb422e39dffdf`), 8 assets, prerelease=true; exact-source START **1949/1949 PASS** + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; publisher #47823128673 SUCCESS.
+> **Актуально 07.12.2026:** **Stable/Latest — 10.29-r1** (`f91b204013de3eed8ce475dd88cfb422e39dffdf`), 8 unchanged assets, prerelease=false, GitHub Latest; exact-source START 1949/1949 + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; Stable promotion publisher #47826029577 SUCCESS. Previous Stable / rollback — 10.28-r3.
 
 Taxo — настільна інформаційна система для обліку роботи водіїв, планування змін, оформлення супровідних документів, контролю робочого часу та вибіркової роботи з аналоговими тахокартами.
 
-## Current Test 10.29-r1
+## Stable/Latest 10.29-r1
 
 r1 restores direct top-level **«Табель обліку»**, **«Графіки»** and **«Звіти»** after owner acceptance identified the r6/r7 consolidation as a navigation regression. Personnel **Реєстр / Планування / Табель / Звіти** remains as an additional path. The primary menu set was compared with Stable 10.28-r3 and no section is missing. Regression guards now require the direct routes to remain available. DB/schema, plan/fact, calculations, storage/backup and official forms are unchanged.
 
@@ -37,7 +37,7 @@ r4 виніс сім helper-функцій тривалості в `src/taxo/dur
 
 ## Поточний Stable
 
-Stable/Latest — **10.28-r3**, exact product source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 assets, prerelease=false, GitHub Latest. Попередній Stable `10.27-r4` — rollback checkpoint. Recovery 10.28-r3 STABLE закритий; наступний кодовий крок визначається тільки після fresh backlog audit.
+Previous Stable / rollback — **10.28-r3**, exact product source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 assets, prerelease=false, GitHub Latest. Попередній Stable `10.27-r4` — rollback checkpoint. Recovery 10.28-r3 STABLE закритий; наступний кодовий крок визначається тільки після fresh backlog audit.
 
 **Прийнята зміна r4:** у «Накази → Учасники / ТЗ» stale edit-dialog перед збереженням повторно перевіряє active order і не може записати роль/примітку в попередній наказ. Issue #553 закрито як completed після прямого owner acceptance.
 
