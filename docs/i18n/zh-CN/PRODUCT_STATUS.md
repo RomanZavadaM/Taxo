@@ -12,7 +12,7 @@
 - 内容/计算、DB/schema、plan/fact、storage/backup、文件名 helper 和 navigation route 均未改变。
 - Stable/Latest 仍为 v10.28-r3，r5 为 Current Test。
 
-**Stable / Latest：** 10.28-r3，exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`，8 个未变 assets，prerelease=false，GitHub Latest；promotion #47406626938 SUCCESS。**Current Test：** v10.28-r8，exact source `1c033aaacb8f725de4b4c70b57b6499303db5765`，8 assets，prerelease=true；START 1931/1931 + platform/security PASS；publisher #47681414488 SUCCESS。
+**Stable / Latest：** **10.29-r1**，exact source `f91b204013de3eed8ce475dd88cfb422e39dffdf`，8 个未变更 assets，prerelease=false，GitHub Latest；Stable promotion #47826029577 SUCCESS。 **Previous Stable / rollback：** 10.28-r3。
 
 ## 10.28-r4 — duration-value 架构
 - 7 个 duration helper 从 `main.py` 移到 `src/taxo/duration_values.py`。

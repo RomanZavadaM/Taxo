@@ -11,8 +11,8 @@ Dieser Baum enthält die aktuelle deutsche Dokumentation für Taxo. Die kanonisc
 - r3 ist ein reines Architektur-Teilpaket für Issue #290: Routenplan-/Zeit-Helper wurden nach `src/taxo/route_schedule.py` verschoben; `main.py` 15.580 → 15.473; Verhalten, DB/Schema und Storage bleiben unverändert.
 
 ## Aktueller Release-Stand
-- **Stable / Latest:** 10.28-r3, exakte Quelle `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 unveränderte Assets, prerelease=false, GitHub Latest; Promotion #47406626938 SUCCESS.
-- **Current Test:** v10.28-r9, exakte Quelle `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`, 8 Assets, prerelease=true; START 1938/1938 + Plattform-/Security-Gates PASS; Publisher #47690626094 SUCCESS.
+- **Stable / Latest:** **10.29-r1**, exakte Quelle `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 8 unveränderte Assets, prerelease=false, GitHub Latest; Stable-Promotion #47826029577 SUCCESS.
+- **Vorheriger Stable / Rollback:** 10.28-r3.
 - r1 entfernt die interne Snapshot-ID aus dem vorgeschlagenen DOCX-Dateinamen und verwendet Zeitstempel + Bearbeitungsrevision.
 - Issue #164 bleibt offen; Issue #556 bleibt für manuelle DPI-/Navigationsprüfung offen.
 - Vorheriger Test: 10.28-r2.
