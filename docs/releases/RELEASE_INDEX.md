@@ -1,10 +1,11 @@
 # Випуски Taxo
 
-**Стан:** 06.12.2026: Stable/Latest v10.28-r3 (`18a3109524e5ca935d05e89f65baf6f9171d1747`); Current Test v10.28-r9 (`29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`), 8 assets, prerelease=true; START 1938/1938 + platform/security PASS; publisher #47690626094 SUCCESS.
+**Стан:** 07.12.2026: Stable/Latest v10.28-r3 (`18a3109524e5ca935d05e89f65baf6f9171d1747`); Current Test v10.28-r10 (`19d4ce48f0bfd5df5a71e6eb5fef955a8b4d92eb`), 8 assets, prerelease=true; START 1944/1944 + platform/security PASS; publisher #47789161383 SUCCESS.
 
 | Лінія | Версія | Призначення |
 |---|---|---|
-| Test / prerelease | [10.28-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r9) | Issue #290 architecture-only extraction: 12 worklog-segment helpers → `src/taxo/worklog_segments.py`; main 15 414 → 15 172; exact target `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`; 8 assets; START 1938/1938 + platform/security PASS; publisher #47690626094. |
+| Test / prerelease | [10.28-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r10) | Issue #290 architecture-only extraction: `_merge_dt_intervals` + `_subtract_dt_intervals` → `src/taxo/datetime_intervals.py`; main 15 172 → 15 141; exact target `19d4ce48f0bfd5df5a71e6eb5fef955a8b4d92eb`; 8 assets; START 1944/1944 + platform/security PASS; publisher #47789161383. |
+| Historical Test | [10.28-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r9) | Issue #290 architecture-only extraction: 12 worklog-segment helpers → `src/taxo/worklog_segments.py`; main 15 414 → 15 172; exact target `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`; 8 assets; START 1938/1938 + platform/security PASS; publisher #47690626094. |
 | Historical Test | [10.28-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r8) | Issue #556 vehicle-document report small-viewport layout; exact target `1c033aaacb8f725de4b4c70b57b6499303db5765`; 8 assets; START 1931/1931 + platform/security PASS. |
 | Historical Test | [10.28-r7](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r7) | Issue #164 UX navigation: menu «Розділи» has one canonical Працівники → Реєстр route; exact target `3395ca9bdc08f9c9c5f332912d53664323b1e6c3`; 8 assets; START 1929/1929 + platform/security PASS; publisher #47552575001. |
 | Historical Test | [10.28-r6](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r6) | Issue #164 UX navigation: one visible top-level «Працівники» entry; internal Реєстр / Планування / Табель / Звіти; driver schedule via Працівники → Планування; legacy/core/service routes preserved; exact target `b67b9b5a1019d84afdb2fa5533aa712003bd3b6c`; 8 assets; START 1924/1924 + platform/security PASS; publisher #47541771131. |
@@ -106,7 +107,7 @@
 | Архівна | [10.12-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.12-r10) | Варіант повернення. |
 | Архівна | [10.10-r5](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.10-r5) | Попередній контрольний випуск. |
 
-[Усі випуски та файли](https://github.com/RomanZavadaM/Taxo/releases) · [Stable/Latest 10.28-r3](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r3) · [Current Test 10.28-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r9) · [Поточний стан](../../PROJECT_STATE.md).
+[Усі випуски та файли](https://github.com/RomanZavadaM/Taxo/releases) · [Stable/Latest 10.28-r3](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r3) · [Current Test 10.28-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r10) · [Поточний стан](../../PROJECT_STATE.md).
 
 v10.23-r3 навмисно не публікувався за рішенням власника; номер не перевикористовується.
 

@@ -2995,3 +2995,16 @@
 - TAXO_PROFILE was updated with checkpoint identity/result, refreshed in the same #52 folder, and repeated full read-back passed **10/10**; readiness profile source `01ed0dbf2facb41205334e18e8f6023a86688ca2` is exact **154/154** non-empty paragraphs; WORKLOG remains **2371/2371**.
 - This docs-only marker closes recovery r9 as **CLOSED / COMPLETE**. After merge, refresh HANDOFF_CURRENT / PROJECT_STATE / WORKLOG / CHECKPOINT_CURRENT plus TAXO_PROFILE in the same #52 folder and run the final full 10/10 mirror verification; that verification does not reopen recovery.
 - Stable/Latest remains v10.28-r3; Current Test remains v10.28-r9; exact product source/tag/8 assets unchanged. No r10 product work started.
+
+
+## 07.12.2026 — Taxo 10.28-r10 Test: datetime interval architecture extraction
+
+- Після повністю закритого r9 recovery fresh live audit обрав один bounded Issue #290 behavior-preserving slice.
+- PR #877 виніс `_merge_dt_intervals` та `_subtract_dt_intervals` з `main.py` у `src/taxo/datetime_intervals.py`; `main.py` 15 172 → 15 141; compatibility збережено import/re-export; UI/business/DB/schema/plan-fact/attestation/storage/forms не змінені.
+- Pre-version exact head `33f00811d09a3d2b164dd0b5d1f529c305ee5393`: START #47700196984 — 1944/1944 PASS; Windows #47700196958 / Win7 #47700197018 / macOS #47700196930 — SUCCESS; Defender/integrity PASS. PR #877 merged as `36572691d442ae637a77686e78dfc8e4330b38f2`.
+- Candidate PR #878 final head `b4facfa2f680216590316eaab3bf00f6fd34f452`: START #47702237961 — 1944/1944 PASS; Windows #47702237880 / Win7 #47702237878 / macOS #47702237943 — SUCCESS; Defender/integrity PASS. Candidate merged as `f8ed37bb4faa9531a3e507d576e63ad33c242bc5`.
+- Release-finalization PR #879 changed `.release/full-current=r10` plus dependent marker guards and merged as immutable exact product source `19d4ce48f0bfd5df5a71e6eb5fef955a8b4d92eb`.
+- Exact-source gate: START #47786821260 — 1944/1944 PASS; Windows #47786821269 / Win7 #47786821231 / macOS #47786821243 — SUCCESS; Windows/Win7 Defender + integrity PASS.
+- Publisher-trigger PR #880 passed protected checks and merged as `c5eb89346d1ed2582843419f802968817156adef`; publisher #47789161383 SUCCESS.
+- `v10.28-r10`: prerelease=true, exact tag target `19d4ce48f0bfd5df5a71e6eb5fef955a8b4d92eb`, exactly 8 canonical assets. Stable/Latest remains `v10.28-r3`.
+- Public multilingual documentation/recovery foundation started; recovery remains **IN PROGRESS** until private profile + separate Drive #53 + full read-back are complete. No 10.29-r1 product work before closeout.

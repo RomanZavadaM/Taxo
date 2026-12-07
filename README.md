@@ -19,19 +19,28 @@
 - Stable promotion publisher #47406626938 — SUCCESS;
 - попередній Stable / rollback: **v10.27-r4**.
 
-### Current Test — 10.28-r9
+### Current Test — 10.28-r10
 
-**[Taxo 10.28-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r9)** — поточний Test prerelease.
+**[Taxo 10.28-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r10)** — поточний Test prerelease.
 
-- exact immutable product source: `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`;
+- exact immutable product source: `19d4ce48f0bfd5df5a71e6eb5fef955a8b4d92eb`;
 - 8 canonical assets;
-- START #47689400026 — **1938/1938 PASS**;
-- Windows #47689400004 / Windows 7 #47689399986 / macOS #47689399989 — SUCCESS;
+- START #47786821260 — **1944/1944 PASS**;
+- Windows #47786821269 / Windows 7 #47786821231 / macOS #47786821243 — SUCCESS;
 - Windows/Win7 Defender та post-scan integrity — PASS;
-- publisher #47690626094 — SUCCESS;
+- publisher #47789161383 — SUCCESS;
 - Stable/Latest навмисно лишається **v10.28-r3**.
 
-r9 — вузький architecture-only крок Issue #290: 12 чистих helper-функцій нормалізації та перевірки частин зміни винесено з `main.py` у `src/taxo/worklog_segments.py`. Старі `main.<name>` / `core.<name>` callers збережені через import/re-export. `main.py` 15 414 → 15 172 рядки. UI, DB/schema, plan/fact, storage/backup, official forms і користувацька поведінка не змінені.
+r10 — вузький architecture-only крок Issue #290: `_merge_dt_intervals` і `_subtract_dt_intervals` винесено з `main.py` у `src/taxo/datetime_intervals.py`. Старий доступ через `main.<name>` збережений import/re-export. `main.py` 15 172 → 15 141 рядок. UI, DB/schema, plan/fact, правила Бланків підтвердження, storage/backup, official forms і користувацька поведінка не змінені.
+
+## Що змінилось у 10.28-r10
+
+- **Розділення main.py:** два pure datetime interval helpers винесено у `src/taxo/datetime_intervals.py`.
+- **Сумісність:** історичні `main.<name>` callers збережені через import/re-export.
+- **Розмір:** `main.py` 15 172 → **15 141** рядок.
+- **Межа:** без зміни UI, DB/schema, plan/fact, attestation rules, storage/backup, official forms або user behavior.
+
+Issue #290 **лишається OPEN**.
 
 ## Що змінилось у 10.28-r9
 

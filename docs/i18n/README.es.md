@@ -1,7 +1,7 @@
 # Taxo / Driver Worktime
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **Estado de versión — 06.12.2026:** Stable/Latest es **v10.28-r3**. Current Test es **v10.28-r9**, fuente exacta `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`, 8 assets; START 1938/1938, Windows/Windows 7/macOS Intel+ARM y Defender/integridad están PASS; publisher #47690626094 SUCCESS. r9 es un paso de arquitectura acotado de Issue #290: 12 helpers puros de normalización/integridad de segmentos de trabajo pasaron de `main.py` a `src/taxo/worklog_segments.py`; `main.py` 15.414 → 15.172 líneas. No cambian UI, DB/esquema, plan/fact, storage/backup, formularios oficiales ni comportamiento del usuario. Issue #290 sigue OPEN.
+> **Estado de versión — 07.12.2026:** Stable/Latest es **v10.28-r3**. Current Test es **v10.28-r10**, fuente exacta `19d4ce48f0bfd5df5a71e6eb5fef955a8b4d92eb`, 8 assets; START 1944/1944, Windows/Windows 7/macOS Intel+ARM y Defender/integridad están PASS; publisher #47789161383 SUCCESS. r10 es un paso de arquitectura acotado de Issue #290: los dos helpers puros de intervalos datetime `_merge_dt_intervals` y `_subtract_dt_intervals` pasaron de `main.py` a `src/taxo/datetime_intervals.py`; `main.py` 15.172 → 15.141 líneas. No cambian UI, DB/esquema, plan/fact, reglas de atestación, storage/backup, formularios oficiales ni comportamiento del usuario. Issue #290 sigue OPEN.
 <!-- TAXO_RELEASE_STATE_END -->
 
 🇺🇦 [Українська](../../README.md) · 🇬🇧 [English](README.en.md) · 🇩🇪 [Deutsch](README.de.md) · 🇪🇸 [Español](README.es.md) · 🇫🇷 [Français](README.fr.md) · 🇰🇷 [한국어](README.ko.md) · 🇯🇵 [日本語](README.ja.md) · 🇨🇳 [简体中文](README.zh-CN.md)

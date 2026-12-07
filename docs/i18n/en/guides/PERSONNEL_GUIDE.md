@@ -1,7 +1,7 @@
 # Working with personnel
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **Release state — 2026-12-06:** Stable/Latest is **v10.28-r3**. Current Test is **v10.28-r9**, exact product source `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`, 8 assets; START 1938/1938, Windows/Windows 7/macOS Intel+ARM and Defender/integrity all PASS; publisher #47690626094 SUCCESS. r9 is a bounded Issue #290 architecture extraction: 12 pure worklog-segment normalization/integrity helpers moved from `main.py` to `src/taxo/worklog_segments.py`; `main.py` 15,414 → 15,172 lines. UI, DB/schema, plan/fact, storage/backup, official forms and user behavior are unchanged. Issue #290 remains OPEN.
+> **Release state — 2026-12-07:** Stable/Latest is **v10.28-r3**. Current Test is **v10.28-r10**, exact product source `19d4ce48f0bfd5df5a71e6eb5fef955a8b4d92eb`, 8 assets; START 1944/1944, Windows/Windows 7/macOS Intel+ARM and Defender/integrity all PASS; publisher #47789161383 SUCCESS. r10 is a bounded Issue #290 architecture extraction: `_merge_dt_intervals` and `_subtract_dt_intervals` moved from `main.py` to `src/taxo/datetime_intervals.py`; `main.py` 15,172 → 15,141 lines. UI, DB/schema, plan/fact, attestation rules, storage/backup, official forms and user behavior are unchanged. Issue #290 remains OPEN.
 <!-- TAXO_RELEASE_STATE_END -->
 
 ## Personnel navigation in Current Test 10.28-r6

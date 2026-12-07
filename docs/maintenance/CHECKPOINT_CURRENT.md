@@ -1,37 +1,36 @@
 # CHECKPOINT_CURRENT — Taxo
 
-**06.12.2026 — Stable/Latest v10.28-r3; Current Test v10.28-r9. Recovery r9 TEST — CLOSED / COMPLETE.**
+**07.12.2026 — Stable/Latest v10.28-r3; Current Test v10.28-r10. Recovery r10 TEST — IN PROGRESS.**
 
 ## Exact anchors
 - Stable: `v10.28-r3` / `18a3109524e5ca935d05e89f65baf6f9171d1747` / 8 assets / prerelease=false / GitHub Latest.
-- Current Test: `v10.28-r9` / `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2` / 8 assets / prerelease=true.
-- Architecture PR #870 → `4afb05cec2d15d982b3e38a370d5cdd83ca73e7d`.
-- Candidate PR #871 final head `8bc7e47c8636e76019b6466e038fa020e6f8b625` → merge `5901c0f63e131094ea076044d93cf5cf1c5fd9fa`.
-- Release-finalization PR #872 → exact product source `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`.
-- Publisher trigger PR #873 → `4a3ccc704a3b21a141943d54011e5ababc007edd`.
-- START #47689400026 — **1938/1938 PASS**.
-- Windows #47689400004 / Win7 #47689399986 / macOS #47689399989 — **SUCCESS**.
-- Windows/Win7 Defender + post-scan integrity — **PASS**.
-- Test publisher #47690626094 — **SUCCESS**.
-- markers: stable `10.28-r3`; full `10.28-r9`.
+- Current Test: `v10.28-r10` / `19d4ce48f0bfd5df5a71e6eb5fef955a8b4d92eb` / 8 assets / prerelease=true.
+- Pre-version PR #877 → merge `36572691d442ae637a77686e78dfc8e4330b38f2`; final head `33f00811d09a3d2b164dd0b5d1f529c305ee5393`.
+- Candidate PR #878 final head `b4facfa2f680216590316eaab3bf00f6fd34f452` → merge `f8ed37bb4faa9531a3e507d576e63ad33c242bc5`.
+- Release-finalization PR #879 → exact product source `19d4ce48f0bfd5df5a71e6eb5fef955a8b4d92eb`.
+- START #47786821260 — **1944/1944 PASS**.
+- Windows #47786821269 / Win7 #47786821231 / macOS #47786821243 — **SUCCESS**.
+- Windows/Win7 Defender + post-scan integrity — **PASS**; macOS ARM64 + x86_64 SUCCESS.
+- Publisher trigger PR #880 → `c5eb89346d1ed2582843419f802968817156adef`.
+- Test publisher #47789161383 — **SUCCESS**.
+- markers: stable `10.28-r3`; full `10.28-r10`.
 
-## r9 architecture slice — Issue #290
-- 12 pure worklog segment helpers extracted to `src/taxo/worklog_segments.py`;
-- `main.py` 15 414 → 15 172 lines;
-- no UI/business/DB/storage/official-form change;
-- #290 remains OPEN.
+## r10 architecture slice — Issue #290
+- `_merge_dt_intervals` + `_subtract_dt_intervals` extracted to `src/taxo/datetime_intervals.py`;
+- `main.py` 15 172 → 15 141 lines;
+- no UI/business/DB/schema/plan-fact/attestation/storage/official-form change;
+- #290 remains OPEN; #164/#556 remain separate.
 
-## Recovery 10.28-r9 TEST — CLOSED / COMPLETE
-- Public docs foundation: #874 → `9dbb0ec2b201fa742bf0b566619cff61616aaea3`.
-- Private readiness source: `01ed0dbf2facb41205334e18e8f6023a86688ca2`.
-- Drive #52: `52_CURRENT_DOCS_2026-12-06_10.28-r9_TEST` / `12X2sLDIv8wgPMOlCR2Eg5uNKf6LrGKlR`; exactly 10 standard documents.
-- First full read-back: **10/10 PASS**.
-- Repeated full read-back after TAXO_PROFILE refresh: **10/10 PASS**; readiness profile exact **154/154**, WORKLOG **2371/2371**.
-- Stable/Latest = `v10.28-r3`; Current Test = `v10.28-r9`; product source/tag/8 assets unchanged.
-- Recovery status: **CLOSED / COMPLETE**.
-- Required same-folder post-marker refresh/final 10/10 is mirror verification only.
-- No r10 product work is started by this marker.
+## Recovery 10.28-r10 TEST — IN PROGRESS
+- Product/release checkpoint is complete and immutable.
+- Public multilingual documentation foundation is being synchronized across uk/en/de/es/fr/ko/ja/zh-CN.
+- Historical Drive #52 remains unchanged.
+- Next: private profile/history and separate Drive #53 `53_CURRENT_DOCS_2026-12-07_10.28-r10_TEST` with exactly 10 standard documents.
+- Require first and repeated full source-vs-Drive **10/10 PASS** before public CLOSED / COMPLETE marker.
+- After close marker: same-folder refresh of changed recovery documents + TAXO_PROFILE and final 10/10 mirror verification.
+- No 10.29-r1 product work before recovery closure.
 
 ## Previous recovery
+- 10.28-r9 TEST — **CLOSED / COMPLETE**; public #874/#875; Drive #52; final 10/10 PASS.
 - 10.28-r8 TEST — **CLOSED / COMPLETE**; public #868/#869; Drive #51; final 10/10 PASS.
 - 10.28-r7 TEST — **CLOSED / COMPLETE**; public #862/#863; Drive #50; final 10/10 PASS.
