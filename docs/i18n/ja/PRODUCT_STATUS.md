@@ -14,7 +14,7 @@
 - 内容/計算、DB/schema、plan/fact、storage/backup、ファイル名 helper、navigation route は変更していません。
 - Stable/Latest は v10.28-r3、r5 は Current Test です。
 
-**Stable / Latest:** **10.29-r1**、exact source `f91b204013de3eed8ce475dd88cfb422e39dffdf`、変更なしの 8 assets、prerelease=false、GitHub Latest。Stable promotion #47826029577 SUCCESS。 **Previous Stable / rollback:** 10.28-r3。
+**Stable / Latest:** **10.29-r1**、exact source `f91b204013de3eed8ce475dd88cfb422e39dffdf`、8 assets、prerelease=false、GitHub Latest。Stable promotion #47826029577 SUCCESS。 **Previous Stable / rollback:** 10.28-r3。
 
 ## 10.28-r4 — duration-value アーキテクチャ
 - 7 個の duration helper を `main.py` から `src/taxo/duration_values.py` へ移動しました。

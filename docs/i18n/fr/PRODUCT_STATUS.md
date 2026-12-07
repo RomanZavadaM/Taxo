@@ -21,7 +21,7 @@
 - Contenu/calculs, DB/schéma, plan/fact, storage/backup, helpers de nom et routes de navigation restent inchangés.
 - Stable/Latest reste v10.28-r3 ; r5 est Current Test.
 
-**Stable / Latest :** **10.29-r1**, source exacte `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 8 assets inchangés, prerelease=false, GitHub Latest ; promotion Stable #47826029577 SUCCESS. **Stable précédent / rollback :** 10.28-r3.
+**Stable / Latest :** **10.29-r1**, source exacte `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 8 assets, prerelease=false, GitHub Latest ; promotion Stable #47826029577 SUCCESS. **Stable précédent / rollback :** 10.28-r3.
 
 ## 10.28-r4 — architecture des durées
 - Sept helpers de durée ont été déplacés de `main.py` vers `src/taxo/duration_values.py`.

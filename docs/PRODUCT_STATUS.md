@@ -10,7 +10,7 @@
 - Personnel **Реєстр / Планування / Табель / Звіти** remains available as an additional route.
 - r6/r7 guards inverted so hiding primary entries is now a regression failure.
 - Main-menu set explicitly compared with Stable r3: no primary section lost.
-- Exact source `f91b204013de3eed8ce475dd88cfb422e39dffdf`; 8 unchanged assets; START 1949/1949; platform/security PASS; Test publisher #47823128673; Stable publisher #47826029577; no rebuild/tag move.
+- Exact source `f91b204013de3eed8ce475dd88cfb422e39dffdf`; 8 assets; START 1949/1949; platform/security PASS; Test publisher #47823128673; Stable publisher #47826029577; no rebuild/tag move.
 - DB/schema, plan/fact, calculations, storage/backup and official forms unchanged.
 - #164/#556 remain OPEN for wider/manual acceptance.
 
