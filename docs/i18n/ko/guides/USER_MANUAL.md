@@ -34,7 +34,7 @@ P-5, **차량 문서 상태**, 근무시간 보고서에서는 먼저 **PDF — 
 ## 백업
 정기 백업과 장비 이전 전 전체 복사본을 사용하고 새/시험 위치에서 복원을 검증합니다.
 
-## Stable 10.28-r3 — 업데이트
+## Stable 10.29-r1 — 업데이트
 
 - Stable / Latest는 **v10.28-r3**, exact product source는 `18a3109524e5ca935d05e89f65baf6f9171d1747`, 검증된 asset은 8개입니다.
 - v10.27-r4 대비 r1/r2는 준비된 DOCX/PDF의 제안 파일명에서 내부 ID를 제거하고 읽기 쉽게 만들며, r3은 아키텍처 전용으로 route schedule/time helper를 `src/taxo/route_schedule.py`로 이동합니다.
