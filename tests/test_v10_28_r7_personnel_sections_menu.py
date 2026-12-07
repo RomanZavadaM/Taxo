@@ -27,25 +27,34 @@ class TestTaxo1028R7PersonnelSectionsMenu(unittest.TestCase):
             "10.28-r3\n",
         )
 
-    def test_sections_menu_has_one_canonical_personnel_route(self):
-        self.assertIn(
+    def test_sections_menu_keeps_direct_timesheet_and_schedule_routes(self):
+        self.assertNotIn(
             'if label in ("Працівники", "Табель", "Графік водіїв"):',
             PERSONNEL,
         )
         self.assertIn(
-            'label="Працівники",\n                        accelerator="Alt+2",\n                        command=self.show_personnel_overview,',
+            'if sections.entrycget(item_index, "label") == "Працівники":',
             PERSONNEL,
         )
-        self.assertNotIn(
-            'sections.insert_command(1, label="Персонал"',
+        self.assertIn(
+            'command=self.show_personnel_overview,',
             PERSONNEL,
         )
+        for marker in (
+            '("Табель", self.tab_work)',
+            '("Графік водіїв", self.tab_schedule)',
+        ):
+            self.assertIn(marker, MAIN)
 
-    def test_sidebar_r6_contract_remains_intact(self):
-        self.assertIn('for duplicate_label, duplicate_tab in (', PERSONNEL)
-        for label in ("Табель обліку", "Графіки", "Звіти"):
-            self.assertIn(f'("{label}"', PERSONNEL)
-        self.assertIn("duplicate_button.destroy()", PERSONNEL)
+    def test_sidebar_direct_routes_are_not_destroyed(self):
+        self.assertNotIn('for duplicate_label, duplicate_tab in (', PERSONNEL)
+        self.assertNotIn("duplicate_button.destroy()", PERSONNEL)
+        for marker in (
+            'add_nav("Табель обліку","calendar",self.tab_work)',
+            'add_nav("Графіки","chart",self.tab_schedule)',
+            'add_nav("Звіти","chart",command=self.show_reports_home)',
+        ):
+            self.assertIn(marker, MAIN)
 
     def test_legacy_and_service_routes_are_not_deleted(self):
         for marker in (
@@ -58,17 +67,17 @@ class TestTaxo1028R7PersonnelSectionsMenu(unittest.TestCase):
         self.assertIn("def show_personnel_driver_schedule(self):", PERSONNEL)
         self.assertIn("def show_employee_timesheet(self):", MAIN)
 
-    def test_function_registry_still_points_to_personnel_paths(self):
+    def test_function_registry_points_to_restored_direct_paths(self):
         self.assertIn(
-            'FunctionRoute("drivers.report_selection", "Працівники → Планування → Графік водіїв"',
+            'FunctionRoute("drivers.report_selection", "Графіки"',
             FUNCTION_REGISTRY,
         )
         self.assertIn(
-            'FunctionRoute("timesheet.plan_to_fact", "Працівники → Табель"',
+            'FunctionRoute("timesheet.plan_to_fact", "Табель обліку"',
             FUNCTION_REGISTRY,
         )
         self.assertIn(
-            'FunctionRoute("reports.home", "Працівники", "Звіти"',
+            'FunctionRoute("reports.home", "Ліве меню", "Звіти"',
             FUNCTION_REGISTRY,
         )
 

@@ -1991,25 +1991,10 @@ def install(core, base_app):
                     )
                 nav_buttons[str(self.tab_personnel)]=personnel_button
 
-            # 10.28-r6: the main shell has one obvious personnel entry.
-            # Timesheet, schedules and reports remain reachable from the
-            # internal personnel navigation, while their legacy tabs/functions
-            # stay intact for compatibility and advanced/service routes.
-            named_buttons=getattr(self,"_nav_named_buttons",{})
-            for duplicate_label, duplicate_tab in (
-                ("Табель обліку", getattr(self,"tab_work",None)),
-                ("Графіки", getattr(self,"tab_schedule",None)),
-                ("Звіти", None),
-            ):
-                duplicate_button=named_buttons.pop(duplicate_label,None)
-                if duplicate_tab is not None:
-                    nav_buttons.pop(str(duplicate_tab),None)
-                if duplicate_button is not None and duplicate_button is not personnel_button:
-                    try:
-                        duplicate_button.pack_forget()
-                        duplicate_button.destroy()
-                    except core.tk.TclError:
-                        pass
+            # 10.29-r1: owner acceptance restored the direct top-level
+            # Timesheet / Schedules / Reports routes. Keep the local Personnel
+            # navigation as an additional convenience, but never hide or
+            # destroy the main-shell entries created by core.build_ui().
 
             # Numeric tab indexes became unstable after adding «Персонал».
             # Keep a label-based preference from r3 onward.
@@ -2062,29 +2047,19 @@ def install(core, base_app):
                     elif label == "Сервіс":
                         service = submenu
                 if sections is not None:
-                    # 10.28-r7: mirror the r6 sidebar contract in the section
-                    # menu as well. Keep legacy tabs/callbacks alive for
-                    # compatibility/service routes, but expose one personnel
-                    # entry in the ordinary section navigation.
+                    # 10.29-r1: keep the original direct section entries
+                    # (Працівники / Табель / Графік водіїв). Only retarget the
+                    # Personnel entry to the new registry surface.
                     section_end = sections.index("end")
-                    for item_index in range(section_end if section_end is not None else -1, -1, -1):
+                    for item_index in range((section_end or -1) + 1):
                         if sections.type(item_index) != "command":
                             continue
-                        label = sections.entrycget(item_index, "label")
-                        if label in ("Працівники", "Табель", "Графік водіїв"):
-                            sections.delete(item_index)
-                    sections.insert_command(
-                        1,
-                        label="Працівники",
-                        accelerator="Alt+2",
-                        command=self.show_personnel_overview,
-                    )
-                    # Після консолідації верхнього розділу зсуваємо підписи
-                    # Alt+... так, щоб вони відповідали фактичним індексам меню.
-                    menu_end = sections.index("end")
-                    for item_index in range((menu_end or -1) + 1):
-                        if sections.type(item_index) == "command":
-                            sections.entryconfigure(item_index, accelerator=f"Alt+{item_index+1}")
+                        if sections.entrycget(item_index, "label") == "Працівники":
+                            sections.entryconfigure(
+                                item_index,
+                                command=self.show_personnel_overview,
+                            )
+                            break
                 if service is not None:
                     service_end = service.index("end")
                     for item_index in range((service_end or -1) + 1):
@@ -2155,7 +2130,7 @@ def install(core, base_app):
 
         def show_reports_home(self):
             self._select_personnel_page(
-                getattr(self,"personnel_reports_page",None),"Працівники"
+                getattr(self,"personnel_reports_page",None),"Звіти"
             )
 
         def _build_personnel_section(self):
