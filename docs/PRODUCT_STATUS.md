@@ -1,6 +1,16 @@
 # Taxo — стан продукту
 
-**Актуально 07.12.2026:** Stable/Latest — **v10.28-r3**, exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 assets, prerelease=false, GitHub Latest. Current Test — **v10.28-r10**, exact source `19d4ce48f0bfd5df5a71e6eb5fef955a8b4d92eb`, 8 assets, prerelease=true; START 1944/1944 + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; publisher #47789161383 SUCCESS.
+**Актуально 07.12.2026:** Stable/Latest — **v10.28-r3**, exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 assets, prerelease=false, GitHub Latest. Current Test — **v10.29-r1**, exact source `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 8 assets, prerelease=true; START **1949/1949 PASS** + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; publisher #47823128673 SUCCESS.
+
+## 10.29-r1 — відновлення основної навігації
+- Owner-reported regression from r6/r7 repaired.
+- Direct **Табель обліку / Графіки / Звіти** restored in the main sidebar.
+- Personnel **Реєстр / Планування / Табель / Звіти** remains available as an additional route.
+- r6/r7 guards inverted so hiding primary entries is now a regression failure.
+- Main-menu set explicitly compared with Stable r3: no primary section lost.
+- Exact source `f91b204013de3eed8ce475dd88cfb422e39dffdf`; 8 assets; START 1949/1949; platform/security PASS; publisher #47823128673.
+- DB/schema, plan/fact, calculations, storage/backup and official forms unchanged.
+- #164/#556 remain OPEN for wider/manual acceptance.
 
 ## 10.28-r10 — datetime interval architecture extraction
 - Issue #290 bounded behavior-preserving slice.
@@ -28,6 +38,7 @@
 - #556 лишається OPEN; #164/#290 не змішувались.
 
 ## 10.28-r7 — єдиний кадровий маршрут у меню «Розділи»
+> Historical decision superseded by 10.29-r1 after owner acceptance identified feature/navigation loss.
 - Issue #164, bounded UX navigation slice.
 - Меню «Розділи»: один canonical route **Працівники → Реєстр**.
 - Ordinary section entries **Табель** і **Графік водіїв** прибрані лише з цього меню.
@@ -37,6 +48,7 @@
 - #164 лишається OPEN; #556 і #290 не змішувались.
 
 ## 10.28-r6 — один верхньорівневий кадровий вхід
+> Historical decision superseded by 10.29-r1; hiding direct Timesheet/Schedules/Reports is no longer the active contract.
 - Issue #164, bounded UX navigation slice.
 - Один видимий верхньорівневий «Працівники».
 - Усередині: Реєстр / Планування / Табель / Звіти; графік водіїв через Працівники → Планування.
