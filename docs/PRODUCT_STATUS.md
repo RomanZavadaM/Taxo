@@ -39,6 +39,8 @@
 
 ## 10.28-r7 — єдиний кадровий маршрут у меню «Розділи»
 > Historical decision superseded by 10.29-r1 after owner acceptance identified feature/navigation loss.
+
+> **Stable assets:** після release-maintenance опубліковані файли 10.29-r1 мають чисті назви без `candidate`; version/tag/exact product source незмінні, 7 ZIP/EXE assets не перебудовувались і зберегли ID/SHA-256, checksum-маніфест оновлено під нові filenames.
 - Issue #164, bounded UX navigation slice.
 - Меню «Розділи»: один canonical route **Працівники → Реєстр**.
 - Ordinary section entries **Табель** і **Графік водіїв** прибрані лише з цього меню.
@@ -73,14 +75,15 @@
 - Stable/Latest лишається v10.28-r3; r4 — Test prerelease.
 
 ## Версії
-- **Stable / Latest:** [v10.28-r3](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r3)
-- exact immutable source: `18a3109524e5ca935d05e89f65baf6f9171d1747`
-- 8 canonical assets; IDs/SHA-256 не змінені під час promotion
-- exact-source START **1912/1912 PASS**
-- Windows / Windows 7 / macOS Intel+ARM — SUCCESS
-- Windows/Win7 Defender + post-scan integrity — PASS
-- **Previous Stable / rollback:** [v10.27-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4)
-- Previous Test: v10.28-r2
+- **Stable / Latest:** [v10.29-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r1)
+- exact immutable product source: `f91b204013de3eed8ce475dd88cfb422e39dffdf`
+- 8 canonical assets; Stable filenames очищені від службового `candidate`
+- 7 ZIP/EXE assets зберегли ті самі asset ID і SHA-256; перебудови не було
+- `SHA256SUMS_v10_29_r1.txt` оновлений тільки через зміну filenames
+- exact-source START **1949/1949 PASS**
+- Windows / Windows 7 / macOS Intel+ARM — SUCCESS; Defender/integrity — PASS
+- **Previous Stable / rollback:** [v10.28-r3](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r3)
+- Новішого Current Test після Stable 10.29-r1 немає.
 
 ## Поточний функціональний стан
 
