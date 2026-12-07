@@ -20,7 +20,7 @@ class TestTaxo1028R6PersonnelNavigation(unittest.TestCase):
             or 'APP_VERSION = "10.28-r8"' in MAIN
             or 'APP_VERSION = "10.28-r10"' in MAIN
         )
-        self.assertIn(FULL_CURRENT, ("10.28-r6", "10.28-r7", "10.28-r8", "10.28-r9"))
+        self.assertIn(FULL_CURRENT, ("10.28-r6", "10.28-r7", "10.28-r8", "10.28-r10"))
         self.assertEqual(STABLE_CURRENT, "10.28-r3")
 
     def test_visible_shell_collapses_duplicate_personnel_routes(self):

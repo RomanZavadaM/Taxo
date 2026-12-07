@@ -44,7 +44,7 @@ class CorrespondenceControlR6Tests(unittest.TestCase):
         )
         self.assertEqual(
             (root / ".release" / "full-current").read_text("utf-8"),
-            "10.28-r9\n",
+            "10.28-r10\n",
         )
 
     def test_correspondence_routes_are_complete_and_runtime_mapped(self):
