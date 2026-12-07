@@ -4,7 +4,6 @@
 > **版本状态 — 2026-12-07：** **Stable/Latest = v10.29-r1**，exact product source `f91b204013de3eed8ce475dd88cfb422e39dffdf`，保持相同的 8 个 canonical assets。START **1949/1949 PASS**，Windows/Windows 7/macOS Intel+ARM SUCCESS，Defender/integrity PASS。Test publisher #47823128673 与 Stable promotion publisher #47826029577 均 SUCCESS；promotion 未 rebuild、未移动 tag，并复用同一 tag/source/assets。Previous Stable / rollback 为 **v10.28-r3**。r1 恢复顶层直接入口 **工时表 / 排班 / 报表**，同时保留 **员工 → 登记 / 计划 / 工时表 / 报表**作为附加路径。DB/schema、plan/fact、storage/backup 和官方表单均未改变。Issues #164/#556 继续 OPEN，用于更广泛的人工 UX 验收。
 <!-- TAXO_RELEASE_STATE_END -->
 
-## Current Test 10.28-r8 — 小 viewport 下的车辆文档报表
 
 在 **“车辆文档状态”** 窗口中，日期、两个筛选器、摘要和操作现在分别占用独立行，因此在 deterministic Tk 900×540 stress viewport 中已确认的控件仍可访问。报表数据、文档到期规则、PDF/XLSX 内容、文件名 helper 和 storage 均未改变；#556 继续保持开放，用于实体 DPI 和更广泛的手动 UI 验收。
 
@@ -48,7 +47,7 @@ Taxo 建议 `<原名称>_копія-для-редагування.docx`；如果
 ## Prepared PDF 文件名 — 10.28-r2
 对于受控 prepared-document PDF 副本，Taxo 建议使用 `<标题>_YYYY-MM-DD_HH-MM-SS_редакція-N.pdf`。旧时间无法读取时使用 `дата-невідома`。内部文档 ID 不再显示，PDF 内容和 provenance 不变。
 
-## Stable 10.28-r3 — 更新
+## Stable 10.29-r1 — 更新
 
 - Stable / Latest 为 **v10.28-r3**，exact product source 为 `18a3109524e5ca935d05e89f65baf6f9171d1747`，共有 8 个已验证 assets。
 - 相比 v10.27-r4，r1/r2 让已准备 DOCX/PDF 的建议文件名更易读并移除内部 ID；r3 仅做架构调整，将 route schedule/time helpers 移到 `src/taxo/route_schedule.py`。
