@@ -18,8 +18,14 @@ class StableAssetNamingMaintenanceTests(unittest.TestCase):
         self.assertIn('candidate_assets=(', WORKFLOW)
         self.assertIn('stable_assets=(', WORKFLOW)
         self.assertIn('--method PATCH "repos/${GITHUB_REPOSITORY}/releases/assets/${old_id}"', WORKFLOW)
-        self.assertIn('test "$(jq -r '.id' <<< "${response}")" = "${old_id}"', WORKFLOW)
-        self.assertIn('test "$(jq -r '.digest // empty' <<< "${response}")" = "${old_digest}"', WORKFLOW)
+        self.assertIn(
+            "test \"$(jq -r '.id' <<< \"${response}\")\" = \"${old_id}\"",
+            WORKFLOW,
+        )
+        self.assertIn(
+            "test \"$(jq -r '.digest // empty' <<< \"${response}\")\" = \"${old_digest}\"",
+            WORKFLOW,
+        )
         self.assertIn('contains("_candidate_")', WORKFLOW)
 
     def test_stable_checksum_manifest_is_regenerated_for_clean_names(self):
