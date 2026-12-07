@@ -70,7 +70,7 @@ class VehicleDocumentReportSmallViewportProbeTests(TestCase):
         )
         self.assertEqual(
             (root / ".release" / "stable-current").read_text("utf-8"),
-            "10.28-r3\n",
+            "10.29-r1\n",
         )
 
     def test_controls_fit_900x540_under_large_tk_scaling(self):
