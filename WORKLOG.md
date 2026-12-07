@@ -3050,3 +3050,16 @@
 - Markers: stable `10.29-r1`; full `10.29-r1`.
 - Previous Stable / rollback: `v10.28-r3`.
 - Final Stable multilingual docs/recovery synchronization follows; no new product revision starts before closeout.
+
+
+## 2026-12-07 — Recovery 10.29-r1 Stable public close marker
+
+- Final post-promotion multilingual docs PR #888 merged as `88b5a0233ba9c4c9a552cccd7a207775a4a75b46`.
+- Created new separate Google Drive checkpoint `54_CURRENT_DOCS_2026-12-07_10.29-r1_STABLE`, folder `1EjA5qnl9gogYVl1HAyDHQreelR-9OI0S`; historical #53 was not modified.
+- #54 contains exactly 10 standard recovery documents.
+- First full source-vs-Drive read-back passed **10/10** against public Stable docs source `88b5a0233ba9c4c9a552cccd7a207775a4a75b46` and private TAXO_PROFILE.
+- First-pass counts: TAXO_PROFILE 199/199; HANDOFF 25/25; PROJECT_STATE 376/376; WORKLOG 2421/2421; CHECKPOINT 24/24; RELEASE_INDEX 120/120; PRODUCT_STATUS 263/263; START_HERE 89/89; README 232/232; DOCUMENT_STORAGE_AND_AI_CLASSIFICATION 274/274.
+- Private profile recorded the checkpoint as `31c7931db9b8fb0d3e79e75b50e1f803c012a92b`; TAXO_PROFILE was refreshed in the same #54 folder.
+- That refresh produced a single trailing "." Google Docs artifact. It was detected by read-back, removed explicitly, and TAXO_PROFILE then matched **227/227 exact**.
+- This public checkpoint marks recovery **CLOSED / COMPLETE**. Required post-marker same-folder refresh and full 10/10 read-back are final mirror evidence only and do not reopen recovery.
+- Stable/Latest remains v10.29-r1; exact product source/tag/8 assets unchanged; no 10.29-r2 product work started.
