@@ -18,10 +18,11 @@
 
 ## Актуальний стан
 
-- **Stable/Latest:** [10.29-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r1), exact source `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 8 unchanged assets, prerelease=false, GitHub Latest.
+- **Stable/Latest:** [10.29-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r1), exact source `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 8 assets, prerelease=false, GitHub Latest.
+- **Stable asset-name maintenance:** PR #890 / publisher #47853783486; clean `Taxo_v10_29_r1_...` filenames, 7 package assets unchanged by ID/SHA-256, checksum manifest regenerated only for filename entries.
 - **Promotion:** PR #829 → `628720b4567133e53ea97a3f184a0cf1fbc8c617`; publisher #47406626938 SUCCESS; existing tag/product source/assets reused without rebuild.
 - **Exact product proof:** START 1912/1912 PASS; Windows/Win7/macOS Intel/ARM SUCCESS; Defender/integrity PASS.
-- **Previous Stable / rollback:** [10.28-r3](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4).
+- **Previous Stable / rollback:** [10.28-r3](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r3).
 - **Promotion proof:** Stable publisher #47826029577 SUCCESS; same tag/source/8 assets reused, no rebuild/tag move.
 
 - [Поточний стан](../../PROJECT_STATE.md)
