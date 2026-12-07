@@ -3,7 +3,6 @@
 <!-- TAXO_RELEASE_STATE_START -->
 > **Стан релізів — 07.12.2026:** **Stable/Latest = v10.29-r1**, exact product source `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 8 незмінних canonical assets. START **1949/1949 PASS**; Windows/Windows 7/macOS Intel+ARM — SUCCESS; Defender/integrity — PASS. Test publisher #47823128673 і Stable promotion publisher #47826029577 — SUCCESS; promotion перевикористав той самий tag/source/assets без rebuild або tag move. Попередній Stable / rollback — **v10.28-r3**. r1 повертає прямі **«Табель обліку» / «Графіки» / «Звіти»**, зберігаючи **Працівники → Реєстр / Планування / Табель / Звіти** як додатковий шлях. DB/schema, plan/fact, storage/backup та офіційні форми не змінені. Issues #164/#556 лишаються OPEN для ширшого/manual UX acceptance.
 <!-- TAXO_RELEASE_STATE_END -->
-> **Актуально 05.12.2026:** Stable/Latest — **10.28-r3**, exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 assets, prerelease=false, GitHub Latest. Current Test — **v10.28-r8**, exact source `1c033aaacb8f725de4b4c70b57b6499303db5765`, 8 assets, prerelease=true; START 1931/1931 + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; publisher #47681414488 SUCCESS.
 
 
 > **r10 / architecture:** якщо проблема з'явилася саме у введенні або збереженні одометра/пробігу шляхівки, зафіксуйте введені значення, очікуваний результат і версію. r10 не змінює schema або бізнес-правила; це допомагає відрізнити regression extraction від старої проблеми даних.
@@ -12,7 +11,7 @@
 
 ## DOCX відображається інакше, ніж PDF
 
-У Stable 10.28-r3 Word отримує ті самі реквізити та таблиці, що й PDF, однак інший шрифт або Word-сумісний редактор може змінювати перенесення рядків і сторінок. Для точного друку використовуйте PDF/JPG. У вікні наказу «Перегляд DOCX» відкриває PDF, якщо він є, або оригінал DOCX у системній програмі.
+У Stable 10.29-r1 Word отримує ті самі реквізити та таблиці, що й PDF, однак інший шрифт або Word-сумісний редактор може змінювати перенесення рядків і сторінок. Для точного друку використовуйте PDF/JPG. У вікні наказу «Перегляд DOCX» відкриває PDF, якщо він є, або оригінал DOCX у системній програмі.
 
 ## Помилка завантаження файлу через ChatGPT
 
@@ -84,9 +83,9 @@
 
 Якщо сортування не спрацьовує, переконайтеся, що натискаєте заголовок стовпця в робочих таблицях СТОІР або військового обліку. Після «Оновити» перевірте вибраний рядок. Якщо вікно або елемент не вміщується при масштабуванні Windows 125/150%, зафіксуйте масштаб і розділ — спеціалізована DPI-перевірка ще триває.
 
-## Stable 10.28-r3 — що важливо після оновлення
+## Stable 10.29-r1 — що важливо після оновлення
 
-- Stable/Latest — **v10.28-r3**, exact product source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 перевірених assets.
+- Stable/Latest — **v10.29-r1**, exact product source `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 8 перевірених assets.
 - Порівняно з v10.27-r4, r1/r2 дають читабельні suggested filename підготовлених DOCX/PDF без внутрішніх ID; r3 лише переносить route schedule/time helpers у `src/taxo/route_schedule.py`.
 - r3 не змінює UI/business behavior, DB/schema, plan/fact, workspace/storage, файли користувача чи офіційні українські вихідні форми.
 - Дані workspace лишаються поза release. Перед оновленням зробіть backup; міграція даних для 10.28-r3 не потрібна.

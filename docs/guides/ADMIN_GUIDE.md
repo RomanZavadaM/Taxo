@@ -1,14 +1,13 @@
-# Адміністрування, робоче сховище і резервні копії — Taxo Stable 10.28-r3
+# Адміністрування, робоче сховище і резервні копії — Taxo Stable 10.29-r1
 
 <!-- TAXO_RELEASE_STATE_START -->
 > **Стан релізів — 07.12.2026:** **Stable/Latest = v10.29-r1**, exact product source `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 8 незмінних canonical assets. START **1949/1949 PASS**; Windows/Windows 7/macOS Intel+ARM — SUCCESS; Defender/integrity — PASS. Test publisher #47823128673 і Stable promotion publisher #47826029577 — SUCCESS; promotion перевикористав той самий tag/source/assets без rebuild або tag move. Попередній Stable / rollback — **v10.28-r3**. r1 повертає прямі **«Табель обліку» / «Графіки» / «Звіти»**, зберігаючи **Працівники → Реєстр / Планування / Табель / Звіти** як додатковий шлях. DB/schema, plan/fact, storage/backup та офіційні форми не змінені. Issues #164/#556 лишаються OPEN для ширшого/manual UX acceptance.
 <!-- TAXO_RELEASE_STATE_END -->
 
-> **Актуально 05.12.2026:** Stable/Latest — **10.28-r3**, exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 assets, prerelease=false, GitHub Latest. Current Test — **v10.28-r8**, exact source `1c033aaacb8f725de4b4c70b57b6499303db5765`, 8 assets, prerelease=true; START 1931/1931 + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; publisher #47681414488 SUCCESS.
 >
 > Runtime UI та Windows/Windows 7 installer підтримують uk/en/de/es/fr/ko/ja/zh-CN. Українська лишається канонічною мовою persisted business values; локалізація є display-only.
 
-> **Stable 10.28-r3:** користувацька логіка storage/backup цього розділу не змінювалася. Захист редагування учасників наказу, доданий у 10.27-r4, збережений; документні можливості та backup/restore без змін.
+> **Stable 10.29-r1:** користувацька логіка storage/backup цього розділу не змінювалася. Захист редагування учасників наказу, доданий у 10.27-r4, збережений; документні можливості та backup/restore без змін.
 
 
 ### r9: документи заявки також не створюють другого сховища
@@ -121,9 +120,9 @@ Taxo відокремлює програму від робочих даних. �
 
 Поточний Stable 10.28-r3 має 8 canonical release assets; робочі дані не входять у реліз. Перевірте відновлення сховища готових документів, історії сканів/паперового підпису та логічних папок. Current Test — v10.28-r8; Stable/Latest лишається v10.28-r3, а 10.27-r4 — rollback checkpoint.
 
-## Stable 10.28-r3 — що важливо після оновлення
+## Stable 10.29-r1 — що важливо після оновлення
 
-- Stable/Latest — **v10.28-r3**, exact product source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 перевірених assets.
+- Stable/Latest — **v10.29-r1**, exact product source `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 8 перевірених assets.
 - Порівняно з v10.27-r4, r1/r2 дають читабельні suggested filename підготовлених DOCX/PDF без внутрішніх ID; r3 лише переносить route schedule/time helpers у `src/taxo/route_schedule.py`.
 - r3 не змінює UI/business behavior, DB/schema, plan/fact, workspace/storage, файли користувача чи офіційні українські вихідні форми.
 - Дані workspace лишаються поза release. Перед оновленням зробіть backup; міграція даних для 10.28-r3 не потрібна.
