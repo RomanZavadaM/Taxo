@@ -1,7 +1,7 @@
 # Taxo — Produktstatus
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **Release-Stand — 07.12.2026:** Stable/Latest ist **v10.28-r3**. Current Test ist **v10.29-r1**, exakte Produktquelle `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 8 Assets; exact-source START **1949/1949 PASS**, Windows/Windows 7/macOS Intel+ARM SUCCESS, Defender/Integrität PASS; Publisher #47823128673 SUCCESS. r1 behebt die in 10.28-r6/r7 eingeführte Navigationsregression: die direkten Hauptpunkte **Zeiterfassung**, **Dienstpläne** und **Berichte** sind wieder vorhanden. **Mitarbeiter → Register / Planung / Zeiterfassung / Berichte** bleibt als zusätzlicher Weg erhalten. Regressionstests verlangen jetzt ausdrücklich die Hauptzugänge. DB/Schema, Plan/Ist, Storage/Backup und offizielle Formulare bleiben unverändert. Issues #164/#556 bleiben für den breiteren UX-/manuellen Abnahmerahmen OPEN.
+> **Release-Stand — 07.12.2026:** **Stable/Latest = v10.29-r1**, exakte Produktquelle `f91b204013de3eed8ce475dd88cfb422e39dffdf`, mit denselben 8 kanonischen Assets. START **1949/1949 PASS**; Windows/Windows 7/macOS Intel+ARM SUCCESS; Defender/Integrität PASS. Test-Publisher #47823128673 und Stable-Promotion-Publisher #47826029577 waren erfolgreich; Promotion verwendete denselben Tag, dieselbe Quelle und dieselben Assets ohne Neubau oder Tag-Verschiebung. Vorheriger Stable / Rollback: **v10.28-r3**. r1 stellt direkte Zugänge **Zeiterfassung / Dienstpläne / Berichte** wieder her und behält **Mitarbeiter → Register / Planung / Zeiterfassung / Berichte** als zusätzlichen Weg. DB/Schema, Plan/Ist, Storage/Backup und offizielle Formulare bleiben unverändert. Issues #164/#556 bleiben für breitere/manuelle UX-Abnahme OPEN.
 <!-- TAXO_RELEASE_STATE_END -->
 
 ## 10.28-r9 — Architektur der Arbeitssegmente
@@ -19,7 +19,7 @@
 - Inhalte/Berechnungen, DB/Schema, Plan/Ist, Storage/Backup, Dateinamen-Helfer und Navigationsrouten bleiben unverändert.
 - Stable/Latest bleibt v10.28-r3; r5 ist Current Test.
 
-**Stable / Latest:** 10.28-r3, exakte Quelle `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 unveränderte Assets, prerelease=false, GitHub Latest; Promotion #47406626938 SUCCESS. **Current Test:** v10.28-r9, exakte Quelle `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`, 8 Assets, prerelease=true; START 1938/1938 + Plattform-/Security-Gates PASS; Publisher #47690626094 SUCCESS.
+**Stable / Latest:** **10.29-r1**, exakte Quelle `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 8 unveränderte Assets, prerelease=false, GitHub Latest; Stable-Promotion #47826029577 SUCCESS. **Vorheriger Stable / Rollback:** 10.28-r3.
 
 ## 10.28-r4 — Architektur der Dauerwerte
 - Sieben Hilfsfunktionen für Dauerwerte wurden aus `main.py` nach `src/taxo/duration_values.py` verschoben.

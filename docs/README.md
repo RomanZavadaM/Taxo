@@ -2,8 +2,8 @@
 
 ## Актуальний стан — 07.12.2026
 
-- **Stable / Latest:** 10.28-r3, exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 assets, prerelease=false, GitHub Latest.
-- **Current Test:** 10.29-r1, exact source `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 8 assets, prerelease=true; START **1949/1949 PASS** + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; publisher #47823128673 SUCCESS.
+- **Stable / Latest:** **10.29-r1**, exact source `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 8 unchanged assets, prerelease=false, GitHub Latest; START **1949/1949 PASS** + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; Stable publisher #47826029577 SUCCESS.
+- **Previous Stable / rollback:** 10.28-r3, exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`.
 - r1 — owner-reported navigation regression repair: direct **Табель обліку / Графіки / Звіти** restored; Personnel local navigation preserved; regression tests now require primary routes.
 - explicit menu comparison against Stable r3 found no missing primary section.
 - r10/r9/r4/r3 remain historical Issue #290 architecture slices; their behavior/data boundaries are unchanged.
@@ -33,7 +33,7 @@
 - [HANDOFF_CURRENT](../HANDOFF_CURRENT.md)
 - [PROJECT_STATE](../PROJECT_STATE.md)
 - [Release index](releases/RELEASE_INDEX.md)
-- [Release notes 10.29-r1 — Current Test](releases/RELEASE_NOTES_v10.29-r1.md)
+- [Release notes 10.29-r1 — Stable](releases/RELEASE_NOTES_v10.29-r1.md)
 - [Release notes 10.28-r10 — historical Test](releases/RELEASE_NOTES_v10.28-r10.md)
 - [Release notes 10.28-r7 — Test](releases/RELEASE_NOTES_v10.28-r7.md)
 - [Release notes 10.28-r6 — historical Test](releases/RELEASE_NOTES_v10.28-r6.md)

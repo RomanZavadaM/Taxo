@@ -1,7 +1,7 @@
 # Taxo — état du produit
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **État des versions — 07.12.2026 :** Stable/Latest reste **v10.28-r3**. Current Test est **v10.29-r1**, source exacte `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 8 assets ; START exact-source **1949/1949 PASS**, Windows/Windows 7/macOS Intel+ARM SUCCESS, Defender/intégrité PASS ; publisher #47823128673 SUCCESS. r1 corrige la régression de navigation introduite en 10.28-r6/r7 : les accès principaux directs **Feuille de temps**, **Plannings** et **Rapports** sont rétablis. **Employés → Registre / Planification / Feuille de temps / Rapports** reste un chemin supplémentaire. Les tests de régression exigent désormais la présence de ces accès principaux. DB/schéma, plan/fact, storage/backup et formulaires officiels restent inchangés. Issues #164/#556 restent OPEN pour l’acceptation UX/manuelle plus large.
+> **État des versions — 07.12.2026 :** **Stable/Latest = v10.29-r1**, source exacte `f91b204013de3eed8ce475dd88cfb422e39dffdf`, avec les mêmes 8 assets canoniques. START **1949/1949 PASS** ; Windows/Windows 7/macOS Intel+ARM SUCCESS ; Defender/intégrité PASS. Le publisher Test #47823128673 et le publisher de promotion Stable #47826029577 ont réussi ; la promotion a réutilisé le même tag, la même source et les mêmes assets sans rebuild ni déplacement du tag. Stable précédent / rollback : **v10.28-r3**. r1 rétablit les accès directs **Feuille de temps / Plannings / Rapports** tout en conservant **Employés → Registre / Planification / Feuille de temps / Rapports** comme chemin supplémentaire. DB/schéma, plan/fact, storage/backup et formulaires officiels restent inchangés. Issues #164/#556 restent OPEN pour une validation UX/manuelle plus large.
 <!-- TAXO_RELEASE_STATE_END -->
 
 ## 10.28-r9 — architecture des segments de travail
@@ -19,7 +19,7 @@
 - Contenu/calculs, DB/schéma, plan/fact, storage/backup, helpers de nom et routes de navigation restent inchangés.
 - Stable/Latest reste v10.28-r3 ; r5 est Current Test.
 
-**Stable / Latest :** 10.28-r3, source exacte `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 assets inchangés, prerelease=false, GitHub Latest ; promotion #47406626938 SUCCESS. **Current Test :** v10.28-r9, source exacte `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`, 8 assets, prerelease=true ; START 1938/1938 + contrôles plateforme/sécurité PASS ; publisher #47690626094 SUCCESS.
+**Stable / Latest :** **10.29-r1**, source exacte `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 8 assets inchangés, prerelease=false, GitHub Latest ; promotion Stable #47826029577 SUCCESS. **Stable précédent / rollback :** 10.28-r3.
 
 ## 10.28-r4 — architecture des durées
 - Sept helpers de durée ont été déplacés de `main.py` vers `src/taxo/duration_values.py`.

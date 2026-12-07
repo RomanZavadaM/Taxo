@@ -1,10 +1,10 @@
 # PROJECT_STATE — Taxo
 
-**Підтверджено 07.12.2026: Stable/Latest = v10.28-r3; Current Test = v10.29-r1. Owner requested Stable promotion after documentation sync.**
+**Підтверджено 07.12.2026: Stable/Latest = v10.29-r1. Stable promotion COMPLETE; previous Stable / rollback = v10.28-r3.**
 
-## Current Test 10.29-r1
+## Stable/Latest 10.29-r1
 - exact immutable product source: `f91b204013de3eed8ce475dd88cfb422e39dffdf`;
-- 8 canonical assets; prerelease=true; draft=false;
+- 8 canonical assets; prerelease=false; draft=false; GitHub Latest;
 - START #47821912050 — **1949/1949 PASS**;
 - Windows #47821911996 / Win7 #47821912169 / macOS #47821911955 — SUCCESS;
 - Windows/Win7 Defender + post-scan integrity — PASS;
@@ -12,8 +12,9 @@
 - product PR #883 repaired the r6/r7 navigation regression; candidate PR #884 finalized 10.29-r1;
 - direct primary routes **Табель обліку / Графіки / Звіти** restored; Personnel internal routes preserved;
 - critical main-menu set equals Stable r3: no primary section lost;
-- `.release/full-current = 10.29-r1`; `.release/stable-current = 10.28-r3`;
+- `.release/full-current = 10.29-r1`; `.release/stable-current = 10.29-r1`;
 - Issues #164/#556 remain OPEN for wider/manual acceptance.
+- Stable PR #887 → `d2d605f9af3af9a4ad857c141b21e8df6d9069a9`; promotion publisher #47826029577 SUCCESS; existing tag/source/8 assets reused without rebuild or tag move.
 
 ### r1 boundary
 No DB/schema, plan/fact, timesheet calculations, schedule data, storage/backup or official-form change.
@@ -53,7 +54,7 @@ No DB/schema, plan/fact, timesheet calculations, schedule data, storage/backup o
 - Public #874/#875; Drive checkpoint #52; final full source-vs-Drive read-back **10/10 PASS**.
 - Exact r9 product source `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`; 8 assets; publisher #47690626094 SUCCESS.
 
-## Поточний Stable
+## Previous Stable / rollback
 - `v10.28-r3`
 - exact immutable product source: `18a3109524e5ca935d05e89f65baf6f9171d1747`
 - 8 canonical assets; IDs/SHA-256 reused from verified Test

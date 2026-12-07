@@ -1,8 +1,8 @@
 # Збереження, класифікація та AI-сортування документів Taxo
 
-**Актуально 07.12.2026:** Stable/Latest — **10.28-r3**; Current Test — **10.29-r1** (`f91b204013de3eed8ce475dd88cfb422e39dffdf`, 8 assets, prerelease=true; START 1949/1949 + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; publisher #47823128673 SUCCESS). r1 змінює лише навігаційну досяжність і **не змінює document/storage model**: source families, ownership, integrity, backup/restore та ANALYZE → PROPOSE → REVIEW → explicit APPLY лишаються чинними.
+**Актуально 07.12.2026:** **Stable/Latest = 10.29-r1**, exact product source `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 8 unchanged assets; START 1949/1949 + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; Stable publisher #47826029577 SUCCESS. r1 змінює лише навігаційну досяжність і **не змінює document/storage model**: source families, ownership, integrity, backup/restore та ANALYZE → PROPOSE → REVIEW → explicit APPLY лишаються чинними.
 
-> **Stable 10.28-r3:** storage/document model не змінювався у 10.28-r1/r2/r3. Захист редагування учасників наказу, доданий у 10.27-r4, збережений. Issue #289 лишається completed; source families r5–r9 і всі правила ANALYZE → PROPOSE → REVIEW → explicit APPLY чинні.
+> **Previous Stable / rollback 10.28-r3:** storage/document model не змінювався у 10.28-r1/r2/r3. Захист редагування учасників наказу, доданий у 10.27-r4, збережений. Issue #289 лишається completed; source families r5–r9 і всі правила ANALYZE → PROPOSE → REVIEW → explicit APPLY чинні.
 
 **Нормативний документ.** Мета — зробити бібліотеку Taxo придатною не лише для ручної роботи, а й для безпечного розбору та впорядкування вже існуючої бази документів за допомогою ШІ.
 

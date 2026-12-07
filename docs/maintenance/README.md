@@ -18,11 +18,11 @@
 
 ## Актуальний стан
 
-- **Stable/Latest:** [10.28-r3](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r3), exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 unchanged canonical assets, prerelease=false, GitHub Latest.
+- **Stable/Latest:** [10.29-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r1), exact source `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 8 unchanged assets, prerelease=false, GitHub Latest.
 - **Promotion:** PR #829 → `628720b4567133e53ea97a3f184a0cf1fbc8c617`; publisher #47406626938 SUCCESS; existing tag/product source/assets reused without rebuild.
 - **Exact product proof:** START 1912/1912 PASS; Windows/Win7/macOS Intel/ARM SUCCESS; Defender/integrity PASS.
-- **Previous Stable / rollback:** [10.27-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4).
-- **Current Test:** [10.29-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r1), exact source `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 8 assets, prerelease=true; START 1949/1949 + platform/security PASS; publisher #47823128673 SUCCESS.
+- **Previous Stable / rollback:** [10.28-r3](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.27-r4).
+- **Promotion proof:** Stable publisher #47826029577 SUCCESS; same tag/source/8 assets reused, no rebuild/tag move.
 
 - [Поточний стан](../../PROJECT_STATE.md)
 - [Поточна контрольна точка](CHECKPOINT_CURRENT.md)
@@ -37,7 +37,7 @@
 
 r10 виніс одометр/пробіг шляхівки у `waybill_odometer.py`; 10.27-r1 — форматування дати/часу в `waybill_datetime.py`; 10.27-r2 — helpers періоду підтвердження діяльності в `attestation_period.py`; 10.28-r3 — route schedule у `route_schedule.py`; 10.28-r4 — duration helpers у `duration_values.py`; 10.28-r9 — 12 pure worklog-segment helpers у `worklog_segments.py`; 10.28-r10 — два pure datetime interval helpers у `datetime_intervals.py`. Поточний r10 `main.py`: **15 141** рядок; compatibility збережено import/re-export.
 
-Issue #290 лишається OPEN для наступних малих behavior-preserving extraction після повного recovery. Issue #289 завершений; Stable/Latest = 10.28-r3.
+Issue #290 лишається OPEN для наступних малих behavior-preserving extraction після повного recovery. Issue #289 завершений; Stable/Latest = 10.29-r1.
 
 Історичні аудити не переписувати заднім числом; актуальний стан — у CHECKPOINT_CURRENT/PROJECT_STATE.
 

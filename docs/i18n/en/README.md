@@ -1,7 +1,7 @@
 # Taxo documentation — English
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **Release state — 2026-12-07:** Stable/Latest is **v10.28-r3**. Current Test is **v10.29-r1**, exact product source `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 8 assets; exact-source START **1949/1949 PASS**, Windows/Windows 7/macOS Intel+ARM SUCCESS, Defender/integrity PASS; publisher #47823128673 SUCCESS. r1 fixes the navigation regression introduced in 10.28-r6/r7: direct top-level **Timesheet**, **Schedules**, and **Reports** entries are restored. **Employees → Registry / Planning / Timesheet / Reports** remains as an additional route. Regression guards now require the primary entries to stay present. DB/schema, plan/fact, storage/backup and official forms are unchanged. Issues #164/#556 remain OPEN for wider UX/manual acceptance.
+> **Release state — 2026-12-07:** **Stable/Latest = v10.29-r1**, exact product source `f91b204013de3eed8ce475dd88cfb422e39dffdf`, with the same 8 canonical assets. START **1949/1949 PASS**; Windows/Windows 7/macOS Intel+ARM SUCCESS; Defender/integrity PASS. Test publisher #47823128673 and Stable promotion publisher #47826029577 both succeeded; promotion reused the same tag/source/assets with no rebuild or tag move. Previous Stable / rollback is **v10.28-r3**. r1 restores direct **Timesheet / Schedules / Reports** entries while keeping **Employees → Registry / Planning / Timesheet / Reports** as an additional route. DB/schema, plan/fact, storage/backup and official forms are unchanged. Issues #164/#556 remain OPEN for broader/manual UX acceptance.
 <!-- TAXO_RELEASE_STATE_END -->
 
 This tree is the current English documentation for Taxo. The canonical business-data language is Ukrainian; localization changes display text only.
@@ -11,8 +11,8 @@ This tree is the current English documentation for Taxo. The canonical business-
 - r3 is an architecture-only Issue #290 slice: route-schedule/time helpers moved to `src/taxo/route_schedule.py`; `main.py` 15,580 → 15,473; behavior, DB/schema and storage are unchanged.
 
 ## Current release state
-- **Stable / Latest:** 10.28-r3, exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 unchanged assets, prerelease=false, GitHub Latest; promotion #47406626938 SUCCESS.
-- **Current Test:** v10.28-r9, exact source `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`, 8 assets, prerelease=true; START 1938/1938 + platform/security PASS; publisher #47690626094 SUCCESS.
+- **Stable / Latest:** **10.29-r1**, exact source `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 8 unchanged assets, prerelease=false, GitHub Latest; Stable promotion #47826029577 SUCCESS.
+- **Previous Stable / rollback:** 10.28-r3.
 - r1 removes internal snapshot ID from the prepared-DOCX suggested filename and uses readable timestamp + edit revision.
 - Issue #164 remains open for the broader UX/report-naming program; Issue #556 remains open for manual DPI/navigation acceptance.
 - Previous Test: 10.28-r2.

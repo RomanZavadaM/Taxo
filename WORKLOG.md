@@ -3035,3 +3035,18 @@
 - Publisher PR #885 merged as `d7f33788918e777e4abf74c412effe7558a91feb`; publisher #47823128673 SUCCESS.
 - Release `v10.29-r1`: exact target `f91b204013de3eed8ce475dd88cfb422e39dffdf`, exactly 8 canonical assets, prerelease=true, draft=false.
 - Stable/Latest remains v10.28-r3 until the owner-requested promotion after multilingual documentation synchronization.
+
+
+## 2026-12-07 — Taxo 10.29-r1 promoted to Stable/Latest
+
+- Owner explicitly requested Stable promotion after completing tests, interface-loss audit and multilingual documentation.
+- Stable PR #887 changed only release boundary inputs: stable marker, publisher comments, Stable release-note record and 31 dependent stable-marker guards; no product/UI/business code.
+- PR #887 protected gate: START #47824962273 SUCCESS; Windows #47824962068 SUCCESS; Win7 #47824962342 SUCCESS; macOS #47824962198 Intel+ARM SUCCESS; Windows/Win7 Defender + integrity PASS.
+- PR #887 merged as `d2d605f9af3af9a4ad857c141b21e8df6d9069a9`.
+- Stable publisher #47826029577 SUCCESS; “Promote existing current release to stable” executed. Exact-source checkout/build/download/new release steps were skipped.
+- `v10.29-r1` is now prerelease=false, draft=false and GitHub Latest.
+- Tag target remains `f91b204013de3eed8ce475dd88cfb422e39dffdf`.
+- Exactly 8 existing assets retained with the same IDs and SHA-256 digests; no rebuild and no tag move.
+- Markers: stable `10.29-r1`; full `10.29-r1`.
+- Previous Stable / rollback: `v10.28-r3`.
+- Final Stable multilingual docs/recovery synchronization follows; no new product revision starts before closeout.

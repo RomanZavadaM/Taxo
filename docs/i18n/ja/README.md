@@ -1,7 +1,7 @@
 # Taxo ドキュメント — 日本語
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **リリース状態 — 2026-12-07:** Stable/Latest は **v10.28-r3**。Current Test は **v10.29-r1**、exact product source `f91b204013de3eed8ce475dd88cfb422e39dffdf`、8 assets、exact-source START **1949/1949 PASS**、Windows/Windows 7/macOS Intel+ARM SUCCESS、Defender/integrity PASS、publisher #47823128673 SUCCESS。r1 は 10.28-r6/r7 で導入されたナビゲーション回帰を修正し、トップレベルの **タイムシート**、**スケジュール**、**レポート**への直接入口を復元します。**従業員 → 登録 / 計画 / タイムシート / レポート**は追加経路として維持されます。回帰テストは主要入口の存在を必須条件として確認します。DB/schema、plan/fact、storage/backup、公式帳票は変更ありません。Issues #164/#556 は広範な UX/手動受入れのため OPEN のままです。
+> **リリース状態 — 2026-12-07:** **Stable/Latest = v10.29-r1**、exact product source `f91b204013de3eed8ce475dd88cfb422e39dffdf`、同じ 8 個の canonical assets。START **1949/1949 PASS**、Windows/Windows 7/macOS Intel+ARM SUCCESS、Defender/integrity PASS。Test publisher #47823128673 と Stable promotion publisher #47826029577 はともに SUCCESS。promotion は同じ tag/source/assets を再利用し、rebuild や tag move は行っていません。Previous Stable / rollback は **v10.28-r3**。r1 はトップレベルの **タイムシート / スケジュール / レポート**への直接入口を復元し、**従業員 → 登録 / 計画 / タイムシート / レポート**も追加経路として維持します。DB/schema、plan/fact、storage/backup、公式帳票は変更ありません。Issues #164/#556 は広範な手動 UX 受入れのため OPEN のままです。
 <!-- TAXO_RELEASE_STATE_END -->
 
 このツリーは Taxo の現在の日本語ドキュメントです。業務データの正規言語はウクライナ語のままで、ローカライズは表示だけを変更します。
@@ -11,8 +11,8 @@
 - r3 は Issue #290 のアーキテクチャのみの変更です。ルートスケジュール/時間ヘルパーを `src/taxo/route_schedule.py` に移し、`main.py` は 15,580 → 15,473 行になりました。動作、DB/schema、storage は変更していません。
 
 ## 現在のリリース状態
-- **Stable / Latest:** 10.28-r3、exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`、変更なしの 8 assets、prerelease=false、GitHub Latest。promotion #47406626938 SUCCESS。
-- **Current Test:** v10.28-r8、exact source `1c033aaacb8f725de4b4c70b57b6499303db5765`、8 assets、prerelease=true。START 1931/1931 + platform/security PASS、publisher #47681414488 SUCCESS。
+- **Stable / Latest:** **10.29-r1**、exact source `f91b204013de3eed8ce475dd88cfb422e39dffdf`、変更なしの 8 assets、prerelease=false、GitHub Latest。Stable promotion #47826029577 SUCCESS。
+- **Previous Stable / rollback:** 10.28-r3。
 - r1 は準備済み DOCX の提案ファイル名から内部 snapshot ID を除き、読みやすい時刻 + 編集 revision を使用します。
 - Issue #164 は広い UX/ファイル名作業のため OPEN、Issue #556 は手動 DPI/ナビゲーション確認のため OPEN です。
 - 以前の Test: 10.28-r2.

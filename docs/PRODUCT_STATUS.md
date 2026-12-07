@@ -1,14 +1,14 @@
 # Taxo — стан продукту
 
-**Актуально 07.12.2026:** Stable/Latest — **v10.28-r3**, exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 assets, prerelease=false, GitHub Latest. Current Test — **v10.29-r1**, exact source `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 8 assets, prerelease=true; START **1949/1949 PASS** + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; publisher #47823128673 SUCCESS.
+**Актуально 07.12.2026:** **Stable/Latest — v10.29-r1**, exact source `f91b204013de3eed8ce475dd88cfb422e39dffdf`, exactly 8 unchanged assets, prerelease=false, GitHub Latest; START **1949/1949 PASS** + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; Test publisher #47823128673 and Stable promotion publisher #47826029577 SUCCESS. Previous Stable / rollback — **v10.28-r3**.
 
-## 10.29-r1 — відновлення основної навігації
+## 10.29-r1 — Stable / відновлення основної навігації
 - Owner-reported regression from r6/r7 repaired.
 - Direct **Табель обліку / Графіки / Звіти** restored in the main sidebar.
 - Personnel **Реєстр / Планування / Табель / Звіти** remains available as an additional route.
 - r6/r7 guards inverted so hiding primary entries is now a regression failure.
 - Main-menu set explicitly compared with Stable r3: no primary section lost.
-- Exact source `f91b204013de3eed8ce475dd88cfb422e39dffdf`; 8 assets; START 1949/1949; platform/security PASS; publisher #47823128673.
+- Exact source `f91b204013de3eed8ce475dd88cfb422e39dffdf`; 8 unchanged assets; START 1949/1949; platform/security PASS; Test publisher #47823128673; Stable publisher #47826029577; no rebuild/tag move.
 - DB/schema, plan/fact, calculations, storage/backup and official forms unchanged.
 - #164/#556 remain OPEN for wider/manual acceptance.
 

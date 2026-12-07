@@ -1,7 +1,7 @@
 # Переклади README Taxo
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **Стан релізів — 07.12.2026:** Stable/Latest — **v10.28-r3**. Current Test — **v10.29-r1**, exact product source `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 8 assets; exact-source START **1949/1949 PASS**, Windows/Windows 7/macOS Intel+ARM — SUCCESS, Defender/integrity — PASS; publisher #47823128673 SUCCESS. r1 виправляє регресію навігації 10.28-r6/r7: повернуто прямі верхньорівневі входи **«Табель обліку»**, **«Графіки»**, **«Звіти»**. Внутрішні **Працівники → Реєстр / Планування / Табель / Звіти** збережені як додатковий шлях. Regression guards тепер вимагають наявності основних входів. DB/schema, plan/fact, storage/backup та офіційні форми не змінені. Issues #164/#556 лишаються OPEN для ширшого UX/manual acceptance.
+> **Стан релізів — 07.12.2026:** **Stable/Latest = v10.29-r1**, exact product source `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 8 незмінних canonical assets. START **1949/1949 PASS**; Windows/Windows 7/macOS Intel+ARM — SUCCESS; Defender/integrity — PASS. Test publisher #47823128673 і Stable promotion publisher #47826029577 — SUCCESS; promotion перевикористав той самий tag/source/assets без rebuild або tag move. Попередній Stable / rollback — **v10.28-r3**. r1 повертає прямі **«Табель обліку» / «Графіки» / «Звіти»**, зберігаючи **Працівники → Реєстр / Планування / Табель / Звіти** як додатковий шлях. DB/schema, plan/fact, storage/backup та офіційні форми не змінені. Issues #164/#556 лишаються OPEN для ширшого/manual UX acceptance.
 <!-- TAXO_RELEASE_STATE_END -->
 
 Головний README і повна робоча документація Taxo ведуться українською.

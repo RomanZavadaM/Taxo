@@ -1,7 +1,7 @@
 # レポートと印刷
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **リリース状態 — 2026-12-07:** Stable/Latest は **v10.28-r3**。Current Test は **v10.29-r1**、exact product source `f91b204013de3eed8ce475dd88cfb422e39dffdf`、8 assets、exact-source START **1949/1949 PASS**、Windows/Windows 7/macOS Intel+ARM SUCCESS、Defender/integrity PASS、publisher #47823128673 SUCCESS。r1 は 10.28-r6/r7 で導入されたナビゲーション回帰を修正し、トップレベルの **タイムシート**、**スケジュール**、**レポート**への直接入口を復元します。**従業員 → 登録 / 計画 / タイムシート / レポート**は追加経路として維持されます。回帰テストは主要入口の存在を必須条件として確認します。DB/schema、plan/fact、storage/backup、公式帳票は変更ありません。Issues #164/#556 は広範な UX/手動受入れのため OPEN のままです。
+> **リリース状態 — 2026-12-07:** **Stable/Latest = v10.29-r1**、exact product source `f91b204013de3eed8ce475dd88cfb422e39dffdf`、同じ 8 個の canonical assets。START **1949/1949 PASS**、Windows/Windows 7/macOS Intel+ARM SUCCESS、Defender/integrity PASS。Test publisher #47823128673 と Stable promotion publisher #47826029577 はともに SUCCESS。promotion は同じ tag/source/assets を再利用し、rebuild や tag move は行っていません。Previous Stable / rollback は **v10.28-r3**。r1 はトップレベルの **タイムシート / スケジュール / レポート**への直接入口を復元し、**従業員 → 登録 / 計画 / タイムシート / レポート**も追加経路として維持します。DB/schema、plan/fact、storage/backup、公式帳票は変更ありません。Issues #164/#556 は広範な手動 UX 受入れのため OPEN のままです。
 <!-- TAXO_RELEASE_STATE_END -->
 
 ## Current Test 10.28-r8 — 小さい viewport での車両書類レポート
