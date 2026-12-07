@@ -26,4 +26,7 @@
 ## Не змінено
 DB/schema, plan/fact, розрахунки табеля, дані графіків, storage/backup та офіційні форми.
 
-Stable/Latest до окремого promotion checkpoint залишається **10.28-r3**. Власник прямо доручив після синхронізації документації перевести цей самий immutable release у Stable без rebuild/tag move.
+## Stable promotion
+Після повного Test gate, перевірки втрат інтерфейсу та синхронізації документації власник прямо схвалив promotion цієї ж ревізії у Stable/Latest.
+
+Promotion використовує **той самий immutable release `v10.29-r1`**, exact source `f91b204013de3eed8ce475dd88cfb422e39dffdf` і ті самі 8 перевірених assets. Нової компіляції та переміщення tag немає. Попередній Stable / rollback після promotion — **v10.28-r3**.

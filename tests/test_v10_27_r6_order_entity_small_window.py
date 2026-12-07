@@ -13,7 +13,7 @@ class OrderEntitySmallWindowR6Tests(unittest.TestCase):
         self.assertEqual(main.APP_VERSION, "10.29-r1")
         self.assertEqual((ROOT / "VERSION.txt").read_text("utf-8"), "Version: 10.29-r1\n")
         self.assertEqual((ROOT / ".release" / "full-current").read_text("utf-8"), "10.29-r1\n")
-        self.assertEqual((ROOT / ".release" / "stable-current").read_text("utf-8"), "10.28-r3\n")
+        self.assertEqual((ROOT / ".release" / "stable-current").read_text("utf-8"), "10.29-r1\n")
 
     def test_ui_owner_contains_dynamic_wrap_guards(self):
         source = (ROOT / "src" / "taxo" / "order_entities_ui.py").read_text("utf-8")
