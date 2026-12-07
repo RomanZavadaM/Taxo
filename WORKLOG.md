@@ -3008,3 +3008,16 @@
 - Publisher-trigger PR #880 passed protected checks and merged as `c5eb89346d1ed2582843419f802968817156adef`; publisher #47789161383 SUCCESS.
 - `v10.28-r10`: prerelease=true, exact tag target `19d4ce48f0bfd5df5a71e6eb5fef955a8b4d92eb`, exactly 8 canonical assets. Stable/Latest remains `v10.28-r3`.
 - Public multilingual documentation/recovery foundation started; recovery remains **IN PROGRESS** until private profile + separate Drive #53 + full read-back are complete. No 10.29-r1 product work before closeout.
+
+
+### 07.12.2026 — 10.28-r10 TEST recovery CLOSED / COMPLETE marker
+
+- Public multilingual documentation foundation PR #881 merged as `0881897a2eb32591b11c2a7bc641b57c62318c94`.
+- Separate Drive checkpoint #53: `53_CURRENT_DOCS_2026-12-07_10.28-r10_TEST` / `1IGk0BlCvTibU6vFCu7pmCQ16AMCvuWRh`; historical #52 was not modified; folder contains exactly 10 standard recovery documents.
+- First full source-vs-Drive read-back: **10/10 PASS**.
+- TAXO_PROFILE source `f826eecd992bccd73cd479d6aa92ac1d60ed22b4` was refreshed in #53; repeated full read-back: **10/10 PASS**.
+- Repeated counts: TAXO_PROFILE **151/151**, WORKLOG **2388/2388** non-empty paragraphs; all other standard documents exact-match.
+- Stable/Latest remains v10.28-r3; Current Test remains v10.28-r10; exact product source `19d4ce48f0bfd5df5a71e6eb5fef955a8b4d92eb`, release tag and 8 assets are unchanged.
+- Recovery status is **CLOSED / COMPLETE**.
+- After this marker merges, refresh HANDOFF_CURRENT / PROJECT_STATE / WORKLOG / CHECKPOINT_CURRENT plus TAXO_PROFILE in the same #53 folder and run final full 10/10 mirror verification; that is verification only and does not reopen recovery.
+- No 10.29-r1 product work was started during recovery closeout.
