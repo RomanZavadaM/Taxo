@@ -3076,3 +3076,14 @@
 - Root README direct download links now point to the clean names. Multilingual current-doc audit also removes stale operational references that still called 10.28-r3/r8/r9 current.
 - Historical release notes remain historical; product logic/UI/DB/schema/plan-fact/storage/official forms are unchanged.
 - Post-maintenance recovery uses a new Drive checkpoint #55; #54 stays immutable as the pre-maintenance Stable recovery snapshot.
+
+
+## 2026-12-07 — Stable 10.29-r1 maintenance recovery #55 CLOSED marker
+
+- Post-maintenance multilingual docs PR #891 merged as `2fcaf1b6008cd3019186ed26dbaddbf7483999c4`; final docs-only validation #47858784809 SUCCESS.
+- Created separate Drive checkpoint #55: `55_CURRENT_DOCS_2026-12-07_10.29-r1_STABLE_MAINTENANCE` / `1dN16JexUy2u4JW2P49HCQm0xRyfVvWbP`; historical #54 left unchanged.
+- #55 contains exactly 10 standard recovery documents.
+- First full source-vs-Drive read-back passed **10/10**: profile 246/246, handoff 42/42, state 394/394, worklog 2441/2441, checkpoint 37/37, release index 120/120, product status 265/265, START 89/89, README 233/233, storage/AI 274/274.
+- Private TAXO_PROFILE recorded the checkpoint, then same-folder refresh exposed the known trailing Google Docs "." artifact; it was removed explicitly and profile re-read passed **254/254 exact**.
+- Recovery #55 is **CLOSED / COMPLETE** at this public marker. Required post-marker same-folder refresh and full 10/10 read-back is final mirror evidence only.
+- Stable/Latest remains v10.29-r1; exact product source/tag unchanged; clean Stable asset names remain in place; no 10.29-r2 product work started.

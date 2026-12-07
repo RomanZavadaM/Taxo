@@ -44,5 +44,14 @@
 - TAXO_PROFILE was refreshed from private source after recording #54; trailing Google Docs "." artifact was detected, removed, and profile re-read passed **227/227 exact**.
 - Public recovery close marker is this PR. The required post-marker same-folder refresh/read-back is an evidence-only verification step and does not reopen recovery.
 
+## Recovery #55 — CLOSED / COMPLETE
+- New post-maintenance Drive checkpoint: `55_CURRENT_DOCS_2026-12-07_10.29-r1_STABLE_MAINTENANCE` / `1dN16JexUy2u4JW2P49HCQm0xRyfVvWbP`.
+- Historical checkpoint #54 remains unchanged.
+- #55 contains exactly **10** standard recovery documents.
+- First full source-vs-Drive read-back: **10/10 PASS**.
+- First-pass counts: TAXO_PROFILE 246/246; HANDOFF 42/42; PROJECT_STATE 394/394; WORKLOG 2441/2441; CHECKPOINT 37/37; RELEASE_INDEX 120/120; PRODUCT_STATUS 265/265; START_HERE 89/89; README 233/233; DOCUMENT_STORAGE_AND_AI_CLASSIFICATION 274/274.
+- Private TAXO_PROFILE then recorded #55 and was refreshed in the same folder; the known trailing Google Docs "." artifact was removed explicitly; exact re-read **254/254 PASS**.
+- This public marker closes the maintenance recovery. After merge, refresh HANDOFF / PROJECT_STATE / WORKLOG / CHECKPOINT plus TAXO_PROFILE in the same #55 and run a final full 10/10 mirror verification; that evidence step does not reopen recovery.
+
 ## Наступна одна дія
-Finish the post-maintenance documentation/recovery mirror in a **new Drive checkpoint #55**; historical #54 remains unchanged. After #55 full 10/10 read-back, next chat starts with fresh reconciliation from `START_HERE.md` before any new product revision.
+After the final same-folder #55 mirror verification, start the next chat with fresh reconciliation from `START_HERE.md`. The next **product** revision, if a new bounded code slice is selected, is 10.29-r2; do not reuse r1.

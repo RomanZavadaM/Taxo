@@ -462,3 +462,14 @@ Historical note: that next-step statement belonged to the 10.27-r1 checkpoint an
 - First / repeated / required final same-folder read-backs: **10/10 PASS**.
 - Stable/Latest remains `v10.28-r3`; exact product source/tag/8 assets are unchanged.
 - Recovery CLOSED / COMPLETE. Next revision starts only after fresh live reconciliation/backlog audit.
+
+
+## Recovery #55 — CLOSED / COMPLETE
+- Post-maintenance public docs source before close marker: `2fcaf1b6008cd3019186ed26dbaddbf7483999c4` (PR #891).
+- Drive checkpoint #55: `55_CURRENT_DOCS_2026-12-07_10.29-r1_STABLE_MAINTENANCE` / `1dN16JexUy2u4JW2P49HCQm0xRyfVvWbP`.
+- Historical #54 remains unchanged.
+- Folder count: exactly **10** standard recovery docs.
+- First source-vs-Drive read-back: **10/10 PASS** with counts profile 246/246, handoff 42/42, state 394/394, worklog 2441/2441, checkpoint 37/37, release index 120/120, product status 265/265, START 89/89, README 233/233, storage/AI 274/274.
+- After private #55 record, TAXO_PROFILE same-folder refresh was corrected for the known trailing "." artifact and re-read **254/254 exact**.
+- Post-marker same-folder full 10/10 read-back remains mandatory close evidence but does not reopen the CLOSED / COMPLETE state.
+- No 10.29-r2 product code was started during maintenance closeout.
