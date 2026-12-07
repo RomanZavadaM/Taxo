@@ -1,7 +1,7 @@
 # Taxo 製品ステータス
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **リリース状態 — 2026-12-06:** Stable/Latest **v10.28-r3**、Current Test **v10.28-r9**、source `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`、8 assets。START 1938/1938 + platform/security PASS、publisher #47690626094 SUCCESS。r9: Issue #290、pure helper 12個 → `src/taxo/worklog_segments.py`、`main.py` 15,414 → 15,172。UI/DB/storage/forms/user behavior 変更なし、#290 OPEN。
+> **リリース状態 — 2026-12-07:** Stable/Latest は **v10.28-r3**。Current Test は **v10.28-r10**、exact product source `19d4ce48f0bfd5df5a71e6eb5fef955a8b4d92eb`、8 assets、START 1944/1944、Windows/Windows 7/macOS Intel+ARM、Defender/integrity はすべて PASS、publisher #47789161383 SUCCESS。r10 は Issue #290 の限定的なアーキテクチャ抽出で、`_merge_dt_intervals` と `_subtract_dt_intervals` を `main.py` から `src/taxo/datetime_intervals.py` へ移動し、`main.py` は 15,172 → 15,141 行。UI/DB/schema/plan/fact/attestation rules/storage/backup/公式帳票/ユーザー動作は変更なし。Issue #290 は OPEN のままです。
 <!-- TAXO_RELEASE_STATE_END -->
 
 ## 10.28-r5 — レポート UX と用語
