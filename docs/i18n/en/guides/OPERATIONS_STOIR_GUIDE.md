@@ -22,7 +22,7 @@ Original user files are not moved/deleted when a managed copy is created. Manage
 
 Generated invoices/reports that merely appear in Output do not become a STOIR source document unless explicitly attached through the owning workflow.
 
-## Stable 10.28-r3 — update
+## Stable 10.29-r1 — update
 
 - Stable / Latest is **v10.28-r3**, exact product source `18a3109524e5ca935d05e89f65baf6f9171d1747`, with 8 verified assets.
 - Compared with v10.27-r4, r1/r2 make prepared DOCX/PDF suggested filenames readable and remove internal IDs; r3 is architecture-only and moves route-schedule/time helpers to `src/taxo/route_schedule.py`.

@@ -5,7 +5,6 @@
 <!-- TAXO_RELEASE_STATE_END -->
 
 ## Choose a package
-For ordinary work use **Stable/Latest 10.28-r3**. Current Test is v10.28-r9; Stable/Latest remains v10.28-r3.
 
 Windows has installed and portable packages; Windows 7 SP1 x64 uses the dedicated Windows7_x64 package. macOS has arm64 and x86_64 portable packages. START.bat is mainly for source testing and requires the documented Python environment.
 
@@ -26,7 +25,7 @@ Fill in, in order:
 Create a backup before real use and before mass corrections or upgrades.
 
 ## Language
-Stable 10.28-r3 supports Ukrainian, English, German, Spanish, French, Korean, Japanese and Simplified Chinese. Choose **Language** from the application menu. The choice is saved and takes effect after restart. Localization changes display text only and does not rewrite working data or official Ukrainian output forms.
+Stable 10.29-r1 supports Ukrainian, English, German, Spanish, French, Korean, Japanese and Simplified Chinese. Choose **Language** from the application menu. The choice is saved and takes effect after restart. Localization changes display text only and does not rewrite working data or official Ukrainian output forms.
 
 ## Shared storage
 For SMB/NAS use the existing exclusive-workspace rules. For OneDrive/Dropbox/Google Drive, close Taxo on the first computer, wait for sync to finish, then open it on the second computer.
@@ -34,7 +33,7 @@ For SMB/NAS use the existing exclusive-workspace rules. For OneDrive/Dropbox/Goo
 ## After update
 Verify startup, personnel/roles, one schedule/timesheet record, one vehicle document, one document from the catalog and a backup/restore test before relying on the updated installation.
 
-## Stable 10.28-r3 — update
+## Stable 10.29-r1 — update
 
 - Stable / Latest is **v10.28-r3**, exact product source `18a3109524e5ca935d05e89f65baf6f9171d1747`, with 8 verified assets.
 - Within the 10.28 line, r1/r2 make prepared DOCX/PDF suggested filenames readable and remove internal IDs; r3 is architecture-only and moves route-schedule/time helpers to `src/taxo/route_schedule.py`.

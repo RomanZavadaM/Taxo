@@ -4,7 +4,6 @@
 > **Release state — 2026-12-07:** **Stable/Latest = v10.29-r1**, exact product source `f91b204013de3eed8ce475dd88cfb422e39dffdf`, with the same 8 canonical assets. START **1949/1949 PASS**; Windows/Windows 7/macOS Intel+ARM SUCCESS; Defender/integrity PASS. Test publisher #47823128673 and Stable promotion publisher #47826029577 both succeeded; promotion reused the same tag/source/assets with no rebuild or tag move. Previous Stable / rollback is **v10.28-r3**. r1 restores direct **Timesheet / Schedules / Reports** entries while keeping **Employees → Registry / Planning / Timesheet / Reports** as an additional route. DB/schema, plan/fact, storage/backup and official forms are unchanged. Issues #164/#556 remain OPEN for broader/manual UX acceptance.
 <!-- TAXO_RELEASE_STATE_END -->
 
-## Current Test v10.28-r9 — vehicle-document report on small viewports
 
 In **Vehicle document status**, the date, two filters, summary and actions now use separate rows, so the confirmed controls remain reachable in the deterministic Tk 900×540 stress viewport. This does not change report data, document-expiry rules, PDF/XLSX content, filename helper or storage; #556 remains open for physical DPI and broader manual UI acceptance.
 
@@ -53,7 +52,7 @@ The suggested DOCX filename is now `<title>_YYYY-MM-DD_HH-MM-SS_редакція
 ## Prepared PDF filename — 10.28-r2
 For a controlled prepared-document PDF copy, Taxo suggests `<title>_YYYY-MM-DD_HH-MM-SS_редакція-N.pdf`; unreadable legacy timestamps use `дата-невідома`. The internal document ID is no longer shown. PDF contents and provenance are unchanged.
 
-## Stable 10.28-r3 — update
+## Stable 10.29-r1 — update
 
 - Stable / Latest is **v10.28-r3**, exact product source `18a3109524e5ca935d05e89f65baf6f9171d1747`, with 8 verified assets.
 - Compared with v10.27-r4, r1/r2 make prepared DOCX/PDF suggested filenames readable and remove internal IDs; r3 is architecture-only and moves route-schedule/time helpers to `src/taxo/route_schedule.py`.
