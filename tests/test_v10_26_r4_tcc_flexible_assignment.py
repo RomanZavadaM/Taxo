@@ -148,10 +148,10 @@ class TccFlexibleAssignmentR4Test(unittest.TestCase):
         )
 
     def test_candidate_identity_is_r4_stable_is_r4(self):
-        self.assertIn((ROOT / "VERSION.txt").read_text("utf-8"), ("Version: 10.28-r4\n", "Version: 10.28-r5\n", "Version: 10.28-r7\n", "Version: 10.28-r8\n", "Version: 10.28-r10\n"))
-        self.assertIn('APP_VERSION = "10.28-r10"', (ROOT / "main.py").read_text("utf-8"))
-        self.assertIn("Taxo 10.28-r10", (ROOT / "START.bat").read_text("utf-8"))
-        self.assertEqual((ROOT / ".release" / "full-current").read_text("utf-8"), "10.28-r10\n")
+        self.assertIn((ROOT / "VERSION.txt").read_text("utf-8"), ("Version: 10.28-r4\n", "Version: 10.28-r5\n", "Version: 10.28-r7\n", "Version: 10.28-r8\n", "Version: 10.29-r1\n"))
+        self.assertIn('APP_VERSION = "10.29-r1"', (ROOT / "main.py").read_text("utf-8"))
+        self.assertIn("Taxo 10.29-r1", (ROOT / "START.bat").read_text("utf-8"))
+        self.assertEqual((ROOT / ".release" / "full-current").read_text("utf-8"), "10.29-r1\n")
         self.assertEqual((ROOT / ".release" / "stable-current").read_text("utf-8"), "10.28-r3\n")
 
 

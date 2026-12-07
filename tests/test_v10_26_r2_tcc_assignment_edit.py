@@ -40,10 +40,10 @@ def make_db():
 
 class TccAssignmentEditR2Test(unittest.TestCase):
     def test_stable_identity_is_r4(self):
-        self.assertEqual((ROOT / "VERSION.txt").read_text("utf-8"), "Version: 10.28-r10\n")
-        self.assertIn('APP_VERSION = "10.28-r10"', (ROOT / "main.py").read_text("utf-8"))
-        self.assertIn("Taxo 10.28-r10", (ROOT / "START.bat").read_text("utf-8"))
-        self.assertEqual((ROOT / ".release" / "full-current").read_text("utf-8"), "10.28-r10\n")
+        self.assertEqual((ROOT / "VERSION.txt").read_text("utf-8"), "Version: 10.29-r1\n")
+        self.assertIn('APP_VERSION = "10.29-r1"', (ROOT / "main.py").read_text("utf-8"))
+        self.assertIn("Taxo 10.29-r1", (ROOT / "START.bat").read_text("utf-8"))
+        self.assertEqual((ROOT / ".release" / "full-current").read_text("utf-8"), "10.29-r1\n")
         self.assertEqual((ROOT / ".release" / "stable-current").read_text("utf-8"), "10.28-r3\n")
 
     def test_existing_link_dates_and_note_are_editable_in_place(self):
