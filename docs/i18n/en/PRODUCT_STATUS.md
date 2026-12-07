@@ -1,7 +1,7 @@
 # Taxo product status
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **Release state — 2026-12-07:** **Stable/Latest = v10.29-r1**, exact product source `f91b204013de3eed8ce475dd88cfb422e39dffdf`, with the same 8 canonical assets. START **1949/1949 PASS**; Windows/Windows 7/macOS Intel+ARM SUCCESS; Defender/integrity PASS. Test publisher #47823128673 and Stable promotion publisher #47826029577 both succeeded; promotion reused the same tag/source/assets with no rebuild or tag move. Previous Stable / rollback is **v10.28-r3**. r1 restores direct **Timesheet / Schedules / Reports** entries while keeping **Employees → Registry / Planning / Timesheet / Reports** as an additional route. DB/schema, plan/fact, storage/backup and official forms are unchanged. Issues #164/#556 remain OPEN for broader/manual UX acceptance.
+> **Release state — 2026-12-07:** **Stable/Latest = v10.29-r1**, exact product source `f91b204013de3eed8ce475dd88cfb422e39dffdf`, with 8 canonical assets. START **1949/1949 PASS**; Windows/Windows 7/macOS Intel+ARM SUCCESS; Defender/integrity PASS. Test publisher #47823128673 and Stable promotion publisher #47826029577 both succeeded; promotion reused the same tag/source/assets with no rebuild or tag move. Previous Stable / rollback is **v10.28-r3**. r1 restores direct **Timesheet / Schedules / Reports** entries while keeping **Employees → Registry / Planning / Timesheet / Reports** as an additional route. DB/schema, plan/fact, storage/backup and official forms are unchanged. Issues #164/#556 remain OPEN for broader/manual UX acceptance.
 
 > **Stable assets:** after release maintenance, published 10.29-r1 files use clean names without `candidate`; version/tag/exact product source are unchanged, the 7 ZIP/EXE assets were not rebuilt and kept their IDs/SHA-256, while the checksum manifest was refreshed for the new filenames.
 <!-- TAXO_RELEASE_STATE_END -->
@@ -21,7 +21,7 @@
 - Report contents/calculations, DB/schema, plan/fact, storage/backup, filename helpers and navigation routes are unchanged.
 - Stable/Latest remains v10.28-r3; r5 is the Current Test prerelease.
 
-**Stable / Latest:** **10.29-r1**, exact source `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 8 unchanged assets, prerelease=false, GitHub Latest; Stable promotion #47826029577 SUCCESS. **Previous Stable / rollback:** 10.28-r3.
+**Stable / Latest:** **10.29-r1**, exact source `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 8 assets, prerelease=false, GitHub Latest; Stable promotion #47826029577 SUCCESS. **Previous Stable / rollback:** 10.28-r3.
 
 ## 10.28-r4 — duration-value architecture
 - Seven duration conversion helpers moved from `main.py` to `src/taxo/duration_values.py`.
