@@ -86,10 +86,13 @@ jobs:
           tag="v${version}"
           release_id="$(gh api "repos/${GITHUB_REPOSITORY}/releases/tags/${tag}" --jq '.id')"
           test -n "${release_id}"
+          tag_target_before="$(gh api "repos/${GITHUB_REPOSITORY}/git/ref/tags/${tag}" --jq '.object.sha')"
 
           candidate="$(printf '%s' "${version}" | sed -E 's/^([0-9]+)\.([0-9]+)-r([0-9]+)$/\1_\2_candidate_r\3/')"
-          sumstem="$(printf '%s' "${version}" | sed -E 's/^([0-9]+)\.([0-9]+)-r([0-9]+)$/\1_\2_r\3/')"
-          required=(
+          release="$(printf '%s' "${version}" | sed -E 's/^([0-9]+)\.([0-9]+)-r([0-9]+)$/\1_\2_r\3/')"
+          sumstem="${release}"
+
+          candidate_assets=(
             "Taxo_v${candidate}_Setup_Windows_x64.exe"
             "Taxo_v${candidate}_Windows_x64_Portable.zip"
             "Taxo_v${candidate}_Setup_Windows7_x64.exe"
@@ -97,20 +100,85 @@ jobs:
             "Taxo_v${candidate}_macOS_arm64_Portable.zip"
             "Taxo_v${candidate}_macOS_x86_64_Portable.zip"
             "Taxo_v${candidate}_START.zip"
-            "SHA256SUMS_v${sumstem}.txt"
           )
-          assets="$(gh api "repos/${GITHUB_REPOSITORY}/releases/${release_id}/assets" --paginate --jq '.[].name')"
-          for name in "${required[@]}"; do
-            printf '%s\n' "${assets}" | grep -Fxq "${name}" || { echo "Missing release asset: ${name}" >&2; exit 1; }
+          stable_assets=(
+            "Taxo_v${release}_Setup_Windows_x64.exe"
+            "Taxo_v${release}_Windows_x64_Portable.zip"
+            "Taxo_v${release}_Setup_Windows7_x64.exe"
+            "Taxo_v${release}_Windows7_x64_Portable.zip"
+            "Taxo_v${release}_macOS_arm64_Portable.zip"
+            "Taxo_v${release}_macOS_x86_64_Portable.zip"
+            "Taxo_v${release}_START.zip"
+          )
+
+          # Stable assets are presentation-only renames: preserve each binary/ZIP
+          # asset ID and digest while removing the candidate marker.
+          assets_json="$(gh api "repos/${GITHUB_REPOSITORY}/releases/${release_id}/assets?per_page=100")"
+          for idx in "${!stable_assets[@]}"; do
+            old="${candidate_assets[${idx}]}"
+            new="${stable_assets[${idx}]}"
+            new_id="$(jq -r --arg name "${new}" '[.[] | select(.name == $name)] | first | .id // empty' <<< "${assets_json}")"
+            old_id="$(jq -r --arg name "${old}" '[.[] | select(.name == $name)] | first | .id // empty' <<< "${assets_json}")"
+
+            if [ -n "${new_id}" ]; then
+              [ -z "${old_id}" ] || { echo "Both candidate and stable assets exist: ${old} / ${new}" >&2; exit 1; }
+              continue
+            fi
+
+            [ -n "${old_id}" ] || { echo "Missing candidate asset for stable rename: ${old}" >&2; exit 1; }
+            old_digest="$(jq -r --argjson id "${old_id}" '.[] | select(.id == $id) | .digest // empty' <<< "${assets_json}")"
+            response="$(jq -n --arg name "${new}" '{name:$name}' | gh api --method PATCH "repos/${GITHUB_REPOSITORY}/releases/assets/${old_id}" --input -)"
+            test "$(jq -r '.id' <<< "${response}")" = "${old_id}"
+            test "$(jq -r '.name' <<< "${response}")" = "${new}"
+            test "$(jq -r '.digest // empty' <<< "${response}")" = "${old_digest}"
           done
+
+          assets_json="$(gh api "repos/${GITHUB_REPOSITORY}/releases/${release_id}/assets?per_page=100")"
+          checksum="SHA256SUMS_v${sumstem}.txt"
+          mkdir -p release-maintenance/current
+          expected="release-maintenance/${checksum}"
+          : > "${expected}"
+          for name in "${stable_assets[@]}"; do
+            digest="$(jq -r --arg name "${name}" '[.[] | select(.name == $name)] | first | .digest // empty' <<< "${assets_json}")"
+            [[ "${digest}" == sha256:* ]] || { echo "Missing SHA-256 digest for ${name}" >&2; exit 1; }
+            printf '%s  %s\n' "${digest#sha256:}" "${name}" >> "${expected}"
+          done
+
+          # The manifest is the only asset whose bytes must change because its
+          # filenames changed. Replace it only when content differs.
+          current="release-maintenance/current/${checksum}"
+          if gh release download "${tag}" --repo "${GITHUB_REPOSITORY}" --pattern "${checksum}" --dir release-maintenance/current; then
+            if ! cmp -s "${expected}" "${current}"; then
+              checksum_id="$(jq -r --arg name "${checksum}" '[.[] | select(.name == $name)] | first | .id // empty' <<< "${assets_json}")"
+              [ -n "${checksum_id}" ] || { echo "Missing checksum asset: ${checksum}" >&2; exit 1; }
+              gh api --method DELETE "repos/${GITHUB_REPOSITORY}/releases/assets/${checksum_id}"
+              gh release upload "${tag}" "${expected}" --repo "${GITHUB_REPOSITORY}"
+            fi
+          else
+            gh release upload "${tag}" "${expected}" --repo "${GITHUB_REPOSITORY}"
+          fi
+
+          assets_json="$(gh api "repos/${GITHUB_REPOSITORY}/releases/${release_id}/assets?per_page=100")"
+          expected_assets=("${stable_assets[@]}" "${checksum}")
+          test "$(jq 'length' <<< "${assets_json}")" -eq 8
+          for name in "${expected_assets[@]}"; do
+            jq -e --arg name "${name}" '.[] | select(.name == $name)' <<< "${assets_json}" >/dev/null
+          done
+          if jq -e '.[] | select(.name | contains("_candidate_"))' <<< "${assets_json}" >/dev/null; then
+            echo "Stable release still contains candidate-named assets" >&2
+            exit 1
+          fi
 
           notes="docs/releases/RELEASE_NOTES_v${version}.md"
           test -f "${notes}"
           body="$(cat "${notes}")"
-          jq -n --arg name "Taxo ${version} — Stable" --arg body "${body}"             '{name:$name,body:$body,prerelease:false,make_latest:"true"}'             | gh api --method PATCH "repos/${GITHUB_REPOSITORY}/releases/${release_id}" --input -
+          jq -n --arg name "Taxo ${version} — Stable" --arg body "${body}" \
+            '{name:$name,body:$body,prerelease:false,make_latest:"true"}' \
+            | gh api --method PATCH "repos/${GITHUB_REPOSITORY}/releases/${release_id}" --input -
 
           test "$(gh api "repos/${GITHUB_REPOSITORY}/releases/tags/${tag}" --jq '.prerelease')" = "false"
-          echo "Taxo ${version} promoted to stable/latest."
+          test "$(gh api "repos/${GITHUB_REPOSITORY}/git/ref/tags/${tag}" --jq '.object.sha')" = "${tag_target_before}"
+          echo "Taxo ${version} promoted/maintained as stable/latest with clean Stable asset names."
 
       - name: Resolve exact source checkpoint
         id: source
