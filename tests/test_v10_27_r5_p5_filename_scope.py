@@ -15,7 +15,7 @@ class P5FilenameScopeR5Tests(unittest.TestCase):
         self.assertEqual(main.APP_VERSION, "10.29-r1")
         self.assertEqual((ROOT / "VERSION.txt").read_text("utf-8"), "Version: 10.29-r1\n")
         self.assertEqual((ROOT / ".release" / "full-current").read_text("utf-8"), "10.29-r1\n")
-        self.assertEqual((ROOT / ".release" / "stable-current").read_text("utf-8"), "10.28-r3\n")
+        self.assertEqual((ROOT / ".release" / "stable-current").read_text("utf-8"), "10.29-r1\n")
 
     def test_active_and_all_employee_reports_do_not_share_filename(self):
         active = p5_report_filename(2026, 11, True, "pdf")

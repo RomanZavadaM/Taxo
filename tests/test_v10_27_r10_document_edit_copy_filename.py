@@ -24,7 +24,7 @@ class EditableDocxCopyFilenameR10Tests(unittest.TestCase):
         )
         self.assertEqual(
             (ROOT / ".release" / "stable-current").read_text("utf-8"),
-            "10.28-r3\n",
+            "10.29-r1\n",
         )
 
     def test_editable_copy_keeps_original_stem_and_uses_ukrainian_action(self):

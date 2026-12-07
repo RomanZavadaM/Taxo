@@ -24,7 +24,7 @@ class PreparedDocxFilenameR1Tests(unittest.TestCase):
         )
         self.assertEqual(
             (ROOT / ".release" / "stable-current").read_text("utf-8"),
-            "10.28-r3\n",
+            "10.29-r1\n",
         )
 
     def test_filename_uses_readable_time_and_revision(self):

@@ -24,7 +24,7 @@ class TestTaxo1028R7PersonnelSectionsMenu(unittest.TestCase):
         )
         self.assertEqual(
             (ROOT / ".release" / "stable-current").read_text("utf-8"),
-            "10.28-r3\n",
+            "10.29-r1\n",
         )
 
     def test_sections_menu_keeps_direct_timesheet_and_schedule_routes(self):
