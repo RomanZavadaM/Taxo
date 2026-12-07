@@ -4,14 +4,6 @@
 > **Стан релізів — 07.12.2026:** **Stable/Latest = v10.29-r1**, exact product source `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 8 незмінних canonical assets. START **1949/1949 PASS**; Windows/Windows 7/macOS Intel+ARM — SUCCESS; Defender/integrity — PASS. Test publisher #47823128673 і Stable promotion publisher #47826029577 — SUCCESS; promotion перевикористав той самий tag/source/assets без rebuild або tag move. Попередній Stable / rollback — **v10.28-r3**. r1 повертає прямі **«Табель обліку» / «Графіки» / «Звіти»**, зберігаючи **Працівники → Реєстр / Планування / Табель / Звіти** як додатковий шлях. DB/schema, plan/fact, storage/backup та офіційні форми не змінені. Issues #164/#556 лишаються OPEN для ширшого/manual UX acceptance.
 <!-- TAXO_RELEASE_STATE_END -->
 
-## Current Test 10.28-r6 — єдиний потік збереження звітів
-
-Для П-5, звіту **«Стан документів транспортних засобів»** і табельних звітів формат тепер спочатку вибирається як **PDF — для друку** або **Excel — для редагування**, після чого використовується одна дія **«Зберегти…»**. У П-5 кнопка **«Відкрити останній»** відкриває останній файл саме вибраного формату. Контроль №340 у діалогах збереження більше не називається «аналізом №340». Зміст і розрахунки звітів не змінені.
-
->
-> Runtime UI та Windows/Windows 7 installer підтримують uk/en/de/es/fr/ko/ja/zh-CN; українська лишається канонічною мовою persisted business values, локалізація — display-only.
-
-Ця інструкція призначена для працівників, які щоденно працюють із Taxo: диспетчера, працівника з обліку робочого часу, кадрового працівника, відповідального за маршрути/транспорт та працівника, який перевіряє тахокарти.
 
 ## Можливості поточного продукту
 
@@ -273,7 +265,7 @@ Taxo є proprietary software. Повні умови використання н�
 
 ## Stable 10.29-r1 — що важливо після оновлення
 
-- Stable/Latest — **v10.29-r1**, exact product source `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 8 перевірених assets.
-- Порівняно з v10.27-r4, r1/r2 дають читабельні suggested filename підготовлених DOCX/PDF без внутрішніх ID; r3 лише переносить route schedule/time helpers у `src/taxo/route_schedule.py`.
-- r3 не змінює UI/business behavior, DB/schema, plan/fact, workspace/storage, файли користувача чи офіційні українські вихідні форми.
-- Дані workspace лишаються поза release. Перед оновленням зробіть backup; міграція даних для 10.28-r3 не потрібна.
+- Stable/Latest — **v10.29-r1**, exact product source `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 8 canonical assets.
+- Повернуто прямі **«Табель обліку» / «Графіки» / «Звіти»**; внутрішні **Працівники → Реєстр / Планування / Табель / Звіти** лишаються додатковим шляхом.
+- Опубліковані Stable-пакети мають чисті назви `Taxo_v10_29_r1_...` без службового `candidate`. 7 ZIP/EXE/START assets не перебудовувались і зберегли asset ID/SHA-256; checksum-маніфест оновлено тільки через нові filenames.
+- Дані workspace не входять у release. Перед оновленням зробіть backup; міграція даних для 10.29-r1 не потрібна.

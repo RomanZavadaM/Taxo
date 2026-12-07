@@ -17,16 +17,11 @@
 - БД/schema, plan/fact, storage та офіційні українські вихідні форми не змінені;
 - Issue #553 прийнято власником і закрито як completed.
 
-## Current Test 10.28-r6
-
-- Test release: [v10.28-r5](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r5), exact source `0e225accbfcf37a19fffc6e6608a8e1e351967e7`, 8 assets.
-- START 1918/1918, Windows/Win7/macOS Intel+ARM, Defender/integrity — PASS; publisher #47532974349 SUCCESS.
-- r5 уніфікує збереження П-5, звіту документів ТЗ та робочих звітів; міграція даних не потрібна і бізнес-правила/розрахунки не змінені.
 
 ## Варіанти запуску
 
 ### Windows — встановлена версія
-1. Завантажте **10.28-r3** з [GitHub Releases](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r1): `Taxo_v10_29_r1_Setup_Windows_x64.exe`.
+1. Завантажте **10.29-r1** з [GitHub Releases](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r1): `Taxo_v10_29_r1_Setup_Windows_x64.exe`.
 2. Встановіть програму.
 3. Запустіть Taxo з ярлика.
 
@@ -132,7 +127,7 @@
 
 ## Stable 10.29-r1 — що важливо після оновлення
 
-- Stable/Latest — **v10.29-r1**, exact product source `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 8 перевірених assets.
-- У лінії 10.28: r1/r2 дали читабельні suggested filename підготовлених DOCX/PDF без внутрішніх ID; r3 виніс route schedule/time helpers у `src/taxo/route_schedule.py` без зміни поведінки.
-- r3 не змінює UI/business behavior, DB/schema, plan/fact, workspace/storage, файли користувача чи офіційні українські вихідні форми.
-- Дані workspace лишаються поза release. Перед оновленням зробіть backup; міграція даних для 10.28-r3 не потрібна.
+- Stable/Latest — **v10.29-r1**, exact product source `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 8 canonical assets.
+- Повернуто прямі **«Табель обліку» / «Графіки» / «Звіти»**; внутрішні **Працівники → Реєстр / Планування / Табель / Звіти** лишаються додатковим шляхом.
+- Опубліковані Stable-пакети мають чисті назви `Taxo_v10_29_r1_...` без службового `candidate`. 7 ZIP/EXE/START assets не перебудовувались і зберегли asset ID/SHA-256; checksum-маніфест оновлено тільки через нові filenames.
+- Дані workspace не входять у release. Перед оновленням зробіть backup; міграція даних для 10.29-r1 не потрібна.
