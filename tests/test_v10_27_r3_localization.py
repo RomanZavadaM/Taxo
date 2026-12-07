@@ -20,9 +20,9 @@ EXPECTED = ("uk", "en", "de", "es", "fr", "ko", "ja", "zh-CN")
 
 class LocalizationR3Tests(unittest.TestCase):
     def test_candidate_identity_and_stable_boundary(self):
-        self.assertEqual(main.APP_VERSION, "10.28-r10")
-        self.assertEqual((ROOT / "VERSION.txt").read_text("utf-8"), "Version: 10.28-r10\n")
-        self.assertEqual((ROOT / ".release" / "full-current").read_text("utf-8"), "10.28-r10\n")
+        self.assertEqual(main.APP_VERSION, "10.29-r1")
+        self.assertEqual((ROOT / "VERSION.txt").read_text("utf-8"), "Version: 10.29-r1\n")
+        self.assertEqual((ROOT / ".release" / "full-current").read_text("utf-8"), "10.29-r1\n")
         self.assertEqual((ROOT / ".release" / "stable-current").read_text("utf-8"), "10.28-r3\n")
 
     def test_all_project_locales_are_built_in(self):
