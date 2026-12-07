@@ -1,7 +1,7 @@
 # Taxo system overview
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **Release state — 2026-12-07:** Stable/Latest is **v10.28-r3**. Current Test is **v10.28-r10**, exact product source `19d4ce48f0bfd5df5a71e6eb5fef955a8b4d92eb`, 8 assets; START 1944/1944, Windows/Windows 7/macOS Intel+ARM and Defender/integrity all PASS; publisher #47789161383 SUCCESS. r10 is a bounded Issue #290 architecture extraction: `_merge_dt_intervals` and `_subtract_dt_intervals` moved from `main.py` to `src/taxo/datetime_intervals.py`; `main.py` 15,172 → 15,141 lines. UI, DB/schema, plan/fact, attestation rules, storage/backup, official forms and user behavior are unchanged. Issue #290 remains OPEN.
+> **Release state — 2026-12-07:** Stable/Latest is **v10.28-r3**. Current Test is **v10.29-r1**, exact product source `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 8 assets; exact-source START **1949/1949 PASS**, Windows/Windows 7/macOS Intel+ARM SUCCESS, Defender/integrity PASS; publisher #47823128673 SUCCESS. r1 fixes the navigation regression introduced in 10.28-r6/r7: direct top-level **Timesheet**, **Schedules**, and **Reports** entries are restored. **Employees → Registry / Planning / Timesheet / Reports** remains as an additional route. Regression guards now require the primary entries to stay present. DB/schema, plan/fact, storage/backup and official forms are unchanged. Issues #164/#556 remain OPEN for wider UX/manual acceptance.
 <!-- TAXO_RELEASE_STATE_END -->
 
 ## Current Test v10.28-r9 — vehicle-document report on small viewports
