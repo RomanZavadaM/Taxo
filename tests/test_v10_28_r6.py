@@ -23,12 +23,15 @@ class TestTaxo1028R6PersonnelNavigation(unittest.TestCase):
         self.assertIn(FULL_CURRENT, ("10.28-r6", "10.28-r7", "10.28-r8", "10.28-r10"))
         self.assertEqual(STABLE_CURRENT, "10.28-r3")
 
-    def test_visible_shell_collapses_duplicate_personnel_routes(self):
-        self.assertIn('for duplicate_label, duplicate_tab in (', PERSONNEL)
-        for label in ("Табель обліку", "Графіки", "Звіти"):
-            self.assertIn(f'("{label}"', PERSONNEL)
-        self.assertIn("duplicate_button.pack_forget()", PERSONNEL)
-        self.assertIn("duplicate_button.destroy()", PERSONNEL)
+    def test_visible_shell_keeps_direct_personnel_related_routes(self):
+        for marker in (
+            'add_nav("Табель обліку","calendar",self.tab_work)',
+            'add_nav("Графіки","chart",self.tab_schedule)',
+            'add_nav("Звіти","chart",command=self.show_reports_home)',
+        ):
+            self.assertIn(marker, MAIN)
+        self.assertNotIn("duplicate_button.pack_forget()", PERSONNEL)
+        self.assertNotIn("duplicate_button.destroy()", PERSONNEL)
 
     def test_personnel_has_explicit_local_navigation(self):
         for label in ("Реєстр", "Планування", "Табель", "Звіти"):
@@ -39,14 +42,15 @@ class TestTaxo1028R6PersonnelNavigation(unittest.TestCase):
         self.assertIn("def show_personnel_timesheet_page(self):", PERSONNEL)
         self.assertIn("def show_reports_home(self):", PERSONNEL)
 
-    def test_driver_schedule_and_reports_keep_personnel_as_active_route(self):
-        self.assertIn("def show_personnel_driver_schedule(self):", PERSONNEL)
-        self.assertIn('self._nav_active_override="Працівники"', PERSONNEL)
+    def test_driver_schedule_and_reports_keep_expected_active_routes(self):
+        driver_schedule = PERSONNEL.split(
+            "def show_personnel_driver_schedule(self):", 1
+        )[1].split("def show_dispatch_month_planner(self):", 1)[0]
+        self.assertIn('self._nav_active_override="Працівники"', driver_schedule)
         reports = PERSONNEL.split("def show_reports_home(self):", 1)[1].split(
             "def _build_personnel_section(self):", 1
         )[0]
-        self.assertIn('"Працівники"', reports)
-        self.assertNotIn('"Звіти"', reports)
+        self.assertIn('"Звіти"', reports)
 
     def test_legacy_core_routes_still_exist_for_compatibility(self):
         for marker in (
@@ -58,17 +62,17 @@ class TestTaxo1028R6PersonnelNavigation(unittest.TestCase):
         self.assertIn("self.tab_work", MAIN)
         self.assertIn("self.tab_schedule", MAIN)
 
-    def test_function_registry_points_to_new_obvious_paths(self):
+    def test_function_registry_protects_direct_top_level_paths(self):
         self.assertIn(
-            'FunctionRoute("drivers.report_selection", "Працівники → Планування → Графік водіїв"',
+            'FunctionRoute("drivers.report_selection", "Графіки"',
             REGISTRY,
         )
         self.assertIn(
-            'FunctionRoute("timesheet.plan_to_fact", "Працівники → Табель"',
+            'FunctionRoute("timesheet.plan_to_fact", "Табель обліку"',
             REGISTRY,
         )
         self.assertIn(
-            'FunctionRoute("reports.home", "Працівники", "Звіти"',
+            'FunctionRoute("reports.home", "Ліве меню", "Звіти"',
             REGISTRY,
         )
 
