@@ -40,3 +40,8 @@ Promotion використовує **той самий immutable release `v10.29
 - Exactly 8 existing assets were reused; asset IDs and SHA-256 digests are unchanged from the Test release.
 - No rebuild and no tag move.
 - Previous Stable / rollback: `v10.28-r3`.
+
+
+## Stable asset naming maintenance
+
+Після promotion назви опублікованих Stable assets очищено від службового маркера `candidate` без зміни версії, tag або product source. Windows/macOS/START assets зберігають ті самі байти та SHA-256; оновлюється лише checksum-маніфест, щоб він посилався на нові імена файлів.
