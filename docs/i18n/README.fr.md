@@ -2,6 +2,8 @@
 
 <!-- TAXO_RELEASE_STATE_START -->
 > **État des versions — 07.12.2026 :** **Stable/Latest = v10.29-r1**, source exacte `f91b204013de3eed8ce475dd88cfb422e39dffdf`, avec les mêmes 8 assets canoniques. START **1949/1949 PASS** ; Windows/Windows 7/macOS Intel+ARM SUCCESS ; Defender/intégrité PASS. Le publisher Test #47823128673 et le publisher de promotion Stable #47826029577 ont réussi ; la promotion a réutilisé le même tag, la même source et les mêmes assets sans rebuild ni déplacement du tag. Stable précédent / rollback : **v10.28-r3**. r1 rétablit les accès directs **Feuille de temps / Plannings / Rapports** tout en conservant **Employés → Registre / Planification / Feuille de temps / Rapports** comme chemin supplémentaire. DB/schéma, plan/fact, storage/backup et formulaires officiels restent inchangés. Issues #164/#556 restent OPEN pour une validation UX/manuelle plus large.
+
+> **Assets Stable :** les fichiers publiés de 10.29-r1 utilisent des noms propres sans le marqueur interne `candidate` ; version/tag/source produit restent inchangés et les paquets n’ont pas été reconstruits.
 <!-- TAXO_RELEASE_STATE_END -->
 
 🇺🇦 [Українська](../../README.md) · 🇬🇧 [English](README.en.md) · 🇩🇪 [Deutsch](README.de.md) · 🇪🇸 [Español](README.es.md) · 🇫🇷 [Français](README.fr.md) · 🇰🇷 [한국어](README.ko.md) · 🇯🇵 [日本語](README.ja.md) · 🇨🇳 [简体中文](README.zh-CN.md)
@@ -10,11 +12,10 @@ Taxo est un système de bureau pour les entreprises de transport : personnel et 
 
 ## État actuel
 
-**Stable / Latest :** [Taxo 10.28-r3](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r3), source produit exacte `18a3109524e5ca935d05e89f65baf6f9171d1747`, 8 assets inchangés, prerelease=false, GitHub Latest ; promotion #47406626938 SUCCESS.
+**Stable / Latest :** [Taxo 10.29-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r1), source produit exacte `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 8 assets inchangés, prerelease=false, GitHub Latest ; promotion #47826029577 SUCCESS.
 
-**Current Test :** [Taxo v10.28-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r9), source produit exacte `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`, 8 assets, prerelease=true ; START 1938/1938, Windows/Windows 7/macOS Intel+ARM et Defender/intégrité PASS ; publisher #47690626094 SUCCESS. Stable/Latest reste v10.28-r3.
 
-**Stable précédent / rollback :** v10.27-r4 reste immuable.
+**Stable précédent / rollback :** v10.28-r3 reste immuable.
 
 ## Changements de 10.28-r6
 
@@ -73,7 +74,7 @@ L’ukrainien reste la langue canonique des valeurs métier enregistrées. La lo
 
 ## Téléchargement — Stable 10.28-r3
 
-[START ZIP](https://github.com/RomanZavadaM/Taxo/releases/download/v10.28-r3/Taxo_v10_28_candidate_r3_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.28-r3/SHA256SUMS_v10_28_r3.txt) · [Release complet](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r3)
+[START ZIP](https://github.com/RomanZavadaM/Taxo/releases/download/v10.29-r1/Taxo_v10_29_r1_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.28-r3/SHA256SUMS_v10_29_r1.txt) · [Release complet](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r1)
 
 ## Données et documentation
 
