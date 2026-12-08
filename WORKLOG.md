@@ -3182,3 +3182,15 @@
 - Release read-back: v10.29-r5, prerelease=true, exactly 8 assets; Stable/Latest remains v10.29-r1.
 - Publisher preflight had one stalled macOS Intel runner; no product-code change was made. A comment-only retrigger cancelled the stale run and the fresh full gate passed.
 - Multilingual living-doc sync started on `docs/10.29-r5-current-test`; recovery #59 follows after docs merge.
+
+
+## 08.12.2026 — Recovery 10.29-r5 TEST public close marker
+
+- Multilingual docs were synchronized and merged as `6c3fe706354504a94447673708c3c00aa982feef`; docs validation #48157964342 SUCCESS.
+- Created separate Drive checkpoint #59: `59_CURRENT_DOCS_2026-12-08_10.29-r5_TEST` / `1SKM3J1YHE8CVxBc2_xfJR3tPXjW0uHLP`; historical #58 was not modified.
+- #59 contains exactly 10 standard recovery documents.
+- First full source-vs-Drive read-back passed **10/10 exact**.
+- Private TAXO_PROFILE recorded first-pass evidence, was refreshed in the same #59, and matched exact **440/440**.
+- Repeated full source-vs-Drive read-back passed **10/10 exact** with counts: profile 440/440; HANDOFF 34/34; PROJECT_STATE 474/474; WORKLOG 2523/2523; CHECKPOINT 32/32; RELEASE_INDEX 124/124; PRODUCT_STATUS 302/302; START 89/89; README 276/276; storage/AI 274/274.
+- Recovery `10.29-r5 TEST` is **CLOSED / COMPLETE** at this public marker. Post-marker same-folder refresh and final 10/10 read-back are evidence only and do not reopen recovery.
+- Stable/Latest remains v10.29-r1; Current Test remains v10.29-r5; no Stable promotion.
