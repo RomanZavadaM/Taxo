@@ -1,7 +1,7 @@
 # Informes e impresión
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **Estado de versión — 07.12.2026:** **Stable/Latest = v10.29-r1**, fuente exacta `f91b204013de3eed8ce475dd88cfb422e39dffdf`, con 8 assets canónicos. START **1949/1949 PASS**; Windows/Windows 7/macOS Intel+ARM SUCCESS; Defender/integridad PASS. El publisher de Test #47823128673 y el de promoción Stable #47826029577 terminaron correctamente; la promoción reutilizó el mismo tag, fuente y assets sin recompilar ni mover el tag. Stable anterior / rollback: **v10.28-r3**. r1 restaura accesos directos **Parte de horas / Horarios / Informes** y conserva **Empleados → Registro / Planificación / Parte / Informes** como ruta adicional. DB/esquema, plan/fact, storage/backup y formularios oficiales no cambian. Issues #164/#556 siguen OPEN para una aceptación UX manual más amplia.
+> **Estado de versión — 08.12.2026:** **Stable/Latest = v10.29-r1**, fuente exacta `f91b204013de3eed8ce475dd88cfb422e39dffdf`, con 8 assets Stable de nombres limpios. **Current Test = v10.29-r2**, fuente exacta e inmutable `a91e96f5ebac7c792f7358156914079babd7a669`, 8 assets, prerelease=true; START exact-source **1961/1961 PASS**, Windows/Windows 7/macOS Intel+ARM SUCCESS, Defender/integridad PASS; publisher #48036247867 SUCCESS. r2 es un paso acotado y sin cambios de comportamiento del Issue #290: `MONTH_NAMES_UA`, `fmt_date`, `month_dates` y `month_name_ua` pasaron de `main.py` a `src/taxo/calendar_values.py`; `main.py` 15.141 → 15.120 líneas. UI, DB/esquema, plan/fact, informes, storage/backup, formularios oficiales y datos de usuario no cambian. Issues #164/#290/#556 siguen OPEN.
 <!-- TAXO_RELEASE_STATE_END -->
 
 
