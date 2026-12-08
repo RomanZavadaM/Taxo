@@ -75,7 +75,7 @@ class OrderParticipantE2ER7Tests(unittest.TestCase):
         )
         self.assertEqual(
             (root / ".release" / "full-current").read_text("utf-8"),
-            "10.29-r1\n",
+            "10.29-r2\n",
         )
 
     def setUp(self):

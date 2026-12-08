@@ -35,7 +35,7 @@ class WorklogSegmentsArchitectureR9Tests(unittest.TestCase):
         )
         self.assertIn(
             (ROOT / ".release" / "full-current").read_text("utf-8"),
-            ("10.29-r1\n", "10.29-r1\n"),
+            ("10.29-r2\n", "10.29-r2\n"),
         )
         self.assertEqual(
             (ROOT / ".release" / "stable-current").read_text("utf-8"),
