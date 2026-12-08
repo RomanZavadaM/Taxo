@@ -44,7 +44,7 @@ class DocumentSourceNavigationR6Tests(unittest.TestCase):
         )
         self.assertEqual(
             (ROOT / ".release" / "full-current").read_text("utf-8"),
-            "10.29-r1\n",
+            "10.29-r2\n",
         )
 
     def test_generic_source_callback_passes_stable_ids_without_guessing(self):
