@@ -21,7 +21,7 @@ class MonthlyShiftValuesArchitectureR3Tests(unittest.TestCase):
     def test_release_boundary_is_r3_full_and_r1_stable(self):
         self.assertEqual(main.APP_VERSION, "10.29-r5")
         self.assertEqual((ROOT / "VERSION.txt").read_text("utf-8"), "Version: 10.29-r5\n")
-        self.assertEqual((ROOT / ".release" / "full-current").read_text("utf-8"), "10.29-r4\n")
+        self.assertEqual((ROOT / ".release" / "full-current").read_text("utf-8"), "10.29-r5\n")
         self.assertEqual((ROOT / ".release" / "stable-current").read_text("utf-8"), "10.29-r1\n")
 
     def test_main_reexports_exact_extracted_helpers(self):
