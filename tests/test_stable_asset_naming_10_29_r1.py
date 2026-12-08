@@ -11,7 +11,7 @@ README = (ROOT / "README.md").read_text("utf-8")
 class StableAssetNamingMaintenanceTests(unittest.TestCase):
     def test_stable_release_markers_remain_r1_after_maintenance(self):
         self.assertEqual((ROOT / ".release" / "stable-current").read_text("utf-8"), "10.29-r1\n")
-        self.assertEqual((ROOT / ".release" / "full-current").read_text("utf-8"), "10.29-r1\n")
+        self.assertEqual((ROOT / ".release" / "full-current").read_text("utf-8"), "10.29-r2\n")
 
     def test_stable_promotion_renames_candidate_assets_without_rebuild(self):
         self.assertIn('candidate_assets=(', WORKFLOW)

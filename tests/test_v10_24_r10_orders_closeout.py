@@ -21,7 +21,7 @@ class OrdersCloseoutR10PrepTests(unittest.TestCase):
         self.assertEqual((root / "VERSION.txt").read_text("utf-8"), "Version: 10.29-r2\n")
         self.assertIn('APP_VERSION = "10.29-r2"', (root / "main.py").read_text("utf-8"))
         self.assertIn("Taxo 10.29-r2 - START", (root / "START.bat").read_text("utf-8"))
-        self.assertEqual((root / ".release" / "full-current").read_text("utf-8"), "10.29-r1\n")
+        self.assertEqual((root / ".release" / "full-current").read_text("utf-8"), "10.29-r2\n")
         self.assertEqual((root / ".release" / "stable-current").read_text("utf-8"), "10.29-r1\n")
 
     def setUp(self):
