@@ -1,6 +1,6 @@
-# Test publish trigger: Taxo 10.29-r3 exact product source 8aaf225787548759f9e2c31416a16d9e1c809159; full package; exact-source gate green.
+# Test publish trigger: Taxo 10.29-r4 exact product source 20e88a8eef125fbe0e837e9b6471a54ff0eceda2; full package; exact-source gate green.
 name: Publish current Taxo release
-# Exact issued source: Taxo 10.29-r3 8aaf225787548759f9e2c31416a16d9e1c809159; full Current Test package.
+# Exact issued source: Taxo 10.29-r4 20e88a8eef125fbe0e837e9b6471a54ff0eceda2; full Current Test package.
 # Stable promotion: Taxo 10.29-r1 exact product source f91b204013de3eed8ce475dd88cfb422e39dffdf; reuse existing 8 verified assets; no rebuild/tag move.
 
 on:
