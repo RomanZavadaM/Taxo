@@ -16,6 +16,18 @@
 - No UI/business behavior, DB/schema, plan/fact, report content, storage/backup, user-data or official-form change.
 - #290 remains OPEN; #164/#556 remain separate and OPEN.
 
+## Recovery 10.29-r2 TEST — CLOSED / COMPLETE
+- Public docs foundation: PR #897 → `b8352c03d9652d27a15c93bd4608d0ae00909857`; exactly 105 docs/state files; docs-only multilingual validation #48037827563 SUCCESS.
+- New separate Drive checkpoint #56: `56_CURRENT_DOCS_2026-12-08_10.29-r2_TEST` / `18zQnjudNjxAaojNxXigjoadF9Dm5p_hh`.
+- Historical #55 remains unchanged.
+- Folder contains exactly **10** standard recovery documents.
+- First full source-vs-Drive read-back: **10/10 exact PASS**.
+- Private TAXO_PROFILE was refreshed with the first-pass record; repeated full read-back again passed **10/10 exact**.
+- Repeated counts: TAXO_PROFILE 306/306, HANDOFF 38/38, PROJECT_STATE 416/416, WORKLOG 2466/2466, CHECKPOINT 32/32, RELEASE_INDEX 121/121, PRODUCT_STATUS 275/275, START_HERE 89/89, README 252/252, DOCUMENT_STORAGE_AND_AI_CLASSIFICATION 274/274.
+- Public recovery close marker is this four-document update. After merge, same-folder refresh of HANDOFF / PROJECT_STATE / WORKLOG / CHECKPOINT + TAXO_PROFILE and final full 10/10 verification is required as evidence only.
+- Stable/Latest remains v10.29-r1; Current Test remains v10.29-r2; product source/tag/assets are unchanged.
+- No Stable promotion is authorized by this recovery close.
+
 ## Stable/Latest 10.29-r1
 - exact immutable product source: `f91b204013de3eed8ce475dd88cfb422e39dffdf`;
 - 8 canonical assets with clean Stable filenames (`Taxo_v10_29_r1_...`); prerelease=false; draft=false; GitHub Latest;
