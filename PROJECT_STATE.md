@@ -15,6 +15,18 @@
 - No UI/business behavior, DB/schema, plan/fact, schedule calculation, report content, storage/backup, user-data or official-form change.
 - #290 remains OPEN; #164/#556 remain separate and OPEN.
 
+## Recovery 10.29-r3 TEST — CLOSED / COMPLETE
+- Public multilingual docs source: `4cbd8416576eab93d75baeed3bec5e86142cb2f2`; exactly 105 living docs/state files synchronized and validated.
+- New separate Drive checkpoint #57: `57_CURRENT_DOCS_2026-12-08_10.29-r3_TEST` / `1XsfA7arlkST_ZWkE_faiVdt0KZ6dKRKl`.
+- Historical #56 remains unchanged.
+- Folder contains exactly **10** standard recovery documents.
+- First full source-vs-Drive read-back passed **10/10 exact**.
+- Private TAXO_PROFILE was updated with first-pass evidence, refreshed in #57, and exact read-back passed **353/353**.
+- Repeated full source-vs-Drive read-back passed **10/10 exact**.
+- Repeated counts: TAXO_PROFILE 353/353, HANDOFF 31/31, PROJECT_STATE 430/430, WORKLOG 2486/2486, CHECKPOINT 31/31, RELEASE_INDEX 122/122, PRODUCT_STATUS 284/284, START_HERE 89/89, README 260/260, DOCUMENT_STORAGE_AND_AI_CLASSIFICATION 274/274.
+- This public marker closes recovery. After merge, refresh HANDOFF / PROJECT_STATE / WORKLOG / CHECKPOINT plus TAXO_PROFILE in the same #57 and run one final full 10/10 read-back as evidence only.
+- Stable/Latest remains v10.29-r1; Current Test remains v10.29-r3; no Stable promotion is authorized.
+
 ## Historical Current Test 10.29-r2
 - exact source `a91e96f5ebac7c792f7358156914079babd7a669`; 8 assets; publisher #48036247867 SUCCESS.
 - calendar/date helpers extracted to `src/taxo/calendar_values.py`; `main.py` 15 141 → 15 120.

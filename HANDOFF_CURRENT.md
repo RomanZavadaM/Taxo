@@ -1,6 +1,6 @@
 # HANDOFF_CURRENT — Taxo
 
-**08.12.2026 — Stable/Latest = v10.29-r1. Current Test = v10.29-r3. Product release published and verified; multilingual docs/recovery close are the active closeout.**
+**08.12.2026 — Stable/Latest = v10.29-r1. Current Test = v10.29-r3. Product, multilingual documentation and recovery #57 are CLOSED / COMPLETE.**
 
 ## Що фактично є
 - Stable/Latest: `v10.29-r1`, exact source `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 8 clean Stable assets, prerelease=false, GitHub Latest.
@@ -31,7 +31,13 @@
 - #54 Stable 10.29-r1 — CLOSED / COMPLETE.
 - #55 Stable 10.29-r1 asset-name maintenance — CLOSED / COMPLETE.
 - #56 Current Test 10.29-r2 — CLOSED / COMPLETE.
+- #57 Current Test 10.29-r3 — **CLOSED / COMPLETE**.
+- Drive folder: `57_CURRENT_DOCS_2026-12-08_10.29-r3_TEST` / `1XsfA7arlkST_ZWkE_faiVdt0KZ6dKRKl`.
+- Exactly 10 standard recovery documents.
+- First full read-back: **10/10 exact PASS**.
+- After private TAXO_PROFILE refresh, repeated full read-back: **10/10 exact PASS**.
+- Repeated counts: TAXO_PROFILE **353/353**, HANDOFF **31/31**, PROJECT_STATE **430/430**, WORKLOG **2486/2486**, CHECKPOINT **31/31**, RELEASE_INDEX **122/122**, PRODUCT_STATUS **284/284**, START_HERE **89/89**, README **260/260**, DOCUMENT_STORAGE_AND_AI_CLASSIFICATION **274/274**.
 - Historical checkpoints are immutable and are not reused.
 
 ## Наступна одна дія
-Complete **10.29-r3 TEST multilingual documentation + a new separate recovery checkpoint**, exact read-back and private Taxo profile/history refresh. Do not promote r3 to Stable without an explicit owner decision and do not start the next product revision before this closeout.
+Start the next chat/work slice only after fresh reconciliation from `START_HERE.md`. Do not promote r3 to Stable without explicit owner approval.
