@@ -3156,3 +3156,15 @@
 - Publisher #48102386525 / run #154 SUCCESS; `v10.29-r4` published as Current Test with exactly 8 assets.
 - Stable/Latest remains `v10.29-r1`.
 - Multilingual documentation sync and separate recovery checkpoint #58 started; do not start next product revision before closeout.
+
+
+## 08.12.2026 — Recovery 10.29-r4 TEST public close marker
+
+- Multilingual docs were synchronized and merged as `73f14519f912c703a6278e063d03a44987e6ffdb`; docs validation #48106039376 SUCCESS.
+- Created separate Drive checkpoint #58: `58_CURRENT_DOCS_2026-12-08_10.29-r4_TEST` / `1oxLeVKzfDXWWKXRJZv2gEaIUFCBulTio`; historical #57 was not modified.
+- #58 contains exactly 10 standard recovery documents.
+- First full source-vs-Drive read-back passed **10/10 exact**.
+- Private TAXO_PROFILE recorded first-pass evidence, was refreshed in the same #58, and matched exact **399/399**.
+- Repeated full source-vs-Drive read-back passed **10/10 exact** with counts: profile 399/399; HANDOFF 38/38; PROJECT_STATE 446/446; WORKLOG 2503/2503; CHECKPOINT 32/32; RELEASE_INDEX 123/123; PRODUCT_STATUS 294/294; START 89/89; README 269/269; storage/AI 274/274.
+- Recovery `10.29-r4 TEST` is **CLOSED / COMPLETE** at this public marker. Post-marker same-folder refresh and final 10/10 read-back are evidence only and do not reopen recovery.
+- Stable/Latest remains v10.29-r1; Current Test remains v10.29-r4; no Stable promotion.
