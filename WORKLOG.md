@@ -3145,3 +3145,14 @@
 - Repeated full source-vs-Drive read-back passed **10/10 exact** with counts: profile 353/353; HANDOFF 31/31; PROJECT_STATE 430/430; WORKLOG 2486/2486; CHECKPOINT 31/31; RELEASE_INDEX 122/122; PRODUCT_STATUS 284/284; START 89/89; README 260/260; storage/AI 274/274.
 - Recovery `10.29-r3 TEST` is **CLOSED / COMPLETE** at this public marker. Post-marker same-folder refresh and final 10/10 read-back are evidence only and do not reopen recovery.
 - Stable/Latest remains v10.29-r1; Current Test remains v10.29-r3; no Stable promotion.
+
+
+## 08.12.2026 — 10.29-r4 Current Test published; docs/recovery close started
+
+- Issue #290 bounded architecture-only slice: `employee_employed_on` + `employee_name` → `src/taxo/personnel_values.py`; `main.py` 15 057 → 15 041.
+- Product behavior unchanged; compatibility preserved by import/re-export.
+- Final tested source after Defender transient-retry hardening: `20e88a8eef125fbe0e837e9b6471a54ff0eceda2`.
+- START 1975/1975 PASS; Windows/Win7/macOS Intel+ARM SUCCESS; Defender/integrity PASS.
+- Publisher #48102386525 / run #154 SUCCESS; `v10.29-r4` published as Current Test with exactly 8 assets.
+- Stable/Latest remains `v10.29-r1`.
+- Multilingual documentation sync and separate recovery checkpoint #58 started; do not start next product revision before closeout.
