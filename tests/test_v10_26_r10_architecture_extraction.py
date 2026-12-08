@@ -26,8 +26,8 @@ EXTRACTED_NAMES = (
 
 class ArchitectureExtractionR10Tests(unittest.TestCase):
     def test_candidate_identity_and_stable_boundary(self):
-        self.assertEqual(main.APP_VERSION, "10.29-r2")
-        self.assertEqual((ROOT / "VERSION.txt").read_text("utf-8"), "Version: 10.29-r2\n")
+        self.assertEqual(main.APP_VERSION, "10.29-r3")
+        self.assertEqual((ROOT / "VERSION.txt").read_text("utf-8"), "Version: 10.29-r3\n")
         self.assertEqual((ROOT / ".release" / "full-current").read_text("utf-8"), "10.29-r2\n")
         self.assertEqual((ROOT / ".release" / "stable-current").read_text("utf-8"), "10.29-r1\n")
 

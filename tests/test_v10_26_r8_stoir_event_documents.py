@@ -96,10 +96,10 @@ class R8StoirEventDocumentTests(unittest.TestCase):
         )
 
     def test_candidate_identity_keeps_stable_r4(self):
-        self.assertEqual(main.APP_VERSION, "10.29-r2")
+        self.assertEqual(main.APP_VERSION, "10.29-r3")
         self.assertEqual(
             (ROOT / "VERSION.txt").read_text("utf-8"),
-            "Version: 10.29-r2\n",
+            "Version: 10.29-r3\n",
         )
         self.assertEqual(
             (ROOT / ".release" / "stable-current").read_text("utf-8"),
