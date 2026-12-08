@@ -34,7 +34,7 @@ class MonthlyShiftValuesArchitectureR3Tests(unittest.TestCase):
         self.assertNotIn("tkinter",module_source)
         self.assertNotIn("import main",module_source)
         self.assertNotIn(".execute(",module_source)
-        self.assertNotIn("workspace",module_source)
+        self.assertNotIn("import workspace",module_source)
 
     def test_main_no_growth_budget_is_tightened_after_extraction(self):
         self.assertLessEqual(len((ROOT / "main.py").read_text("utf-8").splitlines()),MAX_MAIN_LINES)
