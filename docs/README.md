@@ -6,7 +6,6 @@
 - **Stable / Latest:** **10.29-r1**, exact source `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 8 assets, prerelease=false, GitHub Latest; START **1949/1949 PASS** + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; Stable publisher #47826029577 SUCCESS.
 - **Stable asset names:** clean `Taxo_v10_29_r1_...` names after owner-approved maintenance #890 / publisher #47853783486; package bytes unchanged, checksum manifest refreshed for filenames.
 - **Previous Stable / rollback:** 10.28-r3, exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`.
-- r4 — personnel helpers moved from `main.py` to `src/taxo/personnel_values.py`; `main.py` 15 057 → 15 041; no behavior/data change.
 - r4 — personnel employment/name helpers moved from `main.py` to `src/taxo/personnel_values.py`; `main.py` 15 057 → 15 041; no behavior/data change.
 - r3 — historical monthly-shift helper extraction; `main.py` 15 120 → 15 057.
 - r1 — owner-reported navigation regression repair: direct **Табель обліку / Графіки / Звіти** restored; Personnel local navigation preserved; regression tests now require primary routes.
