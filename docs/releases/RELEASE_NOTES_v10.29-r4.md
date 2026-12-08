@@ -50,3 +50,19 @@ Machine identity піднята до **10.29-r4**. До окремого release
 - Current Test = **v10.29-r3**.
 
 Issue #290 лишається OPEN.
+
+
+## Candidate gate
+
+Candidate PR #906 exact head `232f0d1292a6c3f22a846bff87a52d3a39b1d8c6` пройшов повний protected gate і merged у `main` як `2a8d5d3e517a54c0d03875b07ca8a271db5ca023`.
+
+- START #48085348925 / run #5693 — **1975/1975 PASS**;
+- Windows #48085348569 / #3463 — **SUCCESS**, Defender + integrity PASS;
+- Windows 7 #48085348973 / #2246 — **SUCCESS**, Python 3.8 + Defender + integrity PASS;
+- macOS #48085348844 / #3171 — **Intel + ARM SUCCESS**.
+
+## Release finalization
+
+Цей окремий checkpoint переводить `.release/full-current` з **10.29-r3** на **10.29-r4**. `.release/stable-current` навмисно лишається **10.29-r1**.
+
+Merge commit finalization PR має стати immutable exact product source і пройти fresh exact-source gate перед publisher.
