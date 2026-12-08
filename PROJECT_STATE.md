@@ -1,6 +1,6 @@
 # PROJECT_STATE — Taxo
 
-**Підтверджено 08.12.2026: Stable/Latest = v10.29-r1; Current Test = v10.29-r5. r5 Test release published and verified; Stable is unchanged. Multilingual docs/recovery #59 are being finalized.**
+**Підтверджено 08.12.2026: Stable/Latest = v10.29-r1; Current Test = v10.29-r5. Product, multilingual documentation and recovery #59 are CLOSED / COMPLETE; Stable is unchanged.**
 
 ## Current Test 10.29-r5
 - exact immutable product source/tag target: `f56c4dce5976874676e739f78ab06ea792509819`;
@@ -15,11 +15,17 @@
 - No UI/business behavior, DB/schema, plan/fact, report calculations/content, storage/backup, user-data or official-form change.
 - #290 remains OPEN; #164/#556 remain separate and OPEN.
 
-## Recovery 10.29-r5 TEST — IN PROGRESS
-- Product release is published and read back.
-- Multilingual living docs are being synchronized on a separate docs branch.
-- New separate Drive checkpoint #59 will be created after docs merge; historical #58 remains immutable.
-- No Stable promotion is authorized.
+## Recovery 10.29-r5 TEST — CLOSED / COMPLETE
+- Public multilingual docs source: `6c3fe706354504a94447673708c3c00aa982feef`; docs validation #48157964342 SUCCESS.
+- New separate Drive checkpoint #59: `59_CURRENT_DOCS_2026-12-08_10.29-r5_TEST` / `1SKM3J1YHE8CVxBc2_xfJR3tPXjW0uHLP`.
+- Historical #58 remains unchanged.
+- Folder contains exactly **10** standard recovery documents.
+- First full source-vs-Drive read-back passed **10/10 exact**.
+- Private TAXO_PROFILE was updated with first-pass evidence, refreshed in #59 and matched exact **440/440**.
+- Repeated full source-vs-Drive read-back passed **10/10 exact**.
+- Repeated counts: TAXO_PROFILE 440/440, HANDOFF 34/34, PROJECT_STATE 474/474, WORKLOG 2523/2523, CHECKPOINT 32/32, RELEASE_INDEX 124/124, PRODUCT_STATUS 302/302, START_HERE 89/89, README 276/276, DOCUMENT_STORAGE_AND_AI_CLASSIFICATION 274/274.
+- This public marker closes recovery. After merge, refresh HANDOFF / PROJECT_STATE / WORKLOG / CHECKPOINT plus TAXO_PROFILE in the same #59 and run one final full 10/10 read-back as evidence only.
+- Stable/Latest remains v10.29-r1; Current Test remains v10.29-r5; no Stable promotion is authorized.
 
 ## Historical Current Test 10.29-r4
 - exact immutable product source/tag target: `20e88a8eef125fbe0e837e9b6471a54ff0eceda2`;
