@@ -73,3 +73,19 @@ Merge commit finalization PR має стати immutable exact product source і
 Під час фінальної перевірки Windows 7 самі тести, portable та installer були успішні, але оновлення сигнатур Microsoft Defender кілька разів зупинялося на тимчасових помилках Windows Installer (`0x80070652`) та мережевому timeout Microsoft (`0x80072ee2`) до початку сканування пакетів.
 
 Release-gate не послаблено: Defender як і раніше зобов'язаний оновити сигнатури та успішно просканувати всі пакети без remediation перед upload. Для відомих тимчасових помилок додано до 6 повторів із паузою; будь-яка невідома помилка, вичерпання повторів або ненульовий результат самого malware scan продовжує блокувати публікацію.
+
+
+## Published Current Test
+
+Після finalization виявлено лише тимчасовий збій оновлення сигнатур Defender на Windows 7. Код програми не змінювався. Release-gate отримав контрольовані повтори тільки для відомих тимчасових мережевих/installer-помилок; malware scan та post-scan integrity лишилися обов'язковими.
+
+Повний повторний gate пройшов успішно.
+
+- issued exact source: `20e88a8eef125fbe0e837e9b6471a54ff0eceda2`;
+- START #48099377307 / run #5702 — **1975/1975 PASS**;
+- Windows #48099377321 / #3472 — **SUCCESS**, Defender + integrity PASS;
+- Windows 7 #48099377308 / #2255 — **SUCCESS**, Python 3.8 + Defender + integrity PASS;
+- macOS #48099377400 / #3180 — **Intel + ARM SUCCESS**;
+- publisher #48102386525 / run #154 — **SUCCESS**;
+- release `v10.29-r4`: exactly 8 assets, prerelease=true;
+- Stable/Latest remains `v10.29-r1`.
