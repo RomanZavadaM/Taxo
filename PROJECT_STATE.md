@@ -1,20 +1,24 @@
 # PROJECT_STATE — Taxo
 
-**Підтверджено 08.12.2026: Stable/Latest = v10.29-r1; Current Test = v10.29-r2. r2 Test release published and verified; Stable is unchanged.**
+**Підтверджено 08.12.2026: Stable/Latest = v10.29-r1; Current Test = v10.29-r3. r3 Test release published and verified; Stable is unchanged.**
 
-## Current Test 10.29-r2
-- exact immutable product source/tag target: `a91e96f5ebac7c792f7358156914079babd7a669`;
+## Current Test 10.29-r3
+- exact immutable product source/tag target: `8aaf225787548759f9e2c31416a16d9e1c809159`;
 - exactly 8 assets; prerelease=true; draft=false;
-- exact-source START #48034146528 — **1961/1961 PASS**;
-- exact-source Windows #48034146444 / Win7 #48034146505 / macOS #48034146660 — SUCCESS;
+- exact-source START #48072174298 — **1968/1968 PASS**;
+- exact-source Windows #48072174429 / Win7 #48072174299 / macOS #48072174334 — SUCCESS;
 - Windows/Win7 Defender + post-scan integrity — PASS;
-- publisher #48036247867 / run #152 — SUCCESS;
-- publisher-trigger PR #896 merge: `303053e893bb823274761d8a22238d3e996d37ad`;
-- `.release/full-current = 10.29-r2`; `.release/stable-current = 10.29-r1`;
+- publisher #48076529394 / run #153 — SUCCESS;
+- `.release/full-current = 10.29-r3`; `.release/stable-current = 10.29-r1`;
 - Stable/Latest remains `v10.29-r1`.
-- Scope: Issue #290 behavior-preserving extraction of calendar/date presentation helpers to `src/taxo/calendar_values.py`; `main.py` 15 141 → 15 120; compatibility preserved by import/re-export.
-- No UI/business behavior, DB/schema, plan/fact, report content, storage/backup, user-data or official-form change.
+- Scope: Issue #290 behavior-preserving extraction of monthly-shift helpers to `src/taxo/monthly_shift_values.py`; `main.py` 15 120 → 15 057; compatibility preserved by import/re-export.
+- No UI/business behavior, DB/schema, plan/fact, schedule calculation, report content, storage/backup, user-data or official-form change.
 - #290 remains OPEN; #164/#556 remain separate and OPEN.
+
+## Historical Current Test 10.29-r2
+- exact source `a91e96f5ebac7c792f7358156914079babd7a669`; 8 assets; publisher #48036247867 SUCCESS.
+- calendar/date helpers extracted to `src/taxo/calendar_values.py`; `main.py` 15 141 → 15 120.
+- recovery #56 is CLOSED / COMPLETE.
 
 ## Recovery 10.29-r2 TEST — CLOSED / COMPLETE
 - Public docs foundation: PR #897 → `b8352c03d9652d27a15c93bd4608d0ae00909857`; exactly 105 docs/state files; docs-only multilingual validation #48037827563 SUCCESS.
@@ -38,7 +42,7 @@
 - product PR #883 repaired the r6/r7 navigation regression; candidate PR #884 finalized 10.29-r1;
 - direct primary routes **Табель обліку / Графіки / Звіти** restored; Personnel internal routes preserved;
 - critical main-menu set equals Stable r3: no primary section lost;
-- `.release/full-current = 10.29-r2`; `.release/stable-current = 10.29-r1`;
+- `.release/full-current = 10.29-r3`; `.release/stable-current = 10.29-r1`;
 - Issues #164/#556 remain OPEN for wider/manual acceptance.
 - Stable PR #887 → `d2d605f9af3af9a4ad857c141b21e8df6d9069a9`; promotion publisher #47826029577 SUCCESS; existing tag/source/8 assets reused without rebuild or tag move.
 

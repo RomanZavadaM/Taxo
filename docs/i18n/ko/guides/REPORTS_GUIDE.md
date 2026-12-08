@@ -1,7 +1,7 @@
 # 보고서 및 인쇄
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **릴리스 상태 — 2026-12-08:** **Stable/Latest = v10.29-r1**, exact source `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 정리된 이름의 Stable assets 8개입니다. **Current Test = v10.29-r2**, exact immutable source `a91e96f5ebac7c792f7358156914079babd7a669`, 8 assets, prerelease=true; exact-source START **1961/1961 PASS**, Windows/Windows 7/macOS Intel+ARM SUCCESS, Defender/integrity PASS, publisher #48036247867 SUCCESS입니다. r2는 Issue #290의 제한된 동작 보존 단계로, `MONTH_NAMES_UA`, `fmt_date`, `month_dates`, `month_name_ua`를 `main.py`에서 `src/taxo/calendar_values.py`로 분리했고 `main.py`는 15,141 → 15,120줄로 줄었습니다. UI, DB/schema, plan/fact, 보고서, storage/backup, 공식 양식 및 사용자 데이터는 변경되지 않았습니다. Issues #164/#290/#556은 OPEN 상태를 유지합니다.
+> **릴리스 상태 — 2026-12-08:** **Stable/Latest = v10.29-r1**, 정확한 소스 `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 이름이 정리된 Stable 자산 8개입니다. **Current Test = v10.29-r3**, 변경 불가한 정확한 소스 `8aaf225787548759f9e2c31416a16d9e1c809159`, 자산 8개, prerelease=true. START **1968/1968 PASS**, Windows/Windows 7/macOS Intel+ARM SUCCESS, Defender/무결성 PASS, publisher #48076529394 / run #153 SUCCESS. r3는 Issue #290의 작은 동작 보존형 분리 작업으로, `monthly_shift_report_filename`, `_monthly_shift_print_cell`, `_split_month_days_a4`를 `main.py`에서 `src/taxo/monthly_shift_values.py`로 옮겼습니다. `main.py`는 15,120 → 15,057줄입니다. UI, DB/schema, plan/fact, 계산 및 보고서 내용, storage/backup, 공식 양식, 사용자 데이터는 변경되지 않았습니다. Issues #164/#290/#556은 OPEN 상태입니다.
 <!-- TAXO_RELEASE_STATE_END -->
 
 

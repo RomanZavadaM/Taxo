@@ -1,7 +1,7 @@
 # 行车记录仪指南
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **版本状态 — 2026-12-08：** **Stable/Latest = v10.29-r1**，exact source `f91b204013de3eed8ce475dd88cfb422e39dffdf`，包含 8 个采用干净文件名的 Stable assets。**Current Test = v10.29-r2**，exact immutable source `a91e96f5ebac7c792f7358156914079babd7a669`，8 assets，prerelease=true；exact-source START **1961/1961 PASS**，Windows/Windows 7/macOS Intel+ARM SUCCESS，Defender/integrity PASS，publisher #48036247867 SUCCESS。r2 是 Issue #290 的有限、保持行为不变的架构步骤：将 `MONTH_NAMES_UA`、`fmt_date`、`month_dates`、`month_name_ua` 从 `main.py` 移至 `src/taxo/calendar_values.py`；`main.py` 从 15,141 行降至 15,120 行。UI、DB/schema、plan/fact、报表、storage/backup、官方表单和用户数据均未改变。Issues #164/#290/#556 继续保持 OPEN。
+> **发布状态 — 2026-12-08：** **Stable/Latest = v10.29-r1**，精确源 `f91b204013de3eed8ce475dd88cfb422e39dffdf`，8 个名称整洁的 Stable 资产。**Current Test = v10.29-r3**，不可变精确源 `8aaf225787548759f9e2c31416a16d9e1c809159`，8 个资产，prerelease=true；START **1968/1968 PASS**，Windows/Windows 7/macOS Intel+ARM SUCCESS，Defender/完整性 PASS；publisher #48076529394 / run #153 SUCCESS。r3 是 Issue #290 的一个小型、保持行为不变的拆分：将 `monthly_shift_report_filename`、`_monthly_shift_print_cell`、`_split_month_days_a4` 从 `main.py` 移至 `src/taxo/monthly_shift_values.py`；`main.py` 从 15,120 行降至 15,057 行。UI、DB/schema、plan/fact、计算与报表内容、storage/backup、官方表单和用户数据均未改变。Issues #164/#290/#556 仍为 OPEN。
 <!-- TAXO_RELEASE_STATE_END -->
 
 Taxo 将模拟行车记录仪纸盘扫描件作为独立来源域处理。

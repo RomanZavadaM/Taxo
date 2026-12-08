@@ -6,20 +6,20 @@
 
 ## Поточний стан
 
-### Current Test — 10.29-r2
+### Current Test — 10.29-r3
 
-**[Taxo 10.29-r2](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r2)** — поточний **Test prerelease**.
+**[Taxo 10.29-r3](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r3)** — поточний **Test prerelease**.
 
-- exact immutable product source: `a91e96f5ebac7c792f7358156914079babd7a669`;
+- exact immutable product source: `8aaf225787548759f9e2c31416a16d9e1c809159`;
 - 8 canonical assets; `prerelease=true`, `draft=false`;
-- exact-source START #48034146528 — **1961/1961 PASS**;
-- Windows #48034146444 / Windows 7 #48034146505 / macOS #48034146660 — SUCCESS;
+- exact-source START #48072174298 — **1968/1968 PASS**;
+- Windows #48072174429 / Windows 7 #48072174299 / macOS #48072174334 — SUCCESS;
 - Windows/Win7 Defender та post-scan integrity — PASS;
-- publisher #48036247867 / run #152 — **SUCCESS**;
-- `.release/full-current = 10.29-r2`;
+- publisher #48076529394 / run #153 — **SUCCESS**;
+- `.release/full-current = 10.29-r3`;
 - Stable/Latest навмисно лишається **v10.29-r1**.
 
-r2 — технічна behavior-preserving ревізія Issue #290: календарні helper-и винесено з `main.py` у `src/taxo/calendar_values.py`; користувацька поведінка не змінена.
+r3 — технічна behavior-preserving ревізія Issue #290: helper-и місячного графіка винесено з `main.py` у `src/taxo/monthly_shift_values.py`; користувацька поведінка не змінена.
 
 ### Previous Stable / rollback — 10.28-r3
 
@@ -45,6 +45,17 @@ r2 — технічна behavior-preserving ревізія Issue #290: кале�
 - Previous Stable / rollback — **v10.28-r3**.
 
 r1 виправляє UI-регресію, внесену у 10.28-r6/r7: прямі верхньорівневі **«Табель обліку»**, **«Графіки»** та **«Звіти»** повернуті. Внутрішні **Працівники → Реєстр / Планування / Табель / Звіти** лишаються додатковим шляхом. Старі тести, які вимагали приховувати ці входи, розвернуто; новий regression guard вимагає їх наявності.
+
+## Що змінилось у 10.29-r3
+
+- **Розділення `main.py`:** `monthly_shift_report_filename`, `_monthly_shift_print_cell`, `_split_month_days_a4` винесено у `src/taxo/monthly_shift_values.py`.
+- **Сумісність:** старі `main.<name>` виклики збережені через import/re-export.
+- **Розмір:** `main.py` 15 120 → **15 057** рядків.
+- **Пакет:** START preflight перевіряє наявність нового модуля.
+- **Повний gate:** 1968/1968 PASS + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS.
+- **Межа:** UI, DB/schema, plan/fact, логіка розрахунку графіка, вміст PDF/XLSX, storage/backup, офіційні форми та користувацькі дані не змінені.
+
+Issue #290 **лишається OPEN** для наступних малих extraction.
 
 ## Що змінилось у 10.29-r2
 

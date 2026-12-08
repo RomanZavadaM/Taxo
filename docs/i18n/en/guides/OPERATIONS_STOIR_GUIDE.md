@@ -1,7 +1,7 @@
 # Operations and STOIR guide
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **Release state — 2026-12-08:** **Stable/Latest = v10.29-r1**, exact source `f91b204013de3eed8ce475dd88cfb422e39dffdf`, with 8 cleanly named Stable assets. **Current Test = v10.29-r2**, exact immutable source `a91e96f5ebac7c792f7358156914079babd7a669`, 8 assets, prerelease=true; exact-source START **1961/1961 PASS**, Windows/Windows 7/macOS Intel+ARM SUCCESS, Defender/integrity PASS; publisher #48036247867 SUCCESS. r2 is a bounded behavior-preserving Issue #290 step: `MONTH_NAMES_UA`, `fmt_date`, `month_dates`, and `month_name_ua` moved from `main.py` to `src/taxo/calendar_values.py`; `main.py` 15,141 → 15,120 lines. UI, DB/schema, plan/fact, reports, storage/backup, official forms, and user data are unchanged. Issues #164/#290/#556 remain OPEN.
+> **Release state — 2026-12-08:** **Stable/Latest = v10.29-r1**, exact source `f91b204013de3eed8ce475dd88cfb422e39dffdf`, with 8 cleanly named Stable assets. **Current Test = v10.29-r3**, exact immutable source `8aaf225787548759f9e2c31416a16d9e1c809159`, 8 assets, prerelease=true; START **1968/1968 PASS**, Windows/Windows 7/macOS Intel+ARM SUCCESS, Defender/integrity PASS; publisher #48076529394 / run #153 SUCCESS. r3 is a bounded behavior-preserving Issue #290 step: `monthly_shift_report_filename`, `_monthly_shift_print_cell`, and `_split_month_days_a4` moved from `main.py` to `src/taxo/monthly_shift_values.py`; `main.py` 15,120 → 15,057 lines. UI, DB/schema, plan/fact, calculations and report contents, storage/backup, official forms, and user data are unchanged. Issues #164/#290/#556 remain OPEN.
 <!-- TAXO_RELEASE_STATE_END -->
 
 ## Operations

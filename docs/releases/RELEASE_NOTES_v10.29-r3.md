@@ -67,3 +67,19 @@ Candidate PR #900 exact head `cb6b694d63dd556f7b37d5c33d4308b71db14fba` прой
 Цей окремий checkpoint переводить `.release/full-current` з **10.29-r2** на **10.29-r3** і синхронізує лише залежні release-boundary guards. `.release/stable-current` навмисно лишається **10.29-r1**.
 
 Merge commit finalization PR має стати immutable exact product source і пройти fresh exact-source gate перед publisher.
+
+
+## Publication result
+
+- release: **v10.29-r3 / Taxo 10.29-r3**;
+- exact immutable tag target: `8aaf225787548759f9e2c31416a16d9e1c809159`;
+- prerelease=true, draft=false;
+- exactly **8** release assets;
+- exact-source START #48072174298 — **1968/1968 PASS**;
+- exact-source Windows #48072174429 — **SUCCESS**, Defender + post-scan integrity PASS;
+- exact-source Windows 7 #48072174299 — **SUCCESS**, Defender + post-scan integrity PASS;
+- exact-source macOS #48072174334 — **Intel x86_64 + ARM64 SUCCESS**;
+- publisher #48076529394 / run #153 — **SUCCESS**;
+- `.release/full-current = 10.29-r3`;
+- `.release/stable-current = 10.29-r1`;
+- **Stable/Latest remains v10.29-r1**; r3 is not promoted automatically.
