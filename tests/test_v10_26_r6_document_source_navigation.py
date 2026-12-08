@@ -32,12 +32,12 @@ class _Host:
 
 class DocumentSourceNavigationR6Tests(unittest.TestCase):
     def test_candidate_identity_and_stable_marker(self):
-        self.assertEqual(main.APP_VERSION, "10.29-r2")
+        self.assertEqual(main.APP_VERSION, "10.29-r3")
         self.assertEqual(
             (ROOT / "VERSION.txt").read_text("utf-8"),
-            "Version: 10.29-r2\n",
+            "Version: 10.29-r3\n",
         )
-        self.assertIn("Taxo 10.29-r2 - START", (ROOT / "START.bat").read_text("utf-8"))
+        self.assertIn("Taxo 10.29-r3 - START", (ROOT / "START.bat").read_text("utf-8"))
         self.assertEqual(
             (ROOT / ".release" / "stable-current").read_text("utf-8"),
             "10.29-r1\n",
