@@ -1,0 +1,37 @@
+# Taxo 10.29-r2 — чисті календарні helper-и поза main.py
+
+10.29-r2 — вузький behavior-preserving architecture-крок Issue #290 після повністю закритого Stable maintenance checkpoint 10.29-r1. Ревізія не додає нової бізнес-функції: спільні чисті helper-и форматування дати та календаря винесено з монолітного `main.py` у `src/taxo/calendar_values.py`.
+
+## Що змінено
+
+У pure module винесено:
+
+- `MONTH_NAMES_UA`;
+- `fmt_date`;
+- `month_dates`;
+- `month_name_ua`.
+
+Історичний API збережено через import/re-export у `main.py`. Додатково зафіксована точна сумісність: `MONTH_NAMES_UA` лишається `list`, а `fmt_date(s=...)` зберігає стару keyword-сигнатуру.
+
+`main.py` зменшено з **15 141** до **15 120** рядків. `START.bat` package preflight вимагає `src\taxo\calendar_values.py`.
+
+Новий модуль не імпортує Tk, `main`, SQL, workspace paths або mutable application state.
+
+Не змінюються UI/навігація, DB/schema, plan/fact, розрахунки чи вміст звітів, імена вихідних файлів, storage/backup, офіційні форми, локалізації або користувацькі дані. Issues #164 і #556 цим slice не закриваються; Issue #290 лишається OPEN.
+
+## Pre-version gate
+
+PR #893, exact head `7b4fb17699dd9e5942116b3853762d94cba47459`, пройшов повний pre-version gate і merged у `main` як `6a36bb2abf962e9f880e9f319d8ae53055c124c0`.
+
+Evidence:
+
+- START #48022058981 / run #5627 — **1961/1961 PASS**;
+- Windows #48022059150 / run #3393 — **SUCCESS**, Defender + post-scan integrity PASS;
+- Windows 7 #48022059063 / run #2180 — **SUCCESS**, Defender + post-scan integrity PASS;
+- macOS #48022059200 / run #3105 — **ARM64 + x86_64 SUCCESS**.
+
+## Candidate / release boundary
+
+На candidate-етапі machine identity піднята до **10.29-r2**. Stable/Latest лишається **v10.29-r1**, а `.release/full-current` навмисно лишається **10.29-r1** до окремого release-finalization checkpoint.
+
+Після повного candidate gate окремий release-finalization PR синхронізує `.release/full-current = 10.29-r2` і лише залежні release guards. Його merge commit має стати immutable exact product source і пройти fresh exact-source START/Windows/Windows 7/macOS Intel+ARM + Defender/integrity перед guarded publisher.

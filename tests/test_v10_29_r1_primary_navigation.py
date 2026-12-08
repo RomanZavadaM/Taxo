@@ -13,11 +13,11 @@ class PrimaryNavigationRestoreR1Tests(unittest.TestCase):
     def test_preversion_or_candidate_identity(self):
         self.assertIn(
             (ROOT / "VERSION.txt").read_text("utf-8"),
-            ("Version: 10.28-r10\n", "Version: 10.29-r1\n"),
+            ("Version: 10.28-r10\n", "Version: 10.29-r2\n"),
         )
         self.assertTrue(
             'APP_VERSION = "10.28-r10"' in MAIN
-            or 'APP_VERSION = "10.29-r1"' in MAIN
+            or 'APP_VERSION = "10.29-r2"' in MAIN
         )
         self.assertEqual(
             (ROOT / ".release" / "stable-current").read_text("utf-8"),
