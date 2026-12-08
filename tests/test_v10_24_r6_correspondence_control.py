@@ -32,14 +32,14 @@ class CorrespondenceControlR6Tests(unittest.TestCase):
         root = Path(__file__).resolve().parents[1]
         self.assertEqual(
             (root / "VERSION.txt").read_text("utf-8"),
-            "Version: 10.29-r3\n",
+            "Version: 10.29-r4\n",
         )
         self.assertIn(
-            'APP_VERSION = "10.29-r3"',
+            'APP_VERSION = "10.29-r4"',
             (root / "main.py").read_text("utf-8"),
         )
         self.assertIn(
-            "Taxo 10.29-r3 - START",
+            "Taxo 10.29-r4 - START",
             (root / "START.bat").read_text("utf-8"),
         )
         self.assertEqual(
