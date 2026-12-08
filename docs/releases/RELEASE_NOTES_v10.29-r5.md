@@ -47,3 +47,21 @@ Machine identity піднята до **10.29-r5**. До окремого finaliz
 - Current Test = **v10.29-r4**.
 
 Issue #290 лишається OPEN.
+
+
+## Candidate gate
+
+Кандидат із новою технічною версією пройшов повний повторний цикл після виправлення 37 застарілих перевірок версії:
+
+- 1983/1983 автоматичних тестів — PASS;
+- Windows — SUCCESS, Defender + перевірка цілісності PASS;
+- Windows 7 — SUCCESS, Defender + перевірка цілісності PASS;
+- macOS Intel + ARM — SUCCESS.
+
+Після цього кандидат merged у main як `ae590328325d0c9f37bf9cb6f94bdec5ad20077d`.
+
+## Release finalization
+
+На цьому кроці `.release/full-current` переводиться з **10.29-r4** на **10.29-r5**. `.release/stable-current` навмисно лишається **10.29-r1**.
+
+Після merge цього фіналізаційного кроку його точний commit проходить ще один повний цикл перевірок перед публікацією тестового релізу.
