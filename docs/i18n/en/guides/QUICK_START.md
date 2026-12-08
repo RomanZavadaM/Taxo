@@ -1,7 +1,7 @@
 # Quick start — Taxo
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **Release state — 2026-12-08:** **Stable/Latest = v10.29-r1**, exact source `f91b204013de3eed8ce475dd88cfb422e39dffdf`, with 8 cleanly named Stable assets. **Current Test = v10.29-r4**, exact immutable source `20e88a8eef125fbe0e837e9b6471a54ff0eceda2`, 8 assets, prerelease=true; START **1975/1975 PASS**, Windows/Windows 7/macOS Intel+ARM SUCCESS, Defender/integrity PASS; publisher #48102386525 / run #154 SUCCESS. r4 is a bounded behavior-preserving Issue #290 step: `employee_employed_on`, `employee_name` moved from `main.py` to `src/taxo/personnel_values.py`; `main.py` 15,057 → 15,041 lines. UI, DB/schema, plan/fact, calculations and report contents, storage/backup, official forms, and user data are unchanged. Issues #164/#290/#556 remain OPEN.
+> **Release state — 2026-12-08:** **Stable/Latest = v10.29-r1**, exact source `f91b204013de3eed8ce475dd88cfb422e39dffdf`, with 8 cleanly named Stable assets. **Current Test = v10.29-r5**, exact immutable source `f56c4dce5976874676e739f78ab06ea792509819`, 8 assets, prerelease=true; START **1983/1983 PASS**, Windows/Windows 7/macOS Intel+ARM SUCCESS, Defender/integrity PASS; publisher #48155254833 / run #155 SUCCESS. r5 is a bounded behavior-preserving Issue #290 step: `parse_hours`, `duration_minutes`, `segment_duration`, and `_interval_overlap_minutes` moved from `main.py` to `src/taxo/clock_durations.py`; `main.py` 15,041 → 15,018 lines. UI, DB/schema, plan/fact, calculations and report contents, storage/backup, official forms, and user data are unchanged. Issues #164/#290/#556 remain OPEN.
 <!-- TAXO_RELEASE_STATE_END -->
 
 ## Choose a package
