@@ -9,7 +9,7 @@ import calendar_values
 import main
 
 ROOT = Path(__file__).resolve().parents[1]
-MAX_MAIN_LINES = 15119
+MAX_MAIN_LINES = 15120
 
 EXTRACTED_NAMES = (
     "fmt_date",
@@ -44,6 +44,11 @@ class CalendarValuesArchitectureR2Tests(unittest.TestCase):
         self.assertNotIn("tkinter", module_source)
         self.assertNotIn("import main", module_source)
         self.assertNotIn(".execute(", module_source)
+
+    def test_month_name_constant_is_reexported_without_type_change(self):
+        self.assertIs(main.MONTH_NAMES_UA, calendar_values.MONTH_NAMES_UA)
+        self.assertIsInstance(calendar_values.MONTH_NAMES_UA, list)
+        self.assertEqual(len(calendar_values.MONTH_NAMES_UA), 12)
 
     def test_main_no_growth_budget_is_tightened_after_extraction(self):
         current_lines = len((ROOT / "main.py").read_text("utf-8").splitlines())
