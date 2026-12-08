@@ -1,8 +1,27 @@
 # PROJECT_STATE — Taxo
 
-**Підтверджено 08.12.2026: Stable/Latest = v10.29-r1; Current Test = v10.29-r4. r4 Test release published and verified; Stable is unchanged.**
+**Підтверджено 08.12.2026: Stable/Latest = v10.29-r1; Current Test = v10.29-r5. r5 Test release published and verified; Stable is unchanged. Multilingual docs/recovery #59 are being finalized.**
 
-## Current Test 10.29-r4
+## Current Test 10.29-r5
+- exact immutable product source/tag target: `f56c4dce5976874676e739f78ab06ea792509819`;
+- exactly 8 assets; prerelease=true; draft=false;
+- exact-source START #48148907593 — **1983/1983 PASS**;
+- exact-source Windows #48148907747 / Win7 #48148907497 / macOS #48148907534 — SUCCESS;
+- Windows/Win7 Defender + post-scan integrity — PASS;
+- publisher #48155254833 / run #155 — SUCCESS;
+- `.release/full-current = 10.29-r5`; `.release/stable-current = 10.29-r1`;
+- Stable/Latest remains `v10.29-r1`.
+- Scope: Issue #290 behavior-preserving extraction of clock-duration helpers to `src/taxo/clock_durations.py`; `main.py` 15 041 → 15 018; compatibility preserved by import/re-export.
+- No UI/business behavior, DB/schema, plan/fact, report calculations/content, storage/backup, user-data or official-form change.
+- #290 remains OPEN; #164/#556 remain separate and OPEN.
+
+## Recovery 10.29-r5 TEST — IN PROGRESS
+- Product release is published and read back.
+- Multilingual living docs are being synchronized on a separate docs branch.
+- New separate Drive checkpoint #59 will be created after docs merge; historical #58 remains immutable.
+- No Stable promotion is authorized.
+
+## Historical Current Test 10.29-r4
 - exact immutable product source/tag target: `20e88a8eef125fbe0e837e9b6471a54ff0eceda2`;
 - exactly 8 assets; prerelease=true; draft=false;
 - exact-source START #48099377307 — **1975/1975 PASS**;
