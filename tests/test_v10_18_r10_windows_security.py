@@ -33,16 +33,19 @@ class WindowsBinaryGateR10Tests(unittest.TestCase):
             self.assertIn(marker, source)
         self.assertNotIn("Start-Process", source)
 
-    def test_signature_update_retries_only_known_installer_collision(self):
+    def test_signature_update_retries_known_transient_failures(self):
         source = (ROOT / "scripts" / "windows_malware_gate.ps1").read_text(
             encoding="utf-8"
         )
         for marker in (
-            "$MaxSignatureUpdateAttempts = 4",
+            "$MaxSignatureUpdateAttempts = 6",
             "$SignatureUpdateRetryDelaySeconds = 15",
             "0x80070652",
             "Another installation is already in progress",
+            "0x80072ee2",
             "$retryableInstallConflict",
+            "$retryableNetworkTimeout",
+            "$retryableSignatureUpdateFailure",
             "Start-Sleep -Seconds $SignatureUpdateRetryDelaySeconds",
             "refusing to continue",
         ):

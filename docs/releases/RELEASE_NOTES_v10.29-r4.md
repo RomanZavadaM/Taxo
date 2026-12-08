@@ -66,3 +66,10 @@ Candidate PR #906 exact head `232f0d1292a6c3f22a846bff87a52d3a39b1d8c6` прой
 Цей окремий checkpoint переводить `.release/full-current` з **10.29-r3** на **10.29-r4**. `.release/stable-current` навмисно лишається **10.29-r1**.
 
 Merge commit finalization PR має стати immutable exact product source і пройти fresh exact-source gate перед publisher.
+
+
+## Windows Defender release-gate reliability
+
+Під час фінальної перевірки Windows 7 самі тести, portable та installer були успішні, але оновлення сигнатур Microsoft Defender кілька разів зупинялося на тимчасових помилках Windows Installer (`0x80070652`) та мережевому timeout Microsoft (`0x80072ee2`) до початку сканування пакетів.
+
+Release-gate не послаблено: Defender як і раніше зобов'язаний оновити сигнатури та успішно просканувати всі пакети без remediation перед upload. Для відомих тимчасових помилок додано до 6 повторів із паузою; будь-яка невідома помилка, вичерпання повторів або ненульовий результат самого malware scan продовжує блокувати публікацію.
