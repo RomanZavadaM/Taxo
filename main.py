@@ -167,6 +167,11 @@ from monthly_shift_values import (
     monthly_shift_report_filename,
 )
 
+from personnel_values import (
+    employee_employed_on,
+    employee_name,
+)
+
 
 APP_VERSION = "10.29-r3"
 COPYRIGHT_OWNER = "Roman Zavada (Роман Завада)"
@@ -1868,27 +1873,6 @@ def employee_day_time(con, employee_id, target_date):
         "notes":entry["notes"] if entry else "","manual":bool(entry),
     }
 
-
-
-def employee_employed_on(employee, target_date):
-    """Whether an employee belongs to the personnel timesheet on a date."""
-    if isinstance(target_date,str):
-        target_date=date.fromisoformat(target_date)
-    try:
-        started=date.fromisoformat((employee["employment_date"] or "").strip())
-    except (ValueError,TypeError,KeyError,IndexError):
-        started=None
-    try:
-        finished=date.fromisoformat((employee["dismissal_date"] or "").strip())
-    except (ValueError,TypeError,KeyError,IndexError):
-        finished=None
-    return (started is None or target_date>=started) and (finished is None or target_date<=finished)
-
-
-def employee_name(employee):
-    return " ".join(
-        x for x in (employee["last_name"],employee["first_name"],employee["middle_name"]) if x
-    ).strip()
 
 
 def collect_employee_timesheet(employee_id, year, month):
