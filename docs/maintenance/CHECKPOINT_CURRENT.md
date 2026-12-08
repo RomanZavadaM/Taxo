@@ -1,6 +1,6 @@
 # CHECKPOINT_CURRENT — Taxo
 
-**08.12.2026 — Stable/Latest v10.29-r1; Current Test v10.29-r4. Product release PUBLISHED / VERIFIED; multilingual docs and TEST recovery close are in progress.**
+**08.12.2026 — Stable/Latest v10.29-r1; Current Test v10.29-r4. Product, multilingual docs and recovery #58 are CLOSED / COMPLETE.**
 
 ## Exact anchors
 - Stable/Latest: `v10.29-r1` / exact source `f91b204013de3eed8ce475dd88cfb422e39dffdf` / 8 clean Stable assets / prerelease=false / GitHub Latest.
@@ -30,10 +30,16 @@
 - Stable/Latest read-back remains `v10.29-r1`.
 - r4 is not promoted automatically.
 
-## Recovery
-- Historical #54/#55/#56/#57 remain CLOSED / COMPLETE and immutable.
-- New separate 10.29-r4 TEST recovery checkpoint **#58** is required after multilingual docs merge.
-- Recovery #58 is **not yet CLOSED** at this marker.
+## Recovery #58 — CLOSED / COMPLETE
+- Drive: `58_CURRENT_DOCS_2026-12-08_10.29-r4_TEST` / `1oxLeVKzfDXWWKXRJZv2gEaIUFCBulTio`.
+- Historical #54/#55/#56/#57 remain unchanged and immutable.
+- Exactly **10** standard recovery documents.
+- First full source-vs-Drive read-back: **10/10 exact PASS**.
+- TAXO_PROFILE refreshed after private first-pass record: **399/399 exact**.
+- Repeated full source-vs-Drive read-back: **10/10 exact PASS**.
+- Counts: profile 399/399; HANDOFF 38/38; PROJECT_STATE 446/446; WORKLOG 2503/2503; CHECKPOINT 32/32; RELEASE_INDEX 123/123; PRODUCT_STATUS 294/294; START 89/89; README 269/269; storage/AI 274/274.
+- This public marker closes recovery; final same-folder post-marker refresh/read-back is evidence only.
+- No Stable promotion is authorized.
 
 ## Next
-Finish multilingual docs validation, merge the docs PR, create separate Drive recovery #58, refresh the private Taxo profile/history, and verify the full recovery set by exact read-back. Do not start another product revision before this closeout and do not promote r4 to Stable without explicit owner approval.
+Fresh-reconcile from `START_HERE.md` before any next product slice. Do not promote r4 to Stable without explicit owner approval.

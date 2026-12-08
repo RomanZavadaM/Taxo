@@ -16,6 +16,18 @@
 - Defender signature update now retries only known transient network/installer failures; malware scan and post-scan integrity remain mandatory.
 - #290 remains OPEN; #164/#556 remain separate and OPEN.
 
+## Recovery 10.29-r4 TEST — CLOSED / COMPLETE
+- Public multilingual docs source: `73f14519f912c703a6278e063d03a44987e6ffdb`; docs validation #48106039376 SUCCESS.
+- New separate Drive checkpoint #58: `58_CURRENT_DOCS_2026-12-08_10.29-r4_TEST` / `1oxLeVKzfDXWWKXRJZv2gEaIUFCBulTio`.
+- Historical #57 remains unchanged.
+- Folder contains exactly **10** standard recovery documents.
+- First full source-vs-Drive read-back passed **10/10 exact**.
+- Private TAXO_PROFILE was updated with first-pass evidence, refreshed in #58 and matched exact **399/399**.
+- Repeated full source-vs-Drive read-back passed **10/10 exact**.
+- Repeated counts: TAXO_PROFILE 399/399, HANDOFF 38/38, PROJECT_STATE 446/446, WORKLOG 2503/2503, CHECKPOINT 32/32, RELEASE_INDEX 123/123, PRODUCT_STATUS 294/294, START_HERE 89/89, README 269/269, DOCUMENT_STORAGE_AND_AI_CLASSIFICATION 274/274.
+- This public marker closes recovery. After merge, refresh HANDOFF / PROJECT_STATE / WORKLOG / CHECKPOINT plus TAXO_PROFILE in the same #58 and run one final full 10/10 read-back as evidence only.
+- Stable/Latest remains v10.29-r1; Current Test remains v10.29-r4; no Stable promotion is authorized.
+
 ## Historical Current Test 10.29-r3
 - exact source `8aaf225787548759f9e2c31416a16d9e1c809159`; 8 assets; publisher #48076529394 SUCCESS.
 - monthly-shift helpers extracted to `src/taxo/monthly_shift_values.py`; `main.py` 15 120 → 15 057.
