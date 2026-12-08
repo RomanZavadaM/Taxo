@@ -9,7 +9,7 @@ README = (ROOT / "README.md").read_text("utf-8")
 
 
 class StableAssetNamingMaintenanceTests(unittest.TestCase):
-    def test_stable_release_markers_remain_r1_after_maintenance(self):
+    def test_stable_marker_remains_r1_while_full_current_advances(self):
         self.assertEqual((ROOT / ".release" / "stable-current").read_text("utf-8"), "10.29-r1\n")
         self.assertEqual((ROOT / ".release" / "full-current").read_text("utf-8"), "10.29-r2\n")
 
