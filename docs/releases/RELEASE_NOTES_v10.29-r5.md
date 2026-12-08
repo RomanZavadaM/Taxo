@@ -65,3 +65,17 @@ Issue #290 лишається OPEN.
 На цьому кроці `.release/full-current` переводиться з **10.29-r4** на **10.29-r5**. `.release/stable-current` навмисно лишається **10.29-r1**.
 
 Після merge цього фіналізаційного кроку його точний commit проходить ще один повний цикл перевірок перед публікацією тестового релізу.
+
+
+## Опублікований Current Test
+
+- exact immutable source/tag target: `f56c4dce5976874676e739f78ab06ea792509819`;
+- START #48148907593 / run #5731 — **1983/1983 PASS**;
+- Windows #48148907747 / run #3504 — **SUCCESS**, Defender + post-scan integrity PASS;
+- Windows 7 #48148907497 / run #2284 — **SUCCESS**, Python 3.8 + Defender + integrity PASS;
+- macOS #48148907534 / run #3209 — **Intel + ARM SUCCESS**;
+- publisher #48155254833 / run #155 — **SUCCESS**;
+- release read-back: prerelease=true, exactly 8 assets, tag target exactly the source above;
+- Stable/Latest remains **v10.29-r1**.
+
+Один macOS Intel runner у publisher-preflight завис під час повторного regression. Код не змінювався: comment-only retrigger скасував завислий запуск, fresh preflight пройшов повністю.

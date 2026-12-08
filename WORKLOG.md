@@ -3168,3 +3168,17 @@
 - Repeated full source-vs-Drive read-back passed **10/10 exact** with counts: profile 399/399; HANDOFF 38/38; PROJECT_STATE 446/446; WORKLOG 2503/2503; CHECKPOINT 32/32; RELEASE_INDEX 123/123; PRODUCT_STATUS 294/294; START 89/89; README 269/269; storage/AI 274/274.
 - Recovery `10.29-r4 TEST` is **CLOSED / COMPLETE** at this public marker. Post-marker same-folder refresh and final 10/10 read-back are evidence only and do not reopen recovery.
 - Stable/Latest remains v10.29-r1; Current Test remains v10.29-r4; no Stable promotion.
+
+
+## 08.12.2026 — 10.29-r5 Current Test published and verified
+
+- Issue #290 bounded architecture-only slice: clock-duration helpers moved from `main.py` to `src/taxo/clock_durations.py`.
+- `main.py`: 15 041 → 15 018 lines; historical imports preserved.
+- Exact immutable product source: `f56c4dce5976874676e739f78ab06ea792509819`.
+- START: 1983/1983 PASS.
+- Windows / Windows 7 / macOS Intel+ARM: SUCCESS.
+- Defender and post-scan integrity: PASS.
+- Publisher #48155254833 / run #155: SUCCESS.
+- Release read-back: v10.29-r5, prerelease=true, exactly 8 assets; Stable/Latest remains v10.29-r1.
+- Publisher preflight had one stalled macOS Intel runner; no product-code change was made. A comment-only retrigger cancelled the stale run and the fresh full gate passed.
+- Multilingual living-doc sync started on `docs/10.29-r5-current-test`; recovery #59 follows after docs merge.

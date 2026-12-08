@@ -1,7 +1,7 @@
 # Taxo 사용자 설명서
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **릴리스 상태 — 2026-12-08:** **Stable/Latest = v10.29-r1**, 정확한 소스 `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 이름이 정리된 Stable 자산 8개입니다. **Current Test = v10.29-r4**, 변경 불가한 정확한 소스 `20e88a8eef125fbe0e837e9b6471a54ff0eceda2`, 자산 8개, prerelease=true. START **1975/1975 PASS**, Windows/Windows 7/macOS Intel+ARM SUCCESS, Defender/무결성 PASS, publisher #48102386525 / run #154 SUCCESS. r4는 Issue #290의 작은 동작 보존형 분리 작업으로, `employee_employed_on`, `employee_name`를 `main.py`에서 `src/taxo/personnel_values.py`로 옮겼습니다. `main.py`는 15,057 → 15,041줄입니다. UI, DB/schema, plan/fact, 계산 및 보고서 내용, storage/backup, 공식 양식, 사용자 데이터는 변경되지 않았습니다. Issues #164/#290/#556은 OPEN 상태입니다.
+> **릴리스 상태 — 2026-12-08:** **Stable/Latest = v10.29-r1**, 정확한 소스 `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 이름이 정리된 Stable 자산 8개입니다. **Current Test = v10.29-r5**, 변경 불가한 정확한 소스 `f56c4dce5976874676e739f78ab06ea792509819`, 자산 8개, prerelease=true. START **1983/1983 PASS**, Windows/Windows 7/macOS Intel+ARM SUCCESS, Defender/무결성 PASS, publisher #48155254833 / run #155 SUCCESS. r5는 Issue #290의 작은 동작 보존형 분리 작업으로, `parse_hours`, `duration_minutes`, `segment_duration`, `_interval_overlap_minutes`를 `main.py`에서 `src/taxo/clock_durations.py`로 옮겼습니다. `main.py`는 15,041 → 15,018줄입니다. UI, DB/schema, plan/fact, 계산 및 보고서 내용, storage/backup, 공식 양식, 사용자 데이터는 변경되지 않았습니다. Issues #164/#290/#556은 OPEN 상태입니다.
 <!-- TAXO_RELEASE_STATE_END -->
 
 

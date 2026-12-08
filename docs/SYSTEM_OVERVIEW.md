@@ -1,10 +1,14 @@
-# Огляд системи Taxo — Stable/Latest 10.29-r1 / Current Test 10.29-r4
+# Огляд системи Taxo — Stable/Latest 10.29-r1 / Current Test 10.29-r5
 
-> **Актуально 08.12.2026:** **Stable/Latest — 10.29-r1** (`f91b204013de3eed8ce475dd88cfb422e39dffdf`), 8 assets, prerelease=false, GitHub Latest. **Current Test — 10.29-r4** (`20e88a8eef125fbe0e837e9b6471a54ff0eceda2`), 8 assets, prerelease=true; START **1975/1975 PASS** + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; publisher #48102386525 / run #154 SUCCESS.
+> **Актуально 08.12.2026:** **Stable/Latest — 10.29-r1** (`f91b204013de3eed8ce475dd88cfb422e39dffdf`), 8 assets, prerelease=false, GitHub Latest. **Current Test — 10.29-r5** (`f56c4dce5976874676e739f78ab06ea792509819`), 8 assets, prerelease=true; START **1983/1983 PASS** + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; publisher #48155254833 / run #155 SUCCESS.
 
 > **Stable assets:**** після release-maintenance опубліковані файли 10.29-r1 мають чисті назви без `candidate`; version/tag/exact product source незмінні, 7 ZIP/EXE assets не перебудовувались і зберегли ID/SHA-256, checksum-маніфест оновлено під нові filenames.
 
-## Current Test 10.29-r4
+## Current Test 10.29-r5
+
+r5 не змінює функції користувача. Це bounded Issue #290 extraction: `parse_hours`, `duration_minutes`, `segment_duration`, `_interval_overlap_minutes` винесено у `src/taxo/clock_durations.py`; `main.py` 15 041 → 15 018 рядків. Історичний API збережено import/re-export. UI, DB/schema, plan/fact, report calculations/content, storage/backup та official forms незмінні.
+
+## Historical Current Test 10.29-r4
 
 r4 не змінює функції користувача. Це bounded Issue #290 extraction: `employee_employed_on` і `employee_name` винесено у `src/taxo/personnel_values.py`; `main.py` 15 057 → 15 041 рядок. Історичний API збережено import/re-export. UI, DB/schema, plan/fact, правила історичного табеля, report calculations/content, storage/backup та official forms незмінні.
 

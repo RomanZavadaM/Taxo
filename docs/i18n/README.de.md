@@ -1,7 +1,7 @@
 # Taxo / Driver Worktime
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **Versionsstand — 08.12.2026:** **Stable/Latest = v10.29-r1**, exakte Quelle `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 8 sauber benannte Stable-Assets. **Current Test = v10.29-r4**, unveränderliche exakte Quelle `20e88a8eef125fbe0e837e9b6471a54ff0eceda2`, 8 Assets, prerelease=true; START **1975/1975 PASS**, Windows/Windows 7/macOS Intel+ARM SUCCESS, Defender/Integrität PASS; Publisher #48102386525 / Lauf #154 SUCCESS. r4 ist ein begrenzter verhaltensneutraler Schritt für Issue #290: `employee_employed_on`, `employee_name` wurden aus `main.py` nach `src/taxo/personnel_values.py` verschoben; `main.py` 15.057 → 15.041 Zeilen. UI, DB/Schema, Plan/Ist, Berechnungen und Berichtsinhalte, Storage/Backup, offizielle Formulare und Nutzerdaten bleiben unverändert. Issues #164/#290/#556 bleiben OPEN.
+> **Versionsstand — 08.12.2026:** **Stable/Latest = v10.29-r1**, exakte Quelle `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 8 sauber benannte Stable-Assets. **Current Test = v10.29-r5**, unveränderliche exakte Quelle `f56c4dce5976874676e739f78ab06ea792509819`, 8 Assets, prerelease=true; START **1983/1983 PASS**, Windows/Windows 7/macOS Intel+ARM SUCCESS, Defender/Integrität PASS; Publisher #48155254833 / Lauf #155 SUCCESS. r5 ist ein begrenzter verhaltensneutraler Schritt für Issue #290: `parse_hours`, `duration_minutes`, `segment_duration` und `_interval_overlap_minutes` wurden aus `main.py` nach `src/taxo/clock_durations.py` verschoben; `main.py` 15.041 → 15.018 Zeilen. UI, DB/Schema, Plan/Ist, Berechnungen und Berichtsinhalte, Storage/Backup, offizielle Formulare und Nutzerdaten bleiben unverändert. Issues #164/#290/#556 bleiben OPEN.
 <!-- TAXO_RELEASE_STATE_END -->
 
 🇺🇦 [Українська](../../README.md) · 🇬🇧 [English](README.en.md) · 🇩🇪 [Deutsch](README.de.md) · 🇪🇸 [Español](README.es.md) · 🇫🇷 [Français](README.fr.md) · 🇰🇷 [한국어](README.ko.md) · 🇯🇵 [日本語](README.ja.md) · 🇨🇳 [简体中文](README.zh-CN.md)
@@ -12,7 +12,7 @@ Taxo ist ein Desktop-System für Transportunternehmen: Personal und Fahrzeuge, D
 
 **Stable / Latest:** [Taxo 10.29-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r1), exakte Produktquelle `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 8 Stable-Assets, prerelease=false, GitHub Latest.
 
-**Current Test:** [Taxo 10.29-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r4), exakte Quelle `20e88a8eef125fbe0e837e9b6471a54ff0eceda2`, 8 Assets, prerelease=true; START 1975/1975 und alle Plattform-/Sicherheitsprüfungen PASS; Publisher #48102386525 SUCCESS.
+**Current Test:** [Taxo 10.29-r5](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r5), exakte Quelle `f56c4dce5976874676e739f78ab06ea792509819`, 8 Assets, prerelease=true; START 1983/1983 und alle Plattform-/Sicherheitsprüfungen PASS; Publisher #48155254833 SUCCESS.
 
 
 **Vorheriger Stable / Rollback:** v10.28-r3 bleibt unveränderlich.
