@@ -1,6 +1,6 @@
 # HANDOFF_CURRENT — Taxo
 
-**08.12.2026 — Stable/Latest = v10.29-r1. Current Test = v10.29-r5. Product release is published and verified; multilingual docs synchronization is in progress; recovery #59 is not closed yet.**
+**08.12.2026 — Stable/Latest = v10.29-r1. Current Test = v10.29-r5. Product, multilingual documentation and recovery #59 are CLOSED / COMPLETE.**
 
 ## Що фактично є
 - Stable/Latest: `v10.29-r1`, exact source `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 8 clean Stable assets, prerelease=false, GitHub Latest.
@@ -33,8 +33,13 @@
 - #56 Current Test 10.29-r2 — CLOSED / COMPLETE.
 - #57 Current Test 10.29-r3 — CLOSED / COMPLETE.
 - #58 Current Test 10.29-r4 — CLOSED / COMPLETE.
-- #59 Current Test 10.29-r5 — **PENDING until multilingual docs merge + Drive read-back**.
+- #59 Current Test 10.29-r5 — **CLOSED / COMPLETE**.
+- Drive folder: `59_CURRENT_DOCS_2026-12-08_10.29-r5_TEST` / `1SKM3J1YHE8CVxBc2_xfJR3tPXjW0uHLP`.
+- Exactly 10 standard recovery documents.
+- First full read-back: **10/10 exact PASS**.
+- After private TAXO_PROFILE refresh, repeated full read-back: **10/10 exact PASS**.
+- Repeated counts: TAXO_PROFILE **440/440**, HANDOFF **34/34**, PROJECT_STATE **474/474**, WORKLOG **2523/2523**, CHECKPOINT **32/32**, RELEASE_INDEX **124/124**, PRODUCT_STATUS **302/302**, START_HERE **89/89**, README **276/276**, DOCUMENT_STORAGE_AND_AI_CLASSIFICATION **274/274**.
 - Historical checkpoints are immutable and are not reused.
 
 ## Наступна одна дія
-Finish multilingual documentation sync for r5, create a new separate recovery #59, verify full 10/10 read-back, refresh private TAXO_PROFILE, then close the checkpoint. Do not promote r5 to Stable without explicit owner approval.
+Fresh-reconcile from `START_HERE.md` before the next bounded product slice. Do not promote r5 to Stable without explicit owner approval.
