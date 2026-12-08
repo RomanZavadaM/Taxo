@@ -1,19 +1,25 @@
 # PROJECT_STATE — Taxo
 
-**Підтверджено 08.12.2026: Stable/Latest = v10.29-r1; Current Test = v10.29-r3. r3 Test release published and verified; Stable is unchanged.**
+**Підтверджено 08.12.2026: Stable/Latest = v10.29-r1; Current Test = v10.29-r4. r4 Test release published and verified; Stable is unchanged.**
 
-## Current Test 10.29-r3
-- exact immutable product source/tag target: `8aaf225787548759f9e2c31416a16d9e1c809159`;
+## Current Test 10.29-r4
+- exact immutable product source/tag target: `20e88a8eef125fbe0e837e9b6471a54ff0eceda2`;
 - exactly 8 assets; prerelease=true; draft=false;
-- exact-source START #48072174298 — **1968/1968 PASS**;
-- exact-source Windows #48072174429 / Win7 #48072174299 / macOS #48072174334 — SUCCESS;
+- exact-source START #48099377307 — **1975/1975 PASS**;
+- exact-source Windows #48099377321 / Win7 #48099377308 / macOS #48099377400 — SUCCESS;
 - Windows/Win7 Defender + post-scan integrity — PASS;
-- publisher #48076529394 / run #153 — SUCCESS;
-- `.release/full-current = 10.29-r3`; `.release/stable-current = 10.29-r1`;
+- publisher #48102386525 / run #154 — SUCCESS;
+- `.release/full-current = 10.29-r4`; `.release/stable-current = 10.29-r1`;
 - Stable/Latest remains `v10.29-r1`.
-- Scope: Issue #290 behavior-preserving extraction of monthly-shift helpers to `src/taxo/monthly_shift_values.py`; `main.py` 15 120 → 15 057; compatibility preserved by import/re-export.
-- No UI/business behavior, DB/schema, plan/fact, schedule calculation, report content, storage/backup, user-data or official-form change.
+- Scope: Issue #290 behavior-preserving extraction of personnel helpers to `src/taxo/personnel_values.py`; `main.py` 15 057 → 15 041; compatibility preserved by import/re-export.
+- No UI/business behavior, DB/schema, plan/fact, historical-timesheet rules, report calculations/content, storage/backup, user-data or official-form change.
+- Defender signature update now retries only known transient network/installer failures; malware scan and post-scan integrity remain mandatory.
 - #290 remains OPEN; #164/#556 remain separate and OPEN.
+
+## Historical Current Test 10.29-r3
+- exact source `8aaf225787548759f9e2c31416a16d9e1c809159`; 8 assets; publisher #48076529394 SUCCESS.
+- monthly-shift helpers extracted to `src/taxo/monthly_shift_values.py`; `main.py` 15 120 → 15 057.
+- recovery #57 is CLOSED / COMPLETE.
 
 ## Recovery 10.29-r3 TEST — CLOSED / COMPLETE
 - Public multilingual docs source: `4cbd8416576eab93d75baeed3bec5e86142cb2f2`; exactly 105 living docs/state files synchronized and validated.
@@ -54,7 +60,7 @@
 - product PR #883 repaired the r6/r7 navigation regression; candidate PR #884 finalized 10.29-r1;
 - direct primary routes **Табель обліку / Графіки / Звіти** restored; Personnel internal routes preserved;
 - critical main-menu set equals Stable r3: no primary section lost;
-- `.release/full-current = 10.29-r3`; `.release/stable-current = 10.29-r1`;
+- `.release/full-current = 10.29-r4`; `.release/stable-current = 10.29-r1`;
 - Issues #164/#556 remain OPEN for wider/manual acceptance.
 - Stable PR #887 → `d2d605f9af3af9a4ad857c141b21e8df6d9069a9`; promotion publisher #47826029577 SUCCESS; existing tag/source/8 assets reused without rebuild or tag move.
 
