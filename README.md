@@ -6,20 +6,20 @@
 
 ## Поточний стан
 
-### Current Test — 10.29-r4
+### Current Test — 10.29-r5
 
-**[Taxo 10.29-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r4)** — поточний **Test prerelease**.
+**[Taxo 10.29-r5](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r5)** — поточний **Test prerelease**.
 
-- exact immutable product source: `20e88a8eef125fbe0e837e9b6471a54ff0eceda2`;
+- exact immutable product source: `f56c4dce5976874676e739f78ab06ea792509819`;
 - 8 canonical assets; `prerelease=true`, `draft=false`;
-- exact-source START #48099377307 — **1975/1975 PASS**;
-- Windows #48099377321 / Windows 7 #48099377308 / macOS #48099377400 — SUCCESS;
+- exact-source START #48148907593 — **1983/1983 PASS**;
+- Windows #48148907747 / Windows 7 #48148907497 / macOS #48148907534 — SUCCESS;
 - Windows/Win7 Defender та post-scan integrity — PASS;
-- publisher #48102386525 / run #154 — **SUCCESS**;
-- `.release/full-current = 10.29-r4`;
+- publisher #48155254833 / run #155 — **SUCCESS**;
+- `.release/full-current = 10.29-r5`;
 - Stable/Latest навмисно лишається **v10.29-r1**.
 
-r4 — технічна behavior-preserving ревізія Issue #290: кадрові helper-и `employee_employed_on` та `employee_name` винесено з `main.py` у `src/taxo/personnel_values.py`; користувацька поведінка не змінена.
+r5 — технічна behavior-preserving ревізія Issue #290: `parse_hours`, `duration_minutes`, `segment_duration`, `_interval_overlap_minutes` винесено з `main.py` у `src/taxo/clock_durations.py`; користувацька поведінка не змінена.
 
 ### Previous Stable / rollback — 10.28-r3
 
@@ -45,6 +45,16 @@ r4 — технічна behavior-preserving ревізія Issue #290: кадр�
 - Previous Stable / rollback — **v10.28-r3**.
 
 r1 виправляє UI-регресію, внесену у 10.28-r6/r7: прямі верхньорівневі **«Табель обліку»**, **«Графіки»** та **«Звіти»** повернуті. Внутрішні **Працівники → Реєстр / Планування / Табель / Звіти** лишаються додатковим шляхом. Старі тести, які вимагали приховувати ці входи, розвернуто; новий regression guard вимагає їх наявності.
+
+## Що змінилось у 10.29-r5
+
+- **Розділення `main.py`:** `parse_hours`, `duration_minutes`, `segment_duration`, `_interval_overlap_minutes` винесено у `src/taxo/clock_durations.py`.
+- **Сумісність:** старі `main.<name>` виклики збережені через import/re-export.
+- **Розмір:** `main.py` 15 041 → **15 018** рядків.
+- **Повний gate:** 1983/1983 PASS + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS.
+- **Межа:** UI, DB/schema, plan/fact, розрахунки та вміст звітів, storage/backup, офіційні форми й користувацькі дані не змінені.
+
+Issue #290 **лишається OPEN** для наступних малих extraction.
 
 ## Що змінилось у 10.29-r4
 

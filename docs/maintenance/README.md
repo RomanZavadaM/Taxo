@@ -1,5 +1,7 @@
 # Maintenance / контрольні матеріали Taxo
 
+- **10.29-r5 architecture / Issue #290:** clock-duration helpers → `src/taxo/clock_durations.py`; `main.py` 15 041 → 15 018; Current Test r5; 1983/1983 + full platform/security gate PASS; exact source `f56c4dce5976874676e739f78ab06ea792509819`; publisher #48155254833 SUCCESS; no UI/DB/storage/forms behavior change.
+
 - **10.29-r4 architecture / Issue #290:** personnel employment/name helpers → `src/taxo/personnel_values.py`; `main.py` 15 057 → 15 041; Current Test r4; 1975/1975 + full platform/security gate PASS; exact source `20e88a8eef125fbe0e837e9b6471a54ff0eceda2`; publisher #48102386525 SUCCESS; no UI/DB/storage/forms behavior change.
 
 - **10.29-r3 architecture / Issue #290:** monthly-shift helpers → `src/taxo/monthly_shift_values.py`; `main.py` 15 120 → 15 057; Current Test r3; 1968/1968 + full platform/security gate PASS; exact source `8aaf225787548759f9e2c31416a16d9e1c809159`; publisher #48076529394 SUCCESS; no UI/DB/storage/forms behavior change.

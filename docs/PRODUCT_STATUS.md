@@ -1,10 +1,19 @@
 # Taxo — стан продукту
 
-**Актуально 08.12.2026:** **Stable/Latest — v10.29-r1**, exact source `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 8 assets, prerelease=false, GitHub Latest. **Current Test — v10.29-r4**, exact source `20e88a8eef125fbe0e837e9b6471a54ff0eceda2`, 8 assets, prerelease=true; START **1975/1975 PASS** + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; publisher #48102386525 / run #154 SUCCESS. Previous Stable / rollback — **v10.28-r3**.
+**Актуально 08.12.2026:** **Stable/Latest — v10.29-r1**, exact source `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 8 assets, prerelease=false, GitHub Latest. **Current Test — v10.29-r5**, exact source `f56c4dce5976874676e739f78ab06ea792509819`, 8 assets, prerelease=true; START **1983/1983 PASS** + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; publisher #48155254833 / run #155 SUCCESS. Previous Stable / rollback — **v10.28-r3**.
 
 > **Stable assets:**** після release-maintenance опубліковані файли 10.29-r1 мають чисті назви без `candidate`; version/tag/exact product source незмінні, 7 ZIP/EXE assets не перебудовувались і зберегли ID/SHA-256, checksum-маніфест оновлено під нові filenames.
 
-## 10.29-r4 — Current Test / personnel architecture extraction
+## 10.29-r5 — Current Test / clock-duration architecture extraction
+- Issue #290 bounded behavior-preserving slice.
+- `parse_hours`, `duration_minutes`, `segment_duration`, `_interval_overlap_minutes` moved to `src/taxo/clock_durations.py`.
+- `main.py` 15 041 → **15 018** lines; old call paths preserved via import/re-export.
+- START **1983/1983 PASS**; Windows/Win7/macOS Intel+ARM + Defender/integrity PASS.
+- Exact product source `f56c4dce5976874676e739f78ab06ea792509819`; 8 assets; publisher #48155254833 / run #155 SUCCESS.
+- No UI/business behavior, DB/schema, plan/fact, report calculation/content, storage/backup or official-output change.
+- #290 remains OPEN; #164/#556 remain separate and OPEN.
+
+## 10.29-r4 — Historical Test / personnel architecture extraction
 - Issue #290 bounded behavior-preserving slice.
 - `employee_employed_on` and `employee_name` moved to `src/taxo/personnel_values.py`.
 - `main.py` 15 057 → **15 041** lines; old call paths preserved via import/re-export.
