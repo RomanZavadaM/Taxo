@@ -35,3 +35,17 @@ Evidence:
 На candidate-етапі machine identity піднята до **10.29-r2**. Stable/Latest лишається **v10.29-r1**, а `.release/full-current` навмисно лишається **10.29-r1** до окремого release-finalization checkpoint.
 
 Після повного candidate gate окремий release-finalization PR синхронізує `.release/full-current = 10.29-r2` і лише залежні release guards. Його merge commit має стати immutable exact product source і пройти fresh exact-source START/Windows/Windows 7/macOS Intel+ARM + Defender/integrity перед guarded publisher.
+
+
+## Candidate gate
+
+Candidate PR #894 exact head `e9c8ad3f66a326260c5348f569a1461fd8e4a54d` пройшов повний gate і merged у `main` як `045123524999c612235657cce2e83a9463a74e93`.
+
+- START #48024999220 / run #5640 — **1961/1961 PASS**;
+- Windows #48024999318 / run #3406 — **SUCCESS**, Defender + post-scan integrity PASS;
+- Windows 7 #48024999263 / run #2193 — **SUCCESS**, Python 3.8 regression + Defender + post-scan integrity PASS;
+- macOS #48024999206 / run #3118 — **x86_64 + ARM64 SUCCESS**.
+
+## Release finalization
+
+Цей окремий checkpoint переводить `.release/full-current` з **10.29-r1** на **10.29-r2** і синхронізує лише залежні release-boundary guards. `.release/stable-current` навмисно лишається **10.29-r1**. Merge commit finalization PR має стати immutable exact product source; після merge він повинен пройти fresh exact-source gate перед publisher.
