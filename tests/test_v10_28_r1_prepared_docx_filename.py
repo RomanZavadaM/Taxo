@@ -20,7 +20,7 @@ class PreparedDocxFilenameR1Tests(unittest.TestCase):
         )
         self.assertEqual(
             (ROOT / ".release" / "full-current").read_text("utf-8"),
-            "10.29-r4\n",
+            "10.29-r5\n",
         )
         self.assertEqual(
             (ROOT / ".release" / "stable-current").read_text("utf-8"),
