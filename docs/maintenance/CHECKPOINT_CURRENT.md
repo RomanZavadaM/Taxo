@@ -1,6 +1,6 @@
 # CHECKPOINT_CURRENT — Taxo
 
-**08.12.2026 — Stable/Latest v10.29-r1; Current Test v10.29-r3. Product release PUBLISHED / VERIFIED; multilingual docs and TEST recovery close are in progress.**
+**08.12.2026 — Stable/Latest v10.29-r1; Current Test v10.29-r3. Product, multilingual docs and recovery #57 are CLOSED / COMPLETE.**
 
 ## Exact anchors
 - Stable/Latest: `v10.29-r1` / exact source `f91b204013de3eed8ce475dd88cfb422e39dffdf` / 8 clean Stable assets / prerelease=false / GitHub Latest.
@@ -29,10 +29,16 @@
 - Stable/Latest read-back remains `v10.29-r1`.
 - r3 is not promoted automatically.
 
-## Recovery
-- Historical #54, #55 and #56 remain CLOSED / COMPLETE and immutable.
-- New separate 10.29-r3 TEST recovery checkpoint is required after multilingual docs merge.
-- Recovery is **not yet CLOSED** at this marker.
+## Recovery #57 — CLOSED / COMPLETE
+- Drive: `57_CURRENT_DOCS_2026-12-08_10.29-r3_TEST` / `1XsfA7arlkST_ZWkE_faiVdt0KZ6dKRKl`.
+- Historical #54/#55/#56 remain unchanged and immutable.
+- Exactly **10** standard recovery documents.
+- First full source-vs-Drive read-back: **10/10 exact PASS**.
+- TAXO_PROFILE refreshed after private first-pass record: **353/353 exact**.
+- Repeated full source-vs-Drive read-back: **10/10 exact PASS**.
+- Counts: profile 353/353; HANDOFF 31/31; PROJECT_STATE 430/430; WORKLOG 2486/2486; CHECKPOINT 31/31; RELEASE_INDEX 122/122; PRODUCT_STATUS 284/284; START 89/89; README 260/260; storage/AI 274/274.
+- This public marker closes recovery; final same-folder post-marker refresh/read-back is evidence only.
+- No Stable promotion is authorized.
 
 ## Next
-Finish multilingual docs validation, merge the docs PR, create a new separate Drive recovery checkpoint, refresh the private Taxo profile/history, and verify the full recovery set by exact read-back. Do not start another product revision before this closeout.
+Fresh-reconcile from `START_HERE.md` before any next product slice.
