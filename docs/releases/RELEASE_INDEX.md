@@ -1,9 +1,10 @@
 # Випуски Taxo
 
-**Стан:** 07.12.2026: **Stable/Latest v10.29-r1** (`f91b204013de3eed8ce475dd88cfb422e39dffdf`), 8 assets with clean Stable filenames, prerelease=false, GitHub Latest; product gate 1949/1949 + platform/security PASS; asset-name maintenance gate 1953/1953 + platform SUCCESS; publisher #47853783486 SUCCESS. Previous Stable / rollback: v10.28-r3.
+**Стан:** 08.12.2026: **Stable/Latest v10.29-r1** (`f91b204013de3eed8ce475dd88cfb422e39dffdf`), 8 clean Stable assets, prerelease=false, GitHub Latest. **Current Test v10.29-r2** (`a91e96f5ebac7c792f7358156914079babd7a669`), 8 assets, prerelease=true; exact-source START 1961/1961 + platform/security PASS; publisher #48036247867 SUCCESS.
 
 | Лінія | Версія | Призначення |
 |---|---|---|
+| Current Test / prerelease | [10.29-r2](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r2) | Issue #290 architecture-only extraction: `MONTH_NAMES_UA`, `fmt_date`, `month_dates`, `month_name_ua` → `src/taxo/calendar_values.py`; main 15 141 → 15 120; exact target `a91e96f5ebac7c792f7358156914079babd7a669`; 8 assets; START 1961/1961 + platform/security PASS; publisher #48036247867; no UI/DB/storage/forms behavior change. |
 | Stable / Latest | [10.29-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r1) | Navigation regression repair: restored direct Табель обліку / Графіки / Звіти; Personnel local routes preserved; r6/r7 hidden-route guards inverted; exact target `f91b204013de3eed8ce475dd88cfb422e39dffdf`; 8 assets; START 1949/1949 + platform/security PASS; Test publisher #47823128673; Stable promotion #47826029577; asset-name maintenance #47853783486; clean `Taxo_v10_29_r1_...` names; 7 package assets unchanged by ID/SHA-256; no rebuild/tag move. |
 | Historical Test | [10.28-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r10) | Issue #290 architecture-only extraction: `_merge_dt_intervals` + `_subtract_dt_intervals` → `src/taxo/datetime_intervals.py`; main 15 172 → 15 141; exact target `19d4ce48f0bfd5df5a71e6eb5fef955a8b4d92eb`; 8 assets; START 1944/1944 + platform/security PASS; publisher #47789161383. |
 | Historical Test | [10.28-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r9) | Issue #290 architecture-only extraction: 12 worklog-segment helpers → `src/taxo/worklog_segments.py`; main 15 414 → 15 172; exact target `29e46c0f60a63a357e8ba9153fdd2e23cbad92a2`; 8 assets; START 1938/1938 + platform/security PASS; publisher #47690626094. |
@@ -108,7 +109,7 @@
 | Архівна | [10.12-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.12-r10) | Варіант повернення. |
 | Архівна | [10.10-r5](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.10-r5) | Попередній контрольний випуск. |
 
-[Усі випуски та файли](https://github.com/RomanZavadaM/Taxo/releases) · [Stable/Latest 10.28-r3](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r3) · [Stable/Latest 10.29-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r1) · [Поточний стан](../../PROJECT_STATE.md).
+[Усі випуски та файли](https://github.com/RomanZavadaM/Taxo/releases) · [Stable/Latest 10.29-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r1) · [Current Test 10.29-r2](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r2) · [Поточний стан](../../PROJECT_STATE.md).
 
 v10.23-r3 навмисно не публікувався за рішенням власника; номер не перевикористовується.
 
