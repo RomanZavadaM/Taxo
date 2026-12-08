@@ -3107,3 +3107,17 @@
 - Stable/Latest read-back remains `v10.29-r1`; `.release/stable-current = 10.29-r1`; no automatic Stable promotion.
 - r2 changes no UI/navigation, DB/schema, plan/fact, report content/calculation, storage/backup, official forms or user data.
 - Multilingual living-doc synchronization started in branch `docs/10.29-r2-test-release`; uk/en/de/es/fr/ko/ja/zh-CN release-state blocks are being aligned before a new separate TEST recovery checkpoint.
+
+
+## 08.12.2026 — 10.29-r2 TEST recovery #56 CLOSED marker
+
+- Public multilingual docs foundation: PR #897 merged as `b8352c03d9652d27a15c93bd4608d0ae00909857`; exactly 105 documentation/state files; docs-only validation #48037827563 SUCCESS.
+- Created separate Drive checkpoint #56: `56_CURRENT_DOCS_2026-12-08_10.29-r2_TEST` / `18zQnjudNjxAaojNxXigjoadF9Dm5p_hh`; historical #55 unchanged.
+- Copied exactly the 10 standard recovery documents, then replaced each copy with current GitHub source text.
+- Google Docs body replacement left one known trailing `.` at the final character of each copied document; all 10 artifacts were removed explicitly before validation.
+- First full source-vs-Drive read-back passed **10/10 exact**.
+- First counts: TAXO_PROFILE 287/287, HANDOFF 38/38, PROJECT_STATE 416/416, WORKLOG 2466/2466, CHECKPOINT 32/32, RELEASE_INDEX 121/121, PRODUCT_STATUS 275/275, START_HERE 89/89, README 252/252, DOCUMENT_STORAGE_AND_AI_CLASSIFICATION 274/274.
+- Private TAXO_PROFILE was updated with the first-pass evidence, refreshed in the same #56 and re-read exact **306/306**.
+- Repeated full source-vs-Drive read-back passed **10/10 exact**; all nine public documents remained exact against `b8352c03...`.
+- Recovery `10.29-r2 TEST` is **CLOSED / COMPLETE** by this public marker. After merge, refresh the four changed public recovery documents plus TAXO_PROFILE in #56 and run one final full 10/10 read-back; that step is evidence-only and does not reopen recovery.
+- Stable/Latest remains v10.29-r1; Current Test remains v10.29-r2; exact product source `a91e96f5ebac7c792f7358156914079babd7a669`, tag and 8 assets unchanged.
