@@ -3121,3 +3121,15 @@
 - Repeated full source-vs-Drive read-back passed **10/10 exact**; all nine public documents remained exact against `b8352c03...`.
 - Recovery `10.29-r2 TEST` is **CLOSED / COMPLETE** by this public marker. After merge, refresh the four changed public recovery documents plus TAXO_PROFILE in #56 and run one final full 10/10 read-back; that step is evidence-only and does not reopen recovery.
 - Stable/Latest remains v10.29-r1; Current Test remains v10.29-r2; exact product source `a91e96f5ebac7c792f7358156914079babd7a669`, tag and 8 assets unchanged.
+
+
+## 08.12.2026 — Current Test 10.29-r3 published; docs closeout
+
+- Fresh reconciliation after closed recovery #56 selected one bounded Issue #290 architecture slice.
+- Extracted `monthly_shift_report_filename`, `_monthly_shift_print_cell`, `_split_month_days_a4` from `main.py` to `src/taxo/monthly_shift_values.py`; historical `main.<name>` access preserved.
+- `main.py` reduced 15 120 → 15 057 lines; START preflight requires the new module.
+- Candidate identity/version guards and release-boundary guards were synchronized only from confirmed CI failures; Stable marker remained 10.29-r1.
+- Exact immutable source `8aaf225787548759f9e2c31416a16d9e1c809159` passed START 1968/1968, Windows, Win7, macOS Intel+ARM, Defender/integrity.
+- Current Test `v10.29-r3` published by run #153 / #48076529394 with exactly 8 assets; prerelease=true.
+- Stable/Latest remains `v10.29-r1`; no Stable promotion authorized.
+- Next: finish multilingual docs and create a new separate r3 TEST recovery checkpoint with exact read-back.
