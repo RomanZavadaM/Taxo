@@ -24,7 +24,7 @@
 - **Previous Stable / rollback:** 10.28-r3.
 - Exact-source proof: START 1912/1912; Windows/Win7/macOS Intel/ARM + Defender/integrity PASS.
 
-- **Current Test:** [10.29-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r4), exact source `20e88a8eef125fbe0e837e9b6471a54ff0eceda2`, 8 assets, prerelease=true; START 1975/1975 + platform/security PASS; publisher #48102386525 SUCCESS.
+Усі мовні README та повні guide-дерева описують однакові Stable 10.29-r1 і Current Test 10.29-r4. r4 — architecture-only Issue #290: кадрові helper-и перенесено в `src/taxo/personnel_values.py`, `main.py` 15 057 → 15 041, без зміни UI/business behavior, DB/schema, plan/fact або storage.
 
 ## Локалізація Stable 10.29-r1
 
