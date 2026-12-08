@@ -28,7 +28,7 @@ class BriefingQuarterViewR2PrepTests(unittest.TestCase):
         start = (root / "START.bat").read_text("utf-8")
         self.assertIn("Taxo 10.29-r5 - START", start)
         self.assertIn("briefing_quarter_view.py", start)
-        self.assertEqual((root / ".release" / "full-current").read_text("utf-8"), "10.29-r4\n")
+        self.assertEqual((root / ".release" / "full-current").read_text("utf-8"), "10.29-r5\n")
         self.assertEqual((root / ".release" / "stable-current").read_text("utf-8"), "10.29-r1\n")
 
     def setUp(self):
