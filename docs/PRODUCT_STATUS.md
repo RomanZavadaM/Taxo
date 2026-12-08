@@ -1,10 +1,20 @@
 # Taxo — стан продукту
 
-**Актуально 08.12.2026:** **Stable/Latest — v10.29-r1**, exact source `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 8 assets, prerelease=false, GitHub Latest. **Current Test — v10.29-r2**, exact source `a91e96f5ebac7c792f7358156914079babd7a669`, 8 assets, prerelease=true; exact-source START **1961/1961 PASS** + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; publisher #48036247867 SUCCESS. Previous Stable / rollback — **v10.28-r3**.
+**Актуально 08.12.2026:** **Stable/Latest — v10.29-r1**, exact source `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 8 assets, prerelease=false, GitHub Latest. **Current Test — v10.29-r3**, exact source `8aaf225787548759f9e2c31416a16d9e1c809159`, 8 assets, prerelease=true; START **1968/1968 PASS** + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; publisher #48076529394 / run #153 SUCCESS. Previous Stable / rollback — **v10.28-r3**.
 
-> **Stable assets:** після release-maintenance опубліковані файли 10.29-r1 мають чисті назви без `candidate`; version/tag/exact product source незмінні, 7 ZIP/EXE assets не перебудовувались і зберегли ID/SHA-256, checksum-маніфест оновлено під нові filenames.
+> **Stable assets:**** після release-maintenance опубліковані файли 10.29-r1 мають чисті назви без `candidate`; version/tag/exact product source незмінні, 7 ZIP/EXE assets не перебудовувались і зберегли ID/SHA-256, checksum-маніфест оновлено під нові filenames.
 
-## 10.29-r2 — Current Test / calendar-values architecture extraction
+## 10.29-r3 — Current Test / monthly-shift architecture extraction
+- Issue #290 bounded behavior-preserving slice.
+- `monthly_shift_report_filename`, `_monthly_shift_print_cell`, `_split_month_days_a4` moved to `src/taxo/monthly_shift_values.py`.
+- `main.py` 15 120 → **15 057** lines; old call paths preserved via import/re-export.
+- START preflight requires the new module; START **1968/1968 PASS**.
+- Windows/Win7/macOS Intel+ARM + Defender/integrity PASS.
+- Exact product source `8aaf225787548759f9e2c31416a16d9e1c809159`; 8 assets; publisher #48076529394 / run #153 SUCCESS.
+- No UI/business behavior, DB/schema, plan/fact, report calculation/content, storage/backup or official-output change.
+- #290 remains OPEN; #164/#556 remain separate and OPEN.
+
+## 10.29-r2 — Historical Test / calendar-values architecture extraction
 - Issue #290 bounded behavior-preserving slice.
 - `MONTH_NAMES_UA`, `fmt_date`, `month_dates`, `month_name_ua` moved to `src/taxo/calendar_values.py`.
 - `main.py` 15 141 → **15 120** lines; old call paths preserved via import/re-export.

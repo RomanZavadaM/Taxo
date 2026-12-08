@@ -1,14 +1,18 @@
-# Огляд системи Taxo — Stable/Latest 10.29-r1 / Current Test 10.29-r2
+# Огляд системи Taxo — Stable/Latest 10.29-r1 / Current Test 10.29-r3
 
-> **Актуально 08.12.2026:** **Stable/Latest — 10.29-r1** (`f91b204013de3eed8ce475dd88cfb422e39dffdf`), 8 assets, prerelease=false, GitHub Latest. **Current Test — 10.29-r2** (`a91e96f5ebac7c792f7358156914079babd7a669`), 8 assets, prerelease=true; exact-source START **1961/1961 PASS** + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; publisher #48036247867 SUCCESS.
+> **Актуально 08.12.2026:** **Stable/Latest — 10.29-r1** (`f91b204013de3eed8ce475dd88cfb422e39dffdf`), 8 assets, prerelease=false, GitHub Latest. **Current Test — 10.29-r3** (`8aaf225787548759f9e2c31416a16d9e1c809159`), 8 assets, prerelease=true; START **1968/1968 PASS** + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; publisher #48076529394 / run #153 SUCCESS.
 
-> **Stable assets:** після release-maintenance опубліковані файли 10.29-r1 мають чисті назви без `candidate`; version/tag/exact product source незмінні, 7 ZIP/EXE assets не перебудовувались і зберегли ID/SHA-256, checksum-маніфест оновлено під нові filenames.
+> **Stable assets:**** після release-maintenance опубліковані файли 10.29-r1 мають чисті назви без `candidate`; version/tag/exact product source незмінні, 7 ZIP/EXE assets не перебудовувались і зберегли ID/SHA-256, checksum-маніфест оновлено під нові filenames.
 
-## Current Test 10.29-r2
+## Current Test 10.29-r3
 
-r2 не змінює функції користувача. Це bounded Issue #290 extraction: `MONTH_NAMES_UA`, `fmt_date`, `month_dates`, `month_name_ua` винесено у `src/taxo/calendar_values.py`; `main.py` 15 141 → 15 120 рядків. Історичний API збережено import/re-export. UI, DB/schema, plan/fact, report content, storage/backup та official forms незмінні.
+r3 не змінює функції користувача. Це bounded Issue #290 extraction: `monthly_shift_report_filename`, `_monthly_shift_print_cell`, `_split_month_days_a4` винесено у `src/taxo/monthly_shift_values.py`; `main.py` 15 120 → 15 057 рядків. Історичний API збережено import/re-export. UI, DB/schema, plan/fact, report calculations/content, storage/backup та official forms незмінні.
 
 Taxo — настільна інформаційна система для обліку роботи водіїв, планування змін, оформлення супровідних документів, контролю робочого часу та вибіркової роботи з аналоговими тахокартами.
+
+## Historical Current Test 10.29-r2
+
+r2 був bounded Issue #290 extraction: `MONTH_NAMES_UA`, `fmt_date`, `month_dates`, `month_name_ua` винесено у `src/taxo/calendar_values.py`; `main.py` 15 141 → 15 120 рядків. Exact source `a91e96f5ebac7c792f7358156914079babd7a669`; 8 assets; publisher #48036247867 SUCCESS. Поведінка користувача та дані не змінювались.
 
 ## Stable/Latest 10.29-r1
 
