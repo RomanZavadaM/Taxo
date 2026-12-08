@@ -8,10 +8,10 @@ import calendar
 from datetime import date, datetime
 
 
-MONTH_NAMES_UA = (
+MONTH_NAMES_UA = [
     "Січень", "Лютий", "Березень", "Квітень", "Травень", "Червень",
     "Липень", "Серпень", "Вересень", "Жовтень", "Листопад", "Грудень",
-)
+]
 
 
 def fmt_date(value):
