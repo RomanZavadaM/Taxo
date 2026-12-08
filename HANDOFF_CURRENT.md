@@ -1,30 +1,31 @@
 # HANDOFF_CURRENT — Taxo
 
-**08.12.2026 — Stable/Latest = v10.29-r1. Current Test = v10.29-r3. Product, multilingual documentation and recovery #57 are CLOSED / COMPLETE.**
+**08.12.2026 — Stable/Latest = v10.29-r1. Current Test = v10.29-r4. Product release published and verified; multilingual docs/recovery close are the active closeout.**
 
 ## Що фактично є
 - Stable/Latest: `v10.29-r1`, exact source `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 8 clean Stable assets, prerelease=false, GitHub Latest.
-- Current Test: `v10.29-r3`, exact immutable source/tag target `8aaf225787548759f9e2c31416a16d9e1c809159`, exactly 8 assets, prerelease=true.
-- `.release/full-current = 10.29-r3`.
+- Current Test: `v10.29-r4`, exact immutable source/tag target `20e88a8eef125fbe0e837e9b6471a54ff0eceda2`, exactly 8 assets, prerelease=true.
+- `.release/full-current = 10.29-r4`.
 - `.release/stable-current = 10.29-r1`.
 - Previous Stable / rollback: `v10.28-r3`.
 - Issues #164/#290/#556 remain OPEN.
 
-## 10.29-r3 — що зроблено
+## 10.29-r4 — що зроблено
 - Issue #290 bounded architecture-only slice.
-- `monthly_shift_report_filename`, `_monthly_shift_print_cell`, `_split_month_days_a4` moved from `main.py` to `src/taxo/monthly_shift_values.py`.
+- `employee_employed_on` and `employee_name` moved from `main.py` to `src/taxo/personnel_values.py`.
 - Historical `main.<name>` access preserved by import/re-export.
-- `main.py` 15 120 → **15 057** lines.
-- START package preflight requires `src\taxo\monthly_shift_values.py`.
-- No UI/navigation, DB/schema, plan/fact, schedule calculations, report content, storage/backup, official forms or user-data behavior changed.
+- `main.py` 15 057 → **15 041** lines.
+- START package preflight requires `src\taxo\personnel_values.py`.
+- No UI/navigation, DB/schema, plan/fact, historical-timesheet rules, report calculations/content, storage/backup, official forms or user-data behavior changed.
+- Defender signature update now retries only known transient installer/network failures; malware scan and integrity remain mandatory.
 
 ## Перевірка і публікація
-- Exact-source START #48072174298 — **1968/1968 PASS**.
-- Windows #48072174429 — SUCCESS; Defender/integrity PASS.
-- Windows 7 #48072174299 — SUCCESS; Python 3.8 + Defender/integrity PASS.
-- macOS #48072174334 — Intel + ARM SUCCESS.
-- Publisher #48076529394 / run #153 — **SUCCESS**.
-- Release read-back: `v10.29-r3`, prerelease=true, exactly 8 assets, tag target exactly `8aaf225787548759f9e2c31416a16d9e1c809159`.
+- Exact-source START #48099377307 — **1975/1975 PASS**.
+- Windows #48099377321 — SUCCESS; Defender/integrity PASS.
+- Windows 7 #48099377308 — SUCCESS; Python 3.8 + Defender/integrity PASS.
+- macOS #48099377400 — Intel + ARM SUCCESS.
+- Publisher #48102386525 / run #154 — **SUCCESS**.
+- Release read-back: `v10.29-r4`, prerelease=true, exactly 8 assets, tag target exactly `20e88a8eef125fbe0e837e9b6471a54ff0eceda2`.
 - Stable/Latest read-back remains `v10.29-r1`.
 
 ## Recovery history
@@ -40,4 +41,4 @@
 - Historical checkpoints are immutable and are not reused.
 
 ## Наступна одна дія
-Start the next chat/work slice only after fresh reconciliation from `START_HERE.md`. Do not promote r3 to Stable without explicit owner approval.
+Complete **10.29-r4 TEST multilingual documentation + new separate recovery checkpoint #58**, exact read-back and private Taxo profile/history refresh. Do not promote r4 to Stable without explicit owner decision and do not start the next product revision before this closeout.

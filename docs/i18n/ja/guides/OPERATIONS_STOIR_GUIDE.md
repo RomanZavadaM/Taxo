@@ -1,7 +1,7 @@
 # 運行と STOIR
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **リリース状態 — 2026-12-08:** **Stable/Latest = v10.29-r1**、正確なソースは `f91b204013de3eed8ce475dd88cfb422e39dffdf`、クリーンな名前の Stable アセットは 8 個です。**Current Test = v10.29-r3**、不変の正確なソースは `8aaf225787548759f9e2c31416a16d9e1c809159`、8 アセット、prerelease=true。START **1968/1968 PASS**、Windows/Windows 7/macOS Intel+ARM SUCCESS、Defender/整合性 PASS、publisher #48076529394 / run #153 SUCCESS。r3 は Issue #290 の小さな動作維持型の分割で、`monthly_shift_report_filename`、`_monthly_shift_print_cell`、`_split_month_days_a4` を `main.py` から `src/taxo/monthly_shift_values.py` へ移しました。`main.py` は 15,120 → 15,057 行です。UI、DB/schema、plan/fact、計算・レポート内容、storage/backup、公式帳票、ユーザーデータは変更されていません。Issues #164/#290/#556 は OPEN のままです。
+> **リリース状態 — 2026-12-08:** **Stable/Latest = v10.29-r1**、正確なソースは `f91b204013de3eed8ce475dd88cfb422e39dffdf`、クリーンな名前の Stable アセットは 8 個です。**Current Test = v10.29-r4**、不変の正確なソースは `20e88a8eef125fbe0e837e9b6471a54ff0eceda2`、8 アセット、prerelease=true。START **1975/1975 PASS**、Windows/Windows 7/macOS Intel+ARM SUCCESS、Defender/整合性 PASS、publisher #48102386525 / run #154 SUCCESS。r4 は Issue #290 の小さな動作維持型の分割で、`employee_employed_on`, `employee_name` を `main.py` から `src/taxo/personnel_values.py` へ移しました。`main.py` は 15,057 → 15,041 行です。UI、DB/schema、plan/fact、計算・レポート内容、storage/backup、公式帳票、ユーザーデータは変更されていません。Issues #164/#290/#556 は OPEN のままです。
 <!-- TAXO_RELEASE_STATE_END -->
 
 運行領域はルート、運転者–車両ペア、運行票、命令、準備文書を扱います。

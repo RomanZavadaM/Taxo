@@ -6,20 +6,20 @@
 
 ## Поточний стан
 
-### Current Test — 10.29-r3
+### Current Test — 10.29-r4
 
-**[Taxo 10.29-r3](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r3)** — поточний **Test prerelease**.
+**[Taxo 10.29-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r4)** — поточний **Test prerelease**.
 
-- exact immutable product source: `8aaf225787548759f9e2c31416a16d9e1c809159`;
+- exact immutable product source: `20e88a8eef125fbe0e837e9b6471a54ff0eceda2`;
 - 8 canonical assets; `prerelease=true`, `draft=false`;
-- exact-source START #48072174298 — **1968/1968 PASS**;
-- Windows #48072174429 / Windows 7 #48072174299 / macOS #48072174334 — SUCCESS;
+- exact-source START #48099377307 — **1975/1975 PASS**;
+- Windows #48099377321 / Windows 7 #48099377308 / macOS #48099377400 — SUCCESS;
 - Windows/Win7 Defender та post-scan integrity — PASS;
-- publisher #48076529394 / run #153 — **SUCCESS**;
-- `.release/full-current = 10.29-r3`;
+- publisher #48102386525 / run #154 — **SUCCESS**;
+- `.release/full-current = 10.29-r4`;
 - Stable/Latest навмисно лишається **v10.29-r1**.
 
-r3 — технічна behavior-preserving ревізія Issue #290: helper-и місячного графіка винесено з `main.py` у `src/taxo/monthly_shift_values.py`; користувацька поведінка не змінена.
+r4 — технічна behavior-preserving ревізія Issue #290: кадрові helper-и `employee_employed_on` та `employee_name` винесено з `main.py` у `src/taxo/personnel_values.py`; користувацька поведінка не змінена.
 
 ### Previous Stable / rollback — 10.28-r3
 
@@ -45,6 +45,18 @@ r3 — технічна behavior-preserving ревізія Issue #290: helper-и
 - Previous Stable / rollback — **v10.28-r3**.
 
 r1 виправляє UI-регресію, внесену у 10.28-r6/r7: прямі верхньорівневі **«Табель обліку»**, **«Графіки»** та **«Звіти»** повернуті. Внутрішні **Працівники → Реєстр / Планування / Табель / Звіти** лишаються додатковим шляхом. Старі тести, які вимагали приховувати ці входи, розвернуто; новий regression guard вимагає їх наявності.
+
+## Що змінилось у 10.29-r4
+
+- **Розділення `main.py`:** `employee_employed_on` та `employee_name` винесено у `src/taxo/personnel_values.py`.
+- **Сумісність:** старі `main.<name>` виклики збережені через import/re-export.
+- **Розмір:** `main.py` 15 057 → **15 041** рядок.
+- **Пакет:** START preflight перевіряє наявність нового модуля.
+- **Повний gate:** 1975/1975 PASS + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS.
+- **Межа:** UI, DB/schema, plan/fact, правила включення працівника в історичний табель, звітні розрахунки, storage/backup, офіційні форми та користувацькі дані не змінені.
+- **Надійність перевірки:** оновлення сигнатур Defender повторюється лише для відомих тимчасових мережевих/installer-помилок; malware scan залишається обов'язковим.
+
+Issue #290 **лишається OPEN** для наступних малих extraction.
 
 ## Що змінилось у 10.29-r3
 

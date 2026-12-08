@@ -1,10 +1,21 @@
 # Taxo — стан продукту
 
-**Актуально 08.12.2026:** **Stable/Latest — v10.29-r1**, exact source `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 8 assets, prerelease=false, GitHub Latest. **Current Test — v10.29-r3**, exact source `8aaf225787548759f9e2c31416a16d9e1c809159`, 8 assets, prerelease=true; START **1968/1968 PASS** + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; publisher #48076529394 / run #153 SUCCESS. Previous Stable / rollback — **v10.28-r3**.
+**Актуально 08.12.2026:** **Stable/Latest — v10.29-r1**, exact source `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 8 assets, prerelease=false, GitHub Latest. **Current Test — v10.29-r4**, exact source `20e88a8eef125fbe0e837e9b6471a54ff0eceda2`, 8 assets, prerelease=true; START **1975/1975 PASS** + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; publisher #48102386525 / run #154 SUCCESS. Previous Stable / rollback — **v10.28-r3**.
 
 > **Stable assets:**** після release-maintenance опубліковані файли 10.29-r1 мають чисті назви без `candidate`; version/tag/exact product source незмінні, 7 ZIP/EXE assets не перебудовувались і зберегли ID/SHA-256, checksum-маніфест оновлено під нові filenames.
 
-## 10.29-r3 — Current Test / monthly-shift architecture extraction
+## 10.29-r4 — Current Test / personnel architecture extraction
+- Issue #290 bounded behavior-preserving slice.
+- `employee_employed_on` and `employee_name` moved to `src/taxo/personnel_values.py`.
+- `main.py` 15 057 → **15 041** lines; old call paths preserved via import/re-export.
+- START preflight requires the new module; START **1975/1975 PASS**.
+- Windows/Win7/macOS Intel+ARM + Defender/integrity PASS.
+- Exact product source `20e88a8eef125fbe0e837e9b6471a54ff0eceda2`; 8 assets; publisher #48102386525 / run #154 SUCCESS.
+- Defender signature update retries only known transient network/installer errors; malware scan remains mandatory.
+- No UI/business behavior, DB/schema, plan/fact, historical-timesheet rule, report calculation/content, storage/backup or official-output change.
+- #290 remains OPEN; #164/#556 remain separate and OPEN.
+
+## 10.29-r3 — Historical Test / monthly-shift architecture extraction
 - Issue #290 bounded behavior-preserving slice.
 - `monthly_shift_report_filename`, `_monthly_shift_print_cell`, `_split_month_days_a4` moved to `src/taxo/monthly_shift_values.py`.
 - `main.py` 15 120 → **15 057** lines; old call paths preserved via import/re-export.
