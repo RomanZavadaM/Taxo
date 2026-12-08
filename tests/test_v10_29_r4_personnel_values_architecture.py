@@ -18,9 +18,9 @@ EXTRACTED_NAMES = (
 
 
 class PersonnelValuesArchitectureR4Tests(unittest.TestCase):
-    def test_preversion_identity_stays_r3_until_full_gate(self):
-        self.assertEqual(main.APP_VERSION, "10.29-r3")
-        self.assertEqual((ROOT / "VERSION.txt").read_text("utf-8"), "Version: 10.29-r3\n")
+    def test_candidate_identity_is_r4_while_release_markers_stay_previous(self):
+        self.assertEqual(main.APP_VERSION, "10.29-r4")
+        self.assertEqual((ROOT / "VERSION.txt").read_text("utf-8"), "Version: 10.29-r4\n")
         self.assertEqual((ROOT / ".release" / "full-current").read_text("utf-8"), "10.29-r3\n")
         self.assertEqual((ROOT / ".release" / "stable-current").read_text("utf-8"), "10.29-r1\n")
 
