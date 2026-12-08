@@ -1,7 +1,7 @@
 # Типові проблеми — Taxo
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **Стан релізів — 08.12.2026:** **Stable/Latest = v10.29-r1**, exact source `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 8 чисто названих Stable assets. **Current Test = v10.29-r3**, exact immutable source `8aaf225787548759f9e2c31416a16d9e1c809159`, 8 assets, prerelease=true; START **1968/1968 PASS**, Windows/Windows 7/macOS Intel+ARM — SUCCESS, Defender/integrity — PASS; publisher #48076529394 / run #153 — SUCCESS. r3 — вузький behavior-preserving крок Issue #290: `monthly_shift_report_filename`, `_monthly_shift_print_cell`, `_split_month_days_a4` винесено з `main.py` у `src/taxo/monthly_shift_values.py`; `main.py` 15 120 → 15 057 рядків. UI, DB/schema, plan/fact, розрахунки та вміст звітів, storage/backup, офіційні форми й дані користувача не змінені. Issues #164/#290/#556 лишаються OPEN.
+> **Стан релізів — 08.12.2026:** **Stable/Latest = v10.29-r1**, exact source `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 8 чисто названих Stable assets. **Current Test = v10.29-r4**, exact immutable source `20e88a8eef125fbe0e837e9b6471a54ff0eceda2`, 8 assets, prerelease=true; START **1975/1975 PASS**, Windows/Windows 7/macOS Intel+ARM — SUCCESS, Defender/integrity — PASS; publisher #48102386525 / run #154 — SUCCESS. r4 — вузький behavior-preserving крок Issue #290: `employee_employed_on`, `employee_name` винесено з `main.py` у `src/taxo/personnel_values.py`; `main.py` 15 057 → 15 041 рядків. UI, DB/schema, plan/fact, розрахунки та вміст звітів, storage/backup, офіційні форми й дані користувача не змінені. Issues #164/#290/#556 лишаються OPEN.
 <!-- TAXO_RELEASE_STATE_END -->
 
 
