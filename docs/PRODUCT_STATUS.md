@@ -1,8 +1,18 @@
 # Taxo — стан продукту
 
-**Актуально 07.12.2026:** **Stable/Latest — v10.29-r1**, exact source `f91b204013de3eed8ce475dd88cfb422e39dffdf`, exactly 8 assets, prerelease=false, GitHub Latest; START **1949/1949 PASS** + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; Test publisher #47823128673 and Stable promotion publisher #47826029577 SUCCESS. Previous Stable / rollback — **v10.28-r3**.
+**Актуально 08.12.2026:** **Stable/Latest — v10.29-r1**, exact source `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 8 assets, prerelease=false, GitHub Latest. **Current Test — v10.29-r2**, exact source `a91e96f5ebac7c792f7358156914079babd7a669`, 8 assets, prerelease=true; exact-source START **1961/1961 PASS** + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; publisher #48036247867 SUCCESS. Previous Stable / rollback — **v10.28-r3**.
 
 > **Stable assets:** після release-maintenance опубліковані файли 10.29-r1 мають чисті назви без `candidate`; version/tag/exact product source незмінні, 7 ZIP/EXE assets не перебудовувались і зберегли ID/SHA-256, checksum-маніфест оновлено під нові filenames.
+
+## 10.29-r2 — Current Test / calendar-values architecture extraction
+- Issue #290 bounded behavior-preserving slice.
+- `MONTH_NAMES_UA`, `fmt_date`, `month_dates`, `month_name_ua` moved to `src/taxo/calendar_values.py`.
+- `main.py` 15 141 → **15 120** lines; old call paths preserved via import/re-export.
+- START preflight requires the new module; exact-source START **1961/1961 PASS**.
+- Windows/Win7/macOS Intel+ARM + Defender/integrity PASS.
+- Exact product source `a91e96f5ebac7c792f7358156914079babd7a669`; 8 assets; publisher #48036247867 SUCCESS.
+- No UI/business behavior, DB/schema, plan/fact, report content, storage/backup or official-output change.
+- #290 remains OPEN; #164/#556 remain separate and OPEN.
 
 ## 10.29-r1 — Stable / відновлення основної навігації
 - Owner-reported regression from r6/r7 repaired.
@@ -84,7 +94,8 @@
 - exact-source START **1949/1949 PASS**
 - Windows / Windows 7 / macOS Intel+ARM — SUCCESS; Defender/integrity — PASS
 - **Previous Stable / rollback:** [v10.28-r3](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r3)
-- Новішого Current Test після Stable 10.29-r1 немає.
+- **Current Test:** [v10.29-r2](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r2)
+- Current Test exact source: `a91e96f5ebac7c792f7358156914079babd7a669`; 8 assets; prerelease=true; publisher #48036247867 SUCCESS.
 
 ## Поточний функціональний стан
 

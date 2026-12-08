@@ -6,6 +6,21 @@
 
 ## Поточний стан
 
+### Current Test — 10.29-r2
+
+**[Taxo 10.29-r2](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r2)** — поточний **Test prerelease**.
+
+- exact immutable product source: `a91e96f5ebac7c792f7358156914079babd7a669`;
+- 8 canonical assets; `prerelease=true`, `draft=false`;
+- exact-source START #48034146528 — **1961/1961 PASS**;
+- Windows #48034146444 / Windows 7 #48034146505 / macOS #48034146660 — SUCCESS;
+- Windows/Win7 Defender та post-scan integrity — PASS;
+- publisher #48036247867 / run #152 — **SUCCESS**;
+- `.release/full-current = 10.29-r2`;
+- Stable/Latest навмисно лишається **v10.29-r1**.
+
+r2 — технічна behavior-preserving ревізія Issue #290: календарні helper-и винесено з `main.py` у `src/taxo/calendar_values.py`; користувацька поведінка не змінена.
+
 ### Previous Stable / rollback — 10.28-r3
 
 **[Taxo 10.28-r3](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r3)** — попередній Stable, затверджений 04.12.2026.
@@ -30,6 +45,17 @@
 - Previous Stable / rollback — **v10.28-r3**.
 
 r1 виправляє UI-регресію, внесену у 10.28-r6/r7: прямі верхньорівневі **«Табель обліку»**, **«Графіки»** та **«Звіти»** повернуті. Внутрішні **Працівники → Реєстр / Планування / Табель / Звіти** лишаються додатковим шляхом. Старі тести, які вимагали приховувати ці входи, розвернуто; новий regression guard вимагає їх наявності.
+
+## Що змінилось у 10.29-r2
+
+- **Розділення `main.py`:** `MONTH_NAMES_UA`, `fmt_date`, `month_dates`, `month_name_ua` винесено у `src/taxo/calendar_values.py`.
+- **Сумісність:** старі `main.<name>` виклики збережені через import/re-export; `MONTH_NAMES_UA` лишився `list`, `fmt_date(s=...)` зберіг стару keyword-сигнатуру.
+- **Розмір:** `main.py` 15 141 → **15 120** рядків.
+- **Пакет:** START preflight перевіряє наявність нового модуля.
+- **Повний gate:** 1961/1961 PASS + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS.
+- **Межа:** UI, DB/schema, plan/fact, звітні правила, storage/backup, офіційні форми та користувацькі дані не змінені.
+
+Issue #290 **лишається OPEN** для наступних малих extraction.
 
 ## Що змінилось у 10.29-r1
 

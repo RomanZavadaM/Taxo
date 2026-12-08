@@ -1,8 +1,12 @@
-# Огляд системи Taxo — Stable/Latest 10.29-r1
+# Огляд системи Taxo — Stable/Latest 10.29-r1 / Current Test 10.29-r2
 
-> **Актуально 07.12.2026:** **Stable/Latest — 10.29-r1** (`f91b204013de3eed8ce475dd88cfb422e39dffdf`), 8 assets, prerelease=false, GitHub Latest; exact-source START 1949/1949 + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; Stable promotion publisher #47826029577 SUCCESS. Previous Stable / rollback — 10.28-r3.
+> **Актуально 08.12.2026:** **Stable/Latest — 10.29-r1** (`f91b204013de3eed8ce475dd88cfb422e39dffdf`), 8 assets, prerelease=false, GitHub Latest. **Current Test — 10.29-r2** (`a91e96f5ebac7c792f7358156914079babd7a669`), 8 assets, prerelease=true; exact-source START **1961/1961 PASS** + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; publisher #48036247867 SUCCESS.
 
 > **Stable assets:** після release-maintenance опубліковані файли 10.29-r1 мають чисті назви без `candidate`; version/tag/exact product source незмінні, 7 ZIP/EXE assets не перебудовувались і зберегли ID/SHA-256, checksum-маніфест оновлено під нові filenames.
+
+## Current Test 10.29-r2
+
+r2 не змінює функції користувача. Це bounded Issue #290 extraction: `MONTH_NAMES_UA`, `fmt_date`, `month_dates`, `month_name_ua` винесено у `src/taxo/calendar_values.py`; `main.py` 15 141 → 15 120 рядків. Історичний API збережено import/re-export. UI, DB/schema, plan/fact, report content, storage/backup та official forms незмінні.
 
 Taxo — настільна інформаційна система для обліку роботи водіїв, планування змін, оформлення супровідних документів, контролю робочого часу та вибіркової роботи з аналоговими тахокартами.
 
