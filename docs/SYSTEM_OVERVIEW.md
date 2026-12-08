@@ -1,12 +1,16 @@
-# Огляд системи Taxo — Stable/Latest 10.29-r1 / Current Test 10.29-r3
+# Огляд системи Taxo — Stable/Latest 10.29-r1 / Current Test 10.29-r4
 
-> **Актуально 08.12.2026:** **Stable/Latest — 10.29-r1** (`f91b204013de3eed8ce475dd88cfb422e39dffdf`), 8 assets, prerelease=false, GitHub Latest. **Current Test — 10.29-r3** (`8aaf225787548759f9e2c31416a16d9e1c809159`), 8 assets, prerelease=true; START **1968/1968 PASS** + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; publisher #48076529394 / run #153 SUCCESS.
+> **Актуально 08.12.2026:** **Stable/Latest — 10.29-r1** (`f91b204013de3eed8ce475dd88cfb422e39dffdf`), 8 assets, prerelease=false, GitHub Latest. **Current Test — 10.29-r4** (`20e88a8eef125fbe0e837e9b6471a54ff0eceda2`), 8 assets, prerelease=true; START **1975/1975 PASS** + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; publisher #48102386525 / run #154 SUCCESS.
 
 > **Stable assets:**** після release-maintenance опубліковані файли 10.29-r1 мають чисті назви без `candidate`; version/tag/exact product source незмінні, 7 ZIP/EXE assets не перебудовувались і зберегли ID/SHA-256, checksum-маніфест оновлено під нові filenames.
 
-## Current Test 10.29-r3
+## Current Test 10.29-r4
 
-r3 не змінює функції користувача. Це bounded Issue #290 extraction: `monthly_shift_report_filename`, `_monthly_shift_print_cell`, `_split_month_days_a4` винесено у `src/taxo/monthly_shift_values.py`; `main.py` 15 120 → 15 057 рядків. Історичний API збережено import/re-export. UI, DB/schema, plan/fact, report calculations/content, storage/backup та official forms незмінні.
+r4 не змінює функції користувача. Це bounded Issue #290 extraction: `employee_employed_on` і `employee_name` винесено у `src/taxo/personnel_values.py`; `main.py` 15 057 → 15 041 рядок. Історичний API збережено import/re-export. UI, DB/schema, plan/fact, правила історичного табеля, report calculations/content, storage/backup та official forms незмінні.
+
+## Historical Current Test 10.29-r3
+
+r3 був bounded Issue #290 extraction: `monthly_shift_report_filename`, `_monthly_shift_print_cell`, `_split_month_days_a4` винесено у `src/taxo/monthly_shift_values.py`; `main.py` 15 120 → 15 057 рядків. Поведінка користувача та дані не змінювались.
 
 Taxo — настільна інформаційна система для обліку роботи водіїв, планування змін, оформлення супровідних документів, контролю робочого часу та вибіркової роботи з аналоговими тахокартами.
 
