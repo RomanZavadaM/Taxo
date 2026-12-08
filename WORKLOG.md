@@ -3087,3 +3087,23 @@
 - Private TAXO_PROFILE recorded the checkpoint, then same-folder refresh exposed the known trailing Google Docs "." artifact; it was removed explicitly and profile re-read passed **254/254 exact**.
 - Recovery #55 is **CLOSED / COMPLETE** at this public marker. Required post-marker same-folder refresh and full 10/10 read-back is final mirror evidence only.
 - Stable/Latest remains v10.29-r1; exact product source/tag unchanged; clean Stable asset names remain in place; no 10.29-r2 product work started.
+
+
+## 08.12.2026 — Taxo 10.29-r2 TEST / Issue #290 calendar-values extraction
+
+- Fresh reconciliation started from closed Stable maintenance #55; Stable/Latest stayed `v10.29-r1`.
+- Selected one bounded architecture-only Issue #290 slice; #164/#556 were not mixed into it.
+- PR #893 extracted `MONTH_NAMES_UA`, `fmt_date`, `month_dates`, `month_name_ua` from `main.py` to `src/taxo/calendar_values.py`.
+- Exact historical API compatibility retained through import/re-export; `MONTH_NAMES_UA` remains a list and `fmt_date(s=...)` remains valid.
+- `main.py`: 15 141 → **15 120** lines.
+- Pre-version head `7b4fb17699dd9e5942116b3853762d94cba47459`: START 1961/1961 + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; PR #893 merged as `6a36bb2abf962e9f880e9f319d8ae53055c124c0`.
+- Candidate PR #894 moved machine identity to 10.29-r2 while stable/full markers initially remained r1. First candidate gate exposed 115 stale identity guards; only confirmed failing identity assertions were synchronized. Final candidate head `e9c8ad3f66a326260c5348f569a1461fd8e4a54d` passed START 1961/1961 + full platform/security gate and merged as `045123524999c612235657cce2e83a9463a74e93`.
+- Finalization PR #895 moved only `.release/full-current` to 10.29-r2 while `.release/stable-current` remained 10.29-r1. First gate exposed 36 stale full-current guards; only those full-current assertions were updated. Final head `30859b7f040b01a6ae66c29e8a3430b747826b6a` passed all protected gates.
+- PR #895 merged exact product source `a91e96f5ebac7c792f7358156914079babd7a669`.
+- Fresh exact-source gate on `a91e96f5...`: START #48034146528 / #5647 — **1961/1961 PASS**; Windows #48034146444 / #3413 — SUCCESS + Defender/integrity; Win7 #48034146505 / #2200 — SUCCESS + Defender/integrity; macOS #48034146660 / #3125 — Intel+ARM SUCCESS.
+- Publisher-trigger PR #896 exact head `792e67dfdd469e6da0d70a2a4234b71bf401823c` passed its own full protected gate and merged as `303053e893bb823274761d8a22238d3e996d37ad`.
+- Publisher #48036247867 / run #152 — **SUCCESS**; it resolved/check out exact product source `a91e96f5...`, reused successful exact-source platform artifacts and published immutable prerelease.
+- Live release read-back: `v10.29-r2`, prerelease=true, draft=false, tag target exactly `a91e96f5...`, exactly 8 assets.
+- Stable/Latest read-back remains `v10.29-r1`; `.release/stable-current = 10.29-r1`; no automatic Stable promotion.
+- r2 changes no UI/navigation, DB/schema, plan/fact, report content/calculation, storage/backup, official forms or user data.
+- Multilingual living-doc synchronization started in branch `docs/10.29-r2-test-release`; uk/en/de/es/fr/ko/ja/zh-CN release-state blocks are being aligned before a new separate TEST recovery checkpoint.
