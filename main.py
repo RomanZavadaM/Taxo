@@ -155,6 +155,7 @@ from datetime_intervals import (
 )
 
 from calendar_values import (
+    MONTH_NAMES_UA,
     fmt_date,
     month_dates,
     month_name_ua,
