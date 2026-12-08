@@ -39,7 +39,12 @@
 ## Recovery history
 - #54 Stable 10.29-r1 — CLOSED / COMPLETE.
 - #55 Stable 10.29-r1 asset-name maintenance — CLOSED / COMPLETE.
+- #56 `56_CURRENT_DOCS_2026-12-08_10.29-r2_TEST` / `18zQnjudNjxAaojNxXigjoadF9Dm5p_hh` — **CLOSED / COMPLETE**.
+- #56 contains exactly 10 standard documents; first full source-vs-Drive read-back **10/10 exact PASS**.
+- After refreshing private TAXO_PROFILE with the first-pass record, repeated full source-vs-Drive read-back again passed **10/10 exact**.
+- Repeated counts: TAXO_PROFILE **306/306**, HANDOFF **38/38**, PROJECT_STATE **416/416**, WORKLOG **2466/2466**, CHECKPOINT **32/32**, RELEASE_INDEX **121/121**, PRODUCT_STATUS **275/275**, START_HERE **89/89**, README **252/252**, DOCUMENT_STORAGE_AND_AI_CLASSIFICATION **274/274**.
 - Historical checkpoints are immutable and are not reused.
+- After this public close marker merges, refresh HANDOFF / PROJECT_STATE / WORKLOG / CHECKPOINT plus TAXO_PROFILE in the same #56 and run a final full 10/10 read-back as evidence only; this does not reopen recovery.
 
 ## Наступна одна дія
-Complete the **10.29-r2 TEST multilingual documentation + new recovery checkpoint** and close it with exact read-back. Do **not** promote r2 to Stable without an explicit owner decision.
+Complete the final post-marker #56 mirror verification, then the next session must start with fresh reconciliation from `START_HERE.md`. Do **not** promote r2 to Stable without an explicit owner decision.
