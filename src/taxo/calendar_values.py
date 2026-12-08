@@ -14,13 +14,13 @@ MONTH_NAMES_UA = [
 ]
 
 
-def fmt_date(value):
-    if not value:
+def fmt_date(s):
+    if not s:
         return ""
     try:
-        return datetime.strptime(value, "%Y-%m-%d").strftime("%d.%m.%Y")
+        return datetime.strptime(s, "%Y-%m-%d").strftime("%d.%m.%Y")
     except ValueError:
-        return value
+        return s
 
 
 def month_dates(year, month):
