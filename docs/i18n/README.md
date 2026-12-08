@@ -1,9 +1,7 @@
 # Переклади README Taxo
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **Стан релізів — 07.12.2026:** **Stable/Latest = v10.29-r1**, exact product source `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 8 canonical assets. START **1949/1949 PASS**; Windows/Windows 7/macOS Intel+ARM — SUCCESS; Defender/integrity — PASS. Test publisher #47823128673 і Stable promotion publisher #47826029577 — SUCCESS; promotion перевикористав той самий tag/source/assets без rebuild або tag move. Попередній Stable / rollback — **v10.28-r3**. r1 повертає прямі **«Табель обліку» / «Графіки» / «Звіти»**, зберігаючи **Працівники → Реєстр / Планування / Табель / Звіти** як додатковий шлях. DB/schema, plan/fact, storage/backup та офіційні форми не змінені. Issues #164/#556 лишаються OPEN для ширшого/manual UX acceptance.
-
-> **Stable assets:** опубліковані файли 10.29-r1 мають чисті назви без службового `candidate`; version/tag/product source не змінені, пакети не перебудовувалися.
+> **Стан релізів — 08.12.2026:** **Stable/Latest = v10.29-r1**, exact source `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 8 чисто названих Stable assets. **Current Test = v10.29-r2**, exact immutable source `a91e96f5ebac7c792f7358156914079babd7a669`, 8 assets, prerelease=true; exact-source START **1961/1961 PASS**, Windows/Windows 7/macOS Intel+ARM — SUCCESS, Defender/integrity — PASS; publisher #48036247867 — SUCCESS. r2 — вузький behavior-preserving крок Issue #290: `MONTH_NAMES_UA`, `fmt_date`, `month_dates`, `month_name_ua` винесено з `main.py` у `src/taxo/calendar_values.py`; `main.py` 15 141 → 15 120 рядків. UI, DB/schema, plan/fact, звіти, storage/backup, офіційні форми та дані користувача не змінені. Issues #164/#290/#556 лишаються OPEN.
 <!-- TAXO_RELEASE_STATE_END -->
 
 Головний README і повна робоча документація Taxo ведуться українською.

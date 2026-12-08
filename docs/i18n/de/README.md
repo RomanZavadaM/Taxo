@@ -1,9 +1,7 @@
 # Taxo-Dokumentation — Deutsch
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **Release-Stand — 07.12.2026:** **Stable/Latest = v10.29-r1**, exakte Produktquelle `f91b204013de3eed8ce475dd88cfb422e39dffdf`, mit 8 kanonischen Assets. START **1949/1949 PASS**; Windows/Windows 7/macOS Intel+ARM SUCCESS; Defender/Integrität PASS. Test-Publisher #47823128673 und Stable-Promotion-Publisher #47826029577 waren erfolgreich; Promotion verwendete denselben Tag, dieselbe Quelle und dieselben Assets ohne Neubau oder Tag-Verschiebung. Vorheriger Stable / Rollback: **v10.28-r3**. r1 stellt direkte Zugänge **Zeiterfassung / Dienstpläne / Berichte** wieder her und behält **Mitarbeiter → Register / Planung / Zeiterfassung / Berichte** als zusätzlichen Weg. DB/Schema, Plan/Ist, Storage/Backup und offizielle Formulare bleiben unverändert. Issues #164/#556 bleiben für breitere/manuelle UX-Abnahme OPEN.
-
-> **Stable-Assets:** die veröffentlichten 10.29-r1-Dateien verwenden saubere Namen ohne den internen Marker `candidate`; Version/Tag/Produktquelle sind unverändert und die Pakete wurden nicht neu gebaut.
+> **Release-Stand — 08.12.2026:** **Stable/Latest = v10.29-r1**, exakte Quelle `f91b204013de3eed8ce475dd88cfb422e39dffdf`, mit 8 sauber benannten Stable-Assets. **Current Test = v10.29-r2**, unveränderliche exakte Quelle `a91e96f5ebac7c792f7358156914079babd7a669`, 8 Assets, prerelease=true; exact-source START **1961/1961 PASS**, Windows/Windows 7/macOS Intel+ARM SUCCESS, Defender/Integrität PASS; Publisher #48036247867 SUCCESS. r2 ist ein begrenzter verhaltensneutraler Schritt für Issue #290: `MONTH_NAMES_UA`, `fmt_date`, `month_dates` und `month_name_ua` wurden aus `main.py` nach `src/taxo/calendar_values.py` verschoben; `main.py` 15.141 → 15.120 Zeilen. UI, DB/Schema, Plan/Ist, Berichte, Storage/Backup, offizielle Formulare und Nutzerdaten bleiben unverändert. Issues #164/#290/#556 bleiben OPEN.
 <!-- TAXO_RELEASE_STATE_END -->
 
 Dieser Baum enthält die aktuelle deutsche Dokumentation für Taxo. Die kanonische Sprache der Geschäftsdaten bleibt Ukrainisch; die Lokalisierung verändert nur die Anzeige.

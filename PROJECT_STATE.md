@@ -1,6 +1,20 @@
 # PROJECT_STATE — Taxo
 
-**Підтверджено 07.12.2026: Stable/Latest = v10.29-r1. Stable promotion COMPLETE; previous Stable / rollback = v10.28-r3.**
+**Підтверджено 08.12.2026: Stable/Latest = v10.29-r1; Current Test = v10.29-r2. r2 Test release published and verified; Stable is unchanged.**
+
+## Current Test 10.29-r2
+- exact immutable product source/tag target: `a91e96f5ebac7c792f7358156914079babd7a669`;
+- exactly 8 assets; prerelease=true; draft=false;
+- exact-source START #48034146528 — **1961/1961 PASS**;
+- exact-source Windows #48034146444 / Win7 #48034146505 / macOS #48034146660 — SUCCESS;
+- Windows/Win7 Defender + post-scan integrity — PASS;
+- publisher #48036247867 / run #152 — SUCCESS;
+- publisher-trigger PR #896 merge: `303053e893bb823274761d8a22238d3e996d37ad`;
+- `.release/full-current = 10.29-r2`; `.release/stable-current = 10.29-r1`;
+- Stable/Latest remains `v10.29-r1`.
+- Scope: Issue #290 behavior-preserving extraction of calendar/date presentation helpers to `src/taxo/calendar_values.py`; `main.py` 15 141 → 15 120; compatibility preserved by import/re-export.
+- No UI/business behavior, DB/schema, plan/fact, report content, storage/backup, user-data or official-form change.
+- #290 remains OPEN; #164/#556 remain separate and OPEN.
 
 ## Stable/Latest 10.29-r1
 - exact immutable product source: `f91b204013de3eed8ce475dd88cfb422e39dffdf`;
@@ -12,7 +26,7 @@
 - product PR #883 repaired the r6/r7 navigation regression; candidate PR #884 finalized 10.29-r1;
 - direct primary routes **Табель обліку / Графіки / Звіти** restored; Personnel internal routes preserved;
 - critical main-menu set equals Stable r3: no primary section lost;
-- `.release/full-current = 10.29-r1`; `.release/stable-current = 10.29-r1`;
+- `.release/full-current = 10.29-r2`; `.release/stable-current = 10.29-r1`;
 - Issues #164/#556 remain OPEN for wider/manual acceptance.
 - Stable PR #887 → `d2d605f9af3af9a4ad857c141b21e8df6d9069a9`; promotion publisher #47826029577 SUCCESS; existing tag/source/8 assets reused without rebuild or tag move.
 

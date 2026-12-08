@@ -1,57 +1,45 @@
 # HANDOFF_CURRENT — Taxo
 
-**07.12.2026 — Stable/Latest = v10.29-r1. Release, multilingual docs and recovery close are COMPLETE.**
+**08.12.2026 — Stable/Latest = v10.29-r1. Current Test = v10.29-r2. Product release is published; multilingual docs/recovery close are the active closeout.**
 
 ## Підтверджена база
-- Stable/Latest: `v10.29-r1`, exact immutable product source `f91b204013de3eed8ce475dd88cfb422e39dffdf`, exactly 8 canonical assets, prerelease=false, draft=false, GitHub Latest.
-- Product repair PR #883 merged as `03f7e9af91971b7896c8edbb7884f5d89e7a385e`.
-- Candidate PR #884 tested head `efc59165f380042176674dfe11c95245a28af90e`; exact product source after merge: `f91b204013de3eed8ce475dd88cfb422e39dffdf`.
-- Exact-source START #47821912050 — **1949/1949 PASS**.
-- Exact-source Windows #47821911996 / Win7 #47821912169 / macOS #47821911955 — **SUCCESS**.
-- Windows/Win7 Defender + post-scan integrity — **PASS**.
-- Test publisher #47823128673 — SUCCESS.
-- Pre-Stable multilingual docs PR #886 → `9c243670eaeec0d750146e4ebce4de2e40a9d195`, 105 living docs, validation #47824253120 SUCCESS.
-- Stable PR #887 merged as `d2d605f9af3af9a4ad857c141b21e8df6d9069a9`; all protected START/Windows/Win7/macOS checks SUCCESS.
-- Stable promotion publisher #47826029577 — **SUCCESS**; it executed only “Promote existing current release to stable”; rebuild/download/new-publish steps were skipped.
-- Tag target remains `f91b204013de3eed8ce475dd88cfb422e39dffdf`; after owner-approved release maintenance, 7 ZIP/EXE assets keep the same asset IDs/SHA-256 and only `SHA256SUMS_v10_29_r1.txt` was regenerated for the clean filenames.
-- `.release/stable-current = 10.29-r1`; `.release/full-current = 10.29-r1`.
+- Stable/Latest: `v10.29-r1`, exact source `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 8 clean Stable assets, prerelease=false, GitHub Latest.
+- Current Test: `v10.29-r2`, exact immutable product source/tag target `a91e96f5ebac7c792f7358156914079babd7a669`, exactly 8 assets, prerelease=true, draft=false.
+- `.release/full-current = 10.29-r2`.
+- `.release/stable-current = 10.29-r1`.
 - Previous Stable / rollback: `v10.28-r3`.
+- Issues #164/#290/#556 remain OPEN.
 
-## Stable asset naming maintenance — COMPLETE
-- Owner explicitly approved a one-time exception: keep **10.29-r1** instead of issuing r2 for filename-only release maintenance.
-- PR #890 merged as `c8c7edf98ad1a31be53503aed301a303afd6e2ba` after protected gate: START #47852559330 — **1953/1953 PASS**; Windows #47852558885 / Win7 #47852558828 / macOS #47852558858 — SUCCESS.
-- Maintenance publisher #47853783486 — **SUCCESS**.
-- Stable release remains `v10.29-r1`, target `f91b204013de3eed8ce475dd88cfb422e39dffdf`, prerelease=false, GitHub Latest.
-- Published package names are now clean: `Taxo_v10_29_r1_...` (no service marker `candidate`).
-- 7 package assets were renamed in place: asset IDs, sizes and SHA-256 digests are unchanged; no rebuild and no tag move.
-- Checksum manifest was regenerated because its filename entries changed; current asset id `846147814`, SHA-256 `4e50647b380cc222ebaff855b40936d94d5d8695faa18807be2a9664f03da31a`.
-- Current README download links use the clean Stable filenames.
+## 10.29-r2 — що зроблено
+- Issue #290 bounded architecture-only slice.
+- `MONTH_NAMES_UA`, `fmt_date`, `month_dates`, `month_name_ua` moved from `main.py` to `src/taxo/calendar_values.py`.
+- Historical `main.<name>` access preserved by import/re-export.
+- `MONTH_NAMES_UA` remains a list; `fmt_date(s=...)` keyword compatibility preserved.
+- `main.py` 15 141 → **15 120** lines.
+- START package preflight requires `src\taxo\calendar_values.py`.
+- No UI/navigation, DB/schema, plan/fact, report content/calculation, storage/backup, official forms or user-data behavior changed.
 
-## 10.29-r1 scope
-- restored direct **Табель обліку / Графіки / Звіти** after r6/r7 navigation regression;
-- preserved **Працівники → Реєстр / Планування / Табель / Звіти** as an additional path;
-- primary menu set explicitly compared with Stable 10.28-r3 — no missing section;
-- regression guards now require primary routes to stay visible;
-- no DB/schema, plan/fact, timesheet calculations, schedule data, storage/backup or official-form change;
-- Issues #164/#556 remain OPEN for wider/manual UX acceptance; #290 remains separate/open.
+## Gate / provenance
+- Pre-version PR #893 exact head `7b4fb17699dd9e5942116b3853762d94cba47459` — full gate GREEN; merged as `6a36bb2abf962e9f880e9f319d8ae53055c124c0`.
+- Candidate PR #894 exact head `e9c8ad3f66a326260c5348f569a1461fd8e4a54d` — full gate GREEN; merged as `045123524999c612235657cce2e83a9463a74e93`.
+- Finalization PR #895 exact head `30859b7f040b01a6ae66c29e8a3430b747826b6a` — full gate GREEN; merged exact source `a91e96f5ebac7c792f7358156914079babd7a669`.
+- Exact-source START #48034146528 / #5647 — **1961/1961 PASS**.
+- Exact-source Windows #48034146444 / #3413 — SUCCESS; Defender/integrity PASS.
+- Exact-source Win7 #48034146505 / #2200 — SUCCESS; Python 3.8 + Defender/integrity PASS.
+- Exact-source macOS #48034146660 / #3125 — Intel + ARM SUCCESS.
+- Publisher-trigger PR #896 → merge `303053e893bb823274761d8a22238d3e996d37ad`.
+- Publisher #48036247867 / #152 — **SUCCESS**.
 
-## Recovery 10.29-r1 Stable — CLOSED / COMPLETE
-- Final post-promotion public docs: PR #888 → `88b5a0233ba9c4c9a552cccd7a207775a4a75b46`.
-- Separate Drive checkpoint #54: `54_CURRENT_DOCS_2026-12-07_10.29-r1_STABLE` / `1EjA5qnl9gogYVl1HAyDHQreelR-9OI0S`.
-- Historical Drive #53 remains unchanged.
-- #54 contains exactly **10** standard recovery documents.
-- First full source-vs-Drive read-back: **10/10 PASS**.
-- TAXO_PROFILE was refreshed from private source after recording #54; trailing Google Docs "." artifact was detected, removed, and profile re-read passed **227/227 exact**.
-- Public recovery close marker is this PR. The required post-marker same-folder refresh/read-back is an evidence-only verification step and does not reopen recovery.
+## Release read-back
+- `v10.29-r2`: prerelease=true, draft=false.
+- tag target exactly `a91e96f5ebac7c792f7358156914079babd7a669`.
+- exactly 8 assets: Windows Setup+Portable, Win7 Setup+Portable, macOS ARM+Intel, START, SHA256.
+- Stable/Latest read-back remains `v10.29-r1`.
 
-## Recovery #55 — CLOSED / COMPLETE
-- New post-maintenance Drive checkpoint: `55_CURRENT_DOCS_2026-12-07_10.29-r1_STABLE_MAINTENANCE` / `1dN16JexUy2u4JW2P49HCQm0xRyfVvWbP`.
-- Historical checkpoint #54 remains unchanged.
-- #55 contains exactly **10** standard recovery documents.
-- First full source-vs-Drive read-back: **10/10 PASS**.
-- First-pass counts: TAXO_PROFILE 246/246; HANDOFF 42/42; PROJECT_STATE 394/394; WORKLOG 2441/2441; CHECKPOINT 37/37; RELEASE_INDEX 120/120; PRODUCT_STATUS 265/265; START_HERE 89/89; README 233/233; DOCUMENT_STORAGE_AND_AI_CLASSIFICATION 274/274.
-- Private TAXO_PROFILE then recorded #55 and was refreshed in the same folder; the known trailing Google Docs "." artifact was removed explicitly; exact re-read **254/254 PASS**.
-- This public marker closes the maintenance recovery. After merge, refresh HANDOFF / PROJECT_STATE / WORKLOG / CHECKPOINT plus TAXO_PROFILE in the same #55 and run a final full 10/10 mirror verification; that evidence step does not reopen recovery.
+## Recovery history
+- #54 Stable 10.29-r1 — CLOSED / COMPLETE.
+- #55 Stable 10.29-r1 asset-name maintenance — CLOSED / COMPLETE.
+- Historical checkpoints are immutable and are not reused.
 
 ## Наступна одна дія
-After the final same-folder #55 mirror verification, start the next chat with fresh reconciliation from `START_HERE.md`. The next **product** revision, if a new bounded code slice is selected, is 10.29-r2; do not reuse r1.
+Complete the **10.29-r2 TEST multilingual documentation + new recovery checkpoint** and close it with exact read-back. Do **not** promote r2 to Stable without an explicit owner decision.
