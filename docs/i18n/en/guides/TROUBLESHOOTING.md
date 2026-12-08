@@ -1,7 +1,7 @@
 # Troubleshooting
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **Release state — 2026-12-07:** **Stable/Latest = v10.29-r1**, exact product source `f91b204013de3eed8ce475dd88cfb422e39dffdf`, with 8 canonical assets. START **1949/1949 PASS**; Windows/Windows 7/macOS Intel+ARM SUCCESS; Defender/integrity PASS. Test publisher #47823128673 and Stable promotion publisher #47826029577 both succeeded; promotion reused the same tag/source/assets with no rebuild or tag move. Previous Stable / rollback is **v10.28-r3**. r1 restores direct **Timesheet / Schedules / Reports** entries while keeping **Employees → Registry / Planning / Timesheet / Reports** as an additional route. DB/schema, plan/fact, storage/backup and official forms are unchanged. Issues #164/#556 remain OPEN for broader/manual UX acceptance.
+> **Release state — 2026-12-08:** **Stable/Latest = v10.29-r1**, exact source `f91b204013de3eed8ce475dd88cfb422e39dffdf`, with 8 cleanly named Stable assets. **Current Test = v10.29-r2**, exact immutable source `a91e96f5ebac7c792f7358156914079babd7a669`, 8 assets, prerelease=true; exact-source START **1961/1961 PASS**, Windows/Windows 7/macOS Intel+ARM SUCCESS, Defender/integrity PASS; publisher #48036247867 SUCCESS. r2 is a bounded behavior-preserving Issue #290 step: `MONTH_NAMES_UA`, `fmt_date`, `month_dates`, and `month_name_ua` moved from `main.py` to `src/taxo/calendar_values.py`; `main.py` 15,141 → 15,120 lines. UI, DB/schema, plan/fact, reports, storage/backup, official forms, and user data are unchanged. Issues #164/#290/#556 remain OPEN.
 <!-- TAXO_RELEASE_STATE_END -->
 
 ## Taxo does not start
