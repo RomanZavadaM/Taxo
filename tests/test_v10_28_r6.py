@@ -13,12 +13,12 @@ STABLE_CURRENT = (ROOT / ".release" / "stable-current").read_text("utf-8").strip
 
 class TestTaxo1028R6PersonnelNavigation(unittest.TestCase):
     def test_revision_identity_is_r6_or_newer(self):
-        self.assertIn(VERSION, ("Version: 10.28-r6", "Version: 10.28-r7", "Version: 10.28-r8", "Version: 10.29-r4"))
+        self.assertIn(VERSION, ("Version: 10.28-r6", "Version: 10.28-r7", "Version: 10.28-r8", "Version: 10.29-r5"))
         self.assertTrue(
             'APP_VERSION = "10.28-r6"' in MAIN
             or 'APP_VERSION = "10.28-r7"' in MAIN
             or 'APP_VERSION = "10.28-r8"' in MAIN
-            or 'APP_VERSION = "10.29-r4"' in MAIN
+            or 'APP_VERSION = "10.29-r5"' in MAIN
         )
         self.assertIn(FULL_CURRENT, ("10.28-r6", "10.28-r7", "10.28-r8", "10.29-r4"))
         self.assertEqual(STABLE_CURRENT, "10.29-r1")
