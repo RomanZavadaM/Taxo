@@ -154,6 +154,13 @@ from datetime_intervals import (
     _subtract_dt_intervals,
 )
 
+from calendar_values import (
+    MONTH_NAMES_UA,
+    fmt_date,
+    month_dates,
+    month_name_ua,
+)
+
 
 APP_VERSION = "10.29-r1"
 COPYRIGHT_OWNER = "Roman Zavada (Роман Завада)"
@@ -1650,15 +1657,6 @@ def purge_old():
     con.close()
 
 
-def fmt_date(s):
-    if not s:
-        return ""
-    try:
-        return datetime.strptime(s, "%Y-%m-%d").strftime("%d.%m.%Y")
-    except ValueError:
-        return s
-
-
 def parse_hours(start, end):
     try:
         a = datetime.strptime(start, "%H:%M")
@@ -2382,11 +2380,6 @@ def driver_day_view(work_day, worklog=None, segments=None, day_type_override=Non
         "fact_applied": bool(fact_applied),
         "fact_source": str(_record_value(worklog,"fact_source","") or "") if fact_applied else "",
     }
-
-
-def month_dates(year, month):
-    days = calendar.monthrange(year, month)[1]
-    return [date(year, month, d) for d in range(1, days + 1)]
 
 
 def driver_employment_start(driver):
@@ -4908,20 +4901,6 @@ def collect_monthly_shift_schedule(year, month, active_only=True, driver_ids=Non
         "details":details,
         "company":company,
     }
-
-
-MONTH_NAMES_UA = [
-    "Січень","Лютий","Березень","Квітень","Травень","Червень",
-    "Липень","Серпень","Вересень","Жовтень","Листопад","Грудень"
-]
-
-
-def month_name_ua(month):
-    try:
-        return MONTH_NAMES_UA[int(month)-1]
-    except Exception:
-        return str(month)
-
 
 
 def monthly_shift_report_filename(year, month, kind, driver_ids=None, extension="pdf", driver_names=None):
