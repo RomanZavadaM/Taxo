@@ -12,7 +12,7 @@ Taxo es un sistema de escritorio para empresas de transporte: personal y vehícu
 
 **Stable / Latest:** [Taxo 10.29-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r1), fuente exacta del producto `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 8 assets, prerelease=false, GitHub Latest.
 
-**Current Test:** [Taxo 10.29-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r4), fuente exacta `20e88a8eef125fbe0e837e9b6471a54ff0eceda2`, 8 assets, prerelease=true; START 1975/1975 y todas las comprobaciones de plataforma/seguridad PASS; publicación #48102386525 SUCCESS.
+**Current Test:** [Taxo 10.29-r5](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r5), fuente exacta `f56c4dce5976874676e739f78ab06ea792509819`, 8 assets, prerelease=true; START 1983/1983 y todas las comprobaciones de plataforma/seguridad PASS; publicación #48155254833 SUCCESS.
 
 
 **Stable anterior / rollback:** v10.28-r3 permanece inmutable.
