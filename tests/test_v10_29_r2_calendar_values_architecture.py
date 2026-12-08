@@ -60,6 +60,7 @@ class CalendarValuesArchitectureR2Tests(unittest.TestCase):
 
     def test_fmt_date_contract_is_unchanged(self):
         self.assertEqual(calendar_values.fmt_date("2026-12-08"), "08.12.2026")
+        self.assertEqual(calendar_values.fmt_date(s="2026-12-08"), "08.12.2026")
         self.assertEqual(calendar_values.fmt_date(""), "")
         self.assertEqual(calendar_values.fmt_date(None), "")
         self.assertEqual(calendar_values.fmt_date("legacy"), "legacy")
