@@ -13,10 +13,10 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class EditableDocxCopyFilenameR10Tests(unittest.TestCase):
     def test_candidate_identity_and_stable_boundary(self):
-        self.assertEqual(main.APP_VERSION, "10.29-r1")
+        self.assertEqual(main.APP_VERSION, "10.29-r2")
         self.assertEqual(
             (ROOT / "VERSION.txt").read_text("utf-8"),
-            "Version: 10.29-r1\n",
+            "Version: 10.29-r2\n",
         )
         self.assertEqual(
             (ROOT / ".release" / "full-current").read_text("utf-8"),
