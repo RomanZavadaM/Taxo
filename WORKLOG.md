@@ -3216,3 +3216,15 @@
 - Documentation validation passed; historical r5 and earlier release records remain historical and unchanged.
 - Stable/Latest remains `v10.29-r1`; Current Test remains `v10.29-r6`.
 - Recovery #60 remains IN PROGRESS only because a separate Drive mirror and final 10/10 exact read-back are still pending; do not mark it CLOSED.
+
+
+## 09.12.2026 — Recovery 10.29-r6 TEST public close marker
+
+- Multilingual docs were synchronized in 105 living files across UA / EN / DE / ES / FR / KO / JA / zh-CN and merged as `247b242d1a327e3f971e73c1f327bde73ebbe6ee`.
+- Created separate Drive checkpoint #60: `60_CURRENT_DOCS_2026-12-09_10.29-r6_TEST` / `1L1IFFVWZo3KeyygkoJ1yc6DNWAJ6AxOg`; historical #59 was not modified.
+- #60 contains exactly 10 standard recovery documents.
+- First full source-vs-Drive read-back passed **10/10 exact**.
+- Private TAXO_PROFILE recorded first-pass evidence, was refreshed in the same #60, and matched exact **491/491**.
+- Repeated full source-vs-Drive read-back passed **10/10 exact** with counts: profile 491/491; HANDOFF 30/30; PROJECT_STATE 496/496; WORKLOG 2548/2548; CHECKPOINT 20/20; RELEASE_INDEX 125/125; PRODUCT_STATUS 310/310; START 89/89; README 281/281; storage/AI 274/274.
+- Recovery `10.29-r6 TEST` is **CLOSED / COMPLETE** at this public marker. Post-marker same-folder refresh and final 10/10 read-back are evidence only and do not reopen recovery.
+- Stable/Latest remains v10.29-r1; Current Test remains v10.29-r6; no Stable promotion.
