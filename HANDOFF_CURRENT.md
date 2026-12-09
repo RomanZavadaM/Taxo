@@ -1,6 +1,6 @@
 # HANDOFF_CURRENT — Taxo
 
-**09.12.2026 — Stable/Latest = v10.29-r1. Current Test = v10.29-r6. Тестову версію опубліковано й перевірено; 105 документів синхронізовано всіма мовами; recovery #60 ще не закрито.**
+**09.12.2026 — Stable/Latest = v10.29-r1. Current Test = v10.29-r6. Product, multilingual documentation and recovery #60 are CLOSED / COMPLETE.**
 
 ## Що фактично є
 - Stable/Latest: `v10.29-r1`, exact source `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 8 clean Stable assets, prerelease=false, GitHub Latest.
@@ -29,8 +29,13 @@
 - #54 Stable 10.29-r1 — CLOSED / COMPLETE.
 - #55 Stable asset-name maintenance — CLOSED / COMPLETE.
 - #56–#59 Current Test r2–r5 — CLOSED / COMPLETE.
-- Новий recovery #60 для r6 ще не закритий. Історичні checkpoint-папки не змінюються.
-- Публічну документацію синхронізовано PR #922 (105 файлів, усі 8 мов); Drive mirror і фінальна перевірка 10/10 ще очікують виконання.
+- #60 Current Test 10.29-r6 — **CLOSED / COMPLETE**.
+- Drive folder: `60_CURRENT_DOCS_2026-12-09_10.29-r6_TEST` / `1L1IFFVWZo3KeyygkoJ1yc6DNWAJ6AxOg`.
+- Exactly 10 standard recovery documents; historical #59 remains unchanged.
+- First full read-back: **10/10 exact PASS**.
+- After private TAXO_PROFILE refresh, repeated full read-back: **10/10 exact PASS**.
+- Repeated counts: TAXO_PROFILE **491/491**, HANDOFF **30/30**, PROJECT_STATE **496/496**, WORKLOG **2548/2548**, CHECKPOINT **20/20**, RELEASE_INDEX **125/125**, PRODUCT_STATUS **310/310**, START_HERE **89/89**, README **281/281**, DOCUMENT_STORAGE_AND_AI_CLASSIFICATION **274/274**.
+- Публічну документацію синхронізовано у 105 файлах усіма 8 мовами.
 
 ## Наступна дія
-Завершити синхронізацію всіх мов, створити окремий Drive checkpoint #60 і провести повну перевірку 10/10. Не починати наступну кодову зміну до закриття recovery. Не підвищувати r6 до Stable без прямого рішення власника.
+Fresh-reconcile from `START_HERE.md` before the next bounded product slice. Do not promote r6 to Stable without explicit owner approval.
