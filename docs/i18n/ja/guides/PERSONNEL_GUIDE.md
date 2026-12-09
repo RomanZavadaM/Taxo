@@ -1,7 +1,7 @@
 # 人員管理
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **リリース状態 — 2026-12-08:** **Stable/Latest = v10.29-r1**、正確なソースは `f91b204013de3eed8ce475dd88cfb422e39dffdf`、クリーンな名前の Stable アセットは 8 個です。**Current Test = v10.29-r5**、不変の正確なソースは `f56c4dce5976874676e739f78ab06ea792509819`、8 アセット、prerelease=true。START **1983/1983 PASS**、Windows/Windows 7/macOS Intel+ARM SUCCESS、Defender/整合性 PASS、publisher #48155254833 / run #155 SUCCESS。r5 は Issue #290 の小さな動作維持型の分割で、`parse_hours`、`duration_minutes`、`segment_duration`、`_interval_overlap_minutes` を `main.py` から `src/taxo/clock_durations.py` へ移しました。`main.py` は 15,041 → 15,018 行です。UI、DB/schema、plan/fact、計算・レポート内容、storage/backup、公式帳票、ユーザーデータは変更されていません。Issues #164/#290/#556 は OPEN のままです。
+> **リリース状態 — 2026-12-09:** **Stable/Latest = v10.29-r1**、正確なソースは `f91b204013de3eed8ce475dd88cfb422e39dffdf`、クリーンな名前の Stable アセットは 8 個です。**Current Test = v10.29-r6**、不変の正確なソースは `637356e7c5df694d68f4119e2231e696a8887308`、8 アセット、prerelease=true。START **1990/1990 PASS**、Windows/Windows 7/macOS Intel+ARM SUCCESS、Defender/整合性 PASS、publisher #48389929945 / run #156 SUCCESS。r6 は Issue #290 の小さな動作維持型の分割で、`format_hours`、`_month_export_items`、`_default_export_day_type` を `main.py` から `src/taxo/report_export_values.py` へ移しました。`main.py` は 15,018 → 15,004 行です。UI、DB/schema、plan/fact、計算・レポート内容、storage/backup、公式帳票、ユーザーデータは変更されていません。Issues #164/#290/#556 は OPEN のままです。
 <!-- TAXO_RELEASE_STATE_END -->
 
 

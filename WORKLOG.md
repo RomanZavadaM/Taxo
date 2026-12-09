@@ -3194,3 +3194,16 @@
 - Repeated full source-vs-Drive read-back passed **10/10 exact** with counts: profile 440/440; HANDOFF 34/34; PROJECT_STATE 474/474; WORKLOG 2523/2523; CHECKPOINT 32/32; RELEASE_INDEX 124/124; PRODUCT_STATUS 302/302; START 89/89; README 276/276; storage/AI 274/274.
 - Recovery `10.29-r5 TEST` is **CLOSED / COMPLETE** at this public marker. Post-marker same-folder refresh and final 10/10 read-back are evidence only and do not reopen recovery.
 - Stable/Latest remains v10.29-r1; Current Test remains v10.29-r5; no Stable promotion.
+
+
+## 09.12.2026 — 10.29-r6 Current Test published and verified
+
+- Issue #290 bounded behavior-preserving slice: `format_hours`, `_month_export_items`, `_default_export_day_type` moved from `main.py` to `src/taxo/report_export_values.py`.
+- `main.py`: 15 018 → 15 004 lines; historical access preserved.
+- Exact immutable product source/tag target: `637356e7c5df694d68f4119e2231e696a8887308`.
+- START #48273921458: **1990/1990 PASS**.
+- Windows #48273921729 / Windows 7 #48273921443 / macOS Intel+ARM #48273921463: SUCCESS.
+- Windows/Win7 Microsoft Defender and post-scan integrity: PASS.
+- Publisher #48389929945 / run #156: SUCCESS; `v10.29-r6` published with exactly 8 assets, prerelease=true.
+- Stable/Latest remains `v10.29-r1`; no Stable promotion.
+- Multilingual living-document synchronization started; separate recovery #60 remains open until Drive mirror and final 10/10 read-back are complete.

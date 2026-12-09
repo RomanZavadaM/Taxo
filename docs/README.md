@@ -2,7 +2,7 @@
 
 ## Актуальний стан — 08.12.2026
 
-- **Current Test:** **10.29-r5**, exact source `f56c4dce5976874676e739f78ab06ea792509819`, 8 assets, prerelease=true; START **1983/1983 PASS** + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; publisher #48155254833 / run #155 SUCCESS; architecture-only Issue #290, no user-visible behavior change.
+- **Current Test:** **10.29-r6**, exact source `637356e7c5df694d68f4119e2231e696a8887308`, 8 assets, prerelease=true; START **1990/1990 PASS** + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; publisher #48389929945 / run #156 SUCCESS; architecture-only Issue #290, no user-visible behavior change.
 - **Stable / Latest:** **10.29-r1**, exact source `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 8 assets, prerelease=false, GitHub Latest; START **1949/1949 PASS** + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; Stable publisher #47826029577 SUCCESS.
 - **Stable asset names:** clean `Taxo_v10_29_r1_...` names after owner-approved maintenance #890 / publisher #47853783486; package bytes unchanged, checksum manifest refreshed for filenames.
 - **Previous Stable / rollback:** 10.28-r3, exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`.
@@ -38,7 +38,8 @@
 - [HANDOFF_CURRENT](../HANDOFF_CURRENT.md)
 - [PROJECT_STATE](../PROJECT_STATE.md)
 - [Release index](releases/RELEASE_INDEX.md)
-- [Release notes 10.29-r5 — Current Test](releases/RELEASE_NOTES_v10.29-r5.md)
+- [Release notes 10.29-r6 — Current Test](releases/RELEASE_NOTES_v10.29-r6.md)
+- [Historical release notes 10.29-r5](releases/RELEASE_NOTES_v10.29-r5.md)
 - [Release notes 10.29-r4 — historical Test](releases/RELEASE_NOTES_v10.29-r4.md)
 - [Release notes 10.29-r3 — historical Test](releases/RELEASE_NOTES_v10.29-r3.md)
 - [Release notes 10.29-r2 — historical Test](releases/RELEASE_NOTES_v10.29-r2.md)

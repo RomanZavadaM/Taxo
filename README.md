@@ -6,20 +6,17 @@
 
 ## Поточний стан
 
-### Current Test — 10.29-r5
+### Current Test — 10.29-r6
 
-**[Taxo 10.29-r5](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r5)** — поточний **Test prerelease**.
+**[Taxo 10.29-r6](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r6)** — поточний **Test prerelease**.
 
-- exact immutable product source: `f56c4dce5976874676e739f78ab06ea792509819`;
+- exact immutable product source: `637356e7c5df694d68f4119e2231e696a8887308`;
 - 8 canonical assets; `prerelease=true`, `draft=false`;
-- exact-source START #48148907593 — **1983/1983 PASS**;
-- Windows #48148907747 / Windows 7 #48148907497 / macOS #48148907534 — SUCCESS;
+- exact-source START #48273921458 — **1990/1990 PASS**;
+- Windows #48273921729 / Windows 7 #48273921443 / macOS #48273921463 — SUCCESS;
 - Windows/Win7 Defender та post-scan integrity — PASS;
-- publisher #48155254833 / run #155 — **SUCCESS**;
-- `.release/full-current = 10.29-r5`;
-- Stable/Latest навмисно лишається **v10.29-r1**.
-
-r5 — технічна behavior-preserving ревізія Issue #290: `parse_hours`, `duration_minutes`, `segment_duration`, `_interval_overlap_minutes` винесено з `main.py` у `src/taxo/clock_durations.py`; користувацька поведінка не змінена.
+- publisher #48389929945 / run #156 — **SUCCESS**;
+- `.release/full-current = 10.29-r6`; Stable/Latest залишається **v10.29-r1**.
 
 ### Previous Stable / rollback — 10.28-r3
 
@@ -45,6 +42,16 @@ r5 — технічна behavior-preserving ревізія Issue #290: `parse_ho
 - Previous Stable / rollback — **v10.28-r3**.
 
 r1 виправляє UI-регресію, внесену у 10.28-r6/r7: прямі верхньорівневі **«Табель обліку»**, **«Графіки»** та **«Звіти»** повернуті. Внутрішні **Працівники → Реєстр / Планування / Табель / Звіти** лишаються додатковим шляхом. Старі тести, які вимагали приховувати ці входи, розвернуто; новий regression guard вимагає їх наявності.
+
+## Що змінилось у 10.29-r6
+
+- **Розділення main.py:** `format_hours`, `_month_export_items`, `_default_export_day_type` винесено у `src/taxo/report_export_values.py`.
+- **Сумісність:** старі виклики збережені.
+- **Розмір:** `main.py` 15 018 → **15 004** рядків.
+- **Повна перевірка:** 1990/1990 PASS + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS.
+- **Межа:** інтерфейс, база даних, план/факт, розрахунки й вміст звітів, storage/backup, офіційні форми та дані користувача не змінені.
+
+Issue #290 лишається OPEN для наступних невеликих кроків.
 
 ## Що змінилось у 10.29-r5
 

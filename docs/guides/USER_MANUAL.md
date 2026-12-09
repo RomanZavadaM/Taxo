@@ -1,7 +1,7 @@
 # Інструкція для персоналу — Taxo Stable 10.29-r1
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **Стан релізів — 08.12.2026:** **Stable/Latest = v10.29-r1**, exact source `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 8 чисто названих Stable assets. **Current Test = v10.29-r5**, exact immutable source `f56c4dce5976874676e739f78ab06ea792509819`, 8 assets, prerelease=true; START **1983/1983 PASS**, Windows/Windows 7/macOS Intel+ARM — SUCCESS, Defender/integrity — PASS; publisher #48155254833 / run #155 — SUCCESS. r5 — вузький behavior-preserving крок Issue #290: `parse_hours`, `duration_minutes`, `segment_duration`, `_interval_overlap_minutes` винесено з `main.py` у `src/taxo/clock_durations.py`; `main.py` 15 041 → 15 018 рядків. UI, DB/schema, plan/fact, розрахунки та вміст звітів, storage/backup, офіційні форми й дані користувача не змінені. Issues #164/#290/#556 лишаються OPEN.
+> **Стан релізів — 09.12.2026:** **Stable/Latest = v10.29-r1**, exact source `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 8 чисто названих Stable assets. **Current Test = v10.29-r6**, exact immutable source `637356e7c5df694d68f4119e2231e696a8887308`, 8 assets, prerelease=true; START **1990/1990 PASS**, Windows/Windows 7/macOS Intel+ARM — SUCCESS, Defender/integrity — PASS; publisher #48389929945 / run #156 — SUCCESS. r6 — вузький behavior-preserving крок Issue #290: `format_hours`, `_month_export_items`, `_default_export_day_type` винесено з `main.py` у `src/taxo/report_export_values.py`; `main.py` 15 018 → 15 004 рядків. UI, DB/schema, plan/fact, розрахунки й вміст звітів, storage/backup, офіційні форми та дані користувача не змінені. Issues #164/#290/#556 лишаються OPEN.
 <!-- TAXO_RELEASE_STATE_END -->
 
 
