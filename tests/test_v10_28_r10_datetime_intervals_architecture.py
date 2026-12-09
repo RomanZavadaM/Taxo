@@ -19,10 +19,10 @@ EXTRACTED_NAMES = (
 
 class DatetimeIntervalsArchitectureR10Tests(unittest.TestCase):
     def test_candidate_identity_stays_pre_version_until_full_gate(self):
-        self.assertIn(main.APP_VERSION, ("10.28-r9", "10.29-r5"))
+        self.assertIn(main.APP_VERSION, ("10.28-r9", "10.29-r6"))
         self.assertIn(
             (ROOT / "VERSION.txt").read_text("utf-8"),
-            ("Version: 10.28-r9\n", "Version: 10.29-r5\n"),
+            ("Version: 10.28-r9\n", "Version: 10.29-r6\n"),
         )
         self.assertIn(
             (ROOT / ".release" / "full-current").read_text("utf-8"),
