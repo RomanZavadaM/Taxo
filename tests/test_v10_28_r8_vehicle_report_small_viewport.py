@@ -58,10 +58,10 @@ class VehicleDocumentReportSmallViewportProbeTests(TestCase):
         root = Path(__file__).resolve().parents[1]
         self.assertEqual(
             (root / "VERSION.txt").read_text("utf-8"),
-            "Version: 10.29-r6\n",
+            "Version: 10.29-r7\n",
         )
         self.assertIn(
-            'APP_VERSION = "10.29-r6"',
+            'APP_VERSION = "10.29-r7"',
             (root / "main.py").read_text("utf-8"),
         )
         self.assertEqual(
