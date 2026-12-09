@@ -191,6 +191,10 @@ from ui_input_values import (
     ctrl_shortcut_action,
 )
 
+from schedule_audit_values import (
+    schedule_audit_day_status_text,
+)
+
 
 APP_VERSION = "10.29-r7"
 COPYRIGHT_OWNER = "Roman Zavada (Роман Завада)"
@@ -2194,21 +2198,6 @@ def collect_schedule_integrity_audit(
         "legacy_exact_day_records":legacy_exact_day_records,
         "inspected_route_records":inspected_route_records,
     }
-
-
-def schedule_audit_day_status_text(data):
-    """Human-readable one-line status for the currently visible schedule day."""
-    data=data or {}
-    findings=list(data.get("findings") or [])
-    inspected=int(data.get("inspected_day_records") or 0)
-    if findings:
-        return f"⚠ день: {len(findings)} помилк."
-    if inspected<=0:
-        return "○ день: записів для аудиту немає"
-    exact=int(data.get("exact_day_records") or 0)
-    if exact<=0:
-        return "○ день: є запис, але точний час не задано"
-    return "✓ день: помилок введення немає"
 
 
 def driver_day_view(work_day, worklog=None, segments=None, day_type_override=None,
