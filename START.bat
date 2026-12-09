@@ -51,6 +51,7 @@ if not exist "src\taxo\calendar_values.py" goto :package_incomplete
 if not exist "src\taxo\monthly_shift_values.py" goto :package_incomplete
 if not exist "src\taxo\personnel_values.py" goto :package_incomplete
 if not exist "src\taxo\clock_durations.py" goto :package_incomplete
+if not exist "src\taxo\report_export_values.py" goto :package_incomplete
 if not exist "src\taxo\localization.py" goto :package_incomplete
 if not exist "src\taxo\localization_catalogs.py" goto :package_incomplete
 if not exist "src\taxo\localization_feature.py" goto :package_incomplete

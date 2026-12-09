@@ -179,6 +179,12 @@ from personnel_values import (
     employee_name,
 )
 
+from report_export_values import (
+    _default_export_day_type,
+    _month_export_items,
+    format_hours,
+)
+
 
 APP_VERSION = "10.29-r5"
 COPYRIGHT_OWNER = "Roman Zavada (Роман Завада)"
@@ -2023,13 +2029,6 @@ def export_employee_timesheet_pdf(employee_id, year, month, out_path):
     table.setStyle(TableStyle(style)); story.append(table); doc.build(story); return data
 
 
-def format_hours(value):
-    try:
-        return f"{float(value):.2f}".rstrip("0").rstrip(".")
-    except Exception:
-        return "0"
-
-
 def collect_schedule_integrity_audit(
         year, month, active_routes_only=True, work_date=None,
         include_days=True, include_routes=True):
@@ -2941,19 +2940,6 @@ def _generate_attestation_files(driver, period_from, period_to, activity_no, pla
             except OSError:
                 pass
     return created
-
-
-def _month_export_items(year, month, rows):
-    """Повертає кожний календарний день місяця.
-    Якщо запису worklog немає, день однаково потрапляє у звіт.
-    """
-    existing = {r["work_date"]: r for r in rows}
-    return [(d, existing.get(d.isoformat())) for d in month_dates(year, month)]
-
-
-def _default_export_day_type(d):
-    # Не вигадуємо роботу, якщо запису немає.
-    return "Вихідний" if d.weekday() >= 5 else ""
 
 
 def _safe_num(row, key):
