@@ -1,6 +1,6 @@
 # PROJECT_STATE — Taxo
 
-**Підтверджено 09.12.2026: Stable/Latest = v10.29-r1; Current Test = v10.29-r6. Тестову версію опубліковано й перевірено; документація синхронізується; recovery #60 ще відкрите. Stable не змінювалася.**
+**Підтверджено 09.12.2026: Stable/Latest = v10.29-r1; Current Test = v10.29-r6. Тестову версію опубліковано й перевірено; 105 документів у 8 мовах синхронізовано; recovery #60 ще відкрите. Stable не змінювалася.**
 
 ## Current Test 10.29-r6
 - exact immutable product source/tag target: `637356e7c5df694d68f4119e2231e696a8887308`;
@@ -16,7 +16,7 @@
 
 ## Recovery 10.29-r6 TEST — IN PROGRESS
 - Current Test is published and exact-source verified.
-- Multilingual living-document synchronization is being completed.
+- Multilingual living-document synchronization merged as PR #922 / `247b242d1a327e3f971e73c1f327bde73ebbe6ee`; documentation validation passed.
 - Separate Drive checkpoint #60 has not yet been created; do not mark recovery CLOSED until the 10 standard documents and private TAXO_PROFILE pass the full 10/10 exact read-back.
 - Historical checkpoint #59 remains unchanged.
 

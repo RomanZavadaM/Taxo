@@ -1,6 +1,6 @@
 # CHECKPOINT_CURRENT — Taxo
 
-**09.12.2026 — Stable/Latest v10.29-r1; Current Test v10.29-r6. Тестову версію опубліковано й перевірено. Синхронізація документації триває; recovery #60 ще не закрито.**
+**09.12.2026 — Stable/Latest v10.29-r1; Current Test v10.29-r6. Тестову версію опубліковано й перевірено. 105 документів у 8 мовах синхронізовано; recovery #60 ще не закрито.**
 
 ## Поточний стан
 - Stable/Latest: `v10.29-r1` / exact source `f91b204013de3eed8ce475dd88cfb422e39dffdf` / 8 clean Stable assets / prerelease=false / GitHub Latest.
@@ -18,6 +18,6 @@
 ## Recovery
 - Historical #54–#59 remain CLOSED / COMPLETE and immutable.
 - Recovery #60 for Current Test r6 is **IN PROGRESS**.
-- Public multilingual documents are being synchronized.
+- Public multilingual documentation was merged as PR #922 / `247b242d1a327e3f971e73c1f327bde73ebbe6ee`; the documentation check passed.
 - Drive checkpoint #60 and final 10/10 exact read-back are still pending. Do not mark recovery CLOSED before they pass.
 - Stable promotion was not requested and was not performed.
