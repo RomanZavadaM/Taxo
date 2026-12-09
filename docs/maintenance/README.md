@@ -1,6 +1,7 @@
 # Maintenance / контрольні матеріали Taxo
 
-- **10.29-r5 architecture / Issue #290:** clock-duration helpers → `src/taxo/clock_durations.py`; `main.py` 15 041 → 15 018; Current Test r5; 1983/1983 + full platform/security gate PASS; exact source `f56c4dce5976874676e739f78ab06ea792509819`; publisher #48155254833 SUCCESS; no UI/DB/storage/forms behavior change.
+- **10.29-r6 architecture / Issue #290:** report-export helpers → `src/taxo/report_export_values.py`; `main.py` 15 018 → 15 004; Current Test r6; 1990/1990 + full platform/security gate PASS; exact source `637356e7c5df694d68f4119e2231e696a8887308`; publisher #48389929945 SUCCESS; no UI/DB/storage/forms behavior change.
+- **10.29-r5 architecture / Issue #290:** clock-duration helpers → `src/taxo/clock_durations.py`; `main.py` 15 041 → 15 018; historical Current Test r5; 1983/1983 + full platform/security gate PASS; exact source `f56c4dce5976874676e739f78ab06ea792509819`; publisher #48155254833 SUCCESS; no UI/DB/storage/forms behavior change.
 
 - **10.29-r4 architecture / Issue #290:** personnel employment/name helpers → `src/taxo/personnel_values.py`; `main.py` 15 057 → 15 041; Current Test r4; 1975/1975 + full platform/security gate PASS; exact source `20e88a8eef125fbe0e837e9b6471a54ff0eceda2`; publisher #48102386525 SUCCESS; no UI/DB/storage/forms behavior change.
 
@@ -26,7 +27,7 @@
 
 ## Актуальний стан
 
-- **Current Test:** [10.29-r5](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r5), exact source `f56c4dce5976874676e739f78ab06ea792509819`, 8 assets, prerelease=true; START 1983/1983 + platform/security PASS; publisher #48155254833 SUCCESS.
+- **Current Test:** [10.29-r6](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r6), exact source `${source}`, 8 assets, prerelease=true; START 1990/1990 + platform/security PASS; publisher #48389929945 SUCCESS.
 - **Stable/Latest:** [10.29-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r1), exact source `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 8 assets, prerelease=false, GitHub Latest.
 - **Stable asset-name maintenance:** PR #890 / publisher #47853783486; clean `Taxo_v10_29_r1_...` filenames, 7 package assets unchanged by ID/SHA-256, checksum manifest regenerated only for filename entries.
 - **Promotion:** PR #829 → `628720b4567133e53ea97a3f184a0cf1fbc8c617`; publisher #47406626938 SUCCESS; existing tag/product source/assets reused without rebuild.

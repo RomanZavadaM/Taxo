@@ -4,7 +4,8 @@
 
 | Лінія | Версія | Призначення |
 |---|---|---|
-| Current Test / prerelease | [10.29-r5](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r5) | Issue #290 architecture-only extraction: `parse_hours`, `duration_minutes`, `segment_duration`, `_interval_overlap_minutes` → `src/taxo/clock_durations.py`; main 15 041 → 15 018; exact target `f56c4dce5976874676e739f78ab06ea792509819`; 8 assets; START 1983/1983 + platform/security PASS; publisher #48155254833; no UI/DB/storage/forms behavior change. |
+| Current Test / prerelease | [10.29-r6](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r6) | Issue #290 architecture-only extraction: `format_hours`, `_month_export_items`, `_default_export_day_type` → `src/taxo/report_export_values.py`; main 15 018 → 15 004; exact target `637356e7c5df694d68f4119e2231e696a8887308`; 8 assets; START 1990/1990 + platform/security PASS; publisher #48389929945; no UI/DB/storage/forms behavior change. |
+| Historical Current Test / prerelease | [10.29-r5](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r5) | Issue #290 architecture-only extraction: `parse_hours`, `duration_minutes`, `segment_duration`, `_interval_overlap_minutes` → `src/taxo/clock_durations.py`; main 15 041 → 15 018; exact target `f56c4dce5976874676e739f78ab06ea792509819`; 8 assets; START 1983/1983 + platform/security PASS; publisher #48155254833; no UI/DB/storage/forms behavior change. |
 | Historical Test | [10.29-r4](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r4) | Issue #290 architecture-only extraction: `employee_employed_on`, `employee_name` → `src/taxo/personnel_values.py`; main 15 057 → 15 041; exact target `20e88a8eef125fbe0e837e9b6471a54ff0eceda2`; 8 assets; START 1975/1975 + platform/security PASS; publisher #48102386525; no UI/DB/storage/forms behavior change. |
 | Historical Test | [10.29-r3](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r3) | Issue #290 architecture-only extraction: `monthly_shift_report_filename`, `_monthly_shift_print_cell`, `_split_month_days_a4` → `src/taxo/monthly_shift_values.py`; main 15 120 → 15 057; exact target `8aaf225787548759f9e2c31416a16d9e1c809159`; 8 assets; START 1968/1968 + platform/security PASS; publisher #48076529394; no UI/DB/storage/forms behavior change. |
 | Historical Test | [10.29-r2](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r2) | Issue #290 architecture-only extraction: `MONTH_NAMES_UA`, `fmt_date`, `month_dates`, `month_name_ua` → `src/taxo/calendar_values.py`; main 15 141 → 15 120; exact target `a91e96f5ebac7c792f7358156914079babd7a669`; 8 assets; START 1961/1961 + platform/security PASS; publisher #48036247867; no UI/DB/storage/forms behavior change. |
@@ -112,7 +113,7 @@
 | Архівна | [10.12-r10](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.12-r10) | Варіант повернення. |
 | Архівна | [10.10-r5](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.10-r5) | Попередній контрольний випуск. |
 
-[Усі випуски та файли](https://github.com/RomanZavadaM/Taxo/releases) · [Stable/Latest 10.29-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r1) · [Current Test 10.29-r5](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r5) · [Поточний стан](../../PROJECT_STATE.md).
+[Усі випуски та файли](https://github.com/RomanZavadaM/Taxo/releases) · [Stable/Latest 10.29-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r1) · [Current Test 10.29-r6](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r6) · [Поточний стан](../../PROJECT_STATE.md).
 
 v10.23-r3 навмисно не публікувався за рішенням власника; номер не перевикористовується.
 

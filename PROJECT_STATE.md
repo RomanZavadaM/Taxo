@@ -1,8 +1,26 @@
 # PROJECT_STATE — Taxo
 
-**Підтверджено 08.12.2026: Stable/Latest = v10.29-r1; Current Test = v10.29-r5. Product, multilingual documentation and recovery #59 are CLOSED / COMPLETE; Stable is unchanged.**
+## Current Test 10.29-r6
+- exact immutable product source/tag target: `637356e7c5df694d68f4119e2231e696a8887308`;
+- exactly 8 assets; prerelease=true; draft=false;
+- exact-source START #48273921458 — **1990/1990 PASS**;
+- exact-source Windows #48273921729 / Win7 #48273921443 / macOS #48273921463 — SUCCESS;
+- Windows/Win7 Microsoft Defender + post-scan integrity — PASS;
+- publisher #48389929945 / run #156 — SUCCESS;
+- `.release/full-current = 10.29-r6`; `.release/stable-current = 10.29-r1`;
+- Stable/Latest remains `v10.29-r1`; no Stable promotion.
+- Scope: Issue #290 behavior-preserving extraction of `format_hours`, `_month_export_items`, `_default_export_day_type` to `src/taxo/report_export_values.py`; `main.py` 15 018 → 15 004 lines; historical access preserved.
+- No UI/business behavior, DB/schema, plan/fact, report calculations/content, storage/backup, official-form or user-data change.
 
-## Current Test 10.29-r5
+## Recovery 10.29-r6 TEST — IN PROGRESS
+- Current Test is published and exact-source verified.
+- Multilingual living-document synchronization is being completed.
+- Separate Drive checkpoint #60 has not yet been created; do not mark recovery CLOSED until the 10 standard documents and private TAXO_PROFILE pass the full 10/10 exact read-back.
+- Historical checkpoint #59 remains unchanged.
+
+**Підтверджено 09.12.2026: Stable/Latest = v10.29-r1; Current Test = v10.29-r6. Тестову версію опубліковано й перевірено; документація синхронізується; recovery #60 ще відкрите. Stable не змінювалася.**
+
+## Historical Current Test 10.29-r5
 - exact immutable product source/tag target: `f56c4dce5976874676e739f78ab06ea792509819`;
 - exactly 8 assets; prerelease=true; draft=false;
 - exact-source START #48148907593 — **1983/1983 PASS**;
