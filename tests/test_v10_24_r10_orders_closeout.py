@@ -19,8 +19,8 @@ class OrdersCloseoutR10PrepTests(unittest.TestCase):
     def test_candidate_identity(self):
         root = Path(__file__).resolve().parents[1]
         self.assertEqual((root / "VERSION.txt").read_text("utf-8"), "Version: 10.29-r7\n")
-        self.assertIn('APP_VERSION = "10.29-r6"', (root / "main.py").read_text("utf-8"))
-        self.assertIn("Taxo 10.29-r6 - START", (root / "START.bat").read_text("utf-8"))
+        self.assertIn('APP_VERSION = "10.29-r7"', (root / "main.py").read_text("utf-8"))
+        self.assertIn("Taxo 10.29-r7 - START", (root / "START.bat").read_text("utf-8"))
         self.assertEqual((root / ".release" / "full-current").read_text("utf-8"), "10.29-r6\n")
         self.assertEqual((root / ".release" / "stable-current").read_text("utf-8"), "10.29-r1\n")
 
