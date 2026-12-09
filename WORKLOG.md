@@ -3207,3 +3207,12 @@
 - Publisher #48389929945 / run #156: SUCCESS; `v10.29-r6` published with exactly 8 assets, prerelease=true.
 - Stable/Latest remains `v10.29-r1`; no Stable promotion.
 - Multilingual living-document synchronization started; separate recovery #60 remains open until Drive mirror and final 10/10 read-back are complete.
+
+
+## 09.12.2026 — 10.29-r6 multilingual documentation synchronized
+
+- Public documentation PR #922 merged as `247b242d1a327e3f971e73c1f327bde73ebbe6ee`.
+- Exactly 105 living documentation files synchronized across UA / EN / DE / ES / FR / KO / JA / zh-CN.
+- Documentation validation passed; historical r5 and earlier release records remain historical and unchanged.
+- Stable/Latest remains `v10.29-r1`; Current Test remains `v10.29-r6`.
+- Recovery #60 remains IN PROGRESS only because a separate Drive mirror and final 10/10 exact read-back are still pending; do not mark it CLOSED.
