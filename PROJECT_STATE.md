@@ -1,8 +1,27 @@
 # PROJECT_STATE — Taxo
 
-**Підтверджено 09.12.2026: Stable/Latest = v10.29-r1; Current Test = v10.29-r6. Product, multilingual documentation and recovery #60 are CLOSED / COMPLETE; Stable is unchanged.**
+**Підтверджено 09.12.2026: Stable/Latest = v10.29-r1; Current Test = v10.29-r7. Product is published and exact-source verified; multilingual docs are being synchronized; recovery #61 is IN PROGRESS. Stable is unchanged.**
 
-## Current Test 10.29-r6
+## Current Test 10.29-r7
+- exact immutable product source/tag target: `37746c603665ba10be3bd238f595f7d832c35753`;
+- exactly 8 assets; prerelease=true; draft=false;
+- exact-source START #48406398384 — **1999/1999 PASS**;
+- exact-source Windows #48406398378 / Win7 #48406398437 / macOS #48406400464 — SUCCESS;
+- Windows/Win7 Microsoft Defender + post-scan integrity — PASS;
+- publisher #48409222176 / run #157 — SUCCESS;
+- `.release/full-current = 10.29-r7`; `.release/stable-current = 10.29-r1`;
+- Stable/Latest remains `v10.29-r1`; no Stable promotion.
+- Scope: Issue #290 behavior-preserving extraction of `_extract_date_from_ui`, `_apply_date_to_ui`, `ctrl_shortcut_action` to `src/taxo/ui_input_values.py`; `main.py` 15 004 → 14 968 lines; historical access preserved.
+- No UI/business behavior, DB/schema, plan/fact, calculations/report behavior, storage/backup, official-form or user-data change.
+
+## Recovery 10.29-r7 TEST — IN PROGRESS
+- Current Test is published and exact-source verified.
+- Multilingual living-document synchronization is in progress.
+- Separate Drive checkpoint #61 is not yet closed; do not mark recovery CLOSED until the 10 standard documents and private TAXO_PROFILE pass the full 10/10 exact read-back.
+- Historical checkpoint #60 remains unchanged.
+- Do not begin the next product-code revision before recovery #61 closes.
+
+## Historical Current Test 10.29-r6
 - exact immutable product source/tag target: `637356e7c5df694d68f4119e2231e696a8887308`;
 - exactly 8 assets; prerelease=true; draft=false;
 - exact-source START #48273921458 — **1990/1990 PASS**;

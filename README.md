@@ -6,17 +6,17 @@
 
 ## Поточний стан
 
-### Current Test — 10.29-r6
+### Current Test — 10.29-r7
 
-**[Taxo 10.29-r6](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r6)** — поточний **Test prerelease**.
+**[Taxo 10.29-r7](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r7)** — поточний **Test prerelease**.
 
-- exact immutable product source: `637356e7c5df694d68f4119e2231e696a8887308`;
+- exact immutable product source: `37746c603665ba10be3bd238f595f7d832c35753`;
 - 8 canonical assets; `prerelease=true`, `draft=false`;
-- exact-source START #48273921458 — **1990/1990 PASS**;
-- Windows #48273921729 / Windows 7 #48273921443 / macOS #48273921463 — SUCCESS;
+- exact-source START #48406398384 — **1999/1999 PASS**;
+- Windows #48406398378 / Windows 7 #48406398437 / macOS #48406400464 — SUCCESS;
 - Windows/Win7 Defender та post-scan integrity — PASS;
-- publisher #48389929945 / run #156 — **SUCCESS**;
-- `.release/full-current = 10.29-r6`; Stable/Latest залишається **v10.29-r1**.
+- publisher #48409222176 / run #157 — **SUCCESS**;
+- `.release/full-current = 10.29-r7`; Stable/Latest залишається **v10.29-r1**.
 
 ### Previous Stable / rollback — 10.28-r3
 
@@ -42,6 +42,16 @@
 - Previous Stable / rollback — **v10.28-r3**.
 
 r1 виправляє UI-регресію, внесену у 10.28-r6/r7: прямі верхньорівневі **«Табель обліку»**, **«Графіки»** та **«Звіти»** повернуті. Внутрішні **Працівники → Реєстр / Планування / Табель / Звіти** лишаються додатковим шляхом. Старі тести, які вимагали приховувати ці входи, розвернуто; новий regression guard вимагає їх наявності.
+
+## Що змінилось у 10.29-r7
+
+- **Розділення main.py:** `_extract_date_from_ui`, `_apply_date_to_ui`, `ctrl_shortcut_action` винесено у `src/taxo/ui_input_values.py`.
+- **Сумісність:** старі `main.<name>` виклики збережені через import/re-export.
+- **Розмір:** `main.py` 15 004 → **14 968** рядків.
+- **Повна перевірка:** 1999/1999 PASS + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS.
+- **Межа:** інтерфейс, DB/schema, plan/fact, розрахунки й звіти, storage/backup, офіційні форми та дані користувача не змінені.
+
+Issue #290 лишається OPEN для наступних невеликих кроків після закриття recovery #61.
 
 ## Що змінилось у 10.29-r6
 

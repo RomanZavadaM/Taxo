@@ -1,7 +1,7 @@
 # 故障排除
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **发布状态 — 2026-12-09：** **Stable/Latest = v10.29-r1**，精确源 `f91b204013de3eed8ce475dd88cfb422e39dffdf`，8 个名称整洁的 Stable 资产。**Current Test = v10.29-r6**，不可变精确源 `637356e7c5df694d68f4119e2231e696a8887308`，8 个资产，prerelease=true；START **1990/1990 PASS**，Windows/Windows 7/macOS Intel+ARM SUCCESS，Defender/完整性 PASS；publisher #48389929945 / run #156 SUCCESS。r6 是 Issue #290 的一个小型、保持行为不变的拆分：将 `format_hours`、`_month_export_items`、`_default_export_day_type` 从 `main.py` 移至 `src/taxo/report_export_values.py`；`main.py` 从 15,018 行降至 15,004 行。UI、DB/schema、plan/fact、计算与报表内容、storage/backup、官方表单和用户数据均未改变。Issues #164/#290/#556 仍为 OPEN。
+> **发布状态 — 2026-12-09：** **Stable/Latest = v10.29-r1**，精确源 `f91b204013de3eed8ce475dd88cfb422e39dffdf`，8 个名称整洁的 Stable 资产。**Current Test = v10.29-r7**，不可变精确源 `37746c603665ba10be3bd238f595f7d832c35753`，8 个资产，prerelease=true；START **1999/1999 PASS**，Windows/Windows 7/macOS Intel+ARM SUCCESS，Defender/完整性 PASS；publisher #48409222176 / run #157 SUCCESS。r7 是 Issue #290 的一个小型、保持行为不变的拆分：将 `_extract_date_from_ui`、`_apply_date_to_ui`、`ctrl_shortcut_action` 从 `main.py` 移至 `src/taxo/ui_input_values.py`；`main.py` 从 15,004 行降至 14,968 行。UI、DB/schema、plan/fact、计算与报表、storage/backup、官方表单和用户数据均未改变。Issues #164/#290/#556 仍为 OPEN。
 <!-- TAXO_RELEASE_STATE_END -->
 
 **Taxo 无法启动：** 确认完整安装/解压；不要在 ZIP 内运行 START.bat。
