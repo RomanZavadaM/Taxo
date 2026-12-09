@@ -1,6 +1,6 @@
 # PROJECT_STATE — Taxo
 
-**Підтверджено 09.12.2026: Stable/Latest = v10.29-r1; Current Test = v10.29-r7. Product is published and exact-source verified; multilingual docs are being synchronized; recovery #61 is IN PROGRESS. Stable is unchanged.**
+**Підтверджено 09.12.2026: Stable/Latest = v10.29-r1; Current Test = v10.29-r7. Product, multilingual documentation and recovery #61 are CLOSED / COMPLETE. Stable is unchanged.**
 
 ## Current Test 10.29-r7
 - exact immutable product source/tag target: `37746c603665ba10be3bd238f595f7d832c35753`;
@@ -14,12 +14,16 @@
 - Scope: Issue #290 behavior-preserving extraction of `_extract_date_from_ui`, `_apply_date_to_ui`, `ctrl_shortcut_action` to `src/taxo/ui_input_values.py`; `main.py` 15 004 → 14 968 lines; historical access preserved.
 - No UI/business behavior, DB/schema, plan/fact, calculations/report behavior, storage/backup, official-form or user-data change.
 
-## Recovery 10.29-r7 TEST — IN PROGRESS
-- Current Test is published and exact-source verified.
-- Multilingual living-document synchronization is in progress.
-- Separate Drive checkpoint #61 is not yet closed; do not mark recovery CLOSED until the 10 standard documents and private TAXO_PROFILE pass the full 10/10 exact read-back.
-- Historical checkpoint #60 remains unchanged.
-- Do not begin the next product-code revision before recovery #61 closes.
+## Recovery 10.29-r7 TEST — CLOSED / COMPLETE
+- Public multilingual docs PR #929 merged as `ca1e3f4dcdebb703f656fbddd2a39c29d180a3bf`; 105 living documents synchronized across UA/EN/DE/ES/FR/KO/JA/zh-CN; documentation validation #48411311640 SUCCESS.
+- New separate Drive checkpoint #61: `61_CURRENT_DOCS_2026-12-09_10.29-r7_TEST` / `10vfWp9ftvuuT4L8_PJIF9mqFbuWHLbsg`; historical #60 remains unchanged.
+- Folder contains exactly **10** standard recovery documents.
+- First full source-vs-Drive read-back passed **10/10 exact**.
+- Private TAXO_PROFILE was updated with first-pass evidence and refreshed in #61.
+- Repeated full source-vs-Drive read-back passed **10/10 exact**.
+- Repeated counts: TAXO_PROFILE 532/532, HANDOFF 30/30, PROJECT_STATE 519/519, WORKLOG 2567/2567, CHECKPOINT 19/19, RELEASE_INDEX 126/126, PRODUCT_STATUS 318/318, START_HERE 89/89, README 288/288, DOCUMENT_STORAGE_AND_AI_CLASSIFICATION 274/274.
+- This public marker closes recovery. After merge, refresh HANDOFF / PROJECT_STATE / WORKLOG / CHECKPOINT plus TAXO_PROFILE in the same #61 and run one final full 10/10 read-back as evidence only.
+- Stable/Latest remains v10.29-r1; Current Test remains v10.29-r7; no Stable promotion is authorized.
 
 ## Historical Current Test 10.29-r6
 - exact immutable product source/tag target: `637356e7c5df694d68f4119e2231e696a8887308`;
