@@ -1,5 +1,7 @@
 # PROJECT_STATE — Taxo
 
+**Підтверджено 09.12.2026: Stable/Latest = v10.29-r1; Current Test = v10.29-r6. Тестову версію опубліковано й перевірено; документація синхронізується; recovery #60 ще відкрите. Stable не змінювалася.**
+
 ## Current Test 10.29-r6
 - exact immutable product source/tag target: `637356e7c5df694d68f4119e2231e696a8887308`;
 - exactly 8 assets; prerelease=true; draft=false;
@@ -18,7 +20,6 @@
 - Separate Drive checkpoint #60 has not yet been created; do not mark recovery CLOSED until the 10 standard documents and private TAXO_PROFILE pass the full 10/10 exact read-back.
 - Historical checkpoint #59 remains unchanged.
 
-**Підтверджено 09.12.2026: Stable/Latest = v10.29-r1; Current Test = v10.29-r6. Тестову версію опубліковано й перевірено; документація синхронізується; recovery #60 ще відкрите. Stable не змінювалася.**
 
 ## Historical Current Test 10.29-r5
 - exact immutable product source/tag target: `f56c4dce5976874676e739f78ab06ea792509819`;

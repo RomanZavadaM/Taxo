@@ -1,6 +1,6 @@
 # Taxo — стан продукту
 
-**Актуально 08.12.2026:** **Stable/Latest — v10.29-r1**, exact source `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 8 assets, prerelease=false, GitHub Latest. **Current Test — v10.29-r5**, exact source `f56c4dce5976874676e739f78ab06ea792509819`, 8 assets, prerelease=true; START **1983/1983 PASS** + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; publisher #48155254833 / run #155 SUCCESS. Previous Stable / rollback — **v10.28-r3**.
+**Актуально 09.12.2026:** **Stable/Latest — v10.29-r1**, exact source `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 8 assets, prerelease=false, GitHub Latest. **Current Test — v10.29-r6**, exact source `637356e7c5df694d68f4119e2231e696a8887308`, 8 assets, prerelease=true; START **1990/1990 PASS** + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; publisher #48389929945 / run #156 SUCCESS. Previous Stable / rollback — **v10.28-r3**.
 
 > **Stable assets:**** після release-maintenance опубліковані файли 10.29-r1 мають чисті назви без `candidate`; version/tag/exact product source незмінні, 7 ZIP/EXE assets не перебудовувались і зберегли ID/SHA-256, checksum-маніфест оновлено під нові filenames.
 

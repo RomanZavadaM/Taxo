@@ -1,6 +1,6 @@
 # Випуски Taxo
 
-**Стан:** 08.12.2026: **Stable/Latest v10.29-r1** (`f91b204013de3eed8ce475dd88cfb422e39dffdf`), 8 clean Stable assets, prerelease=false, GitHub Latest. **Current Test v10.29-r5** (`f56c4dce5976874676e739f78ab06ea792509819`), 8 assets, prerelease=true; exact-source START 1983/1983 + platform/security PASS; publisher #48155254833 SUCCESS.
+**Стан:** 09.12.2026: **Stable/Latest v10.29-r1** (`f91b204013de3eed8ce475dd88cfb422e39dffdf`), 8 clean Stable assets, prerelease=false, GitHub Latest. **Current Test v10.29-r6** (`637356e7c5df694d68f4119e2231e696a8887308`), 8 assets, prerelease=true; exact-source START 1990/1990 + platform/security PASS; publisher #48389929945 SUCCESS.
 
 | Лінія | Версія | Призначення |
 |---|---|---|

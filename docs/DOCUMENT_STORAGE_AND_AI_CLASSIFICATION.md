@@ -1,6 +1,6 @@
 # Збереження, класифікація та AI-сортування документів Taxo
 
-**Актуально 08.12.2026:** **Stable/Latest = 10.29-r1** (`f91b204013de3eed8ce475dd88cfb422e39dffdf`). **Current Test = 10.29-r5** (`f56c4dce5976874676e739f78ab06ea792509819`), 8 assets, prerelease=true; START 1983/1983 + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; publisher #48155254833 / run #155 SUCCESS. r5 є architecture-only extraction helper-ів тривалості часу і **не змінює document/storage model**: source families, ownership, integrity, backup/restore та ANALYZE → PROPOSE → REVIEW → explicit APPLY лишаються чинними.
+**Актуально 09.12.2026:** **Stable/Latest = 10.29-r1** (`f91b204013de3eed8ce475dd88cfb422e39dffdf`). **Current Test = 10.29-r6** (`637356e7c5df694d68f4119e2231e696a8887308`), 8 assets, prerelease=true; START 1990/1990 + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; publisher #48389929945 / run #156 SUCCESS. r6 є architecture-only extraction helper-ів підготовки значень експорту звітів і **не змінює document/storage model**: source families, ownership, integrity, backup/restore та ANALYZE → PROPOSE → REVIEW → explicit APPLY лишаються чинними.
 
 > **Previous Stable / rollback 10.28-r3:**** storage/document model не змінювався у 10.28-r1/r2/r3. Захист редагування учасників наказу, доданий у 10.27-r4, збережений. Issue #289 лишається completed; source families r5–r9 і всі правила ANALYZE → PROPOSE → REVIEW → explicit APPLY чинні.
 
