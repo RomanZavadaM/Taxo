@@ -1,7 +1,7 @@
-# Test publish trigger: Taxo 10.29-r5 exact product source f56c4dce5976874676e739f78ab06ea792509819; full package; exact-source gate green.
+# Test publish trigger: Taxo 10.29-r6 exact product source 637356e7c5df694d68f4119e2231e696a8887308; full package; exact-source gate green.
 name: Publish current Taxo release
-# Publisher preflight retry: 2026-12-08 macOS Intel runner stalled after exact-source gate was already green.
-# Exact issued source: Taxo 10.29-r5 f56c4dce5976874676e739f78ab06ea792509819; full Current Test package.
+# Publisher trigger: 2026-12-09; exact-source Windows, Windows 7, macOS Intel+ARM and START checks are green.
+# Exact issued source: Taxo 10.29-r6 637356e7c5df694d68f4119e2231e696a8887308; full Current Test package.
 # Stable promotion: Taxo 10.29-r1 exact product source f91b204013de3eed8ce475dd88cfb422e39dffdf; reuse existing 8 verified assets; no rebuild/tag move.
 
 on:
