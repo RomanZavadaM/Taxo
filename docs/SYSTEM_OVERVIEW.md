@@ -1,10 +1,17 @@
-# Огляд системи Taxo — Stable/Latest 10.29-r1 / Current Test 10.29-r6
+# Огляд системи Taxo — Stable/Latest 10.29-r1 / Current Test 10.29-r7
 
-> **Актуально 09.12.2026:** **Stable/Latest — 10.29-r1** (`f91b204013de3eed8ce475dd88cfb422e39dffdf`), 8 assets, prerelease=false, GitHub Latest. **Current Test — 10.29-r6** (`637356e7c5df694d68f4119e2231e696a8887308`), 8 assets, prerelease=true; START **1990/1990 PASS** + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; publisher #48389929945 / run #156 SUCCESS.
+> **Актуально 09.12.2026:** **Stable/Latest — 10.29-r1** (`f91b204013de3eed8ce475dd88cfb422e39dffdf`), 8 assets, prerelease=false, GitHub Latest. **Current Test — 10.29-r7** (`37746c603665ba10be3bd238f595f7d832c35753`), 8 assets, prerelease=true; START **1999/1999 PASS** + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; publisher #48409222176 / run #157 SUCCESS.
 
 > **Stable assets:**** після release-maintenance опубліковані файли 10.29-r1 мають чисті назви без `candidate`; version/tag/exact product source незмінні, 7 ZIP/EXE assets не перебудовувались і зберегли ID/SHA-256, checksum-маніфест оновлено під нові filenames.
 
-## Current Test 10.29-r6
+## Current Test 10.29-r7
+- Issue #290: `_extract_date_from_ui`, `_apply_date_to_ui`, `ctrl_shortcut_action` винесено у `src/taxo/ui_input_values.py`.
+- `main.py` 15 004 → 14 968 рядків; старі `main.<name>` виклики збережені.
+- START 1999/1999 PASS; Windows/Win7/macOS Intel+ARM + Defender/integrity PASS.
+- Exact source `37746c603665ba10be3bd238f595f7d832c35753`; 8 assets; publisher #48409222176 / run #157 SUCCESS.
+- UI, DB/schema, plan/fact, calculations/report behavior, storage/backup, official forms and user data unchanged.
+
+## Historical Current Test 10.29-r6
 - Issue #290: `format_hours`, `_month_export_items`, `_default_export_day_type` винесено у `src/taxo/report_export_values.py`.
 - `main.py` 15 018 → 15 004 рядків; старі виклики збережені.
 - START 1990/1990 PASS; Windows/Win7/macOS Intel+ARM + Defender/integrity PASS.

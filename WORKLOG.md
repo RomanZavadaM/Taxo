@@ -3228,3 +3228,15 @@
 - Repeated full source-vs-Drive read-back passed **10/10 exact** with counts: profile 491/491; HANDOFF 30/30; PROJECT_STATE 496/496; WORKLOG 2548/2548; CHECKPOINT 20/20; RELEASE_INDEX 125/125; PRODUCT_STATUS 310/310; START 89/89; README 281/281; storage/AI 274/274.
 - Recovery `10.29-r6 TEST` is **CLOSED / COMPLETE** at this public marker. Post-marker same-folder refresh and final 10/10 read-back are evidence only and do not reopen recovery.
 - Stable/Latest remains v10.29-r1; Current Test remains v10.29-r6; no Stable promotion.
+
+## 09.12.2026 — 10.29-r7 Current Test published; recovery #61 started
+- Issue #290 bounded behavior-preserving extraction: `_extract_date_from_ui`, `_apply_date_to_ui`, `ctrl_shortcut_action` → `src/taxo/ui_input_values.py`; `main.py` 15 004 → 14 968.
+- Exact immutable product source/tag target: `37746c603665ba10be3bd238f595f7d832c35753`.
+- Exact-source START #48406398384: **1999/1999 PASS**.
+- Windows #48406398378 / Windows 7 #48406398437 / macOS #48406400464: SUCCESS.
+- Windows/Win7 Defender + post-scan integrity: PASS.
+- Publisher #48409222176 / run #157: SUCCESS; `v10.29-r7` published with exactly 8 assets, prerelease=true.
+- Stable/Latest remains `v10.29-r1`; no Stable promotion.
+- Multilingual living-document sync started for UA/EN/DE/ES/FR/KO/JA/zh-CN.
+- Recovery #61 remains IN PROGRESS until separate Drive mirror and full 10/10 exact read-back are complete.
+

@@ -1,7 +1,7 @@
 # Taxo / Driver Worktime
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **リリース状態 — 2026-12-09:** **Stable/Latest = v10.29-r1**、正確なソースは `f91b204013de3eed8ce475dd88cfb422e39dffdf`、クリーンな名前の Stable アセットは 8 個です。**Current Test = v10.29-r6**、不変の正確なソースは `637356e7c5df694d68f4119e2231e696a8887308`、8 アセット、prerelease=true。START **1990/1990 PASS**、Windows/Windows 7/macOS Intel+ARM SUCCESS、Defender/整合性 PASS、publisher #48389929945 / run #156 SUCCESS。r6 は Issue #290 の小さな動作維持型の分割で、`format_hours`、`_month_export_items`、`_default_export_day_type` を `main.py` から `src/taxo/report_export_values.py` へ移しました。`main.py` は 15,018 → 15,004 行です。UI、DB/schema、plan/fact、計算・レポート内容、storage/backup、公式帳票、ユーザーデータは変更されていません。Issues #164/#290/#556 は OPEN のままです。
+> **リリース状態 — 2026-12-09:** **Stable/Latest = v10.29-r1**、正確なソースは `f91b204013de3eed8ce475dd88cfb422e39dffdf`、クリーンな名前の Stable アセットは 8 個です。**Current Test = v10.29-r7**、不変の正確なソースは `37746c603665ba10be3bd238f595f7d832c35753`、8 アセット、prerelease=true。START **1999/1999 PASS**、Windows/Windows 7/macOS Intel+ARM SUCCESS、Defender/整合性 PASS、publisher #48409222176 / run #157 SUCCESS。r7 は Issue #290 の小さな動作維持型の分割で、`_extract_date_from_ui`、`_apply_date_to_ui`、`ctrl_shortcut_action` を `main.py` から `src/taxo/ui_input_values.py` へ移しました。`main.py` は 15,004 → 14,968 行です。UI、DB/schema、plan/fact、計算・レポート、storage/backup、公式帳票、ユーザーデータは変更されていません。Issues #164/#290/#556 は OPEN のままです。
 <!-- TAXO_RELEASE_STATE_END -->
 
 🇺🇦 [Українська](../../README.md) · 🇬🇧 [English](README.en.md) · 🇩🇪 [Deutsch](README.de.md) · 🇪🇸 [Español](README.es.md) · 🇫🇷 [Français](README.fr.md) · 🇰🇷 [한국어](README.ko.md) · 🇯🇵 [日本語](README.ja.md) · 🇨🇳 [简体中文](README.zh-CN.md)
@@ -12,7 +12,7 @@ Taxo は運送事業者向けのデスクトップシステムです。従業員
 
 **Stable / Latest:** [Taxo 10.29-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r1)、exact product source `f91b204013de3eed8ce475dd88cfb422e39dffdf`、8 assets、prerelease=false、GitHub Latest。
 
-**Current Test:** [Taxo 10.29-r5](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r5)、exact source `f56c4dce5976874676e739f78ab06ea792509819`、8 assets、prerelease=true。START 1983/1983 と全プラットフォーム/セキュリティ検証 PASS、publisher #48155254833 SUCCESS。
+**Current Test:** [Taxo 10.29-r7](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r7)、exact source `37746c603665ba10be3bd238f595f7d832c35753`、8 assets、prerelease=true。START 1999/1999 と全プラットフォーム/セキュリティ検証 PASS、publisher #48409222176 / run #157 SUCCESS。
 
 
 **以前の Stable / rollback:** v10.28-r3 は immutable のままです。

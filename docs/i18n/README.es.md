@@ -1,7 +1,7 @@
 # Taxo / Driver Worktime
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **Estado de la versión — 09.12.2026:** **Stable/Latest = v10.29-r1**, fuente exacta `f91b204013de3eed8ce475dd88cfb422e39dffdf`, con 8 assets Stable con nombres limpios. **Current Test = v10.29-r6**, fuente exacta e inmutable `637356e7c5df694d68f4119e2231e696a8887308`, 8 assets, prerelease=true; START **1990/1990 PASS**, Windows/Windows 7/macOS Intel+ARM SUCCESS, Defender/integridad PASS; publicación #48389929945 / ejecución #156 SUCCESS. r6 es un paso acotado de Issue #290 que conserva el comportamiento: `format_hours`, `_month_export_items` y `_default_export_day_type` se trasladaron de `main.py` a `src/taxo/report_export_values.py`; `main.py` 15.018 → 15.004 líneas. La UI, DB/esquema, plan/hecho, cálculos y contenido de informes, almacenamiento/copia de seguridad, formularios oficiales y datos del usuario no cambian. Issues #164/#290/#556 siguen OPEN.
+> **Estado de la versión — 09.12.2026:** **Stable/Latest = v10.29-r1**, fuente exacta `f91b204013de3eed8ce475dd88cfb422e39dffdf`, con 8 assets Stable con nombres limpios. **Current Test = v10.29-r7**, fuente exacta e inmutable `37746c603665ba10be3bd238f595f7d832c35753`, 8 assets, prerelease=true; START **1999/1999 PASS**, Windows/Windows 7/macOS Intel+ARM SUCCESS, Defender/integridad PASS; publicación #48409222176 / ejecución #157 SUCCESS. r7 es un paso acotado de Issue #290 que conserva el comportamiento: `_extract_date_from_ui`, `_apply_date_to_ui` y `ctrl_shortcut_action` se trasladaron de `main.py` a `src/taxo/ui_input_values.py`; `main.py` 15.004 → 14.968 líneas. La UI, DB/esquema, plan/real, cálculos e informes, almacenamiento/copia de seguridad, formularios oficiales y datos del usuario no cambian. Issues #164/#290/#556 siguen OPEN.
 <!-- TAXO_RELEASE_STATE_END -->
 
 🇺🇦 [Українська](../../README.md) · 🇬🇧 [English](README.en.md) · 🇩🇪 [Deutsch](README.de.md) · 🇪🇸 [Español](README.es.md) · 🇫🇷 [Français](README.fr.md) · 🇰🇷 [한국어](README.ko.md) · 🇯🇵 [日本語](README.ja.md) · 🇨🇳 [简体中文](README.zh-CN.md)
@@ -12,7 +12,7 @@ Taxo es un sistema de escritorio para empresas de transporte: personal y vehícu
 
 **Stable / Latest:** [Taxo 10.29-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r1), fuente exacta del producto `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 8 assets, prerelease=false, GitHub Latest.
 
-**Current Test:** [Taxo 10.29-r5](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r5), fuente exacta `f56c4dce5976874676e739f78ab06ea792509819`, 8 assets, prerelease=true; START 1983/1983 y todas las comprobaciones de plataforma/seguridad PASS; publicación #48155254833 SUCCESS.
+**Current Test:** [Taxo 10.29-r7](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r7), fuente exacta `37746c603665ba10be3bd238f595f7d832c35753`, 8 assets, prerelease=true; START 1999/1999 y todas las comprobaciones de plataforma/seguridad PASS; publicación #48409222176 / ejecución #157 SUCCESS.
 
 
 **Stable anterior / rollback:** v10.28-r3 permanece inmutable.

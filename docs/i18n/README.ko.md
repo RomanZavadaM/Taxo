@@ -1,7 +1,7 @@
 # Taxo / Driver Worktime
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **릴리스 상태 — 2026-12-09:** **Stable/Latest = v10.29-r1**, 정확한 소스 `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 이름이 정리된 Stable 자산 8개입니다. **Current Test = v10.29-r6**, 변경 불가한 정확한 소스 `637356e7c5df694d68f4119e2231e696a8887308`, 자산 8개, prerelease=true. START **1990/1990 PASS**, Windows/Windows 7/macOS Intel+ARM SUCCESS, Defender/무결성 PASS, publisher #48389929945 / run #156 SUCCESS. r6는 Issue #290의 작은 동작 보존형 분리 작업으로, `format_hours`, `_month_export_items`, `_default_export_day_type`를 `main.py`에서 `src/taxo/report_export_values.py`로 옮겼습니다. `main.py`는 15,018 → 15,004줄입니다. UI, DB/schema, plan/fact, 계산 및 보고서 내용, storage/backup, 공식 양식, 사용자 데이터는 변경되지 않았습니다. Issues #164/#290/#556은 OPEN 상태입니다.
+> **릴리스 상태 — 2026-12-09:** **Stable/Latest = v10.29-r1**, 정확한 소스 `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 이름이 정리된 Stable 자산 8개입니다. **Current Test = v10.29-r7**, 변경 불가한 정확한 소스 `37746c603665ba10be3bd238f595f7d832c35753`, 자산 8개, prerelease=true. START **1999/1999 PASS**, Windows/Windows 7/macOS Intel+ARM SUCCESS, Defender/무결성 PASS, publisher #48409222176 / run #157 SUCCESS. r7은 Issue #290의 작은 동작 보존형 분리 작업으로 `_extract_date_from_ui`, `_apply_date_to_ui`, `ctrl_shortcut_action`을 `main.py`에서 `src/taxo/ui_input_values.py`로 옮겼습니다. `main.py`는 15,004 → 14,968줄입니다. UI, DB/schema, plan/fact, 계산과 보고서, storage/backup, 공식 양식, 사용자 데이터는 변경되지 않았습니다. Issues #164/#290/#556은 OPEN 상태입니다.
 <!-- TAXO_RELEASE_STATE_END -->
 
 🇺🇦 [Українська](../../README.md) · 🇬🇧 [English](README.en.md) · 🇩🇪 [Deutsch](README.de.md) · 🇪🇸 [Español](README.es.md) · 🇫🇷 [Français](README.fr.md) · 🇰🇷 [한국어](README.ko.md) · 🇯🇵 [日本語](README.ja.md) · 🇨🇳 [简体中文](README.zh-CN.md)
@@ -12,7 +12,7 @@ Taxo는 운송 사업자를 위한 데스크톱 시스템입니다. 직원과 �
 
 **Stable / Latest:** [Taxo 10.29-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r1), exact product source `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 8 assets, prerelease=false, GitHub Latest.
 
-**Current Test:** [Taxo 10.29-r5](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r5), exact source `f56c4dce5976874676e739f78ab06ea792509819`, 8 assets, prerelease=true. START 1983/1983 및 모든 플랫폼/보안 검사 PASS, publisher #48155254833 SUCCESS.
+**Current Test:** [Taxo 10.29-r7](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r7), exact source `37746c603665ba10be3bd238f595f7d832c35753`, 8 assets, prerelease=true. START 1999/1999 및 모든 플랫폼/보안 검사 PASS, publisher #48409222176 / run #157 SUCCESS.
 
 
 **이전 Stable / rollback:** v10.28-r3는 immutable 상태로 유지됩니다.

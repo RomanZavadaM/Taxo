@@ -43,3 +43,15 @@
 На цьому етапі внутрішній покажчик поточної тестової версії переходить з **10.29-r6** на **10.29-r7**. Стабільна версія залишається **10.29-r1**.
 
 Після інтеграції цього кроку той самий код має ще раз пройти повну exact-source перевірку перед фактичною публікацією Current Test.
+
+## Фактична публікація Current Test
+
+- exact immutable product source/tag target: `37746c603665ba10be3bd238f595f7d832c35753`;
+- exact-source START #48406398384 — **1999/1999 PASS**;
+- Windows #48406398378 — SUCCESS; Defender + post-scan integrity PASS;
+- Windows 7 #48406398437 — SUCCESS; Defender + post-scan integrity PASS;
+- macOS #48406400464 — Intel + ARM SUCCESS;
+- publisher #48409222176 / run #157 — **SUCCESS**;
+- `v10.29-r7` опубліковано як prerelease з рівно 8 assets;
+- `.release/full-current = 10.29-r7`;
+- Stable/Latest і `.release/stable-current` залишаються **10.29-r1**.

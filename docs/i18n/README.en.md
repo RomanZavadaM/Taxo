@@ -1,7 +1,7 @@
 # Taxo / Driver Worktime
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **Release state — 2026-12-09:** **Stable/Latest = v10.29-r1**, exact source `f91b204013de3eed8ce475dd88cfb422e39dffdf`, with 8 cleanly named Stable assets. **Current Test = v10.29-r6**, exact immutable source `637356e7c5df694d68f4119e2231e696a8887308`, 8 assets, prerelease=true; START **1990/1990 PASS**, Windows/Windows 7/macOS Intel+ARM SUCCESS, Defender/integrity PASS; publisher #48389929945 / run #156 SUCCESS. r6 is a bounded behavior-preserving Issue #290 step: `format_hours`, `_month_export_items`, and `_default_export_day_type` moved from `main.py` to `src/taxo/report_export_values.py`; `main.py` 15,018 → 15,004 lines. UI, DB/schema, plan/fact, calculations and report contents, storage/backup, official forms, and user data are unchanged. Issues #164/#290/#556 remain OPEN.
+> **Release state — 2026-12-09:** **Stable/Latest = v10.29-r1**, exact source `f91b204013de3eed8ce475dd88cfb422e39dffdf`, with 8 cleanly named Stable assets. **Current Test = v10.29-r7**, exact immutable source `37746c603665ba10be3bd238f595f7d832c35753`, 8 assets, prerelease=true; START **1999/1999 PASS**, Windows/Windows 7/macOS Intel+ARM SUCCESS, Defender/integrity PASS; publisher #48409222176 / run #157 SUCCESS. r7 is a bounded behavior-preserving Issue #290 step: `_extract_date_from_ui`, `_apply_date_to_ui`, and `ctrl_shortcut_action` moved from `main.py` to `src/taxo/ui_input_values.py`; `main.py` 15,004 → 14,968 lines. UI, DB/schema, plan/fact, calculations and reports, storage/backup, official forms, and user data are unchanged. Issues #164/#290/#556 remain OPEN.
 <!-- TAXO_RELEASE_STATE_END -->
 
 🇺🇦 [Українська](../../README.md) · 🇬🇧 [English](README.en.md) · 🇩🇪 [Deutsch](README.de.md) · 🇪🇸 [Español](README.es.md) · 🇫🇷 [Français](README.fr.md) · 🇰🇷 [한국어](README.ko.md) · 🇯🇵 [日本語](README.ja.md) · 🇨🇳 [简体中文](README.zh-CN.md)
@@ -12,7 +12,7 @@ Taxo is a desktop system for transport companies: staff and vehicles, schedules 
 
 **Stable / Latest:** [Taxo 10.29-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r1), exact product source `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 8 assets, prerelease=false, GitHub Latest.
 
-**Current Test:** [Taxo 10.29-r5](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r5), exact source `f56c4dce5976874676e739f78ab06ea792509819`, 8 assets, prerelease=true; START 1983/1983 and all platform/security checks PASS; publisher #48155254833 SUCCESS.
+**Current Test:** [Taxo 10.29-r7](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r7), exact source `37746c603665ba10be3bd238f595f7d832c35753`, 8 assets, prerelease=true; START 1999/1999 and all platform/security checks PASS; publisher #48409222176 / run #157 SUCCESS.
 
 
 **Previous Stable / rollback:** v10.28-r3 remains immutable.
