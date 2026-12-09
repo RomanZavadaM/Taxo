@@ -24,6 +24,13 @@ class _Variable:
 
 
 class UiInputValuesContractTests(unittest.TestCase):
+    def test_candidate_identity_and_release_boundary(self):
+        import main
+        self.assertEqual(main.APP_VERSION, "10.29-r7")
+        self.assertEqual((ROOT / "VERSION.txt").read_text("utf-8"), "Version: 10.29-r7\n")
+        self.assertEqual((ROOT / ".release" / "full-current").read_text("utf-8"), "10.29-r6\n")
+        self.assertEqual((ROOT / ".release" / "stable-current").read_text("utf-8"), "10.29-r1\n")
+
     def test_extract_date_preserves_supported_inputs(self):
         self.assertEqual(ui_input_values._extract_date_from_ui("03.10.2026"), date(2026, 10, 3))
         self.assertEqual(ui_input_values._extract_date_from_ui("2026-10-03"), date(2026, 10, 3))
