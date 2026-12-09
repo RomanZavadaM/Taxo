@@ -41,7 +41,7 @@ class CorrespondenceAttachmentsR2Tests(unittest.TestCase):
         self.assertIn("correspondence_attachments.py", start)
         self.assertEqual(
             (root / ".release" / "full-current").read_text("utf-8"),
-            "10.29-r5\n",
+            "10.29-r6\n",
         )
 
     def setUp(self):
