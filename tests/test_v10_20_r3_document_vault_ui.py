@@ -67,11 +67,11 @@ class DocumentVaultUiR3Tests(unittest.TestCase):
             "Version: 10.29-r8\n",
         )
         self.assertIn(
-            'APP_VERSION = "10.29-r7"',
+            'APP_VERSION = "10.29-r8"',
             (root / "main.py").read_text("utf-8"),
         )
         start = (root / "START.bat").read_text("utf-8")
-        self.assertIn("Taxo 10.29-r7", start)
+        self.assertIn("Taxo 10.29-r8", start)
         self.assertIn("document_vault_ui.py", start)
 
     def test_async_bridge_registers_exact_selected_revision(self):
