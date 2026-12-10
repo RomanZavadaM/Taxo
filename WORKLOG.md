@@ -3290,3 +3290,14 @@
 - First and repeated full source-vs-Drive read-backs passed **10/10 exact**.
 - Repeated counts: profile 615/615; HANDOFF 23/23; PROJECT_STATE 551/551; WORKLOG 2604/2604; CHECKPOINT 22/22; RELEASE_INDEX 127/127; PRODUCT_STATUS 326/326; START 89/89; README 288/288; storage/AI 274/274.
 - Stable recovery `10.29-r8` is **CLOSED / COMPLETE** at this public marker. Post-marker same-folder refresh and final 10/10 read-back are evidence only and do not reopen recovery.
+
+## 10.12.2026 — Stable 10.29-r8 final multilingual documentation audit
+
+- Recovery reconciliation found that several living documents had a correct r8 release-state banner but stale lower sections still describing r1/r2/r5/r6/r7 as current.
+- Premature product PR #941 was closed **without merge**; `main`, version markers, DB/schema and product behavior were not changed.
+- Documentation PR #942 merged as `33ada15db21cfeaa43a964f3e4bee4d42294d7b5`: 92 living README/docs/guides files aligned to Stable/Latest `v10.29-r8` across UA/EN/DE/ES/FR/KO/JA/zh-CN; docs-only validation #48643128137 SUCCESS.
+- Direct post-merge read-back found one remaining stale r1 no-migration sentence in the Stable update block.
+- Follow-up PR #943 merged as `a8210ab2bdbb31c320f319d253a1c41fa168b669`: exactly 64 guide files (8 guide types × 8 languages) aligned to the r8 no-migration statement; docs-only validation #48644148467 SUCCESS.
+- Stable/Latest remains `v10.29-r8`; Previous Stable / rollback remains `v10.29-r1`; no newer Current Test exists.
+- No product code, release marker, tag, asset, DB/schema, UI/business behavior, storage/backup contract or user data changed.
+- Next recovery action is evidence-only: refresh the standard 10 documents in existing Drive checkpoint #63 and perform final exact 10/10 read-back. No automatic r9 start.

@@ -38,6 +38,10 @@
 - Repeated counts: TAXO_PROFILE 615/615, HANDOFF 23/23, PROJECT_STATE 551/551, WORKLOG 2604/2604, CHECKPOINT 22/22, RELEASE_INDEX 127/127, PRODUCT_STATUS 326/326, START_HERE 89/89, README 288/288, DOCUMENT_STORAGE_AND_AI_CLASSIFICATION 274/274.
 - This public marker closes Stable recovery. After merge, refresh HANDOFF / PROJECT_STATE / WORKLOG / CHECKPOINT plus TAXO_PROFILE in the same #63 and run one final 10/10 read-back as evidence only.
 - Stable/Latest remains v10.29-r8; Previous Stable / rollback remains v10.29-r1; no newer Current Test exists.
+- Final live-document audit after Stable promotion: PR #942 (`33ada15db21cfeaa43a964f3e4bee4d42294d7b5`) aligned 92 living README/docs/guides files across UA/EN/DE/ES/FR/KO/JA/zh-CN; docs-only validation #48643128137 SUCCESS.
+- Follow-up PR #943 (`a8210ab2bdbb31c320f319d253a1c41fa168b669`) aligned the final r8 no-migration note in 64 guide files; docs-only validation #48644148467 SUCCESS.
+- PR #941 was closed without merge after reconciliation; no r9 product code reached `main`.
+- Final Drive #63 same-folder mirror/read-back is evidence-only; no release/tag/product change.
 
 ## Historical Current Test 10.29-r7
 - exact immutable product source/tag target: `37746c603665ba10be3bd238f595f7d832c35753`;

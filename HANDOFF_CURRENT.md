@@ -1,6 +1,6 @@
 # HANDOFF_CURRENT — Taxo
 
-**10.12.2026 — Stable/Latest = v10.29-r8. Previous Stable / rollback = v10.29-r1. Новішого Current Test немає. Stable promotion, документація та recovery #63 — CLOSED / COMPLETE.**
+**10.12.2026 — Stable/Latest = v10.29-r8. Previous Stable / rollback = v10.29-r1. Новішого Current Test немає. Stable promotion, повний багатомовний documentation audit і recovery #63 — CLOSED / COMPLETE.**
 
 ## Що фактично є
 - Stable/Latest: `v10.29-r8`, exact immutable product source/tag target `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`, exactly 8 clean Stable assets, prerelease=false, GitHub Latest.
@@ -25,8 +25,11 @@
 - Folder contains exactly **10** standard recovery documents.
 - First and repeated source-vs-Drive read-backs passed **10/10 exact**.
 - Repeated counts: TAXO_PROFILE 615/615, HANDOFF 23/23, PROJECT_STATE 551/551, WORKLOG 2604/2604, CHECKPOINT 22/22, RELEASE_INDEX 127/127, PRODUCT_STATUS 326/326, START_HERE 89/89, README 288/288, DOCUMENT_STORAGE_AND_AI_CLASSIFICATION 274/274.
-- This public marker closes Stable recovery. After merge, refresh HANDOFF / PROJECT_STATE / WORKLOG / CHECKPOINT plus TAXO_PROFILE in the same #63 and run one final full 10/10 read-back as evidence only.
+- Final documentation audit: PR #942 merged as `33ada15db21cfeaa43a964f3e4bee4d42294d7b5`; 92 living README/docs/guides files aligned to Stable r8 across UA/EN/DE/ES/FR/KO/JA/zh-CN; docs-only validation #48643128137 SUCCESS.
+- Final consistency follow-up: PR #943 merged as `a8210ab2bdbb31c320f319d253a1c41fa168b669`; 64 guide files aligned on the r8 no-migration note; docs-only validation #48644148467 SUCCESS.
+- Premature product PR #941 was CLOSED WITHOUT MERGE; `main`, version markers and Stable product source were never changed by it.
+- Final same-folder Drive #63 mirror is evidence-only and does not reopen recovery or create a new revision.
 - Stable/Latest remains v10.29-r8; Previous Stable / rollback remains v10.29-r1; there is no newer Current Test.
 
 ## Наступна дія
-Stable recovery #63 is closed. Refresh the five post-marker recovery documents in the same Drive #63 and perform the final 10/10 evidence read-back. After that, reconcile live GitHub before choosing the next bounded product task.
+Документаційна робота 10.29-r8 завершена. Після evidence-only final mirror Drive #63 перед будь-якою новою продуктовою роботою заново звірити live GitHub і брати лише owner-approved bounded task; автоматично починати r9 не можна.
