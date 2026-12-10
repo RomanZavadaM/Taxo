@@ -10,12 +10,12 @@ Taxo 是面向运输企业的桌面系统：员工与车辆、排班与工作时
 
 ## 当前状态
 
-**Stable / Latest：** [Taxo 10.29-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r1)，exact product source `f91b204013de3eed8ce475dd88cfb422e39dffdf`，8 个 assets，prerelease=false，GitHub Latest。
+**Stable / Latest：** [Taxo 10.29-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r8)，不可变精确产品源 `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`，8 个名称整洁的 Stable 资产，prerelease=false，GitHub Latest。
 
-**Current Test：** [Taxo 10.29-r7](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r7)，exact source `37746c603665ba10be3bd238f595f7d832c35753`，8 个 assets，prerelease=true；START 1999/1999 及全部平台/安全检查 PASS；publisher #48409222176 / run #157 SUCCESS。
+**Current Test：**目前没有更新的 Current Test；r8 已经是 Stable/Latest。
 
 
-**上一 Stable / rollback：** v10.28-r3 保持 immutable。
+**上一 Stable / rollback：** [Taxo 10.29-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r1)。
 
 ## 10.28-r6 的变化
 
@@ -85,7 +85,7 @@ r2 不改变业务行为：`parse_attestation_period` 与 `format_attestation_pe
 
 ## 下载 — Stable 10.28-r3
 
-[START ZIP](https://github.com/RomanZavadaM/Taxo/releases/download/v10.29-r1/Taxo_v10_29_r1_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.28-r3/SHA256SUMS_v10_29_r1.txt) · [完整发布页](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r1)
+[START ZIP](https://github.com/RomanZavadaM/Taxo/releases/download/v10.29-r8/Taxo_v10_29_r8_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.29-r8/SHA256SUMS_v10_29_r8.txt) · [完整发布页](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r8)
 
 ## 数据与文档
 
