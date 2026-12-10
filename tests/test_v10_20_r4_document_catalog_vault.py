@@ -125,7 +125,7 @@ class DocumentCatalogVaultR4Tests(unittest.TestCase):
             "Version: 10.29-r8\n",
         )
         self.assertIn(
-            'APP_VERSION = "10.29-r7"',
+            'APP_VERSION = "10.29-r8"',
             (root / "main.py").read_text("utf-8"),
         )
         ui = (root / "src" / "taxo" / "document_catalog_ui.py").read_text("utf-8")
