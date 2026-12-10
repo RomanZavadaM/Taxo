@@ -4,7 +4,23 @@
 The module intentionally has no Tk, database, workspace, or main imports.
 Historical main.<name> access is preserved by import/re-export in main.py.
 """
-from datetime import date
+from datetime import date, datetime
+
+
+def driver_employment_start(driver):
+    """Повертає дату прийняття; порожня/стара некоректна дата не ламає історію."""
+    if not driver:
+        return None
+    try:
+        value = (driver["employment_date"] or "").strip()
+    except (KeyError, TypeError, AttributeError):
+        return None
+    if not value:
+        return None
+    try:
+        return datetime.strptime(value, "%Y-%m-%d").date()
+    except ValueError:
+        return None
 
 
 def employee_employed_on(employee, target_date):
