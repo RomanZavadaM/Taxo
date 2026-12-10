@@ -1,11 +1,11 @@
 # Документація Taxo
 
-## Актуальний стан — 08.12.2026
+## Актуальний стан — 10.12.2026
 
 - **Current Test:** новішої за Stable 10.29-r8 тестової ревізії немає.
 - **Stable / Latest:** **10.29-r8**, exact immutable source `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`, 8 clean Stable assets, prerelease=false, GitHub Latest; START **2007/2007 PASS** + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; Stable publisher #48631111429 / run #159 SUCCESS.
-- **Stable asset names:** clean `Taxo_v10_29_r1_...` names after owner-approved maintenance #890 / publisher #47853783486; package bytes unchanged, checksum manifest refreshed for filenames.
-- **Previous Stable / rollback:** 10.28-r3, exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`.
+- **Stable asset names:** зовнішні GitHub assets мають clean `Taxo_v10_29_r8_...` names. Водночас portable ZIP після розпакування все ще створює верхню папку з `candidate_r8`; це відома проблема пакування, зафіксована фінальним release-readiness аудитом.
+- **Previous Stable / rollback:** 10.29-r1, exact source `f91b204013de3eed8ce475dd88cfb422e39dffdf`.
 - r5 — clock-duration helpers moved from `main.py` to `src/taxo/clock_durations.py`; `main.py` 15 041 → 15 018; no behavior/data change.
 - r4 — personnel employment/name helpers moved from `main.py` to `src/taxo/personnel_values.py`; `main.py` 15 057 → 15 041; no behavior/data change.
 - r3 — historical monthly-shift helper extraction; `main.py` 15 120 → 15 057.
