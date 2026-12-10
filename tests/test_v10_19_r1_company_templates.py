@@ -108,7 +108,7 @@ class CompanyTemplatesR1Tests(unittest.TestCase):
             or 'APP_VERSION = "10.28-r5"' in main_source
             or 'APP_VERSION = "10.28-r7"' in main_source
             or 'APP_VERSION = "10.28-r8"' in main_source
-            or 'APP_VERSION = "10.29-r7"' in main_source
+            or 'APP_VERSION = "10.29-r8"' in main_source
         )
 
     def test_missing_company_storage_is_read_only(self):
