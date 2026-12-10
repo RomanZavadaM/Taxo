@@ -1,7 +1,7 @@
 # Taxo 문서 — 한국어
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **릴리스 상태 — 2026-12-10:** **Stable/Latest = v10.29-r8**, 변경 불가한 정확한 소스 `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`, 이름이 정리된 Stable 자산 8개, prerelease=false, GitHub Latest입니다. **이전 Stable / rollback = v10.29-r1**. 현재 더 새로운 Current Test는 없습니다. Stable promotion publisher #48631111429 / run #159 SUCCESS; tag와 product source는 이동하지 않았고 제품을 다시 빌드하지 않았습니다. Exact-source START **2007/2007 PASS**, Windows/Windows 7/macOS Intel+ARM SUCCESS, Defender/무결성 PASS. r8은 동작을 유지하는 Issue #290 단계이며 UI, DB/schema, plan/fact, 계산/보고서, storage/backup, 공식 서식, 사용자 데이터는 변경되지 않았습니다. Issues #164/#290/#556은 OPEN 상태입니다.
+- **Stable / Latest:** **10.29-r8**, 변경 불가한 정확한 소스 `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`, 이름이 정리된 Stable 자산 8개, prerelease=false, GitHub Latest; Stable promotion #48631111429 / run #159 SUCCESS.
 <!-- TAXO_RELEASE_STATE_END -->
 
 이 트리는 Taxo의 현재 한국어 문서입니다. 업무 데이터의 기준 언어는 우크라이나어이며, 현지화는 표시만 바꿉니다.
@@ -11,11 +11,11 @@
 - r3은 Issue #290의 아키텍처 전용 변경입니다. route schedule/time helper를 `src/taxo/route_schedule.py`로 옮겼고 `main.py`는 15,580 → 15,473줄로 줄었습니다. 동작, DB/schema, storage는 변경되지 않았습니다.
 
 ## 현재 릴리스 상태
-- **Stable / Latest:** **10.29-r1**, exact source `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 변경 없는 8 assets, prerelease=false, GitHub Latest; Stable promotion #47826029577 SUCCESS.
-- **Previous Stable / rollback:** 10.28-r3.
+- **Stable / Latest:** **10.29-r8**, 변경 불가한 정확한 소스 `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`, 이름이 정리된 Stable 자산 8개, prerelease=false, GitHub Latest; Stable promotion #48631111429 / run #159 SUCCESS.
+- **Previous Stable / rollback:** 10.29-r1.
 - r1은 준비된 DOCX 제안 파일명에서 내부 snapshot ID를 제거하고 읽기 쉬운 시간 + 편집 revision을 사용합니다.
 - Issue #164는 더 넓은 UX/파일명 작업을 위해 열려 있고, Issue #556은 수동 DPI/탐색 검증을 위해 열려 있습니다.
-- 이전 Test: 10.28-r2.
+- **Current Test:** Stable 10.29-r8보다 새로운 테스트 버전이 없습니다.
 ## 가이드
 - [빠른 시작](guides/QUICK_START.md)
 - [사용자 설명서](guides/USER_MANUAL.md)
