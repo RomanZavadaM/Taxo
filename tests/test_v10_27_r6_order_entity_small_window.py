@@ -10,8 +10,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class OrderEntitySmallWindowR6Tests(unittest.TestCase):
     def test_candidate_identity_and_stable_boundary(self):
-        self.assertEqual(main.APP_VERSION, "10.29-r7")
-        self.assertEqual((ROOT / "VERSION.txt").read_text("utf-8"), "Version: 10.29-r7\n")
+        self.assertEqual(main.APP_VERSION, "10.29-r8")
+        self.assertEqual((ROOT / "VERSION.txt").read_text("utf-8"), "Version: 10.29-r8\n")
         self.assertEqual((ROOT / ".release" / "full-current").read_text("utf-8"), "10.29-r7\n")
         self.assertEqual((ROOT / ".release" / "stable-current").read_text("utf-8"), "10.29-r1\n")
 

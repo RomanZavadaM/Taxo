@@ -28,10 +28,10 @@ EXTRACTED_NAMES = (
 
 class WorklogSegmentsArchitectureR9Tests(unittest.TestCase):
     def test_candidate_identity_stays_pre_version_until_full_gate(self):
-        self.assertIn(main.APP_VERSION, ("10.28-r8", "10.28-r9", "10.29-r7"))
+        self.assertIn(main.APP_VERSION, ("10.28-r8", "10.28-r9", "10.29-r8"))
         self.assertIn(
             (ROOT / "VERSION.txt").read_text("utf-8"),
-            ("Version: 10.28-r8\n", "Version: 10.28-r9\n", "Version: 10.29-r7\n"),
+            ("Version: 10.28-r8\n", "Version: 10.28-r9\n", "Version: 10.29-r8\n"),
         )
         self.assertIn(
             (ROOT / ".release" / "full-current").read_text("utf-8"),

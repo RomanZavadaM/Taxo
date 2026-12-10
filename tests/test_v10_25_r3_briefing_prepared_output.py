@@ -19,14 +19,14 @@ class BriefingPreparedOutputR3PrepTests(unittest.TestCase):
         root = Path(__file__).resolve().parents[1]
         self.assertEqual(
             (root / "VERSION.txt").read_text("utf-8"),
-            "Version: 10.29-r7\n",
+            "Version: 10.29-r8\n",
         )
         self.assertIn(
-            'APP_VERSION = "10.29-r7"',
+            'APP_VERSION = "10.29-r8"',
             (root / "main.py").read_text("utf-8"),
         )
         start = (root / "START.bat").read_text("utf-8")
-        self.assertIn("Taxo 10.29-r7 - START", start)
+        self.assertIn("Taxo 10.29-r8 - START", start)
         self.assertIn("briefing_prepared_output.py", start)
         self.assertIn("briefing_planning_ui.py", start)
         self.assertEqual(
