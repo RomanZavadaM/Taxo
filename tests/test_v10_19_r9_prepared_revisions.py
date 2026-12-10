@@ -104,7 +104,7 @@ class PreparedDocumentRevisionR9Tests(unittest.TestCase):
             or 'APP_VERSION = "10.28-r5"' in main_source
             or 'APP_VERSION = "10.28-r7"' in main_source
             or 'APP_VERSION = "10.28-r8"' in main_source
-            or 'APP_VERSION = "10.29-r7"' in main_source
+            or 'APP_VERSION = "10.29-r8"' in main_source
         )
         start_source = (root / "START.bat").read_text("utf-8")
         self.assertTrue(
@@ -119,7 +119,7 @@ class PreparedDocumentRevisionR9Tests(unittest.TestCase):
             or "Taxo 10.21-r7" in start_source
             or "Taxo 10.28-r7" in start_source
             or "Taxo 10.28-r8" in start_source
-            or "Taxo 10.29-r7" in start_source
+            or "Taxo 10.29-r8" in start_source
         )
 
     def test_prepared_catalog_row_is_controlled_before_external_open(self):
