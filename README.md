@@ -6,17 +6,17 @@
 
 ## Поточний стан
 
-### Current Test — 10.29-r7
+### Current Test — 10.29-r8
 
-**[Taxo 10.29-r7](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r7)** — поточний **Test prerelease**.
+**[Taxo 10.29-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r8)** — поточний **Test prerelease**.
 
-- exact immutable product source: `37746c603665ba10be3bd238f595f7d832c35753`;
+- exact immutable product source: `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`;
 - 8 canonical assets; `prerelease=true`, `draft=false`;
-- exact-source START #48406398384 — **1999/1999 PASS**;
-- Windows #48406398378 / Windows 7 #48406398437 / macOS #48406400464 — SUCCESS;
+- exact-source START #48562874685 — **2007/2007 PASS**;
+- Windows #48562874825 / Windows 7 #48562874697 / macOS #48562874746 — SUCCESS;
 - Windows/Win7 Defender та post-scan integrity — PASS;
-- publisher #48409222176 / run #157 — **SUCCESS**;
-- `.release/full-current = 10.29-r7`; Stable/Latest залишається **v10.29-r1**.
+- publisher #48566023401 / run #158 — **SUCCESS**;
+- `.release/full-current = 10.29-r8`; Stable/Latest залишається **v10.29-r1**.
 
 ### Previous Stable / rollback — 10.28-r3
 
@@ -42,6 +42,17 @@
 - Previous Stable / rollback — **v10.28-r3**.
 
 r1 виправляє UI-регресію, внесену у 10.28-r6/r7: прямі верхньорівневі **«Табель обліку»**, **«Графіки»** та **«Звіти»** повернуті. Внутрішні **Працівники → Реєстр / Планування / Табель / Звіти** лишаються додатковим шляхом. Старі тести, які вимагали приховувати ці входи, розвернуто; новий regression guard вимагає їх наявності.
+
+## Що змінилось у 10.29-r8
+
+- **Розділення main.py:** `schedule_audit_day_status_text` винесено у `src/taxo/schedule_audit_values.py`.
+- **Сумісність:** історичний `main.schedule_audit_day_status_text` збережено через import/re-export.
+- **Розмір:** `main.py` 14 968 → **14 957** рядків.
+- **Повна перевірка:** exact-source 2007/2007 PASS + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS.
+- **Публікація:** exact source `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`, 8 assets, publisher #48566023401 / run #158 SUCCESS.
+- **Межа:** інтерфейс, DB/schema, plan/fact, часові розрахунки й звіти, storage/backup, офіційні форми та дані користувача не змінені.
+
+Issue #290 лишається OPEN для наступних малих кроків **після закриття recovery #62**.
 
 ## Що змінилось у 10.29-r7
 

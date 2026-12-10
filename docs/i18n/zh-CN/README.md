@@ -1,7 +1,7 @@
 # Taxo 文档 — 简体中文
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **发布状态 — 2026-12-09：** **Stable/Latest = v10.29-r1**，精确源 `f91b204013de3eed8ce475dd88cfb422e39dffdf`，8 个名称整洁的 Stable 资产。**Current Test = v10.29-r7**，不可变精确源 `37746c603665ba10be3bd238f595f7d832c35753`，8 个资产，prerelease=true；START **1999/1999 PASS**，Windows/Windows 7/macOS Intel+ARM SUCCESS，Defender/完整性 PASS；publisher #48409222176 / run #157 SUCCESS。r7 是 Issue #290 的一个小型、保持行为不变的拆分：将 `_extract_date_from_ui`、`_apply_date_to_ui`、`ctrl_shortcut_action` 从 `main.py` 移至 `src/taxo/ui_input_values.py`；`main.py` 从 15,004 行降至 14,968 行。UI、DB/schema、plan/fact、计算与报表、storage/backup、官方表单和用户数据均未改变。Issues #164/#290/#556 仍为 OPEN。
+> **发布状态 — 2026-12-10：** **Stable/Latest = v10.29-r1**，精确源 `f91b204013de3eed8ce475dd88cfb422e39dffdf`，8 个名称整洁的 Stable 资产。**Current Test = v10.29-r8**，不可变精确源 `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`，8 个资产，prerelease=true；START **2007/2007 PASS**，Windows/Windows 7/macOS Intel+ARM SUCCESS，Defender/完整性 PASS；publisher #48566023401 / run #158 SUCCESS。r8 是 Issue #290 的一个小型、保持行为不变的步骤：将 `schedule_audit_day_status_text` 从 `main.py` 移至 `src/taxo/schedule_audit_values.py`；`main.py` 从 14,968 行减至 14,957 行。UI、DB/schema、plan/fact、计算与报告、storage/backup、正式表单和用户数据均未改变。Issues #164/#290/#556 仍为 OPEN。
 <!-- TAXO_RELEASE_STATE_END -->
 
 此目录包含 Taxo 当前的简体中文文档。业务数据的规范语言仍为乌克兰语；本地化只改变显示文本。

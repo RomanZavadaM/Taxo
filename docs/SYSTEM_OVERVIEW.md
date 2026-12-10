@@ -1,10 +1,17 @@
-# Огляд системи Taxo — Stable/Latest 10.29-r1 / Current Test 10.29-r7
+# Огляд системи Taxo — Stable/Latest 10.29-r1 / Current Test 10.29-r8
 
-> **Актуально 09.12.2026:** **Stable/Latest — 10.29-r1** (`f91b204013de3eed8ce475dd88cfb422e39dffdf`), 8 assets, prerelease=false, GitHub Latest. **Current Test — 10.29-r7** (`37746c603665ba10be3bd238f595f7d832c35753`), 8 assets, prerelease=true; START **1999/1999 PASS** + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; publisher #48409222176 / run #157 SUCCESS.
+> **Актуально 10.12.2026:** **Stable/Latest — 10.29-r1** (`f91b204013de3eed8ce475dd88cfb422e39dffdf`), 8 assets, prerelease=false, GitHub Latest. **Current Test — 10.29-r8** (`7b0138dd6fa384024a6400bba85aa05b76d5ecc0`), 8 assets, prerelease=true; START **2007/2007 PASS** + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; publisher #48566023401 / run #158 SUCCESS.
 
 > **Stable assets:**** після release-maintenance опубліковані файли 10.29-r1 мають чисті назви без `candidate`; version/tag/exact product source незмінні, 7 ZIP/EXE assets не перебудовувались і зберегли ID/SHA-256, checksum-маніфест оновлено під нові filenames.
 
-## Current Test 10.29-r7
+## Current Test 10.29-r8
+- Issue #290: `schedule_audit_day_status_text` винесено у `src/taxo/schedule_audit_values.py`.
+- `main.py` 14 968 → 14 957 рядків; історичний `main.schedule_audit_day_status_text` збережено.
+- START 2007/2007 PASS; Windows/Win7/macOS Intel+ARM + Defender/integrity PASS.
+- Exact source `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`; 8 assets; publisher #48566023401 / run #158 SUCCESS.
+- UI, DB/schema, plan/fact, calculations/report behavior, storage/backup, official forms and user data unchanged.
+
+## Historical Current Test 10.29-r7
 - Issue #290: `_extract_date_from_ui`, `_apply_date_to_ui`, `ctrl_shortcut_action` винесено у `src/taxo/ui_input_values.py`.
 - `main.py` 15 004 → 14 968 рядків; старі `main.<name>` виклики збережені.
 - START 1999/1999 PASS; Windows/Win7/macOS Intel+ARM + Defender/integrity PASS.

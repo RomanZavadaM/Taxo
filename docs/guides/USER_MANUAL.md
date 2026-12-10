@@ -1,7 +1,7 @@
 # Інструкція для персоналу — Taxo Stable 10.29-r1
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **Стан релізів — 09.12.2026:** **Stable/Latest = v10.29-r1**, exact source `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 8 чисто названих Stable assets. **Current Test = v10.29-r7**, exact immutable source `37746c603665ba10be3bd238f595f7d832c35753`, 8 assets, prerelease=true; START **1999/1999 PASS**, Windows/Windows 7/macOS Intel+ARM — SUCCESS, Defender/integrity — PASS; publisher #48409222176 / run #157 — SUCCESS. r7 — вузький behavior-preserving крок Issue #290: `_extract_date_from_ui`, `_apply_date_to_ui`, `ctrl_shortcut_action` винесено з `main.py` у `src/taxo/ui_input_values.py`; `main.py` 15 004 → 14 968 рядків. UI, DB/schema, plan/fact, розрахунки й звіти, storage/backup, офіційні форми та дані користувача не змінені. Issues #164/#290/#556 лишаються OPEN.
+> **Стан релізів — 10.12.2026:** **Stable/Latest = v10.29-r1**, exact source `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 8 чисто названих Stable assets. **Current Test = v10.29-r8**, exact immutable source `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`, 8 assets, prerelease=true; START **2007/2007 PASS**, Windows/Windows 7/macOS Intel+ARM — SUCCESS, Defender/integrity — PASS; publisher #48566023401 / run #158 — SUCCESS. r8 — вузький behavior-preserving крок Issue #290: `schedule_audit_day_status_text` винесено з `main.py` у `src/taxo/schedule_audit_values.py`; `main.py` 14 968 → 14 957 рядків. UI, DB/schema, plan/fact, розрахунки й звіти, storage/backup, офіційні форми та дані користувача не змінені. Issues #164/#290/#556 лишаються OPEN.
 <!-- TAXO_RELEASE_STATE_END -->
 
 

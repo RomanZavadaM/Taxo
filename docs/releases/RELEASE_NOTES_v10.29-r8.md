@@ -29,3 +29,15 @@
 На цьому етапі внутрішній покажчик поточної тестової версії переходить з **10.29-r7** на **10.29-r8**. Стабільна версія залишається **10.29-r1**.
 
 Після інтеграції цього кроку той самий код має ще раз пройти повну exact-source перевірку START + Windows + Windows 7 + macOS Intel/ARM і обов'язкові security/integrity gates перед фактичною публікацією Current Test.
+
+## Фактична публікація Current Test
+
+- exact immutable product source/tag target: `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`;
+- exact-source START #48562874685 — **2007/2007 PASS**;
+- Windows #48562874825 — SUCCESS; Defender + post-scan integrity PASS;
+- Windows 7 #48562874697 — SUCCESS; Defender + post-scan integrity PASS;
+- macOS #48562874746 — Intel + ARM SUCCESS;
+- publisher #48566023401 / run #158 — **SUCCESS**;
+- `v10.29-r8` опубліковано як prerelease з рівно 8 assets;
+- `.release/full-current = 10.29-r8`;
+- Stable/Latest і `.release/stable-current` залишаються **10.29-r1**.

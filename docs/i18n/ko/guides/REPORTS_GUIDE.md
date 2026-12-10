@@ -1,7 +1,7 @@
 # 보고서 및 인쇄
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **릴리스 상태 — 2026-12-09:** **Stable/Latest = v10.29-r1**, 정확한 소스 `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 이름이 정리된 Stable 자산 8개입니다. **Current Test = v10.29-r7**, 변경 불가한 정확한 소스 `37746c603665ba10be3bd238f595f7d832c35753`, 자산 8개, prerelease=true. START **1999/1999 PASS**, Windows/Windows 7/macOS Intel+ARM SUCCESS, Defender/무결성 PASS, publisher #48409222176 / run #157 SUCCESS. r7은 Issue #290의 작은 동작 보존형 분리 작업으로 `_extract_date_from_ui`, `_apply_date_to_ui`, `ctrl_shortcut_action`을 `main.py`에서 `src/taxo/ui_input_values.py`로 옮겼습니다. `main.py`는 15,004 → 14,968줄입니다. UI, DB/schema, plan/fact, 계산과 보고서, storage/backup, 공식 양식, 사용자 데이터는 변경되지 않았습니다. Issues #164/#290/#556은 OPEN 상태입니다.
+> **릴리스 상태 — 2026-12-10:** **Stable/Latest = v10.29-r1**, 정확한 소스 `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 이름이 정리된 Stable 자산 8개입니다. **Current Test = v10.29-r8**, 변경 불가한 정확한 소스 `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`, 자산 8개, prerelease=true. START **2007/2007 PASS**, Windows/Windows 7/macOS Intel+ARM SUCCESS, Defender/무결성 PASS, publisher #48566023401 / run #158 SUCCESS. r8은 동작을 유지하는 Issue #290의 작은 단계로, `schedule_audit_day_status_text`를 `main.py`에서 `src/taxo/schedule_audit_values.py`로 분리했습니다. `main.py`는 14,968 → 14,957줄입니다. UI, DB/schema, plan/fact, 계산과 보고서, storage/backup, 공식 서식, 사용자 데이터는 변경되지 않았습니다. Issues #164/#290/#556은 OPEN 상태입니다.
 <!-- TAXO_RELEASE_STATE_END -->
 
 
