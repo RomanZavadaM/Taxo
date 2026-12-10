@@ -36,7 +36,7 @@
 - **Stable promotion:** PR #937 → `e04a5c7f07bd746450c26988e7c04fb378a73ded`; publisher #48631111429 / run #159 SUCCESS; same tag/product source/assets reused, no rebuild/tag move.
 - **Exact product proof:** START 2007/2007 PASS; Windows/Win7/macOS Intel/ARM SUCCESS; Defender/integrity PASS.
 - **Previous Stable / rollback:** [10.29-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r1).
-- **Stable recovery #63:** IN PROGRESS until separate Drive checkpoint and final 10/10 exact closeout.
+- **Stable recovery #63:** CLOSED / COMPLETE; Drive checkpoint `63_CURRENT_DOCS_2026-12-10_10.29-r8_STABLE` contains exactly 10 standard recovery documents and the final source-vs-Drive read-back is 10/10 exact PASS.
 
 - [Поточний стан](../../PROJECT_STATE.md)
 - [Поточна контрольна точка](CHECKPOINT_CURRENT.md)

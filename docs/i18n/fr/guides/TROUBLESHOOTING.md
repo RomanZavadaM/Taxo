@@ -18,6 +18,27 @@
 
 Après mise à jour vérifiez démarrage, workspace, rôle, document véhicule, journée, catalogue et backup/restore.
 
+## Windows Defender / SmartScreen
+
+Téléchargez les builds prêts à l'emploi uniquement depuis la release Stable officielle et vérifiez le SHA-256 avec `SHA256SUMS_v10_29_r8.txt`. Ne désactivez pas Defender ou SmartScreen globalement. Si Windows bloque ou met un fichier en quarantaine, vérifiez d'abord le checksum et consultez **Sécurité Windows → Historique de protection**. Ne contournez SmartScreen que pour un fichier vérifié de la release officielle ; si le SHA-256 diffère, ne l'exécutez pas.
+
+## macOS bloque l'application
+
+Décompressez complètement le ZIP. Si Gatekeeper bloque `Taxo.app`, vérifiez la provenance depuis la release Stable officielle et le checksum, puis utilisez **Control-clic → Ouvrir** ou **Réglages Système → Confidentialité et sécurité → Ouvrir quand même**. Ne désactivez pas globalement la sécurité macOS.
+
+## Le dossier portable a été déplacé ou les données semblent absentes
+
+Déplacer le dossier du programme ne doit ni déplacer ni supprimer le workspace, stocké séparément. Si une base vide apparaît après le déplacement, ne ressaisissez pas les données : vérifiez d'abord le workspace sélectionné. Pour transférer les données vers un autre ordinateur, utilisez **Copie complète / transfert**.
+
+## Le backup ne s'ouvre pas ou la restauration échoue
+
+Ne décompressez pas manuellement un backup sur un workspace actif et ne remplacez pas des fichiers SQLite isolés. Restaurez avec Taxo dans un dossier nouveau/vide. Si l'archive est endommagée, échoue au contrôle d'intégrité ou qu'un fichier géré requis manque, utilisez une autre sauvegarde vérifiée ; Taxo signale volontairement ces pertes.
+
+## Logs et données de diagnostic sûres
+
+Les journaux techniques se trouvent dans le dossier `Logs` du workspace ; vérifiez aussi `Taxo_errors.log` en cas d'erreur. La version Taxo, OS/architecture, étapes exactes, message/capture d'erreur et log concerné suffisent généralement. Ne publiez pas une base SQLite de travail, des scans ou des documents personnels dans un issue public.
+
+
 ## Stable 10.29-r8 — mise à jour
 
 - Stable/Latest est **v10.29-r8**, source produit exacte `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`, avec 8 assets canoniques.

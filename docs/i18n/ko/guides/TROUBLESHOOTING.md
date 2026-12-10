@@ -18,6 +18,27 @@
 
 업데이트 후 시작, 작업공간, 역할, 차량 문서, 근태 하루, 카탈로그, 백업/복원을 확인합니다.
 
+## Windows Defender / SmartScreen
+
+실행용 빌드는 공식 Stable release에서만 받고 `SHA256SUMS_v10_29_r8.txt`와 SHA-256을 확인합니다. Defender나 SmartScreen을 전역으로 끄지 마십시오. Windows가 파일을 차단하거나 격리하면 먼저 checksum을 확인하고 **Windows 보안 → 보호 기록**을 검토합니다. 공식 release의 검증된 파일에 대해서만 SmartScreen 경고 우회를 고려하며, SHA-256이 다르면 실행하지 마십시오.
+
+## macOS가 앱 실행을 차단하는 경우
+
+ZIP을 완전히 풉니다. Gatekeeper가 `Taxo.app`을 차단하면 공식 Stable release에서 받은 패키지인지와 checksum을 확인한 뒤 **Control-click → Open** 또는 **System Settings → Privacy & Security → Open Anyway**를 사용합니다. macOS 보안을 전역으로 끄지 마십시오.
+
+## Portable 폴더를 옮겼거나 데이터가 사라진 것처럼 보이는 경우
+
+프로그램 폴더를 옮겨도 별도로 저장되는 workspace가 이동되거나 삭제되어서는 안 됩니다. 이동 후 빈 DB가 보이면 데이터를 다시 입력하지 말고 먼저 선택된 workspace를 확인하십시오. 다른 컴퓨터로 데이터를 옮길 때는 **Full copy / transfer**를 사용합니다.
+
+## Backup이 열리지 않거나 restore가 실패하는 경우
+
+활성 workspace 위에 backup을 수동으로 풀거나 개별 SQLite 파일을 바꾸지 마십시오. Taxo에서 새/빈 폴더로 복원합니다. 아카이브가 손상되었거나 integrity 검증에 실패하거나 필수 관리 파일이 없으면 다른 검증된 backup을 사용하십시오. Taxo는 이런 손실을 숨기지 않고 보고하도록 설계되었습니다.
+
+## Logs 및 안전하게 공유할 진단 정보
+
+기술 로그는 workspace의 `Logs` 폴더에 있으며 오류 시 `Taxo_errors.log`도 확인합니다. 보통 Taxo 버전, OS/아키텍처, 정확한 재현 단계, 오류 메시지/스크린샷, 관련 log 파일이면 충분합니다. 공개 issue에 실제 SQLite DB, 스캔 또는 개인정보 문서를 올리지 마십시오.
+
+
 ## Stable 10.29-r8 — 업데이트
 
 - Stable/Latest는 **v10.29-r8**, exact product source는 `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`, canonical asset은 8개입니다.
