@@ -175,6 +175,7 @@ from monthly_shift_values import (
 )
 
 from personnel_values import (
+    driver_employment_start,
     employee_employed_on,
     employee_name,
 )
@@ -2342,21 +2343,6 @@ def driver_day_view(work_day, worklog=None, segments=None, day_type_override=Non
         "fact_source": str(_record_value(worklog,"fact_source","") or "") if fact_applied else "",
     }
 
-
-def driver_employment_start(driver):
-    """Повертає дату прийняття; порожня/стара некоректна дата не ламає історію."""
-    if not driver:
-        return None
-    try:
-        value=(driver["employment_date"] or "").strip()
-    except (KeyError, TypeError, AttributeError):
-        return None
-    if not value:
-        return None
-    try:
-        return datetime.strptime(value,"%Y-%m-%d").date()
-    except ValueError:
-        return None
 
 
 def driver_employed_on(driver, work_day):
