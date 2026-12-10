@@ -1,6 +1,6 @@
 # PROJECT_STATE — Taxo
 
-**Підтверджено 10.12.2026: Stable/Latest = v10.29-r8; Previous Stable / rollback = v10.29-r1; новішого Current Test немає. Stable promotion завершений; Stable documentation/recovery #63 are IN PROGRESS.**
+**Підтверджено 10.12.2026: Stable/Latest = v10.29-r8; Previous Stable / rollback = v10.29-r1; новішого Current Test немає. Stable promotion, documentation and recovery #63 are CLOSED / COMPLETE.**
 
 ## Stable / Latest 10.29-r8
 - exact immutable product source/tag target: `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`;
@@ -26,12 +26,18 @@
 - This public marker closes recovery. After merge, refresh HANDOFF / PROJECT_STATE / WORKLOG / CHECKPOINT plus TAXO_PROFILE in the same #62 and run one final full 10/10 read-back as evidence only.
 - Stable/Latest remains v10.29-r1; Current Test remains v10.29-r8; no Stable promotion is authorized.
 
-## Stable recovery 10.29-r8 — IN PROGRESS
-- Stable promotion reuses the immutable r8 tag/source/assets; no rebuild/tag move.
-- Exactly 105 living documents are being synchronized across UA/EN/DE/ES/FR/KO/JA/zh-CN.
-- Next: merge docs-only PR, create separate Drive checkpoint #63 `63_CURRENT_DOCS_2026-12-10_10.29-r8_STABLE`, then perform first/repeated/final 10/10 exact read-backs around the public CLOSED marker.
-- Historical Test recovery #62 remains immutable.
-- No next product revision before Stable recovery #63 closes.
+## Stable recovery 10.29-r8 — CLOSED / COMPLETE
+- Stable promotion reused the immutable r8 tag/source/assets; no rebuild/tag move.
+- Public Stable docs PR #938 merged as `a460214baf4b4ce16a3275f40f8a62fa09d2f5cb`; exactly 105 living Markdown files synchronized; validation #48633007773 SUCCESS.
+- Stable description PR #939 merged as `89e371b89d972cbfe9a61d34da1669724d177bb6`; publisher #48637732330 / run #160 SUCCESS.
+- Separate Drive checkpoint #63: `63_CURRENT_DOCS_2026-12-10_10.29-r8_STABLE` / `1n-bXQLsord8s4dSuKDmwb9HLCCdOaKWM`; historical #62 remains unchanged.
+- Folder contains exactly **10** standard recovery documents.
+- First full source-vs-Drive read-back passed **10/10 exact**.
+- Private TAXO_PROFILE was refreshed in #63.
+- Repeated full source-vs-Drive read-back passed **10/10 exact**.
+- Repeated counts: TAXO_PROFILE 615/615, HANDOFF 23/23, PROJECT_STATE 551/551, WORKLOG 2604/2604, CHECKPOINT 22/22, RELEASE_INDEX 127/127, PRODUCT_STATUS 326/326, START_HERE 89/89, README 288/288, DOCUMENT_STORAGE_AND_AI_CLASSIFICATION 274/274.
+- This public marker closes Stable recovery. After merge, refresh HANDOFF / PROJECT_STATE / WORKLOG / CHECKPOINT plus TAXO_PROFILE in the same #63 and run one final 10/10 read-back as evidence only.
+- Stable/Latest remains v10.29-r8; Previous Stable / rollback remains v10.29-r1; no newer Current Test exists.
 
 ## Historical Current Test 10.29-r7
 - exact immutable product source/tag target: `37746c603665ba10be3bd238f595f7d832c35753`;

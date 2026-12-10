@@ -1,6 +1,6 @@
 # CHECKPOINT_CURRENT — Taxo
 
-**10.12.2026 — Stable/Latest 10.29-r8 promoted successfully; Stable documentation/recovery #63 IN PROGRESS.**
+**10.12.2026 — Stable/Latest 10.29-r8; Stable recovery #63 CLOSED / COMPLETE.**
 
 ## Release state
 - Stable/Latest: `v10.29-r8`, exact source/tag target `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`; exactly 8 clean Stable assets; prerelease=false; GitHub Latest.
@@ -12,15 +12,13 @@
 - Exact-source START #48562874685 — **2007/2007 PASS**.
 - Windows #48562874825 / Windows 7 #48562874697 / macOS #48562874746 — SUCCESS.
 - Windows/Win7 Defender + integrity — PASS.
-- Current Test publisher #48566023401 / run #158 — SUCCESS.
-- Stable PR #937 full gate: START #48629739374, Windows #48629739430, Win7 #48629739373, macOS #48629739584 — SUCCESS; Defender/integrity PASS.
-- Stable PR #937 merged as `e04a5c7f07bd746450c26988e7c04fb378a73ded`.
-- Stable publisher #48631111429 / run #159 — SUCCESS.
-- No rebuild/tag move; 7 package assets retained asset ID/SHA-256; checksum manifest regenerated only for clean Stable filenames.
+- Stable PR #937 merged as `e04a5c7f07bd746450c26988e7c04fb378a73ded`; publisher #48631111429 / run #159 SUCCESS.
+- Stable description PR #939 merged as `89e371b89d972cbfe9a61d34da1669724d177bb6`; publisher #48637732330 / run #160 SUCCESS.
+- No rebuild/tag move; package asset identity preserved apart from the regenerated checksum manifest for clean Stable filenames.
 
-## Stable recovery #63 — IN PROGRESS
-- Exactly 105 living docs are being synchronized across UA/EN/DE/ES/FR/KO/JA/zh-CN.
-- Next: merge docs-only change, create `63_CURRENT_DOCS_2026-12-10_10.29-r8_STABLE` with exactly 10 standard recovery documents.
-- Required: first source-vs-Drive **10/10 exact** → private TAXO_PROFILE refresh → repeated **10/10 exact** → public CLOSED marker → final same-folder **10/10 exact**.
-- Historical Test recovery #62 remains immutable.
-- No next product revision before Stable recovery #63 closes.
+## Stable recovery #63 — CLOSED / COMPLETE
+- Stable docs PR #938 merged as `a460214baf4b4ce16a3275f40f8a62fa09d2f5cb`; exactly 105 living Markdown files; validation #48633007773 SUCCESS.
+- Drive checkpoint: `63_CURRENT_DOCS_2026-12-10_10.29-r8_STABLE` / `1n-bXQLsord8s4dSuKDmwb9HLCCdOaKWM`; exactly 10 standard documents; historical #62 unchanged.
+- First and repeated full source-vs-Drive read-backs: **10/10 exact PASS**.
+- Repeated counts: profile 615/615; HANDOFF 23/23; PROJECT_STATE 551/551; WORKLOG 2604/2604; CHECKPOINT 22/22; RELEASE_INDEX 127/127; PRODUCT_STATUS 326/326; START 89/89; README 288/288; storage/AI 274/274.
+- This public marker closes Stable recovery. After merge, same-folder refresh and final 10/10 read-back are evidence only.
