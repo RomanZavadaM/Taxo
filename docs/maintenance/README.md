@@ -1,5 +1,7 @@
 # Maintenance / контрольні матеріали Taxo
 
+- **10.29-r8 architecture / Issue #290:** `schedule_audit_day_status_text` → `src/taxo/schedule_audit_values.py`; `main.py` 14 968 → 14 957; Current Test r8; 2007/2007 + full platform/security gate PASS; exact source `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`; publisher #48566023401 SUCCESS; no UI/DB/storage/forms behavior change.
+
 - **10.29-r7 architecture / Issue #290:** UI-input helpers → `src/taxo/ui_input_values.py`; `main.py` 15 004 → 14 968; Current Test r7; 1999/1999 + full platform/security gate PASS; exact source `37746c603665ba10be3bd238f595f7d832c35753`; publisher #48409222176 SUCCESS; no UI/DB/storage/forms behavior change.
 
 - **10.29-r6 architecture / Issue #290:** report-export helpers → `src/taxo/report_export_values.py`; `main.py` 15 018 → 15 004; Current Test r6; 1990/1990 + full platform/security gate PASS; exact source `637356e7c5df694d68f4119e2231e696a8887308`; publisher #48389929945 SUCCESS; no UI/DB/storage/forms behavior change.
@@ -29,7 +31,7 @@
 
 ## Актуальний стан
 
-- **Current Test:** [10.29-r7](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r7), exact source `37746c603665ba10be3bd238f595f7d832c35753`, 8 assets, prerelease=true; START 1999/1999 + platform/security PASS; publisher #48409222176 SUCCESS.
+- **Current Test:** [10.29-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r8), exact source `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`, 8 assets, prerelease=true; START 2007/2007 + platform/security PASS; publisher #48566023401 SUCCESS.
 - **Stable/Latest:** [10.29-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r1), exact source `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 8 assets, prerelease=false, GitHub Latest.
 - **Stable asset-name maintenance:** PR #890 / publisher #47853783486; clean `Taxo_v10_29_r1_...` filenames, 7 package assets unchanged by ID/SHA-256, checksum manifest regenerated only for filename entries.
 - **Promotion:** PR #829 → `628720b4567133e53ea97a3f184a0cf1fbc8c617`; publisher #47406626938 SUCCESS; existing tag/product source/assets reused without rebuild.
@@ -48,7 +50,7 @@
 
 ## Поточна лінія — Issue #290
 
-r10 виніс одометр/пробіг шляхівки у `waybill_odometer.py`; 10.27-r1 — форматування дати/часу в `waybill_datetime.py`; 10.27-r2 — helpers періоду підтвердження діяльності в `attestation_period.py`; 10.28-r3 — route schedule у `route_schedule.py`; 10.28-r4 — duration helpers у `duration_values.py`; 10.28-r9 — 12 pure worklog-segment helpers у `worklog_segments.py`; 10.28-r10 — два pure datetime interval helpers у `datetime_intervals.py`; 10.29-r2 — calendar/date helpers у `calendar_values.py`; 10.29-r3 — monthly-shift helpers у `monthly_shift_values.py`; 10.29-r4 — personnel helpers у `personnel_values.py`. 10.29-r5 додав `clock_durations.py`, r6 — `report_export_values.py`, r7 — `ui_input_values.py`. Поточний r7 `main.py`: **14 968** рядків; compatibility збережено import/re-export.
+r10 виніс одометр/пробіг шляхівки у `waybill_odometer.py`; 10.27-r1 — форматування дати/часу в `waybill_datetime.py`; 10.27-r2 — helpers періоду підтвердження діяльності в `attestation_period.py`; 10.28-r3 — route schedule у `route_schedule.py`; 10.28-r4 — duration helpers у `duration_values.py`; 10.28-r9 — 12 pure worklog-segment helpers у `worklog_segments.py`; 10.28-r10 — два pure datetime interval helpers у `datetime_intervals.py`; 10.29-r2 — calendar/date helpers у `calendar_values.py`; 10.29-r3 — monthly-shift helpers у `monthly_shift_values.py`; 10.29-r4 — personnel helpers у `personnel_values.py`. 10.29-r5 додав `clock_durations.py`, r6 — `report_export_values.py`, r7 — `ui_input_values.py`, r8 — `schedule_audit_values.py`. Поточний r8 `main.py`: **14 957** рядків; compatibility збережено import/re-export.
 
 Issue #290 лишається OPEN для наступних малих behavior-preserving extraction після повного recovery. Issue #289 завершений; Stable/Latest = 10.29-r1.
 

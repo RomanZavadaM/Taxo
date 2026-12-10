@@ -3250,3 +3250,14 @@
 - Recovery `10.29-r7 TEST` is **CLOSED / COMPLETE** at this public marker. Post-marker same-folder refresh and final 10/10 read-back are evidence only and do not reopen recovery.
 - Stable/Latest remains v10.29-r1; Current Test remains v10.29-r7; no Stable promotion.
 
+## 10.12.2026 — 10.29-r8 Current Test published; recovery #62 started
+- Issue #290 bounded behavior-preserving extraction: `schedule_audit_day_status_text` → `src/taxo/schedule_audit_values.py`; `main.py` 14 968 → 14 957.
+- Candidate gate head `779d481dfe57c15a699a0cbd6053dc63e662b199`: START 2006/2006 + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS.
+- Final exact immutable product source/tag target: `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`.
+- Exact-source START #48562874685: **2007/2007 PASS**.
+- Windows #48562874825 / Windows 7 #48562874697 / macOS #48562874746: SUCCESS.
+- Windows/Win7 Defender + post-scan integrity: PASS.
+- Publisher #48566023401 / run #158: SUCCESS; `v10.29-r8` published with exactly 8 assets, prerelease=true.
+- Stable/Latest remains `v10.29-r1`; no Stable promotion.
+- Multilingual living-document sync started for exactly 105 files across UA/EN/DE/ES/FR/KO/JA/zh-CN.
+- Recovery #62 remains IN PROGRESS until separate Drive checkpoint, full 10/10 exact read-backs, private TAXO_PROFILE refresh and public CLOSED marker are complete.

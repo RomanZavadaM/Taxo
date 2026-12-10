@@ -1,8 +1,28 @@
 # PROJECT_STATE — Taxo
 
-**Підтверджено 09.12.2026: Stable/Latest = v10.29-r1; Current Test = v10.29-r7. Product, multilingual documentation and recovery #61 are CLOSED / COMPLETE. Stable is unchanged.**
+**Підтверджено 10.12.2026: Stable/Latest = v10.29-r1; Current Test = v10.29-r8. Product is published and exact-source verified; multilingual documentation/recovery #62 are IN PROGRESS. Stable is unchanged.**
 
-## Current Test 10.29-r7
+## Current Test 10.29-r8
+- exact immutable product source/tag target: `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`;
+- exactly 8 assets; prerelease=true; draft=false;
+- exact-source START #48562874685 — **2007/2007 PASS**;
+- exact-source Windows #48562874825 / Win7 #48562874697 / macOS #48562874746 — SUCCESS;
+- Windows/Win7 Microsoft Defender + post-scan integrity — PASS;
+- publisher #48566023401 / run #158 — SUCCESS;
+- `.release/full-current = 10.29-r8`; `.release/stable-current = 10.29-r1`;
+- Stable/Latest remains `v10.29-r1`; no Stable promotion.
+- Scope: Issue #290 behavior-preserving extraction of `schedule_audit_day_status_text` to `src/taxo/schedule_audit_values.py`; `main.py` 14 968 → 14 957 lines; historical access preserved.
+- No UI/business behavior, DB/schema, plan/fact, time calculations/report behavior, storage/backup, official-form or user-data change.
+
+## Recovery 10.29-r8 TEST — IN PROGRESS
+- Current Test is published and exact-source verified.
+- Exactly 105 living documents are being synchronized across UA/EN/DE/ES/FR/KO/JA/zh-CN.
+- Separate Drive checkpoint #62 `62_CURRENT_DOCS_2026-12-10_10.29-r8_TEST` is still required with exactly 10 standard recovery documents.
+- Then first 10/10 exact source-vs-Drive read-back, private TAXO_PROFILE refresh, repeated 10/10, public CLOSED marker and final post-marker mirror/read-back evidence.
+- Historical checkpoint #61 remains immutable.
+- Do not begin the next product-code revision and do not promote r8 to Stable before recovery #62 closes.
+
+## Historical Current Test 10.29-r7
 - exact immutable product source/tag target: `37746c603665ba10be3bd238f595f7d832c35753`;
 - exactly 8 assets; prerelease=true; draft=false;
 - exact-source START #48406398384 — **1999/1999 PASS**;

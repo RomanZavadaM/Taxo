@@ -1,7 +1,7 @@
 # 人員管理
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **リリース状態 — 2026-12-09:** **Stable/Latest = v10.29-r1**、正確なソースは `f91b204013de3eed8ce475dd88cfb422e39dffdf`、クリーンな名前の Stable アセットは 8 個です。**Current Test = v10.29-r7**、不変の正確なソースは `37746c603665ba10be3bd238f595f7d832c35753`、8 アセット、prerelease=true。START **1999/1999 PASS**、Windows/Windows 7/macOS Intel+ARM SUCCESS、Defender/整合性 PASS、publisher #48409222176 / run #157 SUCCESS。r7 は Issue #290 の小さな動作維持型の分割で、`_extract_date_from_ui`、`_apply_date_to_ui`、`ctrl_shortcut_action` を `main.py` から `src/taxo/ui_input_values.py` へ移しました。`main.py` は 15,004 → 14,968 行です。UI、DB/schema、plan/fact、計算・レポート、storage/backup、公式帳票、ユーザーデータは変更されていません。Issues #164/#290/#556 は OPEN のままです。
+> **リリース状態 — 2026-12-10:** **Stable/Latest = v10.29-r1**、正確なソースは `f91b204013de3eed8ce475dd88cfb422e39dffdf`、クリーンな名前の Stable アセットは 8 個です。**Current Test = v10.29-r8**、不変の正確なソースは `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`、8 アセット、prerelease=true。START **2007/2007 PASS**、Windows/Windows 7/macOS Intel+ARM SUCCESS、Defender/整合性 PASS、publisher #48566023401 / run #158 SUCCESS。r8 は動作を変えない Issue #290 の小さなステップで、`schedule_audit_day_status_text` を `main.py` から `src/taxo/schedule_audit_values.py` へ分離しました。`main.py` は 14,968 → 14,957 行です。UI、DB/schema、plan/fact、計算とレポート、storage/backup、公式帳票、ユーザーデータは変更していません。Issues #164/#290/#556 は OPEN のままです。
 <!-- TAXO_RELEASE_STATE_END -->
 
 

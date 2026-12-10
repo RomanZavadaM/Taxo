@@ -1,10 +1,19 @@
 # Taxo — стан продукту
 
-**Актуально 09.12.2026:** **Stable/Latest — v10.29-r1**, exact source `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 8 assets, prerelease=false, GitHub Latest. **Current Test — v10.29-r7**, exact source `37746c603665ba10be3bd238f595f7d832c35753`, 8 assets, prerelease=true; START **1999/1999 PASS** + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; publisher #48409222176 / run #157 SUCCESS. Previous Stable / rollback — **v10.28-r3**.
+**Актуально 10.12.2026:** **Stable/Latest — v10.29-r1**, exact source `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 8 assets, prerelease=false, GitHub Latest. **Current Test — v10.29-r8**, exact source `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`, 8 assets, prerelease=true; START **2007/2007 PASS** + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; publisher #48566023401 / run #158 SUCCESS. Previous Stable / rollback — **v10.28-r3**.
 
 > **Stable assets:**** після release-maintenance опубліковані файли 10.29-r1 мають чисті назви без `candidate`; version/tag/exact product source незмінні, 7 ZIP/EXE assets не перебудовувались і зберегли ID/SHA-256, checksum-маніфест оновлено під нові filenames.
 
-## 10.29-r7 — Current Test / UI-input values architecture extraction
+## 10.29-r8 — Current Test / schedule-audit values architecture extraction
+- Issue #290 bounded behavior-preserving slice.
+- `schedule_audit_day_status_text` moved to `src/taxo/schedule_audit_values.py`.
+- `main.py` 14 968 → **14 957** lines; historical `main.schedule_audit_day_status_text` remains available via import/re-export.
+- START **2007/2007 PASS**; Windows/Win7/macOS Intel+ARM + Defender/integrity PASS.
+- Exact product source `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`; 8 assets; publisher #48566023401 / run #158 SUCCESS.
+- No UI/business behavior, DB/schema, plan/fact, calculations/report behavior, storage/backup, official-output or user-data change.
+- #290 remains OPEN; #164/#556 remain separate and OPEN.
+
+## Historical Test 10.29-r7 — UI-input values architecture extraction
 - Issue #290 bounded behavior-preserving slice.
 - `_extract_date_from_ui`, `_apply_date_to_ui`, `ctrl_shortcut_action` moved to `src/taxo/ui_input_values.py`.
 - `main.py` 15 004 → **14 968** lines; old `main.<name>` call paths preserved via import/re-export.
