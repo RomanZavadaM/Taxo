@@ -18,6 +18,27 @@
 
 Después de actualizar compruebe inicio, workspace, rol, documento de vehículo, día de parte, catálogo y backup/restore.
 
+## Windows Defender / SmartScreen
+
+Descargue las compilaciones listas solo desde el release Stable oficial y verifique SHA-256 con `SHA256SUMS_v10_29_r8.txt`. No desactive Defender ni SmartScreen globalmente. Si Windows bloquea o pone un archivo en cuarentena, verifique primero el checksum y revise **Seguridad de Windows → Historial de protección**. Omita una advertencia de SmartScreen solo para un archivo verificado del release oficial; si SHA-256 no coincide, no lo ejecute.
+
+## macOS bloquea la aplicación
+
+Extraiga completamente el ZIP. Si Gatekeeper bloquea `Taxo.app`, verifique que el paquete proceda del release Stable oficial y que el checksum coincida; después use **Control-clic → Abrir** o **Ajustes del Sistema → Privacidad y seguridad → Abrir igualmente**. No desactive globalmente la seguridad de macOS.
+
+## Se movió la carpeta portable o parecen faltar datos
+
+Mover la carpeta del programa no debe mover ni borrar el workspace, que se guarda por separado. Si después del traslado aparece una base vacía, no vuelva a introducir datos: compruebe primero el workspace seleccionado. Para trasladar datos a otro equipo use **Copia completa / traslado**.
+
+## El backup no abre o falla el restore
+
+No extraiga manualmente un backup sobre un workspace activo ni sustituya archivos SQLite individuales. Restaure desde Taxo a una carpeta nueva/vacía. Si el archivo está dañado, falla la integridad o falta un archivo gestionado necesario, deténgase y use otra copia verificada; Taxo informa estas pérdidas en lugar de ocultarlas.
+
+## Logs y datos seguros para diagnóstico
+
+Los logs técnicos están en la carpeta `Logs` del workspace; revise también `Taxo_errors.log` cuando haya un error. Normalmente bastan la versión de Taxo, SO/arquitectura, pasos exactos, texto/captura del error y el log correspondiente. No publique la base SQLite de trabajo, escaneos ni documentos personales en un issue público.
+
+
 ## Stable 10.29-r8 — actualización
 
 - Stable/Latest es **v10.29-r8**, fuente exacta `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`, con 8 assets canónicos.
