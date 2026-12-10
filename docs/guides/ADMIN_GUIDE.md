@@ -1,4 +1,4 @@
-# Адміністрування, робоче сховище і резервні копії — Taxo Stable 10.29-r1
+# Адміністрування, робоче сховище і резервні копії — Taxo Stable 10.29-r8
 
 <!-- TAXO_RELEASE_STATE_START -->
 > **Стан релізів — 10.12.2026:** **Stable/Latest = v10.29-r8**, exact immutable source `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`, 8 clean Stable assets, prerelease=false, GitHub Latest. **Previous Stable / rollback = v10.29-r1**. Новішого Current Test зараз немає. Stable promotion publisher #48631111429 / run #159 — SUCCESS; tag і product source не пересувались, продукт не перебудовувався. Exact-source START **2007/2007 PASS**, Windows/Windows 7/macOS Intel+ARM — SUCCESS, Defender/integrity — PASS. r8 — behavior-preserving крок Issue #290; UI, DB/schema, plan/fact, розрахунки/звіти, storage/backup, офіційні форми та дані користувача не змінені. Issues #164/#290/#556 лишаються OPEN.
@@ -7,7 +7,7 @@
 >
 > Runtime UI та Windows/Windows 7 installer підтримують uk/en/de/es/fr/ko/ja/zh-CN. Українська лишається канонічною мовою persisted business values; локалізація є display-only.
 
-> **Stable 10.29-r1:** користувацька логіка storage/backup цього розділу не змінювалася. Захист редагування учасників наказу, доданий у 10.27-r4, збережений; документні можливості та backup/restore без змін.
+> **Stable 10.29-r8:** користувацька логіка storage/backup цього розділу не змінювалася. Захист редагування учасників наказу, доданий у 10.27-r4, збережений; документні можливості та backup/restore без змін.
 
 
 ### r9: документи заявки також не створюють другого сховища
@@ -115,13 +115,13 @@ Taxo відокремлює програму від робочих даних. �
 
 ## Перевірка файлів релізу
 
-Завантажуйте пакети лише з [офіційного релізу](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r1). Перевіряйте SHA256 за `SHA256SUMS_v10_29_r1.txt`. Перед оновленням зробіть резервну копію робочого сховища; бази даних користувача не входять у пакет програми.
+Завантажуйте пакети лише з [офіційного релізу](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r8). Перевіряйте SHA256 за `SHA256SUMS_v10_29_r8.txt`. Перед оновленням зробіть резервну копію робочого сховища; бази даних користувача не входять у пакет програми.
 
 
 
-## Stable 10.29-r1 — що важливо після оновлення
+## Stable 10.29-r8 — що важливо після оновлення
 
-- Stable/Latest — **v10.29-r1**, exact product source `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 8 canonical assets.
+- Stable/Latest — **v10.29-r8**, exact product source `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`, 8 canonical assets.
 - Повернуто прямі **«Табель обліку» / «Графіки» / «Звіти»**; внутрішні **Працівники → Реєстр / Планування / Табель / Звіти** лишаються додатковим шляхом.
-- Опубліковані Stable-пакети мають чисті назви `Taxo_v10_29_r1_...` без службового `candidate`. 7 ZIP/EXE/START assets не перебудовувались і зберегли asset ID/SHA-256; checksum-маніфест оновлено тільки через нові filenames.
+- Опубліковані Stable-пакети мають чисті назви `Taxo_v10_29_r8_...` без службового `candidate`. 7 ZIP/EXE/START assets не перебудовувались і зберегли asset ID/SHA-256; checksum-маніфест оновлено тільки через нові filenames.
 - Дані workspace не входять у release. Перед оновленням зробіть backup; міграція даних для 10.29-r1 не потрібна.
