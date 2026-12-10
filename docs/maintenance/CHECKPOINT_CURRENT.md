@@ -21,4 +21,7 @@
 - Drive checkpoint: `63_CURRENT_DOCS_2026-12-10_10.29-r8_STABLE` / `1n-bXQLsord8s4dSuKDmwb9HLCCdOaKWM`; exactly 10 standard documents; historical #62 unchanged.
 - First and repeated full source-vs-Drive read-backs: **10/10 exact PASS**.
 - Repeated counts: profile 615/615; HANDOFF 23/23; PROJECT_STATE 551/551; WORKLOG 2604/2604; CHECKPOINT 22/22; RELEASE_INDEX 127/127; PRODUCT_STATUS 326/326; START 89/89; README 288/288; storage/AI 274/274.
-- This public marker closes Stable recovery. After merge, same-folder refresh and final 10/10 read-back are evidence only.
+- Final live-document audit PR #942 merged as `33ada15db21cfeaa43a964f3e4bee4d42294d7b5`; 92 living README/docs/guides files aligned across UA/EN/DE/ES/FR/KO/JA/zh-CN; docs-only validation #48643128137 SUCCESS.
+- Follow-up PR #943 merged as `a8210ab2bdbb31c320f319d253a1c41fa168b669`; 64 guide files aligned on the r8 no-migration note; docs-only validation #48644148467 SUCCESS.
+- PR #941 closed without merge; no new product revision entered `main`.
+- Stable recovery remains CLOSED / COMPLETE. Existing Drive #63 receives one evidence-only final mirror/read-back from these final sources; this does not reopen recovery.
