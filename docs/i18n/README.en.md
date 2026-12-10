@@ -10,12 +10,12 @@ Taxo is a desktop system for transport companies: staff and vehicles, schedules 
 
 ## Current status
 
-**Stable / Latest:** [Taxo 10.29-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r1), exact product source `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 8 assets, prerelease=false, GitHub Latest.
+**Stable / Latest:** [Taxo 10.29-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r8), exact immutable product source `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`, 8 clean Stable assets, prerelease=false, GitHub Latest.
 
-**Current Test:** [Taxo 10.29-r7](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r7), exact source `37746c603665ba10be3bd238f595f7d832c35753`, 8 assets, prerelease=true; START 1999/1999 and all platform/security checks PASS; publisher #48409222176 / run #157 SUCCESS.
+**Current Test:** there is no newer Current Test; r8 is already Stable/Latest.
 
 
-**Previous Stable / rollback:** v10.28-r3 remains immutable.
+**Previous Stable / rollback:** [Taxo 10.29-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r1).
 
 ## What 10.28-r6 changes
 
@@ -68,9 +68,9 @@ Taxo 10.28-r6 provides the application interface in **Ukrainian, English, German
 
 Ukrainian remains the canonical language of persisted business values. Localization is display-only: it does not rewrite SQLite values, plan/fact data or user files. The Windows and Windows 7 installers support the same eight languages. Current user and administrator documentation is maintained in all project languages.
 
-## Downloads — Stable 10.29-r1
+## Downloads — Stable 10.29-r8
 
-[START ZIP](https://github.com/RomanZavadaM/Taxo/releases/download/v10.29-r1/Taxo_v10_29_r1_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.28-r3/SHA256SUMS_v10_29_r1.txt) · [Full release](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r1)
+[START ZIP](https://github.com/RomanZavadaM/Taxo/releases/download/v10.29-r8/Taxo_v10_29_r8_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.29-r8/SHA256SUMS_v10_29_r8.txt) · [Full release](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r8)
 
 ## Data and documentation
 
