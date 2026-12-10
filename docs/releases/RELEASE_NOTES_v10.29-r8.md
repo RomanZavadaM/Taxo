@@ -1,29 +1,31 @@
-# Taxo 10.29-r8 — Current Test candidate
+# Taxo 10.29-r8 — helper статусу аудиту дня поза main.py
 
-## Межа зміни
+10.29-r8 — вузький технічний крок Issue #290 без зміни поведінки користувача.
 
-10.29-r8 продовжує Issue #290 одним вузьким behavior-preserving кроком:
+## Що зроблено
 
 - `schedule_audit_day_status_text` винесено з `main.py` до `src/taxo/schedule_audit_values.py`;
 - історичний доступ `main.schedule_audit_day_status_text` збережено через import/re-export;
-- `main.py` зменшено з 14 968 до **14 957** рядків;
-- додано окремий regression/ownership guard для нового чистого модуля.
+- `main.py` зменшено з **14 968** до **14 957** рядків;
+- додано окремий regression/ownership guard для нового малого модуля.
 
-## Що не змінено
+## Що НЕ змінюється
 
-- UI/layout/navigation;
-- DB/schema;
-- plan/fact та часові розрахунки;
-- зміст звітів;
-- storage/backup;
-- офіційні форми;
-- дані користувача.
+Не змінюються UI/layout/navigation, DB/schema, plan/fact і часові розрахунки, зміст звітів, storage/backup, офіційні форми та дані користувача.
 
-## Candidate boundary
+## Повна перевірка кандидатної збірки
 
-- `APP_VERSION`, `VERSION.txt`, `START.bat` = **10.29-r8**;
-- `.release/full-current` навмисно лишається **10.29-r7** до окремої release-finalization перевірки;
-- `.release/stable-current` лишається **10.29-r1**;
-- Stable/Latest лишається **v10.29-r1**.
+Після синхронізації лише підтверджених старих перевірок номера версії exact candidate head `779d481dfe57c15a699a0cbd6053dc63e662b199` пройшов:
 
-Release/publisher evidence буде дописано лише після повного candidate → finalization → exact-source → publisher циклу.
+- START #48558853897 — **2006/2006 PASS**;
+- Windows #48558853935 — regression/build/Portable/installer **SUCCESS**, Microsoft Defender та post-scan integrity **PASS**;
+- Windows 7 #48558853892 — regression/build/Portable/installer **SUCCESS**, Microsoft Defender та post-scan integrity **PASS**;
+- macOS #48558853877 — Intel x86_64 та ARM64 **SUCCESS**.
+
+У candidate gate `.release/full-current` навмисно залишався **10.29-r7**, а `.release/stable-current` — **10.29-r1**.
+
+## Завершення тестової версії
+
+На цьому етапі внутрішній покажчик поточної тестової версії переходить з **10.29-r7** на **10.29-r8**. Стабільна версія залишається **10.29-r1**.
+
+Після інтеграції цього кроку той самий код має ще раз пройти повну exact-source перевірку START + Windows + Windows 7 + macOS Intel/ARM і обов'язкові security/integrity gates перед фактичною публікацією Current Test.
