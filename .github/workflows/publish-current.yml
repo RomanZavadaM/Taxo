@@ -1,7 +1,7 @@
-# Test publish trigger: Taxo 10.29-r7 exact product source 37746c603665ba10be3bd238f595f7d832c35753; full package; exact-source gate green.
+# Test publish trigger: Taxo 10.29-r8 exact product source 7b0138dd6fa384024a6400bba85aa05b76d5ecc0; full package; exact-source gate green.
 name: Publish current Taxo release
-# Publisher trigger: 2026-12-09; exact-source Windows, Windows 7, macOS Intel+ARM and START checks are green.
-# Exact issued source: Taxo 10.29-r7 37746c603665ba10be3bd238f595f7d832c35753; full Current Test package.
+# Publisher trigger: 2026-12-10; exact-source Windows, Windows 7, macOS Intel+ARM and START checks are green.
+# Exact issued source: Taxo 10.29-r8 7b0138dd6fa384024a6400bba85aa05b76d5ecc0; full Current Test package.
 # Stable promotion: Taxo 10.29-r1 exact product source f91b204013de3eed8ce475dd88cfb422e39dffdf; reuse existing 8 verified assets; no rebuild/tag move.
 
 on:
