@@ -55,7 +55,7 @@ class CatalogPaperScanIndicatorR9Tests(unittest.TestCase):
 
     def test_r9_identity(self):
         root = Path(__file__).resolve().parents[1]
-        self.assertEqual((root / "VERSION.txt").read_text("utf-8"), "Version: 10.29-r7\n")
+        self.assertEqual((root / "VERSION.txt").read_text("utf-8"), "Version: 10.29-r8\n")
         self.assertIn('APP_VERSION = "10.29-r7"', (root / "main.py").read_text("utf-8"))
         self.assertIn("Taxo 10.29-r7", (root / "START.bat").read_text("utf-8"))
 
