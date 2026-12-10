@@ -1,7 +1,7 @@
 # Documentation Taxo — Français
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **État de la version — 10.12.2026 :** **Stable/Latest = v10.29-r8**, source exacte immuable `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`, 8 assets Stable aux noms propres, prerelease=false, GitHub Latest. **Stable précédent / rollback = v10.29-r1**. Il n’existe actuellement aucun Current Test plus récent. Publisher de promotion Stable #48631111429 / exécution #159 SUCCESS ; le tag et la source produit n’ont pas été déplacés et le produit n’a pas été recompilé. START exact-source **2007/2007 PASS**, Windows/Windows 7/macOS Intel+ARM SUCCESS, Defender/intégrité PASS. r8 est une étape Issue #290 sans changement de comportement ; UI, DB/schéma, plan/réel, calculs/rapports, stockage/sauvegarde, formulaires officiels et données utilisateur sont inchangés. Issues #164/#290/#556 restent OPEN.
+- **Stable / Latest :** **10.29-r8**, source exacte immuable `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`, 8 assets Stable aux noms propres, prerelease=false, GitHub Latest ; promotion Stable #48631111429 / exécution #159 SUCCESS.
 <!-- TAXO_RELEASE_STATE_END -->
 
 Cet arbre contient la documentation actuelle de Taxo en français. L’ukrainien reste la langue canonique des données métier ; la localisation ne modifie que l’affichage.
@@ -11,11 +11,11 @@ Cet arbre contient la documentation actuelle de Taxo en français. L’ukrainien
 - r3 est une tranche uniquement architecturale de l’Issue #290 : les helpers de planification de route/temps ont été déplacés vers `src/taxo/route_schedule.py` ; `main.py` 15 580 → 15 473 ; comportement, DB/schéma et stockage inchangés.
 
 ## État actuel de la version
-- **Stable / Latest :** **10.29-r1**, source exacte `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 8 assets inchangés, prerelease=false, GitHub Latest ; promotion Stable #47826029577 SUCCESS.
-- **Stable précédent / rollback :** 10.28-r3.
+- **Stable / Latest :** **10.29-r8**, source exacte immuable `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`, 8 assets Stable aux noms propres, prerelease=false, GitHub Latest ; promotion Stable #48631111429 / exécution #159 SUCCESS.
+- **Stable précédent / rollback :** 10.29-r1.
 - r1 retire l’identifiant interne du snapshot du nom proposé du DOCX préparé et utilise un horodatage lisible + la révision.
 - Issue #164 reste ouverte ; Issue #556 reste ouverte pour la validation manuelle DPI/navigation.
-- Test précédent : 10.28-r2.
+- **Current Test :** aucune version de test plus récente que Stable 10.29-r8.
 ## Guides
 - [Démarrage rapide](guides/QUICK_START.md)
 - [Manuel utilisateur](guides/USER_MANUAL.md)

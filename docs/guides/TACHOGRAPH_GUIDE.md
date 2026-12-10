@@ -1,10 +1,10 @@
-# Робота з тахографом — Taxo Stable 10.29-r1
+# Робота з тахографом — Taxo Stable 10.29-r8
 
 <!-- TAXO_RELEASE_STATE_START -->
 > **Стан релізів — 10.12.2026:** **Stable/Latest = v10.29-r8**, exact immutable source `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`, 8 clean Stable assets, prerelease=false, GitHub Latest. **Previous Stable / rollback = v10.29-r1**. Новішого Current Test зараз немає. Stable promotion publisher #48631111429 / run #159 — SUCCESS; tag і product source не пересувались, продукт не перебудовувався. Exact-source START **2007/2007 PASS**, Windows/Windows 7/macOS Intel+ARM — SUCCESS, Defender/integrity — PASS. r8 — behavior-preserving крок Issue #290; UI, DB/schema, plan/fact, розрахунки/звіти, storage/backup, офіційні форми та дані користувача не змінені. Issues #164/#290/#556 лишаються OPEN.
 <!-- TAXO_RELEASE_STATE_END -->
 
-> **Stable 10.29-r1:** тахографічна логіка не змінювалася; r4 стосується лише захисту редагування учасника наказу.
+> **Stable 10.29-r8:** тахографічна логіка не змінювалася; r4 стосується лише захисту редагування учасника наказу.
 
 > **10.26-r8:** r8 не змінює роботу тахографа. Функція, додана в 10.26-r7, лишається чинною: тахографічні скани тепер також видно в єдиному каталозі «Документи». Каталог не копіює scan: він читає `Data/TachographScans` за stable `discs.id`. «Відкрити вибране» відкриває файл, а «Перейти до джерела» відкриває цей exact запис у вкладці «Тахограф» без запуску автоматичного розпізнавання. Для повної резервної копії scan bytes має бути ввімкнена штатна опція тахографічних сканів.
 
@@ -58,9 +58,9 @@
 
 У випуску 10.18-r3 алгоритми розпізнавання та робочі дані тахокарт не змінювалися. Розпізнані інтервали як і раніше потребують ручної перевірки. Перед оновленням збережіть резервну копію.
 
-## Stable 10.29-r1 — що важливо після оновлення
+## Stable 10.29-r8 — що важливо після оновлення
 
-- Stable/Latest — **v10.29-r1**, exact product source `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 8 canonical assets.
+- Stable/Latest — **v10.29-r8**, exact product source `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`, 8 canonical assets.
 - Повернуто прямі **«Табель обліку» / «Графіки» / «Звіти»**; внутрішні **Працівники → Реєстр / Планування / Табель / Звіти** лишаються додатковим шляхом.
-- Опубліковані Stable-пакети мають чисті назви `Taxo_v10_29_r1_...` без службового `candidate`. 7 ZIP/EXE/START assets не перебудовувались і зберегли asset ID/SHA-256; checksum-маніфест оновлено тільки через нові filenames.
+- Опубліковані Stable-пакети мають чисті назви `Taxo_v10_29_r8_...` без службового `candidate`. 7 ZIP/EXE/START assets не перебудовувались і зберегли asset ID/SHA-256; checksum-маніфест оновлено тільки через нові filenames.
 - Дані workspace не входять у release. Перед оновленням зробіть backup; міграція даних для 10.29-r1 не потрібна.

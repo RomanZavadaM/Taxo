@@ -10,12 +10,12 @@ Taxo는 운송 사업자를 위한 데스크톱 시스템입니다. 직원과 �
 
 ## 현재 상태
 
-**Stable / Latest:** [Taxo 10.29-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r1), exact product source `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 8 assets, prerelease=false, GitHub Latest.
+**Stable / Latest:** [Taxo 10.29-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r8), 변경 불가한 정확한 제품 소스 `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`, 이름이 정리된 Stable 자산 8개, prerelease=false, GitHub Latest.
 
-**Current Test:** [Taxo 10.29-r7](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r7), exact source `37746c603665ba10be3bd238f595f7d832c35753`, 8 assets, prerelease=true. START 1999/1999 및 모든 플랫폼/보안 검사 PASS, publisher #48409222176 / run #157 SUCCESS.
+**Current Test:** 더 새로운 Current Test는 없으며 r8이 이미 Stable/Latest입니다.
 
 
-**이전 Stable / rollback:** v10.28-r3는 immutable 상태로 유지됩니다.
+**Previous Stable / rollback:** [Taxo 10.29-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r1).
 
 ## 10.28-r6 변경 사항
 
@@ -74,7 +74,7 @@ Taxo 10.27-r4는 애플리케이션 UI를 **우크라이나어, 영어, 독일�
 
 ## 다운로드 — Stable 10.28-r3
 
-[START ZIP](https://github.com/RomanZavadaM/Taxo/releases/download/v10.29-r1/Taxo_v10_29_r1_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.28-r3/SHA256SUMS_v10_29_r1.txt) · [전체 릴리스](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r1)
+[START ZIP](https://github.com/RomanZavadaM/Taxo/releases/download/v10.29-r8/Taxo_v10_29_r8_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.29-r8/SHA256SUMS_v10_29_r8.txt) · [전체 릴리스](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r8)
 
 ## 데이터와 문서
 

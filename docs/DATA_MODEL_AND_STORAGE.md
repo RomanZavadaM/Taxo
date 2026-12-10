@@ -1,10 +1,10 @@
 # Дані, зберігання та резервування — Taxo 10.x
 
-**Актуально 03.12.2026:** Stable/Latest — **10.27-r4**, exact product source `10ee33ff66d8f79757ab40291ea7f709951421bb`, 8 unchanged assets, prerelease=false, GitHub Latest; exact-source START 1876/1876 + Windows/Win7/macOS + Defender/integrity PASS; promotion publisher #47096686322 SUCCESS. Окремого новішого Current Test немає; наступна вільна ревізія — **10.27-r5**.
+**Актуально 10.12.2026:** Stable/Latest — **10.29-r8**, exact immutable product source `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`, 8 clean Stable assets, prerelease=false, GitHub Latest; exact-source START 2007/2007 + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; Stable publisher #48631111429 / run #159 SUCCESS. Previous Stable / rollback — **10.29-r1**; новішого Current Test немає. r8 не змінює data/storage contract.
 
-## Stable 10.27-r4: storage contract unchanged
+## Stable 10.29-r8: storage contract unchanged
 
-r4 не змінює storage contract: виправлення стосується тільки захисту редагування учасника наказу при зміні active order. Схема БД, каталоги workspace, backup/restore, ownership документів і правила цілісності **не змінюються**. Попередні architecture-only r10/r1/r2 slices збережені. Issue #289 завершений після fresh inventory; source families r5–r9 лишаються чинними.
+Stable 10.29-r8 не змінює storage contract: її власний крок є behavior-preserving architecture extraction. Схема БД, каталоги workspace, backup/restore, ownership документів і правила цілісності **не змінюються**. Захист stale-редагування учасника наказу з 10.27-r4, усі подальші source families та architecture-only slices збережені. Issue #289 завершений після fresh inventory.
 
 ## Previous Test 10.26-r9: документи exact заявки СТОІР
 
@@ -106,7 +106,7 @@ UI має окрему дію **«Перейти до джерела»**. Вон
 Робочі бази, скани та документи з персональними даними не входять до GitHub-репозиторію та не повинні прикріплюватися до відкритих issues. Релізні пакети перевіряються на відсутність SQLite-баз користувача.
 
 
-## Сховище документів (актуально для Stable 10.27-r4; базова реалізація успадкована з 10.23-r1/10.24-r3)
+## Сховище документів (актуально для Stable 10.29-r8; базова реалізація успадкована з 10.23-r1/10.24-r3)
 
 Готові контрольовані редакції, скани, історія заміни/прибирання, позначка паперового підпису та логічні папки зберігаються у робочому сховищі; повне резервування і відновлення зберігає їхні зв'язки. Логічна папка не створює фізичної копії документа. Не відновлюйте поверх неперевіреного робочого сховища.
 

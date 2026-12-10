@@ -2,7 +2,7 @@
 
 **Актуально 10.12.2026:** **Stable/Latest — v10.29-r8**, exact source `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`, 8 clean Stable assets, prerelease=false, GitHub Latest; Stable publisher #48631111429 / run #159 SUCCESS. **Previous Stable / rollback — v10.29-r1**. Новішого Current Test немає.
 
-> **Stable assets:**** після release-maintenance опубліковані файли 10.29-r1 мають чисті назви без `candidate`; version/tag/exact product source незмінні, 7 ZIP/EXE assets не перебудовувались і зберегли ID/SHA-256, checksum-маніфест оновлено під нові filenames.
+> **Stable assets:** після promotion опубліковані файли 10.29-r8 мають чисті назви без `candidate`; tag/exact product source незмінні, 7 package assets не перебудовувались і зберегли ID/SHA-256, checksum-маніфест оновлено лише під нові filenames.
 
 ## 10.29-r8 — Stable / Latest / schedule-audit values architecture extraction
 - Issue #290 bounded behavior-preserving slice.
@@ -71,7 +71,7 @@
 - No UI/business behavior, DB/schema, plan/fact, report content, storage/backup or official-output change.
 - #290 remains OPEN; #164/#556 remain separate and OPEN.
 
-## 10.29-r1 — Stable / відновлення основної навігації
+## 10.29-r1 — Historical Stable / відновлення основної навігації
 - Owner-reported regression from r6/r7 repaired.
 - Direct **Табель обліку / Графіки / Звіти** restored in the main sidebar.
 - Personnel **Реєстр / Планування / Табель / Звіти** remains available as an additional route.
@@ -143,17 +143,14 @@
 - Stable/Latest лишається v10.28-r3; r4 — Test prerelease.
 
 ## Версії
-- **Stable / Latest:** [v10.29-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r1)
-- exact immutable product source: `f91b204013de3eed8ce475dd88cfb422e39dffdf`
-- 8 canonical assets; Stable filenames очищені від службового `candidate`
-- 7 ZIP/EXE assets зберегли ті самі asset ID і SHA-256; перебудови не було
-- `SHA256SUMS_v10_29_r1.txt` оновлений тільки через зміну filenames
-- exact-source START **1949/1949 PASS**
+- **Stable / Latest:** [v10.29-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r8)
+- exact immutable product source: `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`
+- 8 clean Stable assets; prerelease=false; GitHub Latest
+- exact-source START **2007/2007 PASS**
 - Windows / Windows 7 / macOS Intel+ARM — SUCCESS; Defender/integrity — PASS
-- **Previous Stable / rollback:** [v10.28-r3](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r3)
-- **Current Test:** [v10.29-r2](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r2)
-- Current Test exact source: `a91e96f5ebac7c792f7358156914079babd7a669`; 8 assets; prerelease=true; publisher #48036247867 SUCCESS.
-
+- Stable promotion publisher #48631111429 / run #159 — SUCCESS
+- **Previous Stable / rollback:** [v10.29-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r1)
+- **Current Test:** новішої тестової ревізії немає; r8 уже Stable/Latest.
 ## Поточний функціональний стан
 
 ### Архітектура route schedule — 10.28-r3
