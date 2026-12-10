@@ -39,7 +39,7 @@ class WorklogSegmentsArchitectureR9Tests(unittest.TestCase):
         )
         self.assertEqual(
             (ROOT / ".release" / "stable-current").read_text("utf-8"),
-            "10.29-r1\n",
+            "10.29-r8\n",
         )
 
     def test_main_reexports_exact_extracted_helpers(self):
