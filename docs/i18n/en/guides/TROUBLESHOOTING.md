@@ -30,4 +30,4 @@ Verify startup, workspace, one employee/role, one vehicle document, one timeshee
 - Stable/Latest is **v10.29-r8**, exact product source `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`, with 8 canonical assets.
 - Direct **Timesheet / Schedules / Reports** entries are restored; **Employees → Registry / Planning / Timesheet / Reports** remains available as an additional route.
 - Published Stable packages use clean `Taxo_v10_29_r8_...` names without the internal `candidate` marker. The 7 ZIP/EXE/START assets were not rebuilt and keep the same asset IDs/SHA-256; only the checksum manifest was refreshed for the new filenames.
-- Workspace data stays outside the release. Make a backup before upgrading; 10.29-r1 requires no data migration.
+- Workspace data stays outside the release. Make a backup before upgrading; 10.29-r8 requires no data migration.
