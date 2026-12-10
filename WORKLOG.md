@@ -3261,3 +3261,13 @@
 - Stable/Latest remains `v10.29-r1`; no Stable promotion.
 - Multilingual living-document sync started for exactly 105 files across UA/EN/DE/ES/FR/KO/JA/zh-CN.
 - Recovery #62 remains IN PROGRESS until separate Drive checkpoint, full 10/10 exact read-backs, private TAXO_PROFILE refresh and public CLOSED marker are complete.
+
+## 10.12.2026 — Recovery 10.29-r8 TEST public close marker
+- Public multilingual docs were synchronized in exactly 105 living Markdown files across UA / EN / DE / ES / FR / KO / JA / zh-CN and merged as `b5e9d36815ce3448a0d2ef194c9b6a8e5e6a2701`; docs validation #48601145252 SUCCESS.
+- Created separate Drive checkpoint #62: `62_CURRENT_DOCS_2026-12-10_10.29-r8_TEST` / `1fgwniOwr8AgFfc9FZ8SSwR32clGWN95g`; historical #61 was not modified.
+- #62 contains exactly 10 standard recovery documents.
+- First full source-vs-Drive read-back: **10/10 exact PASS**.
+- Private TAXO_PROFILE recorded first-pass evidence, was refreshed in the same #62, and matched exact **573/573**.
+- Repeated full source-vs-Drive read-back passed **10/10 exact** with counts: profile 573/573; HANDOFF 23/23; PROJECT_STATE 541/541; WORKLOG 2587/2587; CHECKPOINT 18/18; RELEASE_INDEX 127/127; PRODUCT_STATUS 326/326; START 89/89; README 296/296; storage/AI 274/274.
+- Recovery `10.29-r8 TEST` is **CLOSED / COMPLETE** at this public marker. Post-marker same-folder refresh and final 10/10 read-back are evidence only and do not reopen recovery.
+- Stable/Latest remains v10.29-r1; Current Test remains v10.29-r8; no Stable promotion.
