@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Stable 10.29-r1 release-asset naming maintenance guard."""
+"""Current Stable release-asset naming maintenance guard."""
 from pathlib import Path
 import unittest
 
@@ -9,7 +9,7 @@ README = (ROOT / "README.md").read_text("utf-8")
 
 
 class StableAssetNamingMaintenanceTests(unittest.TestCase):
-    def test_stable_marker_remains_r1_while_full_current_advances(self):
+    def test_stable_and_full_markers_match_current_r8(self):
         self.assertEqual((ROOT / ".release" / "stable-current").read_text("utf-8"), "10.29-r8\n")
         self.assertEqual((ROOT / ".release" / "full-current").read_text("utf-8"), "10.29-r8\n")
 
@@ -33,15 +33,15 @@ class StableAssetNamingMaintenanceTests(unittest.TestCase):
         self.assertIn('gh release upload "${tag}" "${expected}"', WORKFLOW)
 
     def test_current_stable_download_links_are_clean(self):
-        self.assertNotIn("Taxo_v10_29_candidate_r1_", README)
+        self.assertNotIn("Taxo_v10_29_candidate_r8_", README)
         for name in (
-            "Taxo_v10_29_r1_Setup_Windows_x64.exe",
-            "Taxo_v10_29_r1_Windows_x64_Portable.zip",
-            "Taxo_v10_29_r1_Setup_Windows7_x64.exe",
-            "Taxo_v10_29_r1_Windows7_x64_Portable.zip",
-            "Taxo_v10_29_r1_macOS_arm64_Portable.zip",
-            "Taxo_v10_29_r1_macOS_x86_64_Portable.zip",
-            "Taxo_v10_29_r1_START.zip",
+            "Taxo_v10_29_r8_Setup_Windows_x64.exe",
+            "Taxo_v10_29_r8_Windows_x64_Portable.zip",
+            "Taxo_v10_29_r8_Setup_Windows7_x64.exe",
+            "Taxo_v10_29_r8_Windows7_x64_Portable.zip",
+            "Taxo_v10_29_r8_macOS_arm64_Portable.zip",
+            "Taxo_v10_29_r8_macOS_x86_64_Portable.zip",
+            "Taxo_v10_29_r8_START.zip",
         ):
             self.assertIn(name, README)
 
