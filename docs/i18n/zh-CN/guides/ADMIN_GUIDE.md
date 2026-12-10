@@ -21,4 +21,4 @@
 - Stable/Latest 为 **v10.29-r8**，exact product source 为 `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`，共有 8 个 canonical assets。
 - 已恢复顶层直接入口 **工时表 / 排班 / 报表**；**员工 → 登记 / 计划 / 工时表 / 报表**继续作为附加路径保留。
 - 已发布的 Stable 软件包使用不含内部 `candidate` 标记的 `Taxo_v10_29_r8_...` 清晰名称。7 个 ZIP/EXE/START asset 未重新构建并保留相同 asset ID/SHA-256；仅 checksum manifest 按新文件名更新。
-- Workspace 数据不包含在 release 中。更新前请创建 backup；10.29-r1 不需要数据迁移。
+- Workspace 数据不包含在 release 中。更新前请创建 backup；10.29-r8 不需要数据迁移。
