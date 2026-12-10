@@ -1,4 +1,4 @@
-# Stable promotion trigger: Taxo 10.29-r8 exact product source 7b0138dd6fa384024a6400bba85aa05b76d5ecc0; reuse existing 8 verified assets.
+# Stable description refresh trigger: Taxo 10.29-r8 exact product source 7b0138dd6fa384024a6400bba85aa05b76d5ecc0; reuse existing Stable release/assets; refresh body from final release notes.
 name: Publish current Taxo release
 # Stable promotion trigger date: 2026-12-10; exact-source Windows, Windows 7, macOS Intel+ARM and START checks are green.
 # Exact issued source: Taxo 10.29-r8 7b0138dd6fa384024a6400bba85aa05b76d5ecc0; immutable release already published.
