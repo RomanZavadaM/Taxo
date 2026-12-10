@@ -1,6 +1,6 @@
 # Maintenance / контрольні матеріали Taxo
 
-- **10.29-r8 architecture / Issue #290:** `schedule_audit_day_status_text` → `src/taxo/schedule_audit_values.py`; `main.py` 14 968 → 14 957; Current Test r8; 2007/2007 + full platform/security gate PASS; exact source `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`; publisher #48566023401 SUCCESS; no UI/DB/storage/forms behavior change.
+- **10.29-r8 Stable / Issue #290:** `schedule_audit_day_status_text` → `src/taxo/schedule_audit_values.py`; `main.py` 14 968 → 14 957; Stable/Latest r8; 2007/2007 + full platform/security gate PASS; exact source `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`; Current Test publisher #48566023401; Stable publisher #48631111429; no rebuild/tag move; no UI/DB/storage/forms behavior change.
 
 - **10.29-r7 architecture / Issue #290:** UI-input helpers → `src/taxo/ui_input_values.py`; `main.py` 15 004 → 14 968; Current Test r7; 1999/1999 + full platform/security gate PASS; exact source `37746c603665ba10be3bd238f595f7d832c35753`; publisher #48409222176 SUCCESS; no UI/DB/storage/forms behavior change.
 
@@ -31,13 +31,12 @@
 
 ## Актуальний стан
 
-- **Current Test:** [10.29-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r8), exact source `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`, 8 assets, prerelease=true; START 2007/2007 + platform/security PASS; publisher #48566023401 SUCCESS.
-- **Stable/Latest:** [10.29-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r1), exact source `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 8 assets, prerelease=false, GitHub Latest.
-- **Stable asset-name maintenance:** PR #890 / publisher #47853783486; clean `Taxo_v10_29_r1_...` filenames, 7 package assets unchanged by ID/SHA-256, checksum manifest regenerated only for filename entries.
-- **Promotion:** PR #829 → `628720b4567133e53ea97a3f184a0cf1fbc8c617`; publisher #47406626938 SUCCESS; existing tag/product source/assets reused without rebuild.
-- **Exact product proof:** START 1912/1912 PASS; Windows/Win7/macOS Intel/ARM SUCCESS; Defender/integrity PASS.
-- **Previous Stable / rollback:** [10.28-r3](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r3).
-- **Promotion proof:** Stable publisher #47826029577 SUCCESS; same tag/source/8 assets reused, no rebuild/tag move.
+- **Stable/Latest:** [10.29-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r8), exact source `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`, 8 clean Stable assets, prerelease=false, GitHub Latest.
+- **Current Test:** новішої тестової ревізії немає.
+- **Stable promotion:** PR #937 → `e04a5c7f07bd746450c26988e7c04fb378a73ded`; publisher #48631111429 / run #159 SUCCESS; same tag/product source/assets reused, no rebuild/tag move.
+- **Exact product proof:** START 2007/2007 PASS; Windows/Win7/macOS Intel/ARM SUCCESS; Defender/integrity PASS.
+- **Previous Stable / rollback:** [10.29-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r1).
+- **Stable recovery #63:** IN PROGRESS until separate Drive checkpoint and final 10/10 exact closeout.
 
 - [Поточний стан](../../PROJECT_STATE.md)
 - [Поточна контрольна точка](CHECKPOINT_CURRENT.md)
@@ -52,7 +51,7 @@
 
 r10 виніс одометр/пробіг шляхівки у `waybill_odometer.py`; 10.27-r1 — форматування дати/часу в `waybill_datetime.py`; 10.27-r2 — helpers періоду підтвердження діяльності в `attestation_period.py`; 10.28-r3 — route schedule у `route_schedule.py`; 10.28-r4 — duration helpers у `duration_values.py`; 10.28-r9 — 12 pure worklog-segment helpers у `worklog_segments.py`; 10.28-r10 — два pure datetime interval helpers у `datetime_intervals.py`; 10.29-r2 — calendar/date helpers у `calendar_values.py`; 10.29-r3 — monthly-shift helpers у `monthly_shift_values.py`; 10.29-r4 — personnel helpers у `personnel_values.py`. 10.29-r5 додав `clock_durations.py`, r6 — `report_export_values.py`, r7 — `ui_input_values.py`, r8 — `schedule_audit_values.py`. Поточний r8 `main.py`: **14 957** рядків; compatibility збережено import/re-export.
 
-Issue #290 лишається OPEN для наступних малих behavior-preserving extraction після повного recovery. Issue #289 завершений; Stable/Latest = 10.29-r1.
+Issue #290 лишається OPEN для наступних малих behavior-preserving extraction після повного recovery. Issue #289 завершений; Stable/Latest = 10.29-r8.
 
 Історичні аудити не переписувати заднім числом; актуальний стан — у CHECKPOINT_CURRENT/PROJECT_STATE.
 

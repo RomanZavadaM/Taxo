@@ -1,15 +1,15 @@
 # Taxo — стан продукту
 
-**Актуально 10.12.2026:** **Stable/Latest — v10.29-r1**, exact source `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 8 assets, prerelease=false, GitHub Latest. **Current Test — v10.29-r8**, exact source `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`, 8 assets, prerelease=true; START **2007/2007 PASS** + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; publisher #48566023401 / run #158 SUCCESS. Previous Stable / rollback — **v10.28-r3**.
+**Актуально 10.12.2026:** **Stable/Latest — v10.29-r8**, exact source `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`, 8 clean Stable assets, prerelease=false, GitHub Latest; Stable publisher #48631111429 / run #159 SUCCESS. **Previous Stable / rollback — v10.29-r1**. Новішого Current Test немає.
 
 > **Stable assets:**** після release-maintenance опубліковані файли 10.29-r1 мають чисті назви без `candidate`; version/tag/exact product source незмінні, 7 ZIP/EXE assets не перебудовувались і зберегли ID/SHA-256, checksum-маніфест оновлено під нові filenames.
 
-## 10.29-r8 — Current Test / schedule-audit values architecture extraction
+## 10.29-r8 — Stable / Latest / schedule-audit values architecture extraction
 - Issue #290 bounded behavior-preserving slice.
 - `schedule_audit_day_status_text` moved to `src/taxo/schedule_audit_values.py`.
 - `main.py` 14 968 → **14 957** lines; historical `main.schedule_audit_day_status_text` remains available via import/re-export.
 - START **2007/2007 PASS**; Windows/Win7/macOS Intel+ARM + Defender/integrity PASS.
-- Exact product source `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`; 8 assets; publisher #48566023401 / run #158 SUCCESS.
+- Exact product source `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`; 8 clean Stable assets; Current Test publisher #48566023401 / run #158 SUCCESS; Stable promotion publisher #48631111429 / run #159 SUCCESS; no rebuild/tag move.
 - No UI/business behavior, DB/schema, plan/fact, calculations/report behavior, storage/backup, official-output or user-data change.
 - #290 remains OPEN; #164/#556 remain separate and OPEN.
 

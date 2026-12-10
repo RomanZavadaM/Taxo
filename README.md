@@ -6,42 +6,32 @@
 
 ## Поточний стан
 
-### Current Test — 10.29-r8
+### Stable / Latest — 10.29-r8
 
-**[Taxo 10.29-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r8)** — поточний **Test prerelease**.
+**[Taxo 10.29-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r8)** — поточний **Stable / Latest** випуск.
 
 - exact immutable product source: `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`;
-- 8 canonical assets; `prerelease=true`, `draft=false`;
+- 8 clean Stable assets; `prerelease=false`, `draft=false`, GitHub Latest;
 - exact-source START #48562874685 — **2007/2007 PASS**;
 - Windows #48562874825 / Windows 7 #48562874697 / macOS #48562874746 — SUCCESS;
 - Windows/Win7 Defender та post-scan integrity — PASS;
-- publisher #48566023401 / run #158 — **SUCCESS**;
-- `.release/full-current = 10.29-r8`; Stable/Latest залишається **v10.29-r1**.
+- Current Test publisher #48566023401 / run #158 — SUCCESS;
+- Stable promotion publisher #48631111429 / run #159 — **SUCCESS**;
+- tag і exact product source не пересувались, продукт не перебудовувався;
+- 7 package assets зберегли asset ID/SHA-256; checksum manifest оновлено лише під clean Stable filenames;
+- `.release/full-current = 10.29-r8`; `.release/stable-current = 10.29-r8`.
 
-### Previous Stable / rollback — 10.28-r3
+### Current Test
 
-**[Taxo 10.28-r3](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.28-r3)** — попередній Stable, затверджений 04.12.2026.
+Новішого Current Test зараз **немає**: остання повністю перевірена ревізія `10.29-r8` уже прийнята як Stable/Latest.
 
-- exact immutable product source: `18a3109524e5ca935d05e89f65baf6f9171d1747`;
-- 8 canonical assets;
-- historical Stable promotion publisher #47406626938 — SUCCESS;
-- використовується як rollback-контрольна точка після promotion 10.29-r1.
+### Previous Stable / rollback — 10.29-r1
 
-### Stable / Latest — 10.29-r1
-
-**[Taxo 10.29-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r1)** — поточний **Stable / Latest** випуск.
+**[Taxo 10.29-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r1)** — попередній Stable / rollback checkpoint.
 
 - exact immutable product source: `f91b204013de3eed8ce475dd88cfb422e39dffdf`;
-- 8 canonical assets; `prerelease=false`, GitHub Latest;
-- exact-source START #47821912050 — **1949/1949 PASS**;
-- Windows #47821911996 / Windows 7 #47821912169 / macOS #47821911955 — SUCCESS;
-- Windows/Win7 Defender та post-scan integrity — PASS;
-- publisher #47823128673 — SUCCESS;
-- набір основного меню звірено зі Stable 10.28-r3: **Працівники / Табель обліку / Графіки / Транспорт / Експлуатація / СТОІР / Кореспонденція / Маршрути / Документи / Тахограф / Звіти / Налаштування** — втрат немає;
-- Stable promotion publisher #47826029577 — **SUCCESS**; той самий tag/source/8 assets перевикористані без rebuild або tag move.
-- Previous Stable / rollback — **v10.28-r3**.
-
-r1 виправляє UI-регресію, внесену у 10.28-r6/r7: прямі верхньорівневі **«Табель обліку»**, **«Графіки»** та **«Звіти»** повернуті. Внутрішні **Працівники → Реєстр / Планування / Табель / Звіти** лишаються додатковим шляхом. Старі тести, які вимагали приховувати ці входи, розвернуто; новий regression guard вимагає їх наявності.
+- 8 clean Stable assets;
+- збережений як попередня контрольна точка повернення після promotion `10.29-r8`.
 
 ## Що змінилось у 10.29-r8
 
@@ -52,7 +42,7 @@ r1 виправляє UI-регресію, внесену у 10.28-r6/r7: пря
 - **Публікація:** exact source `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`, 8 assets, publisher #48566023401 / run #158 SUCCESS.
 - **Межа:** інтерфейс, DB/schema, plan/fact, часові розрахунки й звіти, storage/backup, офіційні форми та дані користувача не змінені.
 
-Issue #290 лишається OPEN для наступних малих кроків **після закриття recovery #62**.
+Issue #290 лишається OPEN для наступних малих кроків **після закриття Stable recovery #63**.
 
 ## Що змінилось у 10.29-r7
 
@@ -410,15 +400,15 @@ r6 зберігає read-only модель r5 для **кореспонденц�
 
 [Сторінка Test-релізу v10.26-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r8) — для перевірки документів факту ТО/ремонту у СТОІР та їх появи в єдиному read-only каталозі. Для щоденної роботи використовуйте поточний Stable/Latest 10.29-r1.
 
-## Завантаження Stable 10.29-r1
+## Завантаження Stable 10.29-r8
 
-**Windows 10/11 x64:** [інсталятор](https://github.com/RomanZavadaM/Taxo/releases/download/v10.29-r1/Taxo_v10_29_r1_Setup_Windows_x64.exe) · [portable](https://github.com/RomanZavadaM/Taxo/releases/download/v10.29-r1/Taxo_v10_29_r1_Windows_x64_Portable.zip)
+**Windows 10/11 x64:** [інсталятор](https://github.com/RomanZavadaM/Taxo/releases/download/v10.29-r8/Taxo_v10_29_r8_Setup_Windows_x64.exe) · [portable](https://github.com/RomanZavadaM/Taxo/releases/download/v10.29-r8/Taxo_v10_29_r8_Windows_x64_Portable.zip)
 
-**Windows 7 SP1 x64:** [інсталятор](https://github.com/RomanZavadaM/Taxo/releases/download/v10.29-r1/Taxo_v10_29_r1_Setup_Windows7_x64.exe) · [portable](https://github.com/RomanZavadaM/Taxo/releases/download/v10.29-r1/Taxo_v10_29_r1_Windows7_x64_Portable.zip)
+**Windows 7 SP1 x64:** [інсталятор](https://github.com/RomanZavadaM/Taxo/releases/download/v10.29-r8/Taxo_v10_29_r8_Setup_Windows7_x64.exe) · [portable](https://github.com/RomanZavadaM/Taxo/releases/download/v10.29-r8/Taxo_v10_29_r8_Windows7_x64_Portable.zip)
 
-**macOS:** [Apple Silicon](https://github.com/RomanZavadaM/Taxo/releases/download/v10.29-r1/Taxo_v10_29_r1_macOS_arm64_Portable.zip) · [Intel](https://github.com/RomanZavadaM/Taxo/releases/download/v10.29-r1/Taxo_v10_29_r1_macOS_x86_64_Portable.zip)
+**macOS:** [Apple Silicon](https://github.com/RomanZavadaM/Taxo/releases/download/v10.29-r8/Taxo_v10_29_r8_macOS_arm64_Portable.zip) · [Intel](https://github.com/RomanZavadaM/Taxo/releases/download/v10.29-r8/Taxo_v10_29_r8_macOS_x86_64_Portable.zip)
 
-**START / source:** [START ZIP](https://github.com/RomanZavadaM/Taxo/releases/download/v10.29-r1/Taxo_v10_29_r1_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.29-r1/SHA256SUMS_v10_29_r1.txt)
+**START / source:** [START ZIP](https://github.com/RomanZavadaM/Taxo/releases/download/v10.29-r8/Taxo_v10_29_r8_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.29-r8/SHA256SUMS_v10_29_r8.txt)
 
 ## Дані й оновлення
 

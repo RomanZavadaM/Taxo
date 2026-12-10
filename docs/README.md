@@ -38,7 +38,7 @@
 - [HANDOFF_CURRENT](../HANDOFF_CURRENT.md)
 - [PROJECT_STATE](../PROJECT_STATE.md)
 - [Release index](releases/RELEASE_INDEX.md)
-- [Release notes 10.29-r8 — Current Test](releases/RELEASE_NOTES_v10.29-r8.md)
+- [Release notes 10.29-r8 — Stable/Latest](releases/RELEASE_NOTES_v10.29-r8.md)
 - [Historical release notes 10.29-r7](releases/RELEASE_NOTES_v10.29-r7.md)
 - [Historical release notes 10.29-r6](releases/RELEASE_NOTES_v10.29-r6.md)
 - [Historical release notes 10.29-r5](releases/RELEASE_NOTES_v10.29-r5.md)
