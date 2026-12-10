@@ -17,7 +17,7 @@ def test_candidate_identity_and_stable_boundary():
     assert main.APP_VERSION == "10.28-r7"
     assert read("VERSION.txt") == "Version: 10.28-r7\n"
     assert read(".release/full-current") == "10.28-r7\n"
-    assert read(".release/stable-current") == "10.29-r1\n"
+    assert read(".release/stable-current") == "10.29-r8\n"
     assert "Taxo 10.28-r7" in read("START.bat")
 
 

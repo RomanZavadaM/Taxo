@@ -21,7 +21,7 @@ class PrimaryNavigationRestoreR1Tests(unittest.TestCase):
         )
         self.assertEqual(
             (ROOT / ".release" / "stable-current").read_text("utf-8"),
-            "10.29-r1\n",
+            "10.29-r8\n",
         )
 
     def test_sidebar_keeps_direct_timesheet_schedule_and_reports(self):

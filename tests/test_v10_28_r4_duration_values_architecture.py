@@ -26,7 +26,7 @@ class DurationValuesArchitectureR4Tests(unittest.TestCase):
         self.assertIn(main.APP_VERSION, ("10.28-r4", "10.28-r5", "10.28-r6", "10.28-r7", "10.28-r8", "10.29-r8"))
         self.assertIn((ROOT / "VERSION.txt").read_text("utf-8"), ("Version: 10.28-r4\n", "Version: 10.28-r5\n", "Version: 10.28-r7\n", "Version: 10.28-r8\n", "Version: 10.29-r8\n"))
         self.assertIn((ROOT / ".release" / "full-current").read_text("utf-8"), ("10.28-r4\n", "10.28-r5\n", "10.28-r7\n", "10.29-r8\n"))
-        self.assertEqual((ROOT / ".release" / "stable-current").read_text("utf-8"), "10.29-r1\n")
+        self.assertEqual((ROOT / ".release" / "stable-current").read_text("utf-8"), "10.29-r8\n")
 
     def test_main_reexports_extracted_helpers(self):
         main_source = (ROOT / "main.py").read_text("utf-8")

@@ -41,3 +41,9 @@
 - `v10.29-r8` опубліковано як prerelease з рівно 8 assets;
 - `.release/full-current = 10.29-r8`;
 - Stable/Latest і `.release/stable-current` залишаються **10.29-r1**.
+
+## Stable promotion
+
+Після повного exact-source gate, публікації Current Test, синхронізації 105 живих документів і закритого recovery #62 власник прямо схвалив promotion цієї ж ревізії у Stable/Latest.
+
+Promotion використовує **той самий immutable release `v10.29-r8`**, exact source `7b0138dd6fa384024a6400bba85aa05b76d5ecc0` і ті самі 8 перевірених assets. Нової компіляції та переміщення tag немає. Stable publisher має лише перейменувати candidate assets у чисті Stable-назви із збереженням asset ID/digest, оновити checksum manifest через нові назви та встановити `prerelease=false` / GitHub Latest. Попередній Stable / rollback після promotion — **v10.29-r1**.

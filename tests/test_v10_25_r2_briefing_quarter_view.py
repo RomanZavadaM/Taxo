@@ -29,7 +29,7 @@ class BriefingQuarterViewR2PrepTests(unittest.TestCase):
         self.assertIn("Taxo 10.29-r8 - START", start)
         self.assertIn("briefing_quarter_view.py", start)
         self.assertEqual((root / ".release" / "full-current").read_text("utf-8"), "10.29-r8\n")
-        self.assertEqual((root / ".release" / "stable-current").read_text("utf-8"), "10.29-r1\n")
+        self.assertEqual((root / ".release" / "stable-current").read_text("utf-8"), "10.29-r8\n")
 
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory(prefix="taxo_1025_r2_")

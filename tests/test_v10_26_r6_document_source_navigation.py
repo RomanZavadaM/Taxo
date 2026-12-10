@@ -40,7 +40,7 @@ class DocumentSourceNavigationR6Tests(unittest.TestCase):
         self.assertIn("Taxo 10.29-r8 - START", (ROOT / "START.bat").read_text("utf-8"))
         self.assertEqual(
             (ROOT / ".release" / "stable-current").read_text("utf-8"),
-            "10.29-r1\n",
+            "10.29-r8\n",
         )
         self.assertEqual(
             (ROOT / ".release" / "full-current").read_text("utf-8"),
