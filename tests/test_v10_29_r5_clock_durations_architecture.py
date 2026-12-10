@@ -22,7 +22,7 @@ EXTRACTED_NAMES = (
 class ClockDurationsArchitectureR5Tests(unittest.TestCase):
     def test_release_boundary_is_r5_full_and_r1_stable(self):
         self.assertEqual(main.APP_VERSION, "10.29-r8")
-        self.assertEqual((ROOT / "VERSION.txt").read_text("utf-8"), "Version: 10.29-r7\n")
+        self.assertEqual((ROOT / "VERSION.txt").read_text("utf-8"), "Version: 10.29-r8\n")
         self.assertEqual((ROOT / ".release" / "full-current").read_text("utf-8"), "10.29-r7\n")
         self.assertEqual((ROOT / ".release" / "stable-current").read_text("utf-8"), "10.29-r1\n")
 

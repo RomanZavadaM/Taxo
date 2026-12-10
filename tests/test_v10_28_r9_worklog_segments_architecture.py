@@ -31,11 +31,11 @@ class WorklogSegmentsArchitectureR9Tests(unittest.TestCase):
         self.assertIn(main.APP_VERSION, ("10.28-r8", "10.28-r9", "10.29-r8"))
         self.assertIn(
             (ROOT / "VERSION.txt").read_text("utf-8"),
-            ("Version: 10.28-r8\n", "Version: 10.28-r9\n", "Version: 10.29-r7\n"),
+            ("Version: 10.28-r8\n", "Version: 10.28-r9\n", "Version: 10.29-r8\n"),
         )
         self.assertIn(
             (ROOT / ".release" / "full-current").read_text("utf-8"),
-            ("10.29-r7\n", "10.29-r7\n"),
+            ("10.29-r8\n", "10.29-r8\n"),
         )
         self.assertEqual(
             (ROOT / ".release" / "stable-current").read_text("utf-8"),

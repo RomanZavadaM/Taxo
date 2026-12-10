@@ -16,11 +16,11 @@ class PreparedDocxFilenameR1Tests(unittest.TestCase):
         self.assertEqual(main.APP_VERSION, "10.29-r8")
         self.assertEqual(
             (ROOT / "VERSION.txt").read_text("utf-8"),
-            "Version: 10.29-r7\n",
+            "Version: 10.29-r8\n",
         )
         self.assertEqual(
             (ROOT / ".release" / "full-current").read_text("utf-8"),
-            "10.29-r7\n",
+            "10.29-r8\n",
         )
         self.assertEqual(
             (ROOT / ".release" / "stable-current").read_text("utf-8"),

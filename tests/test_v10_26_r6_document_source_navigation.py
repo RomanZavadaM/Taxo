@@ -37,14 +37,14 @@ class DocumentSourceNavigationR6Tests(unittest.TestCase):
             (ROOT / "VERSION.txt").read_text("utf-8"),
             "Version: 10.29-r8\n",
         )
-        self.assertIn("Taxo 10.29-r7 - START", (ROOT / "START.bat").read_text("utf-8"))
+        self.assertIn("Taxo 10.29-r8 - START", (ROOT / "START.bat").read_text("utf-8"))
         self.assertEqual(
             (ROOT / ".release" / "stable-current").read_text("utf-8"),
             "10.29-r1\n",
         )
         self.assertEqual(
             (ROOT / ".release" / "full-current").read_text("utf-8"),
-            "10.29-r7\n",
+            "10.29-r8\n",
         )
 
     def test_generic_source_callback_passes_stable_ids_without_guessing(self):

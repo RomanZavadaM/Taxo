@@ -17,7 +17,7 @@ class PrimaryNavigationRestoreR1Tests(unittest.TestCase):
         )
         self.assertTrue(
             'APP_VERSION = "10.28-r10"' in MAIN
-            or 'APP_VERSION = "10.29-r7"' in MAIN
+            or 'APP_VERSION = "10.29-r8"' in MAIN
         )
         self.assertEqual(
             (ROOT / ".release" / "stable-current").read_text("utf-8"),

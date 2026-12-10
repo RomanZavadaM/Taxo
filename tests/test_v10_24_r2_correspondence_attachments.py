@@ -37,11 +37,11 @@ class CorrespondenceAttachmentsR2Tests(unittest.TestCase):
             (root / "main.py").read_text("utf-8"),
         )
         start = (root / "START.bat").read_text("utf-8")
-        self.assertIn("Taxo 10.29-r7", start)
+        self.assertIn("Taxo 10.29-r8", start)
         self.assertIn("correspondence_attachments.py", start)
         self.assertEqual(
             (root / ".release" / "full-current").read_text("utf-8"),
-            "10.29-r7\n",
+            "10.29-r8\n",
         )
 
     def setUp(self):
