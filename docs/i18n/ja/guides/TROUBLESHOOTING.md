@@ -18,6 +18,27 @@
 
 更新後、起動、ワークスペース、役割、車両文書、勤務一日、カタログ、バックアップ/復元を確認します。
 
+## Windows Defender / SmartScreen
+
+実行用ビルドは公式 Stable release からのみ取得し、`SHA256SUMS_v10_29_r8.txt` と SHA-256 を照合してください。Defender や SmartScreen を全体で無効にしないでください。Windows がファイルをブロックまたは隔離した場合は、まず checksum を確認し、**Windows セキュリティ → 保護の履歴**を確認します。SmartScreen の警告を回避するのは公式 release の検証済みファイルに限り、SHA-256 が一致しない場合は実行しないでください。
+
+## macOS がアプリをブロックする場合
+
+ZIP を完全に展開します。Gatekeeper が `Taxo.app` をブロックした場合は、公式 Stable release 由来で checksum が一致することを確認し、**Control-click → Open** または **System Settings → Privacy & Security → Open Anyway** を使用します。macOS の保護を全体で無効にしないでください。
+
+## Portable フォルダーを移動した、またはデータが消えたように見える場合
+
+プログラムフォルダーを移動しても、別に保存される workspace が移動・削除されることはありません。移動後に空の DB が見える場合、データを再入力せず、まず選択中の workspace を確認してください。別のコンピューターへデータを移す場合は **Full copy / transfer** を使用します。
+
+## Backup が開かない、または restore に失敗する場合
+
+稼働中の workspace 上へ backup を手動展開したり、SQLite ファイルを個別に置き換えたりしないでください。Taxo から新規/空のフォルダーへ復元します。アーカイブ破損、integrity 検証失敗、必要な管理ファイル欠落の場合は、別の検証済み backup を使用してください。Taxo はこの種の欠落を隠さず報告します。
+
+## Logs と安全に共有できる診断情報
+
+技術ログは workspace の `Logs` フォルダーにあります。エラー時は `Taxo_errors.log` も確認してください。通常は Taxo バージョン、OS/アーキテクチャ、正確な手順、エラー文/スクリーンショット、該当 log で十分です。公開 issue に実運用 SQLite DB、スキャン、個人文書を投稿しないでください。
+
+
 ## Stable 10.29-r8 — 更新
 
 - Stable/Latest は **v10.29-r8**、exact product source は `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`、canonical asset は 8 個です。
