@@ -18,6 +18,27 @@
 
 更新后请检查启动、工作空间、人员角色、车辆文档、考勤日、文档目录和备份/恢复。
 
+## Windows Defender / SmartScreen
+
+仅从官方 Stable release 下载可运行构建，并用 `SHA256SUMS_v10_29_r8.txt` 核对 SHA-256。不要全局关闭 Defender 或 SmartScreen。如果 Windows 阻止或隔离文件，请先核对 checksum，并查看 **Windows 安全中心 → 保护历史记录**。只有在文件来自官方 release 且校验通过时才考虑绕过 SmartScreen 警告；SHA-256 不一致时不要运行。
+
+## macOS 阻止应用运行
+
+完整解压 ZIP。如果 Gatekeeper 阻止 `Taxo.app`，先确认软件包来自官方 Stable release 且 checksum 一致，然后使用 **Control-click → Open** 或 **System Settings → Privacy & Security → Open Anyway**。不要全局关闭 macOS 安全保护。
+
+## 移动了 portable 文件夹或数据看起来丢失
+
+移动程序文件夹不应移动或删除单独存放的 workspace。移动后如果看到空数据库，不要重新录入数据，先检查当前选择的 workspace。将数据迁移到另一台电脑时，请使用 **Full copy / transfer**。
+
+## Backup 无法打开或 restore 失败
+
+不要把 backup 手工解压到正在使用的 workspace 上，也不要单独替换 SQLite 文件。请通过 Taxo 恢复到新的/空的文件夹。如果归档损坏、完整性检查失败或缺少必要的受管文件，请停止并使用另一份已验证的 backup；Taxo 会明确报告此类缺失，而不是隐藏它们。
+
+## Logs 与可安全提供的诊断信息
+
+技术日志位于 workspace 的 `Logs` 文件夹；发生错误时也请检查 `Taxo_errors.log`。通常提供 Taxo 版本、操作系统/架构、准确步骤、错误文本/截图以及相关 log 文件即可诊断。不要在公开 issue 中上传实际工作 SQLite 数据库、扫描件或含个人信息的文档。
+
+
 ## Stable 10.29-r8 — 更新
 
 - Stable/Latest 为 **v10.29-r8**，exact product source 为 `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`，共有 8 个 canonical assets。
