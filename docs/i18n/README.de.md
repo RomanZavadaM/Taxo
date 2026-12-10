@@ -10,12 +10,12 @@ Taxo ist ein Desktop-System für Transportunternehmen: Personal und Fahrzeuge, D
 
 ## Aktueller Stand
 
-**Stable / Latest:** [Taxo 10.29-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r1), exakte Produktquelle `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 8 Stable-Assets, prerelease=false, GitHub Latest.
+**Stable / Latest:** [Taxo 10.29-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r8), unveränderliche exakte Produktquelle `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`, 8 sauber benannte Stable-Assets, prerelease=false, GitHub Latest.
 
-**Current Test:** [Taxo 10.29-r7](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r7), exakte Quelle `37746c603665ba10be3bd238f595f7d832c35753`, 8 Assets, prerelease=true; START 1999/1999 und alle Plattform-/Sicherheitsprüfungen PASS; Publisher #48409222176 / Lauf #157 SUCCESS.
+**Current Test:** derzeit gibt es keinen neueren Current Test; r8 ist bereits Stable/Latest.
 
 
-**Vorheriger Stable / Rollback:** v10.28-r3 bleibt unveränderlich.
+**Vorheriges Stable / Rollback:** [Taxo 10.29-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r1).
 
 ## Änderungen in 10.28-r6
 
@@ -74,7 +74,7 @@ Ukrainisch bleibt die kanonische Sprache der gespeicherten Geschäftswerte. Die 
 
 ## Download — Stable 10.28-r3
 
-[START ZIP](https://github.com/RomanZavadaM/Taxo/releases/download/v10.29-r1/Taxo_v10_29_r1_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.28-r3/SHA256SUMS_v10_29_r1.txt) · [Vollständiger Release](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r1)
+[START ZIP](https://github.com/RomanZavadaM/Taxo/releases/download/v10.29-r8/Taxo_v10_29_r8_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.29-r8/SHA256SUMS_v10_29_r8.txt) · [Vollständiger Release](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r8)
 
 ## Daten und Dokumentation
 
