@@ -1,7 +1,7 @@
 # Schnellstart — Taxo
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **Versionsstand — 10.12.2026:** **Stable/Latest = v10.29-r1**, exakte Quelle `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 8 sauber benannte Stable-Assets. **Current Test = v10.29-r8**, unveränderliche exakte Quelle `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`, 8 Assets, prerelease=true; START **2007/2007 PASS**, Windows/Windows 7/macOS Intel+ARM SUCCESS, Defender/Integrität PASS; Publisher #48566023401 / Lauf #158 SUCCESS. r8 ist ein begrenzter verhaltensneutraler Schritt für Issue #290: `schedule_audit_day_status_text` wurde aus `main.py` nach `src/taxo/schedule_audit_values.py` verschoben; `main.py` 14.968 → 14.957 Zeilen. UI, DB/Schema, Plan/Ist, Berechnungen und Berichte, Storage/Backup, offizielle Formulare und Benutzerdaten bleiben unverändert. Issues #164/#290/#556 bleiben OPEN.
+> **Versionsstand — 10.12.2026:** **Stable/Latest = v10.29-r8**, unveränderliche exakte Quelle `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`, 8 sauber benannte Stable-Assets, prerelease=false, GitHub Latest. **Vorheriges Stable / Rollback = v10.29-r1**. Derzeit gibt es keinen neueren Current Test. Stable-Promotion Publisher #48631111429 / Lauf #159 SUCCESS; Tag und Produktquelle wurden nicht verschoben und das Produkt wurde nicht neu gebaut. Exact-source START **2007/2007 PASS**, Windows/Windows 7/macOS Intel+ARM SUCCESS, Defender/Integrität PASS. r8 ist ein verhaltensneutraler Schritt für Issue #290; UI, DB/Schema, Plan/Ist, Berechnungen/Berichte, Storage/Backup, offizielle Formulare und Benutzerdaten sind unverändert. Issues #164/#290/#556 bleiben OPEN.
 <!-- TAXO_RELEASE_STATE_END -->
 
 ## Paket wählen

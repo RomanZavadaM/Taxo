@@ -1,10 +1,10 @@
-# Огляд системи Taxo — Stable/Latest 10.29-r1 / Current Test 10.29-r8
+# Огляд системи Taxo — Stable/Latest 10.29-r8 / rollback 10.29-r1
 
-> **Актуально 10.12.2026:** **Stable/Latest — 10.29-r1** (`f91b204013de3eed8ce475dd88cfb422e39dffdf`), 8 assets, prerelease=false, GitHub Latest. **Current Test — 10.29-r8** (`7b0138dd6fa384024a6400bba85aa05b76d5ecc0`), 8 assets, prerelease=true; START **2007/2007 PASS** + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; publisher #48566023401 / run #158 SUCCESS.
+> **Актуально 10.12.2026:** **Stable/Latest — 10.29-r8** (`7b0138dd6fa384024a6400bba85aa05b76d5ecc0`), 8 clean Stable assets, prerelease=false, GitHub Latest; stable publisher #48631111429 / run #159 SUCCESS. **Previous Stable / rollback — 10.29-r1**. Новішого Current Test немає.
 
-> **Stable assets:**** після release-maintenance опубліковані файли 10.29-r1 мають чисті назви без `candidate`; version/tag/exact product source незмінні, 7 ZIP/EXE assets не перебудовувались і зберегли ID/SHA-256, checksum-маніфест оновлено під нові filenames.
+> **Stable assets:** файли 10.29-r8 мають чисті назви без `candidate`; tag/exact product source незмінні, 7 ZIP/EXE assets не перебудовувались і зберегли ID/SHA-256, checksum-маніфест оновлено лише під нові filenames.
 
-## Current Test 10.29-r8
+## Stable / Latest 10.29-r8
 - Issue #290: `schedule_audit_day_status_text` винесено у `src/taxo/schedule_audit_values.py`.
 - `main.py` 14 968 → 14 957 рядків; історичний `main.schedule_audit_day_status_text` збережено.
 - START 2007/2007 PASS; Windows/Win7/macOS Intel+ARM + Defender/integrity PASS.
@@ -76,9 +76,9 @@ r4 виніс сім helper-функцій тривалості в `src/taxo/dur
 
 ## Поточний Stable
 
-Stable/Latest — **10.29-r1**, exact product source `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 8 assets, prerelease=false, GitHub Latest. Stable asset names очищені від службового `candidate` без rebuild/tag move; previous Stable / rollback — **10.28-r3**.
+Stable/Latest — **10.29-r8**, exact product source `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`, 8 clean Stable assets, prerelease=false, GitHub Latest. Stable publisher #48631111429 / run #159 SUCCESS; tag/source unchanged, no rebuild. Previous Stable / rollback — **10.29-r1**; новішого Current Test немає.
 
-**Прийнята зміна r4:** у «Накази → Учасники / ТЗ» stale edit-dialog перед збереженням повторно перевіряє active order і не може записати роль/примітку в попередній наказ. Issue #553 закрито як completed після прямого owner acceptance.
+**Прийнята зміна r4:**** у «Накази → Учасники / ТЗ» stale edit-dialog перед збереженням повторно перевіряє active order і не може записати роль/примітку в попередній наказ. Issue #553 закрито як completed після прямого owner acceptance.
 
 **Локалізація Stable 10.29-r1:** runtime UI і Windows/Windows 7 installer — **uk/en/de/es/fr/ko/ja/zh-CN**. Українська лишається канонічною мовою persisted business values; переклад виконується на display-рівні. Вибір мови зберігається й застосовується після перезапуску. Довільні дані користувача та офіційні українські вихідні форми автоматично не перекладаються.
 

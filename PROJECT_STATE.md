@@ -1,16 +1,17 @@
 # PROJECT_STATE — Taxo
 
-**Підтверджено 10.12.2026: Stable/Latest = v10.29-r1; Current Test = v10.29-r8. Product, multilingual documentation and recovery #62 are CLOSED / COMPLETE. Stable is unchanged.**
+**Підтверджено 10.12.2026: Stable/Latest = v10.29-r8; Previous Stable / rollback = v10.29-r1; новішого Current Test немає. Stable promotion завершений; Stable documentation/recovery #63 are IN PROGRESS.**
 
-## Current Test 10.29-r8
+## Stable / Latest 10.29-r8
 - exact immutable product source/tag target: `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`;
-- exactly 8 assets; prerelease=true; draft=false;
+- exactly 8 clean Stable assets; prerelease=false; draft=false; GitHub Latest;
 - exact-source START #48562874685 — **2007/2007 PASS**;
 - exact-source Windows #48562874825 / Win7 #48562874697 / macOS #48562874746 — SUCCESS;
 - Windows/Win7 Microsoft Defender + post-scan integrity — PASS;
-- publisher #48566023401 / run #158 — SUCCESS;
-- `.release/full-current = 10.29-r8`; `.release/stable-current = 10.29-r1`;
-- Stable/Latest remains `v10.29-r1`; no Stable promotion.
+- Current Test publisher #48566023401 / run #158 — SUCCESS;
+- Stable promotion PR #937 merged as `e04a5c7f07bd746450c26988e7c04fb378a73ded`; publisher #48631111429 / run #159 — SUCCESS;
+- `.release/full-current = 10.29-r8`; `.release/stable-current = 10.29-r8`;
+- Previous Stable / rollback = `v10.29-r1`; no newer Current Test.
 - Scope: Issue #290 behavior-preserving extraction of `schedule_audit_day_status_text` to `src/taxo/schedule_audit_values.py`; `main.py` 14 968 → 14 957 lines; historical access preserved.
 - No UI/business behavior, DB/schema, plan/fact, time calculations/report behavior, storage/backup, official-form or user-data change.
 
@@ -24,6 +25,13 @@
 - Repeated counts: TAXO_PROFILE 573/573, HANDOFF 23/23, PROJECT_STATE 541/541, WORKLOG 2587/2587, CHECKPOINT 18/18, RELEASE_INDEX 127/127, PRODUCT_STATUS 326/326, START_HERE 89/89, README 296/296, DOCUMENT_STORAGE_AND_AI_CLASSIFICATION 274/274.
 - This public marker closes recovery. After merge, refresh HANDOFF / PROJECT_STATE / WORKLOG / CHECKPOINT plus TAXO_PROFILE in the same #62 and run one final full 10/10 read-back as evidence only.
 - Stable/Latest remains v10.29-r1; Current Test remains v10.29-r8; no Stable promotion is authorized.
+
+## Stable recovery 10.29-r8 — IN PROGRESS
+- Stable promotion reuses the immutable r8 tag/source/assets; no rebuild/tag move.
+- Exactly 105 living documents are being synchronized across UA/EN/DE/ES/FR/KO/JA/zh-CN.
+- Next: merge docs-only PR, create separate Drive checkpoint #63 `63_CURRENT_DOCS_2026-12-10_10.29-r8_STABLE`, then perform first/repeated/final 10/10 exact read-backs around the public CLOSED marker.
+- Historical Test recovery #62 remains immutable.
+- No next product revision before Stable recovery #63 closes.
 
 ## Historical Current Test 10.29-r7
 - exact immutable product source/tag target: `37746c603665ba10be3bd238f595f7d832c35753`;

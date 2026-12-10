@@ -1,7 +1,7 @@
 # 快速开始 — Taxo
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **发布状态 — 2026-12-10：** **Stable/Latest = v10.29-r1**，精确源 `f91b204013de3eed8ce475dd88cfb422e39dffdf`，8 个名称整洁的 Stable 资产。**Current Test = v10.29-r8**，不可变精确源 `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`，8 个资产，prerelease=true；START **2007/2007 PASS**，Windows/Windows 7/macOS Intel+ARM SUCCESS，Defender/完整性 PASS；publisher #48566023401 / run #158 SUCCESS。r8 是 Issue #290 的一个小型、保持行为不变的步骤：将 `schedule_audit_day_status_text` 从 `main.py` 移至 `src/taxo/schedule_audit_values.py`；`main.py` 从 14,968 行减至 14,957 行。UI、DB/schema、plan/fact、计算与报告、storage/backup、正式表单和用户数据均未改变。Issues #164/#290/#556 仍为 OPEN。
+> **发布状态 — 2026-12-10：** **Stable/Latest = v10.29-r8**，不可变精确源 `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`，8 个名称整洁的 Stable 资产，prerelease=false，GitHub Latest。**上一 Stable / rollback = v10.29-r1**。目前没有更新的 Current Test。Stable promotion publisher #48631111429 / run #159 SUCCESS；tag 和 product source 均未移动，产品未重新构建。Exact-source START **2007/2007 PASS**，Windows/Windows 7/macOS Intel+ARM SUCCESS，Defender/完整性 PASS。r8 是保持行为不变的 Issue #290 步骤；UI、DB/schema、plan/fact、计算/报告、storage/backup、正式表单和用户数据均未改变。Issues #164/#290/#556 仍为 OPEN。
 <!-- TAXO_RELEASE_STATE_END -->
 
 

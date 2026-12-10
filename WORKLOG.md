@@ -3271,3 +3271,12 @@
 - Repeated full source-vs-Drive read-back passed **10/10 exact** with counts: profile 573/573; HANDOFF 23/23; PROJECT_STATE 541/541; WORKLOG 2587/2587; CHECKPOINT 18/18; RELEASE_INDEX 127/127; PRODUCT_STATUS 326/326; START 89/89; README 296/296; storage/AI 274/274.
 - Recovery `10.29-r8 TEST` is **CLOSED / COMPLETE** at this public marker. Post-marker same-folder refresh and final 10/10 read-back are evidence only and do not reopen recovery.
 - Stable/Latest remains v10.29-r1; Current Test remains v10.29-r8; no Stable promotion.
+
+## 10.12.2026 — 10.29-r8 promoted to Stable/Latest; Stable docs/recovery #63 started
+- Owner-approved promotion reused existing immutable `v10.29-r8`; exact product source/tag target remains `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`.
+- Stable PR #937 passed START **2007/2007**, Windows, Windows 7, macOS Intel+ARM, Defender/integrity and merged as `e04a5c7f07bd746450c26988e7c04fb378a73ded`.
+- Stable publisher #48631111429 / run #159 SUCCESS: `prerelease=false`, GitHub Latest, no rebuild/tag move.
+- Seven package assets retained their asset IDs and SHA-256 digests while candidate filenames were renamed to clean Stable names; checksum manifest was regenerated only for filename entries.
+- Previous Stable / rollback is `v10.29-r1`; there is no newer Current Test.
+- Stable multilingual living-document sync started for exactly 105 files across UA/EN/DE/ES/FR/KO/JA/zh-CN.
+- Stable recovery #63 remains IN PROGRESS until separate Drive checkpoint and full 10/10 exact closeout are complete.

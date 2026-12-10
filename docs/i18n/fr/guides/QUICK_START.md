@@ -1,7 +1,7 @@
 # Démarrage rapide — Taxo
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **État de la version — 10.12.2026 :** **Stable/Latest = v10.29-r1**, source exacte `f91b204013de3eed8ce475dd88cfb422e39dffdf`, avec 8 assets Stable aux noms propres. **Current Test = v10.29-r8**, source exacte immuable `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`, 8 assets, prerelease=true ; START **2007/2007 PASS**, Windows/Windows 7/macOS Intel+ARM SUCCESS, Defender/intégrité PASS ; publication #48566023401 / exécution #158 SUCCESS. r8 est une étape limitée de l’Issue #290 sans changement de comportement : `schedule_audit_day_status_text` a été déplacé de `main.py` vers `src/taxo/schedule_audit_values.py` ; `main.py` 14 968 → 14 957 lignes. L’UI, la DB/le schéma, plan/réel, les calculs et rapports, storage/backup, les formulaires officiels et les données utilisateur restent inchangés. Issues #164/#290/#556 restent OPEN.
+> **État de la version — 10.12.2026 :** **Stable/Latest = v10.29-r8**, source exacte immuable `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`, 8 assets Stable aux noms propres, prerelease=false, GitHub Latest. **Stable précédent / rollback = v10.29-r1**. Il n’existe actuellement aucun Current Test plus récent. Publisher de promotion Stable #48631111429 / exécution #159 SUCCESS ; le tag et la source produit n’ont pas été déplacés et le produit n’a pas été recompilé. START exact-source **2007/2007 PASS**, Windows/Windows 7/macOS Intel+ARM SUCCESS, Defender/intégrité PASS. r8 est une étape Issue #290 sans changement de comportement ; UI, DB/schéma, plan/réel, calculs/rapports, stockage/sauvegarde, formulaires officiels et données utilisateur sont inchangés. Issues #164/#290/#556 restent OPEN.
 <!-- TAXO_RELEASE_STATE_END -->
 
 
