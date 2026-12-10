@@ -2,8 +2,8 @@
 
 ## Актуальний стан — 08.12.2026
 
-- **Current Test:** **10.29-r6**, exact source `637356e7c5df694d68f4119e2231e696a8887308`, 8 assets, prerelease=true; START **1990/1990 PASS** + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; publisher #48389929945 / run #156 SUCCESS; architecture-only Issue #290, no user-visible behavior change.
-- **Stable / Latest:** **10.29-r1**, exact source `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 8 assets, prerelease=false, GitHub Latest; START **1949/1949 PASS** + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; Stable publisher #47826029577 SUCCESS.
+- **Current Test:** новішої за Stable 10.29-r8 тестової ревізії немає.
+- **Stable / Latest:** **10.29-r8**, exact immutable source `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`, 8 clean Stable assets, prerelease=false, GitHub Latest; START **2007/2007 PASS** + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; Stable publisher #48631111429 / run #159 SUCCESS.
 - **Stable asset names:** clean `Taxo_v10_29_r1_...` names after owner-approved maintenance #890 / publisher #47853783486; package bytes unchanged, checksum manifest refreshed for filenames.
 - **Previous Stable / rollback:** 10.28-r3, exact source `18a3109524e5ca935d05e89f65baf6f9171d1747`.
 - r5 — clock-duration helpers moved from `main.py` to `src/taxo/clock_durations.py`; `main.py` 15 041 → 15 018; no behavior/data change.
@@ -45,7 +45,7 @@
 - [Release notes 10.29-r4 — historical Test](releases/RELEASE_NOTES_v10.29-r4.md)
 - [Release notes 10.29-r3 — historical Test](releases/RELEASE_NOTES_v10.29-r3.md)
 - [Release notes 10.29-r2 — historical Test](releases/RELEASE_NOTES_v10.29-r2.md)
-- [Release notes 10.29-r1 — Stable](releases/RELEASE_NOTES_v10.29-r1.md)
+- [Release notes 10.29-r1 — previous Stable / rollback](releases/RELEASE_NOTES_v10.29-r1.md)
 - [Release notes 10.28-r10 — historical Test](releases/RELEASE_NOTES_v10.28-r10.md)
 - [Release notes 10.28-r7 — Test](releases/RELEASE_NOTES_v10.28-r7.md)
 - [Release notes 10.28-r6 — historical Test](releases/RELEASE_NOTES_v10.28-r6.md)
