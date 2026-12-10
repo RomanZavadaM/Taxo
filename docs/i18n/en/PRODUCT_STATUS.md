@@ -19,7 +19,7 @@
 - Report contents/calculations, DB/schema, plan/fact, storage/backup, filename helpers and navigation routes are unchanged.
 - Stable/Latest remains v10.28-r3; r5 is the Current Test prerelease.
 
-**Stable / Latest:** **10.29-r1**, exact source `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 8 assets, prerelease=false, GitHub Latest; Stable promotion #47826029577 SUCCESS. **Previous Stable / rollback:** 10.28-r3.
+**Stable / Latest:** **10.29-r8**, exact immutable source `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`, 8 clean Stable assets, prerelease=false, GitHub Latest; Stable promotion #48631111429 / run #159 SUCCESS. **Previous Stable / rollback:** 10.29-r1. **Current Test:** none newer than Stable 10.29-r8.
 
 ## 10.28-r4 — duration-value architecture
 - Seven duration conversion helpers moved from `main.py` to `src/taxo/duration_values.py`.
