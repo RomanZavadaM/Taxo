@@ -42,9 +42,9 @@ Taxo는 `<원본이름>_копія-для-редагування.docx`를 제안
 ## Prepared PDF 파일명 — 10.28-r2
 관리된 prepared-document PDF 사본에는 `<제목>_YYYY-MM-DD_HH-MM-SS_редакція-N.pdf`가 제안됩니다. 오래된 시간 값을 읽을 수 없으면 `дата-невідома`를 사용합니다. 내부 문서 ID는 더 이상 표시되지 않으며 PDF 내용과 provenance는 변경되지 않습니다.
 
-## Stable 10.29-r1 — 업데이트
+## Stable 10.29-r8 — 업데이트
 
-- Stable/Latest는 **v10.29-r1**, exact product source는 `f91b204013de3eed8ce475dd88cfb422e39dffdf`, canonical asset은 8개입니다.
+- Stable/Latest는 **v10.29-r8**, exact product source는 `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`, canonical asset은 8개입니다.
 - 최상위 직접 진입점 **근무시간표 / 일정 / 보고서**가 복원되었고 **직원 → 등록부 / 계획 / 근무시간표 / 보고서**는 추가 경로로 유지됩니다.
-- 공개 Stable 패키지는 내부 `candidate` 표시 없는 `Taxo_v10_29_r1_...` 이름을 사용합니다. 7개 ZIP/EXE/START asset은 재빌드하지 않았고 동일한 asset ID/SHA-256을 유지합니다. checksum manifest만 새 파일명에 맞게 갱신했습니다.
+- 공개 Stable 패키지는 내부 `candidate` 표시 없는 `Taxo_v10_29_r8_...` 이름을 사용합니다. 7개 ZIP/EXE/START asset은 재빌드하지 않았고 동일한 asset ID/SHA-256을 유지합니다. checksum manifest만 새 파일명에 맞게 갱신했습니다.
 - Workspace 데이터는 release에 포함되지 않습니다. 업데이트 전에 backup을 만들고, 10.29-r1에는 데이터 마이그레이션이 필요하지 않습니다.
