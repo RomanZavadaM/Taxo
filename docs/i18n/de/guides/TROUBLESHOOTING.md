@@ -18,6 +18,27 @@
 
 Nach Update: Start, Workspace, Mitarbeiterrolle, Fahrzeugdokument, Zeittag, Katalog-Navigation und Backup/Restore prüfen.
 
+## Windows Defender / SmartScreen
+
+Laden Sie fertige Builds nur aus dem offiziellen Stable-Release und prüfen Sie SHA-256 gegen `SHA256SUMS_v10_29_r8.txt`. Defender oder SmartScreen nicht global deaktivieren. Wenn Windows eine Datei blockiert oder in Quarantäne verschiebt, zuerst die Prüfsumme kontrollieren und **Windows-Sicherheit → Schutzverlauf** prüfen. Eine SmartScreen-Warnung nur bei einer verifizierten Datei aus dem offiziellen Release umgehen; bei abweichender SHA-256 nicht starten.
+
+## macOS blockiert die Anwendung
+
+ZIP vollständig entpacken. Wenn Gatekeeper `Taxo.app` blockiert, Herkunft aus dem offiziellen Stable-Release und Prüfsumme prüfen, danach **Control-Klick → Öffnen** oder **Systemeinstellungen → Datenschutz & Sicherheit → Dennoch öffnen** verwenden. Den macOS-Schutz nicht global deaktivieren.
+
+## Portable-Ordner verschoben oder Daten fehlen scheinbar
+
+Das Verschieben des Programmordners darf den getrennten Workspace weder verschieben noch löschen. Bei einer leeren Datenbank nach dem Verschieben keine Daten neu eingeben, sondern zuerst den ausgewählten Workspace prüfen. Für einen Umzug auf einen anderen Computer **Vollständige Kopie / Übertragung** verwenden.
+
+## Backup lässt sich nicht öffnen oder Restore schlägt fehl
+
+Backup nicht manuell über einen aktiven Workspace entpacken und keine einzelnen SQLite-Dateien ersetzen. Mit Taxo in einen neuen/leeren Ordner wiederherstellen. Bei beschädigtem Archiv, fehlgeschlagener Integritätsprüfung oder fehlender verwalteter Datei eine andere geprüfte Sicherung verwenden; Taxo meldet solche Verluste absichtlich.
+
+## Logs und sichere Diagnosedaten
+
+Technische Logs liegen im Workspace-Ordner `Logs`; bei Fehlern auch `Taxo_errors.log` prüfen. Für die Diagnose reichen normalerweise Taxo-Version, OS/Architektur, genaue Schritte, Fehlermeldung/Screenshot und die passende Logdatei. Keine Arbeitsdatenbank, Scans oder personenbezogenen Dokumente in einem öffentlichen Issue veröffentlichen.
+
+
 ## Stable 10.29-r8 — Aktualisierung
 
 - Stable/Latest ist **v10.29-r8**, exakte Produktquelle `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`, mit 8 kanonischen Assets.
