@@ -95,7 +95,7 @@ class PreparedDocumentDocxR7Tests(unittest.TestCase):
                 'APP_VERSION = "10.20-r4"',
                 'APP_VERSION = "10.20-r5"',
                 'APP_VERSION = "10.20-r6"',
-                'APP_VERSION = "10.28-r7"', 'APP_VERSION = "10.29-r7"',
+                'APP_VERSION = "10.28-r7"', 'APP_VERSION = "10.29-r8"',
             ))
         )
         start = (root / "START.bat").read_text("utf-8")
@@ -113,7 +113,7 @@ class PreparedDocumentDocxR7Tests(unittest.TestCase):
             or "Taxo 10.21-r7" in start
             or "Taxo 10.28-r7" in start
             or "Taxo 10.28-r8" in start
-            or "Taxo 10.29-r7" in start
+            or "Taxo 10.29-r8" in start
         )
         self.assertIn("prepared_document_docx.py", start)
 
