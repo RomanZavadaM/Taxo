@@ -26,7 +26,7 @@ class DatetimeIntervalsArchitectureR10Tests(unittest.TestCase):
         )
         self.assertIn(
             (ROOT / ".release" / "full-current").read_text("utf-8"),
-            ("10.28-r9\n", "10.29-r7\n"),
+            ("10.28-r9\n", "10.29-r8\n"),
         )
         self.assertEqual(
             (ROOT / ".release" / "stable-current").read_text("utf-8"),

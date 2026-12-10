@@ -66,7 +66,7 @@ class VehicleDocumentReportSmallViewportProbeTests(TestCase):
         )
         self.assertEqual(
             (root / ".release" / "full-current").read_text("utf-8"),
-            "10.29-r7\n",
+            "10.29-r8\n",
         )
         self.assertEqual(
             (root / ".release" / "stable-current").read_text("utf-8"),

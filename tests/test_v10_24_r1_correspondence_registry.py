@@ -43,7 +43,7 @@ class CorrespondenceRegistryR1Tests(unittest.TestCase):
         self.assertIn("correspondence_service.py", start)
         self.assertEqual(
             (root / ".release" / "full-current").read_text("utf-8"),
-            "10.29-r7\n",
+            "10.29-r8\n",
         )
 
     def setUp(self):
