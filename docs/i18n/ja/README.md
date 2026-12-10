@@ -1,7 +1,7 @@
 # Taxo ドキュメント — 日本語
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **リリース状態 — 2026-12-10:** **Stable/Latest = v10.29-r8**、不変の正確なソースは `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`、クリーンな Stable アセットは 8 個、prerelease=false、GitHub Latest です。**以前の Stable / rollback = v10.29-r1**。現在、より新しい Current Test はありません。Stable promotion publisher #48631111429 / run #159 SUCCESS。tag と product source は移動せず、再ビルドもしていません。Exact-source START **2007/2007 PASS**、Windows/Windows 7/macOS Intel+ARM SUCCESS、Defender/整合性 PASS。r8 は動作を変えない Issue #290 のステップで、UI、DB/schema、plan/fact、計算/レポート、storage/backup、公式帳票、ユーザーデータは変更していません。Issues #164/#290/#556 は OPEN のままです。
+- **Stable / Latest:** **10.29-r8**、不変の正確なソース `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`、クリーンな Stable アセット 8 個、prerelease=false、GitHub Latest。Stable promotion #48631111429 / run #159 SUCCESS。
 <!-- TAXO_RELEASE_STATE_END -->
 
 このツリーは Taxo の現在の日本語ドキュメントです。業務データの正規言語はウクライナ語のままで、ローカライズは表示だけを変更します。
@@ -11,11 +11,11 @@
 - r3 は Issue #290 のアーキテクチャのみの変更です。ルートスケジュール/時間ヘルパーを `src/taxo/route_schedule.py` に移し、`main.py` は 15,580 → 15,473 行になりました。動作、DB/schema、storage は変更していません。
 
 ## 現在のリリース状態
-- **Stable / Latest:** **10.29-r1**、exact source `f91b204013de3eed8ce475dd88cfb422e39dffdf`、変更なしの 8 assets、prerelease=false、GitHub Latest。Stable promotion #47826029577 SUCCESS。
-- **Previous Stable / rollback:** 10.28-r3。
+- **Stable / Latest:** **10.29-r8**、不変の正確なソース `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`、クリーンな Stable アセット 8 個、prerelease=false、GitHub Latest。Stable promotion #48631111429 / run #159 SUCCESS。
+- **以前の Stable / rollback:** 10.29-r1。
 - r1 は準備済み DOCX の提案ファイル名から内部 snapshot ID を除き、読みやすい時刻 + 編集 revision を使用します。
 - Issue #164 は広い UX/ファイル名作業のため OPEN、Issue #556 は手動 DPI/ナビゲーション確認のため OPEN です。
-- 以前の Test: 10.28-r2.
+- **Current Test:** Stable 10.29-r8 より新しいテスト版はありません。
 ## ガイド
 - [クイックスタート](guides/QUICK_START.md)
 - [ユーザーマニュアル](guides/USER_MANUAL.md)
