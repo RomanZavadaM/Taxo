@@ -12,7 +12,7 @@
 - 내용/계산, DB/schema, plan/fact, storage/backup, 파일명 helper와 navigation route는 변경되지 않습니다.
 - Stable/Latest는 v10.28-r3, r5는 Current Test입니다.
 
-**Stable / Latest:** **10.29-r1**, exact source `f91b204013de3eed8ce475dd88cfb422e39dffdf`, 8 assets, prerelease=false, GitHub Latest; Stable promotion #47826029577 SUCCESS. **Previous Stable / rollback:** 10.28-r3.
+**Stable / Latest:** **10.29-r8**, 변경 불가한 정확한 소스 `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`, 이름이 정리된 Stable 자산 8개, prerelease=false, GitHub Latest; Stable promotion #48631111429 / run #159 SUCCESS. **Previous Stable / rollback:** 10.29-r1. **Current Test:** Stable 10.29-r8보다 새로운 테스트 버전이 없습니다.
 
 ## 10.28-r4 — duration-value 아키텍처
 - 7개의 duration helper를 `main.py`에서 `src/taxo/duration_values.py`로 이동했습니다.
