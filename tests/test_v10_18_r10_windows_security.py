@@ -12,7 +12,7 @@ class WindowsBinaryGateR10Tests(unittest.TestCase):
         version = (ROOT / "VERSION.txt").read_text(encoding="utf-8").strip()
         main_source = (ROOT / "main.py").read_text(encoding="utf-8")
         self.assertEqual(version, "Version: 10.29-r8")
-        self.assertIn('APP_VERSION = "10.29-r7"', main_source)
+        self.assertIn('APP_VERSION = "10.29-r8"', main_source)
 
     def test_modern_windows_spec_explicitly_disables_upx(self):
         source = (ROOT / "packaging" / "Taxo.spec").read_text(encoding="utf-8")
