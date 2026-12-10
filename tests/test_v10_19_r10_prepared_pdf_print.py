@@ -115,7 +115,7 @@ class PreparedPdfPrintR10Tests(unittest.TestCase):
             or "Taxo 10.21-r7" in start_source
             or "Taxo 10.28-r7" in start_source
             or "Taxo 10.28-r8" in start_source
-            or "Taxo 10.29-r7" in start_source
+            or "Taxo 10.29-r8" in start_source
         )
 
     def setUp(self):
