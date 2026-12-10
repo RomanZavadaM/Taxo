@@ -4,7 +4,7 @@
 
 ## Stable 10.29-r8: storage contract unchanged
 
-r4 не змінює storage contract: виправлення стосується тільки захисту редагування учасника наказу при зміні active order. Схема БД, каталоги workspace, backup/restore, ownership документів і правила цілісності **не змінюються**. Попередні architecture-only r10/r1/r2 slices збережені. Issue #289 завершений після fresh inventory; source families r5–r9 лишаються чинними.
+Stable 10.29-r8 не змінює storage contract: її власний крок є behavior-preserving architecture extraction. Схема БД, каталоги workspace, backup/restore, ownership документів і правила цілісності **не змінюються**. Захист stale-редагування учасника наказу з 10.27-r4, усі подальші source families та architecture-only slices збережені. Issue #289 завершений після fresh inventory.
 
 ## Previous Test 10.26-r9: документи exact заявки СТОІР
 
