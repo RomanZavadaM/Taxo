@@ -3280,3 +3280,13 @@
 - Previous Stable / rollback is `v10.29-r1`; there is no newer Current Test.
 - Stable multilingual living-document sync started for exactly 105 files across UA/EN/DE/ES/FR/KO/JA/zh-CN.
 - Stable recovery #63 remains IN PROGRESS until separate Drive checkpoint and full 10/10 exact closeout are complete.
+
+## 10.12.2026 — Stable recovery 10.29-r8 #63 public close marker
+- Stable/Latest is `v10.29-r8`, exact product source/tag target `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`; exactly 8 clean Stable assets; prerelease=false; GitHub Latest. Previous Stable / rollback remains `v10.29-r1`.
+- Stable docs PR #938 merged as `a460214baf4b4ce16a3275f40f8a62fa09d2f5cb`; exactly 105 living Markdown files synchronized; validation #48633007773 SUCCESS.
+- Stable description PR #939 merged as `89e371b89d972cbfe9a61d34da1669724d177bb6`; publisher #48637732330 / run #160 SUCCESS.
+- Drive checkpoint #63: `63_CURRENT_DOCS_2026-12-10_10.29-r8_STABLE` / `1n-bXQLsord8s4dSuKDmwb9HLCCdOaKWM`; historical #62 unchanged.
+- #63 contains exactly 10 standard recovery documents.
+- First and repeated full source-vs-Drive read-backs passed **10/10 exact**.
+- Repeated counts: profile 615/615; HANDOFF 23/23; PROJECT_STATE 551/551; WORKLOG 2604/2604; CHECKPOINT 22/22; RELEASE_INDEX 127/127; PRODUCT_STATUS 326/326; START 89/89; README 288/288; storage/AI 274/274.
+- Stable recovery `10.29-r8` is **CLOSED / COMPLETE** at this public marker. Post-marker same-folder refresh and final 10/10 read-back are evidence only and do not reopen recovery.
