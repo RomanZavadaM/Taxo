@@ -1,6 +1,6 @@
 # PROJECT_STATE — Taxo
 
-**Підтверджено 10.12.2026: Stable/Latest = v10.29-r8; Previous Stable / rollback = v10.29-r1; новішого Current Test немає. Stable promotion, documentation and recovery #63 are CLOSED / COMPLETE.**
+**Підтверджено 11.12.2026: Stable/Latest = v10.29-r8; Previous Stable / rollback = v10.29-r1; новішого Current Test немає. Stable promotion, documentation and recovery #63 are CLOSED / COMPLETE.**
 
 ## Stable / Latest 10.29-r8
 - exact immutable product source/tag target: `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`;
@@ -14,6 +14,17 @@
 - Previous Stable / rollback = `v10.29-r1`; no newer Current Test.
 - Scope: Issue #290 behavior-preserving extraction of `schedule_audit_day_status_text` to `src/taxo/schedule_audit_values.py`; `main.py` 14 968 → 14 957 lines; historical access preserved.
 - No UI/business behavior, DB/schema, plan/fact, time calculations/report behavior, storage/backup, official-form or user-data change.
+
+## Stable packaging maintenance — 11.12.2026 — COMPLETE
+- Owner explicitly authorized fixing the existing Stable **10.29-r8** packaging without a revision bump; application code/version/DB/user data were not changed.
+- PR #947 added a guarded Portable ZIP root normalizer. PR gate: START **2010/2010 PASS**; Windows / Win7 / macOS Intel+ARM SUCCESS.
+- First Stable maintenance publisher run #161 failed closed before replacing assets because a zero Windows ZIP `external_attr` is normalized by Python `zipfile`; no product/tag damage occurred.
+- PR #948 narrowed that metadata check while retaining payload-byte and meaningful ZIP metadata validation. PR gate: START **2011/2011 PASS**; Windows / Win7 / macOS Intel+ARM SUCCESS.
+- PR #948 merged as `c65a596e1385265fa339c2d917e2b915534096fc`; Stable publisher **#48755222568 / run #162 SUCCESS**.
+- Four Portable ZIP containers were repacked only to rename the internal root from `Taxo_v10_29_candidate_r8_...` to `Taxo_v10_29_r8_...`; publisher verified **payload bytes preserved** for all four.
+- New Portable SHA-256: Windows x64 `88f973074677c7013811763f1b7ac514206fdca54d81331f301c53ffbdf8ba66`; Win7 x64 `c078b2bc8f8299c5b41b539e4f582a64b6ce305986efb559cd720fd6c71bfba7`; macOS arm64 `7ae24dc8abac97dab3142e8627538410d4c051960e7bb320dee36537c0a445df`; macOS x86_64 `edb67e42d65527b90ad325d148f8036b0ab5d2aadcf30d0b53f6f3ad170f4869`.
+- Setup Windows / Setup Win7 / START asset IDs and SHA-256 stayed unchanged; checksum manifest was regenerated to `7d3258610ffd1091111abc50a8f447b49dd96c1f26056e25287f28d859e924ae`.
+- Exact Stable tag/source remains `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`; exactly 8 assets; prerelease=false; no newer Current Test; no r9 created.
 
 ## Recovery 10.29-r8 TEST — CLOSED / COMPLETE
 - Public multilingual docs PR #935 merged as `b5e9d36815ce3448a0d2ef194c9b6a8e5e6a2701`; exactly 105 living Markdown files synchronized across UA/EN/DE/ES/FR/KO/JA/zh-CN; documentation validation #48601145252 SUCCESS.
