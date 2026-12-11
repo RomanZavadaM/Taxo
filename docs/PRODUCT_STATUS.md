@@ -4,6 +4,13 @@
 
 > **Stable assets:** після owner-authorized packaging maintenance 11.12.2026 усі 4 Portable ZIP мають clean Stable names і зовні, і в кореневій папці всередині. Payload bytes preserved; tag/exact product source незмінні; Setup/START не змінені. Portable ZIP SHA-256 та checksum manifest оновилися лише через зміну ZIP container paths.
 
+## Architecture policy #290 — актуально 11.12.2026
+- #290 більше не означає «продовжувати зменшувати `main.py` кожною ревізією».
+- Fresh inventory: `main.py` 14 957 lines / ~748 KiB; `src/taxo` 213 Python modules; 113 < 10 KiB; 62 < 5 KiB; 53 version-specific/historical modules.
+- Поточний ризик двосторонній: великий legacy `main.py` ще існує, але механічне дроблення вже може погіршити орієнтацію через надмірну кількість дрібних файлів.
+- Активний контракт: нові функції — у змістовний домен; старий блок — виносити лише цілісно й за практичної потреби; version-specific residue — поступово консолідувати, коли це безпечно.
+- #290 = PAUSED / maintenance guard. Нову product revision лише заради extraction не створювати.
+
 ## 10.29-r8 — Stable / Latest / schedule-audit values architecture extraction
 - Issue #290 bounded behavior-preserving slice.
 - `schedule_audit_day_status_text` moved to `src/taxo/schedule_audit_values.py`.
@@ -369,7 +376,7 @@ GitHub — канонічне джерело коду/releases/checksums. Роб
 - Full evidence: `docs/maintenance/AUDIT_164_556_2026-12-05.md`.
 
 ## Далі
-Issue #769 (повна локалізація) завершений і входить у Stable 10.28-r3. Issue #289 (єдиний каталог документів) також завершений. Активні довгі лінії: #290 — поступова модульність без big-bang rewrite, #164 — ширший UX/назви, #556 — ручне UI/DPI/навігаційне приймання. Наступну продуктову ревізію обирати лише одним bounded slice після fresh live audit.
+Issue #769 (повна локалізація) завершений і входить у Stable 10.28-r3. Issue #289 (єдиний каталог документів) також завершений. Активні довгі лінії: #290 — maintenance/policy балансу доменів без монолітів і надмірної фрагментації (не автоматичний product slice), #164 — ширший UX/назви, #556 — ручне UI/DPI/навігаційне приймання. Наступну продуктову ревізію обирати лише одним bounded slice після fresh live audit.
 
 [Release index](releases/RELEASE_INDEX.md) · [Release notes r10](releases/RELEASE_NOTES_v10.26-r10.md) · [Release notes r9](releases/RELEASE_NOTES_v10.26-r9.md) · [Release notes r8](releases/RELEASE_NOTES_v10.26-r8.md) · [Release notes r7](releases/RELEASE_NOTES_v10.26-r7.md) · [Release notes r6](releases/RELEASE_NOTES_v10.26-r6.md) · [User manual](guides/USER_MANUAL.md) · [Stable audit r4](maintenance/STABLE_CLOSEOUT_10_26_R4_2026-11-30.md)
 
