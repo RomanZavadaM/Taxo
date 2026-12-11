@@ -46,7 +46,7 @@
 
 Після повного exact-source gate, публікації Current Test, синхронізації 105 живих документів і закритого recovery #62 власник прямо схвалив promotion цієї ж ревізії у Stable/Latest.
 
-Promotion використовує **той самий immutable release `v10.29-r8`**, exact source `7b0138dd6fa384024a6400bba85aa05b76d5ecc0` і ті самі 8 перевірених assets. Нової компіляції та переміщення tag немає. Stable publisher перейменував candidate assets у чисті Stable-назви зі збереженням asset ID/digest, оновив checksum manifest лише через нові назви та встановив `prerelease=false` / GitHub Latest. Попередній Stable / rollback після promotion — **v10.29-r1**.
+Під час початкового promotion використано **той самий release `v10.29-r8`**, exact source `7b0138dd6fa384024a6400bba85aa05b76d5ecc0` і ті самі 8 перевірених assets. Нової компіляції та переміщення tag не було. Початковий Stable publisher перейменував candidate assets у чисті Stable-назви зі збереженням asset ID/digest, оновив checksum manifest лише через нові назви та встановив `prerelease=false` / GitHub Latest. Попередній Stable / rollback після promotion — **v10.29-r1**.
 
 ## Фактичний Stable promotion
 
@@ -55,7 +55,22 @@ Promotion використовує **той самий immutable release `v10.29
 - Stable publisher #48631111429 / run #159 — **SUCCESS**.
 - `v10.29-r8`: `prerelease=false`, GitHub Latest, exactly 8 clean Stable assets.
 - Exact immutable tag/source remains `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`.
-- Seven package assets retained the same asset IDs and SHA-256 digests; checksum manifest was regenerated only because filenames changed.
+- На момент початкового promotion сім package assets зберегли ті самі asset ID і SHA-256; checksum manifest було регенеровано лише через зміну filenames.
 - No rebuild and no tag move.
 - Previous Stable / rollback: **v10.29-r1**.
 - Newer Current Test: none.
+
+## Stable packaging maintenance — 11.12.2026
+
+Після фінального зовнішнього аудиту виявлено, що чотири Portable ZIP мали чисті Stable filenames, але коренева папка **всередині** ще містила `candidate_r8`. Власник прямо дозволив виправити пакування в чинній Stable **10.29-r8** без нової ревізії.
+
+- PR #947 додав безпечний ZIP root normalizer і regression guard; START **2010/2010 PASS**, Windows / Win7 / macOS Intel+ARM SUCCESS.
+- Publisher run #161 fail-closed зупинився до заміни assets через надто сувору перевірку нульового Windows ZIP `external_attr`; реліз не був пошкоджений.
+- PR #948 виправив лише цю metadata-перевірку; START **2011/2011 PASS**, Windows / Win7 / macOS Intel+ARM SUCCESS.
+- PR #948 merged as `c65a596e1385265fa339c2d917e2b915534096fc`; Stable publisher **#48755222568 / run #162 SUCCESS**.
+- Усі 4 Portable ZIP перепаковані лише на рівні ZIP-контейнера: `Taxo_v10_29_candidate_r8_...` → `Taxo_v10_29_r8_...` у внутрішній кореневій папці.
+- Для кожного Portable publisher підтвердив **payload bytes preserved**; код програми, БД, користувацькі дані та функціональність не змінювались.
+- Нові Portable SHA-256: Windows x64 `88f973074677c7013811763f1b7ac514206fdca54d81331f301c53ffbdf8ba66`; Windows 7 x64 `c078b2bc8f8299c5b41b539e4f582a64b6ce305986efb559cd720fd6c71bfba7`; macOS arm64 `7ae24dc8abac97dab3142e8627538410d4c051960e7bb320dee36537c0a445df`; macOS x86_64 `edb67e42d65527b90ad325d148f8036b0ab5d2aadcf30d0b53f6f3ad170f4869`.
+- Setup Windows x64, Setup Windows 7 x64 і START зберегли попередні asset IDs та SHA-256.
+- `SHA256SUMS_v10_29_r8.txt` регенерований для нових Portable containers; SHA-256 manifest: `7d3258610ffd1091111abc50a8f447b49dd96c1f26056e25287f28d859e924ae`.
+- Exact tag/source **не пересувався**: `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`. Версія лишається **v10.29-r8 Stable/Latest**; нової ревізії немає.
