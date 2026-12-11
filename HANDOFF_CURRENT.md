@@ -1,6 +1,6 @@
 # HANDOFF_CURRENT — Taxo
 
-**10.12.2026 — Stable/Latest = v10.29-r8. Previous Stable / rollback = v10.29-r1. Новішого Current Test немає. Stable promotion, повний багатомовний documentation audit і recovery #63 — CLOSED / COMPLETE.**
+**11.12.2026 — Stable/Latest = v10.29-r8. Previous Stable / rollback = v10.29-r1. Новішого Current Test немає. Stable promotion, повний багатомовний documentation audit і recovery #63 — CLOSED / COMPLETE.**
 
 ## Що фактично є
 - Stable/Latest: `v10.29-r8`, exact immutable product source/tag target `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`, exactly 8 clean Stable assets, prerelease=false, GitHub Latest.
@@ -8,9 +8,17 @@
 - `.release/full-current = 10.29-r8`; `.release/stable-current = 10.29-r8`.
 - Current Test: новішої за Stable r8 тестової ревізії немає.
 - Stable promotion PR #937 merged as `e04a5c7f07bd746450c26988e7c04fb378a73ded`; publisher #48631111429 / run #159 SUCCESS.
-- Tag/source не пересувались; продукт не перебудовувався. 7 package assets зберегли ID/SHA-256; checksum manifest перевиданий лише через clean Stable filenames.
+- Tag/source не пересувались; продукт не перебудовувався. 11.12.2026 owner-authorized packaging maintenance перепакував лише 4 Portable ZIP: внутрішні кореневі папки тепер мають clean Stable names, payload bytes перевірені як незмінні; Setup/START не змінені; checksum manifest оновлений.
 - Exact-source product proof: START 2007/2007 PASS; Windows/Win7/macOS Intel+ARM SUCCESS; Defender/integrity PASS.
 - Issues #164, #290 and #556 remain OPEN and separate.
+
+## Stable packaging maintenance — 11.12.2026
+- PR #947 додав безпечне перепакування Portable ZIP і regression guard; повний gate: START 2010/2010 PASS, Windows/Win7/macOS SUCCESS.
+- Publisher run #161 зупинився до заміни assets через надто сувору перевірку нульового ZIP external_attr; продукт не пошкоджено.
+- PR #948 виправив лише цю перевірку; START 2011/2011 PASS, Windows/Win7/macOS SUCCESS.
+- PR #948 merged as `c65a596e1385265fa339c2d917e2b915534096fc`; Stable publisher #48755222568 / run #162 SUCCESS.
+- Усі 4 Portable ZIP мають однакову Stable-назву зовні й у кореневій папці всередині; publisher підтвердив для кожного `payload bytes preserved`.
+- Exact tag/source лишився `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`; версія лишилась **10.29-r8**; нової ревізії не створено.
 
 ## 10.29-r8 — що входить у Stable
 - `schedule_audit_day_status_text` винесено з `main.py` до `src/taxo/schedule_audit_values.py`; історичний доступ збережено.
@@ -32,4 +40,4 @@
 - Stable/Latest remains v10.29-r8; Previous Stable / rollback remains v10.29-r1; there is no newer Current Test.
 
 ## Наступна дія
-Документаційна робота 10.29-r8 завершена. Після evidence-only final mirror Drive #63 перед будь-якою новою продуктовою роботою заново звірити live GitHub і брати лише owner-approved bounded task; автоматично починати r9 не можна.
+Stable 10.29-r8 і його пакування доведені до clean public state. Після evidence-only refresh/read-back Drive #63 перед будь-якою новою продуктовою роботою заново звірити live GitHub і брати лише owner-approved bounded task; автоматично починати r9 не можна.

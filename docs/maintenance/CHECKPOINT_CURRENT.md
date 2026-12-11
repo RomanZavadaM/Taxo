@@ -1,6 +1,6 @@
 # CHECKPOINT_CURRENT — Taxo
 
-**10.12.2026 — Stable/Latest 10.29-r8; Stable recovery #63 CLOSED / COMPLETE.**
+**11.12.2026 — Stable/Latest 10.29-r8; Stable recovery #63 CLOSED / COMPLETE.**
 
 ## Release state
 - Stable/Latest: `v10.29-r8`, exact source/tag target `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`; exactly 8 clean Stable assets; prerelease=false; GitHub Latest.
@@ -14,7 +14,7 @@
 - Windows/Win7 Defender + integrity — PASS.
 - Stable PR #937 merged as `e04a5c7f07bd746450c26988e7c04fb378a73ded`; publisher #48631111429 / run #159 SUCCESS.
 - Stable description PR #939 merged as `89e371b89d972cbfe9a61d34da1669724d177bb6`; publisher #48637732330 / run #160 SUCCESS.
-- No rebuild/tag move; package asset identity preserved apart from the regenerated checksum manifest for clean Stable filenames.
+- No application rebuild/tag move. Owner-authorized 11.12 packaging maintenance PR #947/#948 repacked only the 4 Portable ZIP containers so their internal roots use clean Stable names; payload bytes preserved. Stable publisher #48755222568 / run #162 SUCCESS; Setup/START unchanged; Portable SHA-256 and checksum manifest changed only because ZIP container paths changed.
 
 ## Stable recovery #63 — CLOSED / COMPLETE
 - Stable docs PR #938 merged as `a460214baf4b4ce16a3275f40f8a62fa09d2f5cb`; exactly 105 living Markdown files; validation #48633007773 SUCCESS.
@@ -24,4 +24,4 @@
 - Final live-document audit PR #942 merged as `33ada15db21cfeaa43a964f3e4bee4d42294d7b5`; 92 living README/docs/guides files aligned across UA/EN/DE/ES/FR/KO/JA/zh-CN; docs-only validation #48643128137 SUCCESS.
 - Follow-up PR #943 merged as `a8210ab2bdbb31c320f319d253a1c41fa168b669`; 64 guide files aligned on the r8 no-migration note; docs-only validation #48644148467 SUCCESS.
 - PR #941 closed without merge; no new product revision entered `main`.
-- Stable recovery remains CLOSED / COMPLETE. Existing Drive #63 receives one evidence-only final mirror/read-back from these final sources; this does not reopen recovery.
+- Stable recovery remains CLOSED / COMPLETE. Existing Drive #63 receives one evidence-only refresh/read-back from the 11.12 packaging-maintenance final sources; this does not reopen recovery or create a new revision.
