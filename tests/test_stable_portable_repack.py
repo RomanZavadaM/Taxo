@@ -9,10 +9,14 @@ SCRIPTS = ROOT / "scripts"
 if str(SCRIPTS) not in sys.path:
     sys.path.insert(0, str(SCRIPTS))
 
-from repack_stable_portable import repack_portable_zip
+from repack_stable_portable import _written_external_attr, repack_portable_zip
 
 
 class StablePortableRepackTests(unittest.TestCase):
+    def test_zero_external_attr_uses_zipfile_write_default(self):
+        self.assertEqual(_written_external_attr(0), 0o600 << 16)
+        self.assertEqual(_written_external_attr(32), 32)
+
     def test_candidate_root_is_replaced_without_payload_change(self):
         candidate = "Taxo_v10_29_candidate_r8_Windows_x64"
         stable = "Taxo_v10_29_r8_Windows_x64"

@@ -31,6 +31,12 @@ def _sha(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
+def _written_external_attr(external_attr: int) -> int:
+    # zipfile normalizes a zero external_attr to the default writable-file
+    # mode when writing. This does not change payload bytes or symlink metadata.
+    return external_attr or (0o600 << 16)
+
+
 def repack_portable_zip(source: Path, output: Path, source_root: str, stable_root: str) -> bool:
     source = Path(source)
     output = Path(output)
@@ -94,7 +100,11 @@ def repack_portable_zip(source: Path, output: Path, source_root: str, stable_roo
                 dst.writestr(cloned, data)
 
                 if not info.is_dir():
-                    expected[new_name] = (_sha(data), info.external_attr, info.create_system)
+                    expected[new_name] = (
+                        _sha(data),
+                        _written_external_attr(info.external_attr),
+                        info.create_system,
+                    )
 
     with zipfile.ZipFile(output, "r") as check:
         names = check.namelist()

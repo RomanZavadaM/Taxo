@@ -135,6 +135,7 @@ jobs:
             test "$(jq -r '.digest // empty' <<< "${response}")" = "${old_digest}"
           done
 
+          # Retry-safe maintenance: zero ZIP external_attr is normalized by Python.
           # Stable portable maintenance: the public ZIP filename and its
           # top-level folder must describe the same Stable revision. This is a
           # packaging-only rewrite: every payload entry is verified byte-for-byte
