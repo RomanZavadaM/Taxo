@@ -32,6 +32,12 @@ class StableAssetNamingMaintenanceTests(unittest.TestCase):
         self.assertIn('printf \'%s  %s\\n\' "${digest#sha256:}" "${name}"', WORKFLOW)
         self.assertIn('gh release upload "${tag}" "${expected}"', WORKFLOW)
 
+    def test_stable_portables_normalize_internal_root_without_rebuild(self):
+        self.assertIn("scripts/repack_stable_portable.py", WORKFLOW)
+        self.assertIn("candidate_roots=(", WORKFLOW)
+        self.assertIn("stable_roots=(", WORKFLOW)
+        self.assertIn("payload bytes preserved", WORKFLOW)
+
     def test_current_stable_download_links_are_clean(self):
         self.assertNotIn("Taxo_v10_29_candidate_r8_", README)
         for name in (
