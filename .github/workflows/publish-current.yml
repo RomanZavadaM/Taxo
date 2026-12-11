@@ -112,8 +112,9 @@ jobs:
             "Taxo_v${release}_START.zip"
           )
 
-          # Stable assets are presentation-only renames: preserve each binary/ZIP
-          # asset ID and digest while removing the candidate marker.
+          # First remove the candidate marker from public asset names without
+          # rebuilding the application. Portable ZIP containers are then
+          # normalized below so their internal root uses the same Stable name.
           assets_json="$(gh api "repos/${GITHUB_REPOSITORY}/releases/${release_id}/assets?per_page=100")"
           for idx in "${!stable_assets[@]}"; do
             old="${candidate_assets[${idx}]}"
@@ -132,6 +133,76 @@ jobs:
             test "$(jq -r '.id' <<< "${response}")" = "${old_id}"
             test "$(jq -r '.name' <<< "${response}")" = "${new}"
             test "$(jq -r '.digest // empty' <<< "${response}")" = "${old_digest}"
+          done
+
+          # Stable portable maintenance: the public ZIP filename and its
+          # top-level folder must describe the same Stable revision. This is a
+          # packaging-only rewrite: every payload entry is verified byte-for-byte
+          # by scripts/repack_stable_portable.py before the ZIP asset is replaced.
+          portable_assets=(
+            "Taxo_v${release}_Windows_x64_Portable.zip"
+            "Taxo_v${release}_Windows7_x64_Portable.zip"
+            "Taxo_v${release}_macOS_arm64_Portable.zip"
+            "Taxo_v${release}_macOS_x86_64_Portable.zip"
+          )
+          candidate_roots=(
+            "Taxo_v${candidate}_Windows_x64"
+            "Taxo_v${candidate}_Windows7_x64"
+            "Taxo_v${candidate}_macOS_arm64"
+            "Taxo_v${candidate}_macOS_x86_64"
+          )
+          stable_roots=(
+            "Taxo_v${release}_Windows_x64"
+            "Taxo_v${release}_Windows7_x64"
+            "Taxo_v${release}_macOS_arm64"
+            "Taxo_v${release}_macOS_x86_64"
+          )
+
+          for idx in "${!portable_assets[@]}"; do
+            asset="${portable_assets[${idx}]}"
+            from_root="${candidate_roots[${idx}]}"
+            to_root="${stable_roots[${idx}]}"
+            source_dir="release-maintenance/repack/source/${idx}"
+            fixed_dir="release-maintenance/repack/fixed/${idx}"
+            mkdir -p "${source_dir}" "${fixed_dir}"
+            source_path="${source_dir}/${asset}"
+            fixed_path="${fixed_dir}/${asset}.fixed"
+
+            gh release download "${tag}" --repo "${GITHUB_REPOSITORY}" --pattern "${asset}" --dir "${source_dir}"
+            python scripts/repack_stable_portable.py \
+              --source "${source_path}" \
+              --output "${fixed_path}" \
+              --from-root "${from_root}" \
+              --to-root "${to_root}"
+
+            if cmp -s "${source_path}" "${fixed_path}"; then
+              echo "${asset}: internal Stable root already clean."
+              continue
+            fi
+
+            assets_json="$(gh api "repos/${GITHUB_REPOSITORY}/releases/${release_id}/assets?per_page=100")"
+            old_id="$(jq -r --arg name "${asset}" '[.[] | select(.name == $name)] | first | .id // empty' <<< "${assets_json}")"
+            [ -n "${old_id}" ] || { echo "Missing Stable portable asset: ${asset}" >&2; exit 1; }
+
+            temp_name="${asset}.fixed"
+            stale_temp_id="$(jq -r --arg name "${temp_name}" '[.[] | select(.name == $name)] | first | .id // empty' <<< "${assets_json}")"
+            if [ -n "${stale_temp_id}" ]; then
+              gh api --method DELETE "repos/${GITHUB_REPOSITORY}/releases/assets/${stale_temp_id}"
+            fi
+
+            gh release upload "${tag}" "${fixed_path}" --repo "${GITHUB_REPOSITORY}"
+            assets_json="$(gh api "repos/${GITHUB_REPOSITORY}/releases/${release_id}/assets?per_page=100")"
+            temp_id="$(jq -r --arg name "${temp_name}" '[.[] | select(.name == $name)] | first | .id // empty' <<< "${assets_json}")"
+            temp_digest="$(jq -r --arg name "${temp_name}" '[.[] | select(.name == $name)] | first | .digest // empty' <<< "${assets_json}")"
+            local_digest="$(sha256sum "${fixed_path}" | awk '{print $1}')"
+            [ -n "${temp_id}" ] || { echo "Temporary repacked asset was not uploaded: ${temp_name}" >&2; exit 1; }
+            [ "${temp_digest}" = "sha256:${local_digest}" ] || { echo "Uploaded repack digest mismatch: ${asset}" >&2; exit 1; }
+
+            gh api --method DELETE "repos/${GITHUB_REPOSITORY}/releases/assets/${old_id}"
+            response="$(jq -n --arg name "${asset}" '{name:$name}' | gh api --method PATCH "repos/${GITHUB_REPOSITORY}/releases/assets/${temp_id}" --input -)"
+            test "$(jq -r '.name' <<< "${response}")" = "${asset}"
+            test "$(jq -r '.digest // empty' <<< "${response}")" = "${temp_digest}"
+            echo "${asset}: Stable internal root normalized; payload bytes preserved."
           done
 
           assets_json="$(gh api "repos/${GITHUB_REPOSITORY}/releases/${release_id}/assets?per_page=100")"
