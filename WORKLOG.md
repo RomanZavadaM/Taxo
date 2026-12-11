@@ -3301,3 +3301,17 @@
 - Stable/Latest remains `v10.29-r8`; Previous Stable / rollback remains `v10.29-r1`; no newer Current Test exists.
 - No product code, release marker, tag, asset, DB/schema, UI/business behavior, storage/backup contract or user data changed.
 - Next recovery action is evidence-only: refresh the standard 10 documents in existing Drive checkpoint #63 and perform final exact 10/10 read-back. No automatic r9 start.
+
+
+## 11.12.2026 — Stable 10.29-r8 Portable packaging maintenance COMPLETE
+
+- Final public-readiness audit found one packaging-only defect: all four Stable Portable ZIP filenames were clean, but their internal top-level folders still used `Taxo_v10_29_candidate_r8_...`.
+- Owner explicitly authorized fixing the existing Stable `10.29-r8` without creating a new revision; application code/version, DB/schema, user data and business behavior were not changed.
+- PR #947 added `scripts/repack_stable_portable.py`, publisher integration and regression guards. PR gate: START #48752627897 — **2010/2010 PASS**; Windows #48752628191 / Win7 #48752627770 / macOS #48752627771 — SUCCESS.
+- First maintenance publisher #48753810141 / run #161 failed closed before asset replacement because Python `zipfile` normalizes a zero Windows `external_attr`; product/tag remained intact.
+- PR #948 accepted only that harmless normalization while retaining payload SHA-256 and meaningful ZIP metadata checks. PR gate: START #48754077658 — **2011/2011 PASS**; Windows #48754077416 / Win7 #48754077365 / macOS #48754077320 — SUCCESS.
+- PR #948 merged as `c65a596e1385265fa339c2d917e2b915534096fc`.
+- Stable publisher #48755222568 / run #162 — **SUCCESS**. All four Portable ZIPs logged `Stable internal root normalized; payload bytes preserved`.
+- Final Portable SHA-256: Windows x64 `88f973074677c7013811763f1b7ac514206fdca54d81331f301c53ffbdf8ba66`; Win7 x64 `c078b2bc8f8299c5b41b539e4f582a64b6ce305986efb559cd720fd6c71bfba7`; macOS arm64 `7ae24dc8abac97dab3142e8627538410d4c051960e7bb320dee36537c0a445df`; macOS x86_64 `edb67e42d65527b90ad325d148f8036b0ab5d2aadcf30d0b53f6f3ad170f4869`.
+- Setup Windows/Win7 and START retained their previous IDs/digests. Final checksum manifest SHA-256: `7d3258610ffd1091111abc50a8f447b49dd96c1f26056e25287f28d859e924ae`.
+- Final release read-back: `v10.29-r8`, exact tag/source `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`, prerelease=false, draft=false, exactly 8 assets; no newer Current Test; no r9 created.
