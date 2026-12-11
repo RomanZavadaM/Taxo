@@ -3315,3 +3315,15 @@
 - Final Portable SHA-256: Windows x64 `88f973074677c7013811763f1b7ac514206fdca54d81331f301c53ffbdf8ba66`; Win7 x64 `c078b2bc8f8299c5b41b539e4f582a64b6ce305986efb559cd720fd6c71bfba7`; macOS arm64 `7ae24dc8abac97dab3142e8627538410d4c051960e7bb320dee36537c0a445df`; macOS x86_64 `edb67e42d65527b90ad325d148f8036b0ab5d2aadcf30d0b53f6f3ad170f4869`.
 - Setup Windows/Win7 and START retained their previous IDs/digests. Final checksum manifest SHA-256: `7d3258610ffd1091111abc50a8f447b49dd96c1f26056e25287f28d859e924ae`.
 - Final release read-back: `v10.29-r8`, exact tag/source `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`, prerelease=false, draft=false, exactly 8 assets; no newer Current Test; no r9 created.
+
+
+## 11.12.2026 — Issue #290 re-scoped: architecture balance, not mechanical splitting
+
+- Owner reviewed the current architecture state and explicitly agreed that continuing to split `main.py` by inertia would create the opposite problem: too many small files.
+- Fresh live inventory on `main` `a97aa45bd9b6df51b2a52dd9e9df5e2825e73f31`: `main.py` = **14 957 lines / ~748 KiB**; `src/taxo` = **213 Python modules**; **113 < 10 KiB**; **62 < 5 KiB**; **53** version-specific/historical modules.
+- Issue #290 title/body were rewritten. New objective: maintain coherent domain boundaries without either new monoliths or excessive fragmentation.
+- Permanent rule: no product revision solely for mechanical 2–5 helper extraction; no arbitrary target size for `main.py`; no one-file-per-helper strategy.
+- New functionality should use an existing coherent domain owner. Legacy extraction is justified only for a whole meaningful block when that area is actively changed or blocks safe work/testing.
+- Old `v10..._features.py` residue should be evaluated for safe consolidation when touched; do not automatically add another version-specific layer.
+- #290 remains OPEN as **PAUSED / maintenance guard** and is not the automatic source of 10.29-r9/r10.
+- This decision changes no application code, version, DB/schema, release/tag/assets, user data or business behavior.

@@ -15,6 +15,14 @@
 - Scope: Issue #290 behavior-preserving extraction of `schedule_audit_day_status_text` to `src/taxo/schedule_audit_values.py`; `main.py` 14 968 → 14 957 lines; historical access preserved.
 - No UI/business behavior, DB/schema, plan/fact, time calculations/report behavior, storage/backup, official-form or user-data change.
 
+## Architecture policy #290 — 11.12.2026 — RE-SCOPED
+- Owner approved changing #290 from a sequential `main.py` extraction line into a long-lived architecture/maintenance policy.
+- Fresh inventory on current `main`: `main.py` **14 957 lines / ~748 KiB**; `src/taxo` **213 Python modules**; **113 < 10 KiB**, **62 < 5 KiB**; **53** version-specific/historical modules.
+- Decision: do not consume product revisions for mechanical 2–5 helper extractions; do not target an arbitrary `main.py` line count; do not create one-file-per-helper fragmentation.
+- New work goes to an existing coherent domain module where natural. Legacy code is extracted only as a whole meaningful block when that area is being changed or the monolith blocks safe work/testing.
+- When touching old `v10..._features.py` areas, prefer safe consolidation into normal domain ownership instead of creating another version-specific layer.
+- #290 remains OPEN as **PAUSED / maintenance guard**, not as the automatic next product slice. No version/release/product behavior changed by this decision.
+
 ## Stable packaging maintenance — 11.12.2026 — COMPLETE
 - Owner explicitly authorized fixing the existing Stable **10.29-r8** packaging without a revision bump; application code/version/DB/user data were not changed.
 - PR #947 added a guarded Portable ZIP root normalizer. PR gate: START **2010/2010 PASS**; Windows / Win7 / macOS Intel+ARM SUCCESS.

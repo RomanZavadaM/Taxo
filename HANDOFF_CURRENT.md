@@ -10,7 +10,13 @@
 - Stable promotion PR #937 merged as `e04a5c7f07bd746450c26988e7c04fb378a73ded`; publisher #48631111429 / run #159 SUCCESS.
 - Tag/source не пересувались; продукт не перебудовувався. 11.12.2026 owner-authorized packaging maintenance перепакував лише 4 Portable ZIP: внутрішні кореневі папки тепер мають clean Stable names, payload bytes перевірені як незмінні; Setup/START не змінені; checksum manifest оновлений.
 - Exact-source product proof: START 2007/2007 PASS; Windows/Win7/macOS Intel+ARM SUCCESS; Defender/integrity PASS.
-- Issues #164, #290 and #556 remain OPEN and separate.
+- Issues #164, #290 and #556 remain OPEN and separate. #290 від 11.12.2026 переведений у maintenance/policy: не дробити `main.py` механічно, не плодити дрібні модулі й не починати нову ревізію лише заради extraction.
+
+## Architecture decision #290 — 11.12.2026
+- Fresh audit: `main.py` = 14 957 рядків / ~748 KiB; `src/taxo` = 213 Python-модулів; 113 < 10 KiB, 62 < 5 KiB; 53 version-specific/historical modules.
+- Початкова мета #290 значною мірою виконана: нові домени вже винесені, але подальше механічне дроблення створює ризик надмірної фрагментації.
+- Нова ціль: тримати доменні межі без нових монолітів **і** без сотень дрібних файлів. Виносити лише цілі блоки за практичної потреби; version-specific residue поступово консолідувати, коли це безпечно.
+- #290 = PAUSED / maintenance guard; автоматично починати r9/r10 з нього не можна.
 
 ## Stable packaging maintenance — 11.12.2026
 - PR #947 додав безпечне перепакування Portable ZIP і regression guard; повний gate: START 2010/2010 PASS, Windows/Win7/macOS SUCCESS.
