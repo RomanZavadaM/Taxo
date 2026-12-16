@@ -80,10 +80,10 @@ class TachographDialogCancellationR5Tests(unittest.TestCase):
 
     def test_interval_form_has_separate_cancel_and_save_actions(self):
         source = inspect.getsource(tachograph.TachographModule.interval_form)
-        self.assertIn('text="Скасувати",command=w.destroy', source)
+        self.assertIn('text="Скасувати",command=cancel', source)
         self.assertIn('text="Зберегти",command=save', source)
         self.assertNotIn('text="Скасувати",command=save', source)
-        self.assertNotIn("WM_DELETE_WINDOW", source)
+        self.assertIn("cancel = guard_form_close(w, sv, ev, av, nv)", source)
         self.assertIn("except ValueError:", source)
         self.assertIn("00:00 до 23:59", source)
 
@@ -105,6 +105,7 @@ class TachographDialogCancellationR5Tests(unittest.TestCase):
 
         try:
             with mock.patch.object(tachograph, "tdb", return_value=connection), \
+                 mock.patch.object(tachograph.messagebox, "askyesno", return_value=True) as confirm, \
                  mock.patch.object(tachograph.messagebox, "showerror") as showerror:
                 # Cancel after editing: discard UI values, no DB write, release modal grab.
                 module.interval_form()
@@ -119,7 +120,14 @@ class TachographDialogCancellationR5Tests(unittest.TestCase):
                 entries[0].insert(0, "09:15")
                 cancel = button_by_text(dialog, "Скасувати")
                 self.assertIsNotNone(cancel)
+                confirm.return_value = False
                 cancel.invoke()
+                self.assertEqual(entries[0].get(), "09:15")
+                self.assertEqual(root.grab_current(), dialog)
+                confirm.assert_called_once()
+                confirm.return_value = True
+                cancel.invoke()
+                self.assertEqual(confirm.call_count, 2)
                 root.update()
                 self.assertIsNone(toplevel_by_title(root, "Інтервал шайби"))
                 self.assertIsNone(root.grab_current())
@@ -127,17 +135,34 @@ class TachographDialogCancellationR5Tests(unittest.TestCase):
                 self.assertEqual(connection.commits, 0)
                 self.assertEqual(load_calls, [])
 
-                # Reopen works. Default WM close destroys the dialog and still writes nothing.
+                # Reopen works. Confirmed WM close destroys the dialog and still writes nothing.
                 module.interval_form()
                 root.update()
                 dialog = toplevel_by_title(root, "Інтервал шайби")
                 self.assertIsNotNone(dialog)
                 self.assertEqual(root.grab_current(), dialog)
-                self.assertIn("destroy", dialog.protocol("WM_DELETE_WINDOW"))
+                close = dialog.protocol("WM_DELETE_WINDOW")
                 entries = [w for w in walk(dialog) if str(w.winfo_class()) == "TEntry"]
                 entries[0].delete(0, "end")
                 entries[0].insert(0, "10:30")
-                dialog.destroy()
+                confirm.return_value = False
+                dialog.tk.call(close)
+                self.assertEqual(entries[0].get(), "10:30")
+                confirm.return_value = True
+                dialog.tk.call(close)
+                self.assertEqual(confirm.call_count, 4)
+                self.assertFalse(dialog.winfo_exists())
+
+                # Reverting the edit should remove the warning.
+                module.interval_form()
+                dialog = toplevel_by_title(root, "Інтервал шайби")
+                field = next(w for w in walk(dialog) if w.winfo_class() == "TEntry")
+                original = field.get()
+                field.insert("end", "1")
+                field.delete(0, "end")
+                field.insert(0, original)
+                dialog.tk.call(dialog.protocol("WM_DELETE_WINDOW"))
+                self.assertEqual(confirm.call_count, 4)
                 root.update()
                 self.assertIsNone(root.grab_current())
                 self.assertEqual(connection.executed, [])

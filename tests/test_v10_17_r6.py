@@ -45,7 +45,34 @@ class RouteUiConsistencyR6Tests(unittest.TestCase):
         self.assertNotIn('text="Скасувати",command=save', source)
         self.assertNotIn('text="Скасувати",command=save_stop', source)
         self.assertNotIn('text="Скасувати",command=save_seg', source)
-        self.assertNotIn("WM_DELETE_WINDOW", source)
+        self.assertEqual(source.count('text="Скасувати",command=guard_form_close('), 5)
+        self.assertIn("draft=lambda: (stop_data, seg_data)", source)
+
+    def test_close_guard_detects_nested_route_edits_and_reverted_values(self):
+        from unittest.mock import Mock, patch
+        from form_close import guard_form_close
+
+        dialog, name = Mock(), Mock()
+        name.get.return_value = "Львів"
+        stops = {"outbound": [{"name": "Вокзал"}]}
+        segments = []
+        cancel = guard_form_close(dialog, name, draft=lambda: (stops, segments))
+        dialog.protocol.assert_called_once_with("WM_DELETE_WINDOW", cancel)
+        with patch("form_close.messagebox.askyesno", return_value=False) as confirm:
+            stops["outbound"][0]["name"] = "Центр"
+            cancel()
+            stops["outbound"][0]["name"] = "Вокзал"
+            segments.append({"start": "08:00"})
+            cancel()
+            segments.clear()
+            name.get.return_value = "Стрий"
+            cancel()
+            self.assertEqual(confirm.call_count, 3)
+            dialog.destroy.assert_not_called()
+            name.get.return_value = "Львів"
+            cancel()
+            dialog.destroy.assert_called_once_with()
+            self.assertEqual(confirm.call_count, 3)
 
     def test_route_draft_deletions_require_confirmation(self):
         source = inspect.getsource(main.App.route_catalog_form)

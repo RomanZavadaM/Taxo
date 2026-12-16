@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from datetime import date, datetime
 
+from form_close import guard_form_close
 import vehicle_maintenance as maint
 import stoir_documents_ui as stoir_docs_ui
 from vehicle_documents import best_current_document, document_status, display_date
@@ -413,7 +414,9 @@ def open_maintenance_center(
 
         bar = core.ttk.Frame(frm)
         bar.grid(row=7, column=0, columnspan=2, sticky="ew", pady=(10, 0))
-        core.ttk.Button(bar, text="Скасувати", command=dialog.destroy).pack(side="right")
+        core.ttk.Button(bar, text="Скасувати", command=guard_form_close(
+                dialog, profile_var, to1_var, to2_var, warning_var, source_var, note_var
+            )).pack(side="right")
         core.ttk.Button(
             bar, text="Зберегти профіль", style="Accent.TButton", command=save_profile
         ).pack(side="right", padx=(0, 6))
@@ -470,7 +473,9 @@ def open_maintenance_center(
         actions = core.ttk.Frame(frm)
         actions.grid(row=6, column=1, sticky="e", pady=(10, 0))
         core.ttk.Button(
-            actions, text="Скасувати", command=dialog.destroy
+            actions, text="Скасувати", command=guard_form_close(
+                dialog, date_var, km_var, desc_var, performer_var, doc_var, notes_var
+            )
         ).pack(side="left", padx=(0, 8))
         core.ttk.Button(
             actions, text="Зберегти", style="Accent.TButton", command=save
@@ -548,7 +553,9 @@ def open_maintenance_center(
         actions = core.ttk.Frame(frm)
         actions.grid(row=4, column=1, sticky="e", pady=(10, 0))
         core.ttk.Button(
-            actions, text="Скасувати", command=dialog.destroy
+            actions, text="Скасувати", command=guard_form_close(
+                dialog, defect, priority, reporter, assignee
+            )
         ).pack(side="left", padx=(0, 8))
         core.ttk.Button(
             actions, text="Створити заявку", style="Accent.TButton", command=save
@@ -645,7 +652,9 @@ def open_maintenance_center(
         actions = core.ttk.Frame(frm)
         actions.grid(row=action_row, column=1, sticky="e", pady=(10, 0))
         core.ttk.Button(
-            actions, text="Скасувати", command=dialog.destroy
+            actions, text="Скасувати", command=guard_form_close(
+                dialog, assignee_var, resolution_var
+            )
         ).pack(side="left", padx=(0, 8))
         core.ttk.Button(
             actions,
