@@ -96,7 +96,16 @@ class OrderSmallWindowR4Tests(TestCase):
                     container=dlg,
                 )
                 root.update_idletasks()
-                self.assertTrue(button(dlg,"Закрити").winfo_ismapped())
+                for label in ("Закрити", "Сформувати PDF / друк", *expected):
+                    control = button(dlg, label)
+                    self.assertTrue(control.winfo_ismapped(), label)
+                    self.assertGreaterEqual(control.winfo_rooty(), dlg.winfo_rooty(), label)
+                    self.assertLessEqual(
+                        control.winfo_rooty() + control.winfo_height(),
+                        dlg.winfo_rooty() + dlg.winfo_height() + 2, label,
+                    )
+                button(dlg, "Закрити").invoke()
+                self.assertFalse(dlg.winfo_exists())
         finally:
             root.destroy()
 

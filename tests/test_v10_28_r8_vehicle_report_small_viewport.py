@@ -5,7 +5,7 @@ import tkinter as tk
 from tkinter import ttk
 from types import SimpleNamespace
 from unittest import TestCase
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 import vehicle_documents_report_ui as report_ui
 
@@ -89,6 +89,7 @@ class VehicleDocumentReportSmallViewportProbeTests(TestCase):
             def calendar_button(parent, _variable):
                 return ttk.Button(parent, text="Дата", command=lambda: None)
 
+            save = Mock(side_effect=["actual.pdf", None, "actual.xlsx"])
             fake_db = SimpleNamespace(close=lambda: None)
             with patch.object(report_ui, "ensure_vehicle_documents_schema"), patch.object(
                 report_ui, "vehicle_document_report_rows", return_value=[]
@@ -99,7 +100,7 @@ class VehicleDocumentReportSmallViewportProbeTests(TestCase):
                     ".",
                     calendar_button=calendar_button,
                     fit_window_to_screen=fit,
-                    write_output_file=lambda *_a, **_k: None,
+                    write_output_file=save,
                 )
                 win = app.vehicle_documents_report_win
                 self.assertIsNotNone(win)
@@ -133,6 +134,7 @@ class VehicleDocumentReportSmallViewportProbeTests(TestCase):
                     "Оновити",
                     "Зберегти…",
                     "Закрити",
+                    "Відкрити останній",
                 ):
                     assert_inside(by_text(win, label), label)
 
@@ -147,6 +149,9 @@ class VehicleDocumentReportSmallViewportProbeTests(TestCase):
                 assert_inside(tree, "vehicle document table")
                 self.assertGreaterEqual(tree.winfo_height(), 70)
 
+                reopen = by_text(win, "Відкрити останній")
+                self.assertTrue(reopen.instate(["disabled"]))
+
                 horizontal = next(
                     (
                         widget
@@ -157,6 +162,27 @@ class VehicleDocumentReportSmallViewportProbeTests(TestCase):
                     None,
                 )
                 assert_inside(horizontal, "horizontal report scrollbar")
+
+                save_button = by_text(win, "Зберегти…")
+                with patch.object(report_ui.filedialog, "asksaveasfilename",
+                                  side_effect=["a.pdf", "", "b.xlsx", "c.xlsx"]), \
+                     patch.object(report_ui, "open_document") as pdf, \
+                     patch.object(report_ui, "open_external") as excel:
+                    save_button.invoke()
+                    self.assertTrue(reopen.instate(["!disabled"]))
+                    format_box.current(1)
+                    save_button.invoke()  # cancelled
+                    save_button.invoke()  # write failed
+                    reopen.invoke()
+                    self.assertEqual(pdf.call_count, 2)
+                    pdf.assert_called_with(win, "actual.pdf", external_opener=excel)
+                    excel.assert_not_called()
+                    save_button.invoke()
+                    format_box.current(0)
+                    reopen.invoke()
+                    self.assertEqual(excel.call_count, 2)
+                    excel.assert_called_with("actual.xlsx")
+                    self.assertEqual(save.call_count, 3)
         finally:
             try:
                 app.tk.call("tk", "scaling", original_scaling)
