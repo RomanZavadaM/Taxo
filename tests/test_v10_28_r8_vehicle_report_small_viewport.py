@@ -70,7 +70,7 @@ class VehicleDocumentReportSmallViewportProbeTests(TestCase):
         )
         self.assertEqual(
             (root / ".release" / "stable-current").read_text("utf-8"),
-            "10.29-r8\n",
+            "10.29-r9\n",
         )
 
     def test_open_last_and_discard_prompts_are_translated(self):
