@@ -101,9 +101,14 @@ class VehicleDocumentReportSmallViewportProbeTests(TestCase):
                 return ttk.Button(parent, text="Дата", command=lambda: None)
 
             save = Mock(side_effect=["actual.pdf", None, "actual.xlsx"])
+            rows = [dict(vehicle_id=n, vehicle=f"Авто {n}", rank=1 if n == 1 else 3,
+                         overall="Проблема" if n == 1 else "Актуально",
+                         type_label="Поліс", document_no=f"N{n}", valid_from="2026-01-01",
+                         valid_until="2026-12-31", status="Тест", copy=True)
+                    for n in range(1, 101)]
             fake_db = SimpleNamespace(close=lambda: None)
             with patch.object(report_ui, "ensure_vehicle_documents_schema"), patch.object(
-                report_ui, "vehicle_document_report_rows", return_value=[]
+                report_ui, "vehicle_document_report_rows", return_value=rows
             ):
                 report_ui.open_vehicle_documents_report(
                     app,
@@ -173,6 +178,32 @@ class VehicleDocumentReportSmallViewportProbeTests(TestCase):
                     None,
                 )
                 assert_inside(horizontal, "horizontal report scrollbar")
+
+                vertical = next(w for w in walk(win) if isinstance(w, ttk.Scrollbar)
+                                and str(w.cget("orient")) == "vertical")
+                assert_inside(vertical, "vertical scrollbar")
+                self.assertEqual(tuple(tree["columns"]), (
+                    "vehicle", "overall", "document", "number", "from", "until", "status", "copy"))
+                self.assertEqual(len(tree.get_children()), 100)
+                tree.yview_moveto(1)
+                tree.xview_moveto(1)
+                app.update()
+                self.assertTrue(tree.bbox("v99", "copy"))
+                self.assertEqual(tree.set("v99", "number"), "N100")
+                self.assertEqual(tree.set("v99", "copy"), "Є")
+                summary = next(w for w in walk(win) if isinstance(w, ttk.Label)
+                               and "Позицій у таблиці" in str(w.cget("text")))
+                assert_inside(summary, "summary")
+                self.assertGreaterEqual(summary.winfo_width() + 2, summary.winfo_reqwidth())
+                issues = by_text(win, "Тільки проблемні / попередження")
+                issues.invoke()
+                app.update()
+                self.assertEqual(len(tree.get_children()), 1)
+                self.assertEqual(tree.set("v0", "number"), "N1")
+                issues.invoke()
+                by_text(win, "Оновити").invoke()
+                app.update()
+                self.assertEqual(len(tree.get_children()), 100)
 
                 save_button = by_text(win, "Зберегти…")
                 with patch.object(report_ui.filedialog, "asksaveasfilename",
