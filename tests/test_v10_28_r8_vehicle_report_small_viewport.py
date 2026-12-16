@@ -73,6 +73,17 @@ class VehicleDocumentReportSmallViewportProbeTests(TestCase):
             "10.29-r8\n",
         )
 
+    def test_open_last_and_discard_prompts_are_translated(self):
+        from localization_catalogs import CATALOGS, SUPPORTED_LOCALES
+        for locale in SUPPORTED_LOCALES:
+            if locale == "uk":
+                continue
+            for phrase in ("Відкрити останній", "Незбережені зміни",
+                           "Закрити форму без збереження введених даних?"):
+                with self.subTest(locale=locale, phrase=phrase):
+                    self.assertTrue(CATALOGS[locale][phrase])
+                    self.assertNotEqual(CATALOGS[locale][phrase], phrase)
+
     def test_controls_fit_900x540_under_large_tk_scaling(self):
         app = _App()
         original_scaling = float(app.tk.call("tk", "scaling"))

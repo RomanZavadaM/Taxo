@@ -1569,6 +1569,7 @@ _ROWS = [
     ("Дата заповнення", "Completion date", "Ausfülldatum", "Fecha de cumplimentación", "Date de remplissage", "작성 날짜", "記入日", "填写日期"),
     ("Структурний підрозділ", "Structural unit", "Struktureinheit", "Unidad estructural", "Unité structurelle", "부서", "組織単位", "部门"),
     ("Табель П-5 — PDF", "P-5 timesheet — PDF", "P-5-Zeiterfassung — PDF", "Parte P-5 — PDF", "Feuille P-5 — PDF", "P-5 근태표 — PDF", "P-5 勤務表 — PDF", "P-5 考勤表 — PDF"),
+    ("Відкрити останній", "Open latest", "Letzten öffnen", "Abrir último", "Ouvrir le dernier", "최근 파일 열기", "最新のファイルを開く", "打开最新文件"),
     ("Відкрити останній PDF", "Open latest PDF", "Letztes PDF öffnen", "Abrir último PDF", "Ouvrir le dernier PDF", "최근 PDF 열기", "最新 PDF を開く", "打开最新 PDF"),
     ("Табель П-5 — Excel", "P-5 timesheet — Excel", "P-5-Zeiterfassung — Excel", "Parte P-5 — Excel", "Feuille P-5 — Excel", "P-5 근태표 — Excel", "P-5 勤務表 — Excel", "P-5 考勤表 — Excel"),
     ("Відкрити останній Excel", "Open latest Excel", "Letztes Excel öffnen", "Abrir último Excel", "Ouvrir le dernier Excel", "최근 Excel 열기", "最新 Excel を開く", "打开最新 Excel"),
