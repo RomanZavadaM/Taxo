@@ -1,6 +1,14 @@
 # HANDOFF_CURRENT — Taxo
 
-**16.12.2026 — 10.29-r9 підготовлено до тестової публікації. Stable/Latest 10.29-r8. Перевірити фактичний стан Releases і Actions перед продовженням.**
+## 16.12.2026 — опубліковано [10.29-r9 для тестування](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r9)
+
+Stable/Latest — v10.29-r8. Попередня стабільна — v10.29-r1. Current Test — v10.29-r9 (prerelease, 8 файлів). Номер r9 видано, повторно не використовувати. Наступна можлива ревізія — 10.29-r10.
+
+PR #953 об'єднав перевірений коміт `ba884eb92404ca0953cc8a2103af9314bc969e9d` із main (`d0f886e23b236edc451fd99bded072f0319faf31`). Дерева файлів ідентичні. Тег v10.29-r9 вказує на перевірений коміт. START #49772438867 — 2013/2013. Windows #49772438884, Win7 #49772438981, macOS Intel та ARM #49772438921, Defender, цілісність і публікація #49773638120 — успішно. Stable не змінено.
+
+Очікується ручна перевірка довгого наказу, підсумків і повторного відкриття звіту авто, попереджень про незбережені зміни. [Опис і сценарії](https://github.com/RomanZavadaM/Taxo/blob/main/docs/releases/RELEASE_NOTES_v10.29-r9.md). Не переводити в Stable без рішення власника.
+
+## Історія інтеграції до випуску r9
 
 ## 16.12.2026 — інтегровано виправлення інтерфейсу, PR #951
 
@@ -57,6 +65,3 @@
 - Premature product PR #941 was CLOSED WITHOUT MERGE; `main`, version markers and Stable product source were never changed by it.
 - Final same-folder Drive #63 mirror is evidence-only and does not reopen recovery or create a new revision.
 - Stable/Latest remains v10.29-r8; Previous Stable / rollback remains v10.29-r1; there is no newer Current Test.
-
-## Наступна дія
-Перевірити публікацію v10.29-r9 та результати ручного приймання. Не змінювати Stable без рішення власника.
