@@ -1,21 +1,15 @@
 # Taxo 文档 — 简体中文
 
 <!-- TAXO_RELEASE_STATE_START -->
-- **Stable / Latest：** **10.29-r8**，不可变精确源 `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`，8 个名称整洁的 Stable 资产，prerelease=false，GitHub Latest；Stable promotion #48631111429 / run #159 SUCCESS。
+> **[稳定版 10.29-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r9)** · 2026-12-16 · [上一版本 10.29-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r8)
 <!-- TAXO_RELEASE_STATE_END -->
 
-此目录包含 Taxo 当前的简体中文文档。业务数据的规范语言仍为乌克兰语；本地化只改变显示文本。
+在车辆证件报告中选择 PDF 或 Excel 并保存。点击“打开最新文件”可重新打开当前窗口中最后一次成功保存的文件。切换格式或取消保存后，仍可打开该文件。
 
-- r5 是 Issue #164 的 UX 调整：P-5、车辆文档状态和工时报表使用格式选择 + 一个保存操作，并统一 Control №340 用语。
-- r4 是 Issue #290 的纯架构调整：duration-value helper 移到 `src/taxo/duration_values.py`；`main.py` 15,473 → 15,414 行；行为和数据契约不变。
-- r3 是 Issue #290 的纯架构调整：route schedule/time helpers 移至 `src/taxo/route_schedule.py`；`main.py` 15,580 → 15,473 行；行为、DB/schema 和 storage 均未改变。
+滚动查看指令预览时，创建文档、打印和关闭按钮仍可使用。只有允许修改的指令才会显示编辑按钮。
 
-## 当前版本状态
-- **Stable / Latest：** **10.29-r8**，不可变精确源 `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`，8 个名称整洁的 Stable 资产，prerelease=false，GitHub Latest；Stable promotion #48631111429 / run #159 SUCCESS。
-- **上一 Stable / rollback：** 10.29-r1。
-- r1 从已准备 DOCX 的建议文件名中移除内部 snapshot ID，并使用可读时间 + 编辑 revision。
-- Issue #164 继续用于更广泛的 UX/文件名工作；Issue #556 继续用于手动 DPI/导航验收。
-- **Current Test：**没有比 Stable 10.29-r8 更新的测试版本。
+修改路线、保养、维修表单或行驶记录仪时间段后，关闭窗口或取消时会提示确认。选择“否”继续编辑，选择“是”放弃更改。
+
 ## 使用指南
 - [快速开始](guides/QUICK_START.md)
 - [用户手册](guides/USER_MANUAL.md)

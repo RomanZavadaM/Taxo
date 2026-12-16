@@ -1,8 +1,33 @@
 # Taxo 製品ステータス
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **リリース状態 — 2026-12-10:** **Stable/Latest = v10.29-r8**、不変の正確なソースは `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`、クリーンな Stable アセットは 8 個、prerelease=false、GitHub Latest です。**以前の Stable / rollback = v10.29-r1**。現在、より新しい Current Test はありません。Stable promotion publisher #48631111429 / run #159 SUCCESS。tag と product source は移動せず、再ビルドもしていません。Exact-source START **2007/2007 PASS**、Windows/Windows 7/macOS Intel+ARM SUCCESS、Defender/整合性 PASS。r8 は動作を変えない Issue #290 のステップで、UI、DB/schema、plan/fact、計算/レポート、storage/backup、公式帳票、ユーザーデータは変更していません。Issues #164/#290/#556 は OPEN のままです。
+> **[安定版 10.29-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r9)** · 2026-12-16 · [前のバージョン 10.29-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r8)
 <!-- TAXO_RELEASE_STATE_END -->
+
+車両書類レポートで PDF または Excel を選んで保存します。「最新のファイルを開く」で、このウィンドウで最後に保存に成功したファイルを開けます。形式の変更や保存のキャンセル後も同じファイルを開けます。
+
+指示書のプレビューでは本文をスクロールしても、文書作成、印刷、閉じるボタンを利用できます。編集が許可された指示書だけに編集ボタンが表示されます。
+
+経路、整備、修理、タコグラフの区間を変更して閉じるかキャンセルすると、確認画面が表示されます。「いいえ」で編集を続け、「はい」で変更を破棄します。
+
+更新前に作業フォルダーをバックアップしてください。データベースの構造は変わらず、データ移行は不要です。
+
+## 10.27-r4 — 参加者編集の保護
+- 役割/メモ保存直前にアクティブな命令を再確認します。
+- レジストリ選択変更後、古い編集ダイアログは以前の命令へ書き込めません。
+- 追加/検索/編集/削除/再オープン/preview/DOCX/PDF/JPG/backup→restore の既存カバレッジを維持します。
+- DB/schema、plan/fact、storage、固定 participant snapshot の変更なし。
+- Issue #553 は所有者の明示的受入後、completed として CLOSED です。
+
+Taxo は人員/運転者、労働時間の計画/実績、ルート/運行票、命令、文書通信、安全教育/実習、車両/文書、STOIR、アナログタコグラフ、レポート、文書保存、バックアップ/復元を含みます。
+
+統合文書カタログは各モジュール所有のファイルを第二の物理 DB を作らず表示します。OCR/AI は ANALYZE → PROPOSE → REVIEW → 明示的 APPLY のみです。
+
+## ローカライズ
+runtime UI と Windows/Windows 7 インストーラーは uk/en/de/es/fr/ko/ja/zh-CN をサポートします。ローカライズは表示専用で、保存された canonical 業務値、自由入力のユーザーデータ、公式ウクライナ語出力文書を暗黙に書き換えたり翻訳したりしません。
+
+<details>
+<summary>更新履歴</summary>
 
 ## 10.28-r5 — レポート UX と用語
 - P-5: 形式選択 + 1つの **保存…** + 1つの **最後を開く**。
@@ -12,7 +37,6 @@
 - 内容/計算、DB/schema、plan/fact、storage/backup、ファイル名 helper、navigation route は変更していません。
 - Stable/Latest は v10.28-r3、r5 は Current Test です。
 
-**Stable / Latest:** **10.29-r8**、不変の正確なソース `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`、クリーンな Stable アセット 8 個、prerelease=false、GitHub Latest。Stable promotion #48631111429 / run #159 SUCCESS。**以前の Stable / rollback:** 10.29-r1。**Current Test:** Stable 10.29-r8 より新しいテスト版はありません。
 
 ## 10.28-r4 — duration-value アーキテクチャ
 - 7 個の duration helper を `main.py` から `src/taxo/duration_values.py` へ移動しました。
@@ -82,16 +106,4 @@
 - 提案されるファイル名だけが変わり、P-5 内容、plan/fact、DB/storage/backup は変わりません;
 - Issue #164 は広い UX ラインのため OPEN のままです。
 
-## 10.27-r4 — 参加者編集の保護
-- 役割/メモ保存直前にアクティブな命令を再確認します。
-- レジストリ選択変更後、古い編集ダイアログは以前の命令へ書き込めません。
-- 追加/検索/編集/削除/再オープン/preview/DOCX/PDF/JPG/backup→restore の既存カバレッジを維持します。
-- DB/schema、plan/fact、storage、固定 participant snapshot の変更なし。
-- Issue #553 は所有者の明示的受入後、completed として CLOSED です。
-
-Taxo は人員/運転者、労働時間の計画/実績、ルート/運行票、命令、文書通信、安全教育/実習、車両/文書、STOIR、アナログタコグラフ、レポート、文書保存、バックアップ/復元を含みます。
-
-統合文書カタログは各モジュール所有のファイルを第二の物理 DB を作らず表示します。OCR/AI は ANALYZE → PROPOSE → REVIEW → 明示的 APPLY のみです。
-
-## ローカライズ
-runtime UI と Windows/Windows 7 インストーラーは uk/en/de/es/fr/ko/ja/zh-CN をサポートします。ローカライズは表示専用で、保存された canonical 業務値、自由入力のユーザーデータ、公式ウクライナ語出力文書を暗黙に書き換えたり翻訳したりしません。
+</details>

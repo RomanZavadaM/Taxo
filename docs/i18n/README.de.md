@@ -1,21 +1,49 @@
 # Taxo / Driver Worktime
 
-<!-- TAXO_RELEASE_STATE_START -->
-> **Versionsstand — 10.12.2026:** **Stable/Latest = v10.29-r8**, unveränderliche exakte Quelle `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`, 8 sauber benannte Stable-Assets, prerelease=false, GitHub Latest. **Vorheriges Stable / Rollback = v10.29-r1**. Derzeit gibt es keinen neueren Current Test. Stable-Promotion Publisher #48631111429 / Lauf #159 SUCCESS; Tag und Produktquelle wurden nicht verschoben und das Produkt wurde nicht neu gebaut. Exact-source START **2007/2007 PASS**, Windows/Windows 7/macOS Intel+ARM SUCCESS, Defender/Integrität PASS. r8 ist ein verhaltensneutraler Schritt für Issue #290; UI, DB/Schema, Plan/Ist, Berechnungen/Berichte, Storage/Backup, offizielle Formulare und Benutzerdaten sind unverändert. Issues #164/#290/#556 bleiben OPEN.
-<!-- TAXO_RELEASE_STATE_END -->
-
 🇺🇦 [Українська](../../README.md) · 🇬🇧 [English](README.en.md) · 🇩🇪 [Deutsch](README.de.md) · 🇪🇸 [Español](README.es.md) · 🇫🇷 [Français](README.fr.md) · 🇰🇷 [한국어](README.ko.md) · 🇯🇵 [日本語](README.ja.md) · 🇨🇳 [简体中文](README.zh-CN.md)
 
 Taxo ist ein Desktop-System für Transportunternehmen: Personal und Fahrzeuge, Dienstpläne und Arbeitszeit, Fahrtenblätter, Anordnungen, Dokumente, Korrespondenz, Wartung, Berichte, TCC-Fahrzeugmeldungen und Sicherungen.
 
-## Aktueller Stand
+<!-- TAXO_RELEASE_STATE_START -->
+> **[Stabile Version 10.29-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r9)** · 2026-12-16 · [Vorherige Version 10.29-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r8)
+<!-- TAXO_RELEASE_STATE_END -->
 
-**Stable / Latest:** [Taxo 10.29-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r8), unveränderliche exakte Produktquelle `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`, 8 sauber benannte Stable-Assets, prerelease=false, GitHub Latest.
+## Herunterladen · 10.29-r9
 
-**Current Test:** derzeit gibt es keinen neueren Current Test; r8 ist bereits Stable/Latest.
+[Windows x64 Portable](https://github.com/RomanZavadaM/Taxo/releases/download/v10.29-r9/Taxo_v10_29_r9_Windows_x64_Portable.zip) · [Windows x64 Setup](https://github.com/RomanZavadaM/Taxo/releases/download/v10.29-r9/Taxo_v10_29_r9_Setup_Windows_x64.exe) · [Windows 7 x64 Portable](https://github.com/RomanZavadaM/Taxo/releases/download/v10.29-r9/Taxo_v10_29_r9_Windows7_x64_Portable.zip) · [Windows 7 x64 Setup](https://github.com/RomanZavadaM/Taxo/releases/download/v10.29-r9/Taxo_v10_29_r9_Setup_Windows7_x64.exe) · [macOS Apple Silicon](https://github.com/RomanZavadaM/Taxo/releases/download/v10.29-r9/Taxo_v10_29_r9_macOS_arm64_Portable.zip) · [macOS Intel](https://github.com/RomanZavadaM/Taxo/releases/download/v10.29-r9/Taxo_v10_29_r9_macOS_x86_64_Portable.zip) · [START](https://github.com/RomanZavadaM/Taxo/releases/download/v10.29-r9/Taxo_v10_29_r9_START.zip) · [SHA-256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.29-r9/SHA256SUMS_v10_29_r9.txt)
 
+Entpacken Sie unter Windows das gesamte Portable-ZIP in einen eigenen Ordner und starten Sie Taxo.exe. Für Windows 7 gibt es eine eigene Version. Wählen Sie am Mac arm64 für Apple Silicon oder x86_64 für Intel.
 
-**Vorheriges Stable / Rollback:** [Taxo 10.29-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r1).
+Sichern Sie vor dem Update den Arbeitsordner. Das Datenbankschema bleibt gleich. Eine Migration ist nicht erforderlich.
+
+## Taxo 10.29-r9
+
+Wählen Sie im Fahrzeugdokumentenbericht PDF oder Excel und speichern Sie den Bericht. „Letzten öffnen“ öffnet die zuletzt in diesem Fenster gespeicherte Datei. Ein Formatwechsel oder ein abgebrochener Speichervorgang ändert die Auswahl nicht.
+
+Scrollen Sie in der Vorschau der Anordnung. Erstellen, Drucken und Schließen bleiben erreichbar. Bearbeiten ist nur bei freigegebenen Änderungen möglich.
+
+Bei geänderten Routen, Wartungs- und Reparaturformularen sowie Fahrtenschreiberintervallen erscheint beim Schließen oder Abbrechen eine Rückfrage. Mit Nein bearbeiten Sie weiter, mit Ja verwerfen Sie die Änderungen.
+
+## Sprachunterstützung
+
+Taxo 10.29-r9 bietet die Programmoberfläche auf **Ukrainisch, Englisch, Deutsch, Spanisch, Französisch, Koreanisch, Japanisch und vereinfachtem Chinesisch**. Die Sprachauswahl befindet sich im Programmmenü; die Auswahl wird gespeichert und nach einem Neustart von Taxo wirksam.
+
+Ukrainisch bleibt die kanonische Sprache der gespeicherten Geschäftswerte. Die Lokalisierung betrifft nur die Anzeige und schreibt keine SQLite-Werte, Plan/Ist-Daten oder Benutzerdateien um. Die Installer für Windows und Windows 7 unterstützen dieselben acht Sprachen. Die aktuelle Benutzer- und Administrationsdokumentation wird in allen Projektsprachen gepflegt.
+
+## Daten und Dokumentation
+
+Datenbanken und Dokumente in einem getrennten Arbeitsbereich speichern und vor Updates sichern. Benutzer-Datenbanken, Scans und persönliche Dokumente sind nicht Bestandteil des Releases.
+
+[Benutzerhandbuch (Ukrainisch)](../guides/USER_MANUAL.md) · [Schnellstart (Ukrainisch)](../guides/QUICK_START.md) · [Release-Verlauf](../releases/RELEASE_INDEX.md)
+
+Entwicklung/Recovery beginnt mit [START_HERE.md](../../START_HERE.md). Maßgeblich sind der ukrainische README und der aktuelle GitHub-Stand.
+
+[Deutsche Dokumentation](de/README.md)
+
+Copyright © 2026 Roman Zavada (Роман Завада). Alle Rechte vorbehalten. [LICENSE](../../LICENSE.md).
+
+<details>
+<summary>Versionsverlauf</summary>
 
 ## Änderungen in 10.28-r6
 
@@ -66,24 +94,4 @@ r1 führt eine verhaltensneutrale Extraktion aus: `waybill_date_range_label` und
 
 Datenbankschema, Plan/Ist, Storage und Benutzerdaten ändern sich in r1 nicht. Die vorherige r10-Extraktion von Kilometerzähler/Fahrleistung bleibt in `src/taxo/waybill_odometer.py`; Dokumentkatalog und source-owned Dokumentfunktionen bleiben unverändert.
 
-## Sprachunterstützung
-
-Taxo 10.28-r6 bietet die Programmoberfläche auf **Ukrainisch, Englisch, Deutsch, Spanisch, Französisch, Koreanisch, Japanisch und vereinfachtem Chinesisch**. Die Sprachauswahl befindet sich im Programmmenü; die Auswahl wird gespeichert und nach einem Neustart von Taxo wirksam.
-
-Ukrainisch bleibt die kanonische Sprache der gespeicherten Geschäftswerte. Die Lokalisierung betrifft nur die Anzeige und schreibt keine SQLite-Werte, Plan/Ist-Daten oder Benutzerdateien um. Die Installer für Windows und Windows 7 unterstützen dieselben acht Sprachen. Die aktuelle Benutzer- und Administrationsdokumentation wird in allen Projektsprachen gepflegt.
-
-## Download — Stable 10.28-r3
-
-[START ZIP](https://github.com/RomanZavadaM/Taxo/releases/download/v10.29-r8/Taxo_v10_29_r8_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.29-r8/SHA256SUMS_v10_29_r8.txt) · [Vollständiger Release](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r8)
-
-## Daten und Dokumentation
-
-Datenbanken und Dokumente in einem getrennten Arbeitsbereich speichern und vor Updates sichern. Benutzer-Datenbanken, Scans und persönliche Dokumente sind nicht Bestandteil des Releases.
-
-[Benutzerhandbuch (Ukrainisch)](../guides/USER_MANUAL.md) · [Schnellstart (Ukrainisch)](../guides/QUICK_START.md) · [Release-Verlauf](../releases/RELEASE_INDEX.md)
-
-Entwicklung/Recovery beginnt mit [START_HERE.md](../../START_HERE.md). Maßgeblich sind der ukrainische README und der aktuelle GitHub-Stand.
-
-[Deutsche Dokumentation](de/README.md)
-
-Copyright © 2026 Roman Zavada (Роман Завада). Alle Rechte vorbehalten. [LICENSE](../../LICENSE.md).
+</details>

@@ -1,9 +1,16 @@
 # Rapports et impression
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **État de la version — 10.12.2026 :** **Stable/Latest = v10.29-r8**, source exacte immuable `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`, 8 assets Stable aux noms propres, prerelease=false, GitHub Latest. **Stable précédent / rollback = v10.29-r1**. Il n’existe actuellement aucun Current Test plus récent. Publisher de promotion Stable #48631111429 / exécution #159 SUCCESS ; le tag et la source produit n’ont pas été déplacés et le produit n’a pas été recompilé. START exact-source **2007/2007 PASS**, Windows/Windows 7/macOS Intel+ARM SUCCESS, Defender/intégrité PASS. r8 est une étape Issue #290 sans changement de comportement ; UI, DB/schéma, plan/réel, calculs/rapports, stockage/sauvegarde, formulaires officiels et données utilisateur sont inchangés. Issues #164/#290/#556 restent OPEN.
+> **[Version stable 10.29-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r9)** · 2026-12-16 · [Version précédente 10.29-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r8)
 <!-- TAXO_RELEASE_STATE_END -->
 
+Dans le rapport des documents des véhicules, choisissez PDF ou Excel et enregistrez. « Ouvrir le dernier » rouvre le dernier fichier enregistré dans cette fenêtre. Un changement de format ou une annulation conserve cette référence.
+
+Si le fichier enregistré ne s’ouvre pas, vérifiez le chemin indiqué. Ouvrez-le depuis ce dossier ou réessayez dans le rapport.
+
+Sauvegardez le dossier de travail avant la mise à jour. Le schéma de la base reste inchangé et aucune migration n’est nécessaire.
+
+- Les accès directs **Feuille de temps / Plannings / Rapports** sont rétablis ; **Employés → Registre / Planification / Feuille de temps / Rapports** reste disponible comme chemin supplémentaire.
 
 Dans **« État des documents du véhicule »**, la date, les deux filtres, le résumé et les actions utilisent maintenant des lignes séparées, afin que les contrôles confirmés restent accessibles dans le viewport de stress Tk déterministe 900×540. Les données, règles d'expiration, contenus PDF/XLSX, helper de nom et storage ne changent pas ; #556 reste ouvert pour DPI physique et une validation UI manuelle plus large.
 
@@ -41,10 +48,3 @@ Le nom DOCX proposé est désormais `<titre>_YYYY-MM-DD_HH-MM-SS_редакці�
 
 ## Nom du PDF préparé — 10.28-r2
 Pour une copie PDF contrôlée, Taxo propose `<titre>_YYYY-MM-DD_HH-MM-SS_редакція-N.pdf` ; les anciens horodatages illisibles utilisent `дата-невідома`. L’ID interne n’est plus affiché. Le contenu PDF et la provenance restent inchangés.
-
-## Stable 10.29-r8 — mise à jour
-
-- Stable/Latest est **v10.29-r8**, source produit exacte `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`, avec 8 assets canoniques.
-- Les accès directs **Feuille de temps / Plannings / Rapports** sont rétablis ; **Employés → Registre / Planification / Feuille de temps / Rapports** reste disponible comme chemin supplémentaire.
-- Les noms des assets Stable sur GitHub utilisent le format propre `Taxo_v10_29_r8_...`, mais les **ZIP portables** publiés créent encore, après extraction, un dossier de premier niveau contenant `candidate_r8`. Il s’agit d’un problème connu de packaging de 10.29-r8 identifié lors de l’audit final de release-readiness ; `Taxo.exe` / `Taxo.app` indiquent toujours la version 10.29-r8.
-- Les données du workspace restent hors du release. Faites un backup avant la mise à jour ; 10.29-r8 ne nécessite aucune migration de données.

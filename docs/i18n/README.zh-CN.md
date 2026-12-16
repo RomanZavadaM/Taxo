@@ -1,21 +1,53 @@
 # Taxo / Driver Worktime
 
-<!-- TAXO_RELEASE_STATE_START -->
-> **发布状态 — 2026-12-10：** **Stable/Latest = v10.29-r8**，不可变精确源 `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`，8 个名称整洁的 Stable 资产，prerelease=false，GitHub Latest。**上一 Stable / rollback = v10.29-r1**。目前没有更新的 Current Test。Stable promotion publisher #48631111429 / run #159 SUCCESS；tag 和 product source 均未移动，产品未重新构建。Exact-source START **2007/2007 PASS**，Windows/Windows 7/macOS Intel+ARM SUCCESS，Defender/完整性 PASS。r8 是保持行为不变的 Issue #290 步骤；UI、DB/schema、plan/fact、计算/报告、storage/backup、正式表单和用户数据均未改变。Issues #164/#290/#556 仍为 OPEN。
-<!-- TAXO_RELEASE_STATE_END -->
-
 🇺🇦 [Українська](../../README.md) · 🇬🇧 [English](README.en.md) · 🇩🇪 [Deutsch](README.de.md) · 🇪🇸 [Español](README.es.md) · 🇫🇷 [Français](README.fr.md) · 🇰🇷 [한국어](README.ko.md) · 🇯🇵 [日本語](README.ja.md) · 🇨🇳 [简体中文](README.zh-CN.md)
 
 Taxo 是面向运输企业的桌面系统：员工与车辆、排班与工作时间、路单、命令、文档、往来函件、安全培训、维护维修、报表、TCC 车辆报表以及备份。
 
-## 当前状态
+<!-- TAXO_RELEASE_STATE_START -->
+> **[稳定版 10.29-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r9)** · 2026-12-16 · [上一版本 10.29-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r8)
+<!-- TAXO_RELEASE_STATE_END -->
 
-**Stable / Latest：** [Taxo 10.29-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r8)，不可变精确产品源 `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`，8 个名称整洁的 Stable 资产，prerelease=false，GitHub Latest。
+## 下载 · 10.29-r9
 
-**Current Test：**目前没有更新的 Current Test；r8 已经是 Stable/Latest。
+[Windows x64 Portable](https://github.com/RomanZavadaM/Taxo/releases/download/v10.29-r9/Taxo_v10_29_r9_Windows_x64_Portable.zip) · [Windows x64 Setup](https://github.com/RomanZavadaM/Taxo/releases/download/v10.29-r9/Taxo_v10_29_r9_Setup_Windows_x64.exe) · [Windows 7 x64 Portable](https://github.com/RomanZavadaM/Taxo/releases/download/v10.29-r9/Taxo_v10_29_r9_Windows7_x64_Portable.zip) · [Windows 7 x64 Setup](https://github.com/RomanZavadaM/Taxo/releases/download/v10.29-r9/Taxo_v10_29_r9_Setup_Windows7_x64.exe) · [macOS Apple Silicon](https://github.com/RomanZavadaM/Taxo/releases/download/v10.29-r9/Taxo_v10_29_r9_macOS_arm64_Portable.zip) · [macOS Intel](https://github.com/RomanZavadaM/Taxo/releases/download/v10.29-r9/Taxo_v10_29_r9_macOS_x86_64_Portable.zip) · [START](https://github.com/RomanZavadaM/Taxo/releases/download/v10.29-r9/Taxo_v10_29_r9_START.zip) · [SHA-256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.29-r9/SHA256SUMS_v10_29_r9.txt)
 
+在 Windows 上，将便携版 ZIP 完整解压到单独的文件夹中，然后运行 Taxo.exe。Windows 7 有专用版本。Mac 用户请根据处理器选择 Apple Silicon 的 arm64 或 Intel 的 x86_64。
 
-**上一 Stable / rollback：** [Taxo 10.29-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r1)。
+更新前请备份工作文件夹。数据库结构未变，无需迁移数据。
+
+## Taxo 10.29-r9
+
+在车辆证件报告中选择 PDF 或 Excel 并保存。点击“打开最新文件”可重新打开当前窗口中最后一次成功保存的文件。切换格式或取消保存后，仍可打开该文件。
+
+滚动查看指令预览时，创建文档、打印和关闭按钮仍可使用。只有允许修改的指令才会显示编辑按钮。
+
+修改路线、保养、维修表单或行驶记录仪时间段后，关闭窗口或取消时会提示确认。选择“否”继续编辑，选择“是”放弃更改。
+
+## 主要模块
+
+- **人员：** 员工档案、角色、证件与有效期、排班、考勤和报表。
+- **驾驶员与工作时间：** 计划/实际、班次片段、工作与休息控制、60 天登记和活动证明。
+- **运营：** 路线、路单、明确的驾驶员–车辆配对、命令、参与人员与车辆。
+- **文档：** 自有模板、准备好的 DOCX/PDF、版本控制、纸质签字与扫描件、筛选和逻辑文件夹。
+- **往来函件：** 收文/发文、编号、附件、状态、期限、案卷/主题和关联链。
+- **培训与实习：** 典型课程、计划、员工、准备文档、事件式培训及实际完成记录。
+- **车辆与维护维修：** 车辆档案、里程、文档、托管副本、维护/维修和状态控制。
+- **行车记录仪：** 模拟纸盘、已核验时间区间和报告。
+- **备份：** 轻量备份和完整工作空间迁移。
+
+## 数据与文档
+
+数据库、扫描件和个人文档保存在独立工作空间中，不包含在程序发布包里。更新或批量修改前请先建立备份。
+
+[用户文档索引](zh-CN/README.md) · [乌克兰语原始文档](../README.md)
+
+开发/恢复流程从 [START_HERE.md](../../START_HERE.md) 开始；实时 GitHub 状态是分支、PR、CI 和发布状态的最终依据。
+
+Taxo 是 **专有软件**。Copyright © 2026 Roman Zavada (Роман Завада). All rights reserved. [LICENSE](../../LICENSE.md).
+
+<details>
+<summary>版本历史</summary>
 
 ## 10.28-r6 的变化
 
@@ -71,28 +103,4 @@ Taxo 10.27-r3 提供 **乌克兰语、英语、德语、西班牙语、法语、
 
 r2 不改变业务行为：`parse_attestation_period` 与 `format_attestation_period` 从 `main.py` 移至 `src/taxo/attestation_period.py`。`main.py` 从 15,597 行减少到 15,579 行。路由解析器没有移动，共用的 `time_to_minutes` 逻辑也没有复制。
 
-## 主要模块
-
-- **人员：** 员工档案、角色、证件与有效期、排班、考勤和报表。
-- **驾驶员与工作时间：** 计划/实际、班次片段、工作与休息控制、60 天登记和活动证明。
-- **运营：** 路线、路单、明确的驾驶员–车辆配对、命令、参与人员与车辆。
-- **文档：** 自有模板、准备好的 DOCX/PDF、版本控制、纸质签字与扫描件、筛选和逻辑文件夹。
-- **往来函件：** 收文/发文、编号、附件、状态、期限、案卷/主题和关联链。
-- **培训与实习：** 典型课程、计划、员工、准备文档、事件式培训及实际完成记录。
-- **车辆与维护维修：** 车辆档案、里程、文档、托管副本、维护/维修和状态控制。
-- **行车记录仪：** 模拟纸盘、已核验时间区间和报告。
-- **备份：** 轻量备份和完整工作空间迁移。
-
-## 下载 — Stable 10.28-r3
-
-[START ZIP](https://github.com/RomanZavadaM/Taxo/releases/download/v10.29-r8/Taxo_v10_29_r8_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.29-r8/SHA256SUMS_v10_29_r8.txt) · [完整发布页](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r8)
-
-## 数据与文档
-
-数据库、扫描件和个人文档保存在独立工作空间中，不包含在程序发布包里。更新或批量修改前请先建立备份。
-
-[用户文档索引](zh-CN/README.md) · [乌克兰语原始文档](../README.md)
-
-开发/恢复流程从 [START_HERE.md](../../START_HERE.md) 开始；实时 GitHub 状态是分支、PR、CI 和发布状态的最终依据。
-
-Taxo 是 **专有软件**。Copyright © 2026 Roman Zavada (Роман Завада). All rights reserved. [LICENSE](../../LICENSE.md).
+</details>

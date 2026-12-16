@@ -1,19 +1,16 @@
 # Taxo 系统概览
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **发布状态 — 2026-12-10：** **Stable/Latest = v10.29-r8**，不可变精确源 `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`，8 个名称整洁的 Stable 资产，prerelease=false，GitHub Latest。**上一 Stable / rollback = v10.29-r1**。目前没有更新的 Current Test。Stable promotion publisher #48631111429 / run #159 SUCCESS；tag 和 product source 均未移动，产品未重新构建。Exact-source START **2007/2007 PASS**，Windows/Windows 7/macOS Intel+ARM SUCCESS，Defender/完整性 PASS。r8 是保持行为不变的 Issue #290 步骤；UI、DB/schema、plan/fact、计算/报告、storage/backup、正式表单和用户数据均未改变。Issues #164/#290/#556 仍为 OPEN。
+> **[稳定版 10.29-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r9)** · 2026-12-16 · [上一版本 10.29-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r8)
 <!-- TAXO_RELEASE_STATE_END -->
 
-## Historical Current Test 10.28-r8 — 小 viewport 下的车辆文档报表
+在车辆证件报告中选择 PDF 或 Excel 并保存。点击“打开最新文件”可重新打开当前窗口中最后一次成功保存的文件。切换格式或取消保存后，仍可打开该文件。
 
-在 **“车辆文档状态”** 窗口中，日期、两个筛选器、摘要和操作现在分别占用独立行，因此在 deterministic Tk 900×540 stress viewport 中已确认的控件仍可访问。报表数据、文档到期规则、PDF/XLSX 内容、文件名 helper 和 storage 均未改变；#556 继续保持开放，用于实体 DPI 和更广泛的手动 UI 验收。
+滚动查看指令预览时，创建文档、打印和关闭按钮仍可使用。只有允许修改的指令才会显示编辑按钮。
 
+修改路线、保养、维修表单或行驶记录仪时间段后，关闭窗口或取消时会提示确认。选择“否”继续编辑，选择“是”放弃更改。
 
-## Historical Current Test 10.28-r6 — 统一报表保存流程
-
-对于 P-5、**车辆文档状态**和工时报表，先选择 **PDF — 用于打印** 或 **Excel — 用于编辑**，然后只使用一个 **保存…** 操作。P-5 的 **打开上一个** 会打开当前所选格式的最近文件。Control №340 的保存对话框用语也已统一。报表内容和计算均未改变。
-
-Taxo 是面向运输企业的桌面信息系统，将人员、车辆、排班、工作时间、路单、命令、往来函件、培训、文档、维护维修、行车记录仪、报表和备份放在同一工作空间中。
+更新前请备份工作文件夹。数据库结构未变，无需迁移数据。
 
 ## 主要模块
 1. **人员** — 员工卡片、带日期范围的角色、员工文档、有效期控制、排班、考勤和报表。
@@ -42,3 +39,19 @@ route schedule/time helpers 现在归属 `src/taxo/route_schedule.py`；历史 `
 
 ## Historical Test 10.28-r4 — 架构边界
 Duration-value 转换 helper 现在属于 `src/taxo/duration_values.py`；旧的 `main.<name>` 访问保留。`main.py` 为 15,414 行。UI/业务行为以及数据/存储契约不变。
+
+<details>
+<summary>版本历史</summary>
+
+## Historical Current Test 10.28-r8 — 小 viewport 下的车辆文档报表
+
+在 **“车辆文档状态”** 窗口中，日期、两个筛选器、摘要和操作现在分别占用独立行，因此在 deterministic Tk 900×540 stress viewport 中已确认的控件仍可访问。报表数据、文档到期规则、PDF/XLSX 内容、文件名 helper 和 storage 均未改变；#556 继续保持开放，用于实体 DPI 和更广泛的手动 UI 验收。
+
+
+## Historical Current Test 10.28-r6 — 统一报表保存流程
+
+对于 P-5、**车辆文档状态**和工时报表，先选择 **PDF — 用于打印** 或 **Excel — 用于编辑**，然后只使用一个 **保存…** 操作。P-5 的 **打开上一个** 会打开当前所选格式的最近文件。Control №340 的保存对话框用语也已统一。报表内容和计算均未改变。
+
+Taxo 是面向运输企业的桌面信息系统，将人员、车辆、排班、工作时间、路单、命令、往来函件、培训、文档、维护维修、行车记录仪、报表和备份放在同一工作空间中。
+
+</details>

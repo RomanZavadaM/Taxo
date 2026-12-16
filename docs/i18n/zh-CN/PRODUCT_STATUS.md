@@ -1,8 +1,33 @@
 # Taxo 产品状态
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **发布状态 — 2026-12-10：** **Stable/Latest = v10.29-r8**，不可变精确源 `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`，8 个名称整洁的 Stable 资产，prerelease=false，GitHub Latest。**上一 Stable / rollback = v10.29-r1**。目前没有更新的 Current Test。Stable promotion publisher #48631111429 / run #159 SUCCESS；tag 和 product source 均未移动，产品未重新构建。Exact-source START **2007/2007 PASS**，Windows/Windows 7/macOS Intel+ARM SUCCESS，Defender/完整性 PASS。r8 是保持行为不变的 Issue #290 步骤；UI、DB/schema、plan/fact、计算/报告、storage/backup、正式表单和用户数据均未改变。Issues #164/#290/#556 仍为 OPEN。
+> **[稳定版 10.29-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r9)** · 2026-12-16 · [上一版本 10.29-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r8)
 <!-- TAXO_RELEASE_STATE_END -->
+
+在车辆证件报告中选择 PDF 或 Excel 并保存。点击“打开最新文件”可重新打开当前窗口中最后一次成功保存的文件。切换格式或取消保存后，仍可打开该文件。
+
+滚动查看指令预览时，创建文档、打印和关闭按钮仍可使用。只有允许修改的指令才会显示编辑按钮。
+
+修改路线、保养、维修表单或行驶记录仪时间段后，关闭窗口或取消时会提示确认。选择“否”继续编辑，选择“是”放弃更改。
+
+更新前请备份工作文件夹。数据库结构未变，无需迁移数据。
+
+## 10.27-r4 — 参与人员编辑保护
+- 保存角色/备注前再次检查当前活动命令；
+- 登记表切换后，旧编辑窗口不能写入之前的命令；
+- 保留现有添加/搜索/编辑/删除/重新打开/preview/DOCX/PDF/JPG/backup→restore 覆盖；
+- 不改变 DB/schema、计划/实际、存储或冻结 participant snapshot；
+- Issue #553 在所有者明确验收后已作为 completed 关闭。
+
+Taxo 当前包含人员/驾驶员、工作时间计划/实际、路线/路单、命令、往来函件、培训/实习、车辆与文档、STOIR、模拟行车记录仪、报表、文档存储和备份/恢复。
+
+统一文档目录显示各业务模块自己拥有的文件，不建立第二套物理文档数据库。OCR/AI 采用 ANALYZE → PROPOSE → REVIEW → 明确 APPLY。
+
+## 本地化
+runtime UI 与 Windows/Windows 7 安装程序支持 uk/en/de/es/fr/ko/ja/zh-CN。本地化仅用于显示，不会静默改写或翻译已保存的 canonical 业务值、自由用户数据或官方乌克兰语输出文档。
+
+<details>
+<summary>版本历史</summary>
 
 ## 10.28-r5 — 报表 UX 与术语
 - P-5：格式选择 + 一个 **保存…** + 一个 **打开上一个**。
@@ -12,7 +37,6 @@
 - 内容/计算、DB/schema、plan/fact、storage/backup、文件名 helper 和 navigation route 均未改变。
 - Stable/Latest 仍为 v10.28-r3，r5 为 Current Test。
 
-**Stable / Latest：** **10.29-r8**，不可变精确源 `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`，8 个名称整洁的 Stable 资产，prerelease=false，GitHub Latest；Stable promotion #48631111429 / run #159 SUCCESS。**上一 Stable / rollback：** 10.29-r1。**Current Test：**没有比 Stable 10.29-r8 更新的测试版本。
 
 ## 10.28-r4 — duration-value 架构
 - 7 个 duration helper 从 `main.py` 移到 `src/taxo/duration_values.py`。
@@ -82,16 +106,4 @@
 - 只改变建议的文件名；P-5 内容、计划/实际、DB/storage/backup 不变；
 - Issue #164 继续用于更广泛的 UX 工作。
 
-## 10.27-r4 — 参与人员编辑保护
-- 保存角色/备注前再次检查当前活动命令；
-- 登记表切换后，旧编辑窗口不能写入之前的命令；
-- 保留现有添加/搜索/编辑/删除/重新打开/preview/DOCX/PDF/JPG/backup→restore 覆盖；
-- 不改变 DB/schema、计划/实际、存储或冻结 participant snapshot；
-- Issue #553 在所有者明确验收后已作为 completed 关闭。
-
-Taxo 当前包含人员/驾驶员、工作时间计划/实际、路线/路单、命令、往来函件、培训/实习、车辆与文档、STOIR、模拟行车记录仪、报表、文档存储和备份/恢复。
-
-统一文档目录显示各业务模块自己拥有的文件，不建立第二套物理文档数据库。OCR/AI 采用 ANALYZE → PROPOSE → REVIEW → 明确 APPLY。
-
-## 本地化
-runtime UI 与 Windows/Windows 7 安装程序支持 uk/en/de/es/fr/ko/ja/zh-CN。本地化仅用于显示，不会静默改写或翻译已保存的 canonical 业务值、自由用户数据或官方乌克兰语输出文档。
+</details>

@@ -1,5 +1,11 @@
 # 文档存储与 AI 分类
 
+<!-- TAXO_RELEASE_STATE_START -->
+> **[稳定版 10.29-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r9)** · 2026-12-16 · [上一版本 10.29-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r8)
+<!-- TAXO_RELEASE_STATE_END -->
+
+最后保存的报告路径仅在当前窗口打开时保留。重新打开不会将其登记到目录中。请将文件保存到已纳入备份的文件夹。 更新前请备份工作文件夹。数据库结构未变，无需迁移数据。
+
 Taxo 在多个业务模块自有存储之上提供逻辑统一目录，不把所有文件移动到一个物理文件夹或新的数据库中。
 
 当前来源包括：PaperDocuments/DocumentVault、命令、往来函件、员工文档、车辆文档、行车记录仪扫描件、STOIR 事件文档和维修申请文档。使用稳定 Taxo ID 识别具体记录。

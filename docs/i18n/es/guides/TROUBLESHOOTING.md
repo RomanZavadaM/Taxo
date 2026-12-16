@@ -1,8 +1,18 @@
 # Solución de problemas
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **Estado de la versión — 10.12.2026:** **Stable/Latest = v10.29-r8**, fuente exacta e inmutable `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`, 8 assets Stable con nombres limpios, prerelease=false, GitHub Latest. **Stable anterior / rollback = v10.29-r1**. Actualmente no hay un Current Test más nuevo. Publisher de promoción Stable #48631111429 / ejecución #159 SUCCESS; no se movieron el tag ni la fuente del producto y no se recompiló el producto. START exact-source **2007/2007 PASS**, Windows/Windows 7/macOS Intel+ARM SUCCESS, Defender/integridad PASS. r8 es un paso de Issue #290 que conserva el comportamiento; UI, DB/esquema, plan/real, cálculos/informes, almacenamiento/copias, formularios oficiales y datos del usuario no cambian. Issues #164/#290/#556 siguen OPEN.
+> **[Versión estable 10.29-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r9)** · 2026-12-16 · [Versión anterior 10.29-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r8)
 <!-- TAXO_RELEASE_STATE_END -->
+
+Si se guardó el archivo pero no se abrió, compruebe la ruta del mensaje. Ábralo desde esa carpeta o vuelva a intentarlo en el informe.
+
+En el informe de documentos de vehículos, elija PDF o Excel y guarde. «Abrir último» recupera el último archivo guardado correctamente en esta ventana. Cambiar el formato o cancelar el guardado mantiene esa referencia.
+
+Al cerrar o cancelar una ruta, un formulario de mantenimiento o reparación o un intervalo del tacógrafo con cambios, elija No para seguir editando o Sí para descartarlos.
+
+Haga una copia de seguridad de la carpeta de trabajo antes de actualizar. El esquema de la base de datos no cambia y no se requiere migración.
+
+- Se restauraron los accesos directos **Parte de horas / Horarios / Informes**; **Empleados → Registro / Planificación / Parte / Informes** sigue disponible como ruta adicional.
 
 **No inicia:** extraiga/instale el paquete completo; no ejecute START.bat desde ZIP.
 
@@ -20,7 +30,7 @@ Después de actualizar compruebe inicio, workspace, rol, documento de vehículo,
 
 ## Windows Defender / SmartScreen
 
-Descargue las compilaciones listas solo desde el release Stable oficial y verifique SHA-256 con `SHA256SUMS_v10_29_r8.txt`. No desactive Defender ni SmartScreen globalmente. Si Windows bloquea o pone un archivo en cuarentena, verifique primero el checksum y revise **Seguridad de Windows → Historial de protección**. Omita una advertencia de SmartScreen solo para un archivo verificado del release oficial; si SHA-256 no coincide, no lo ejecute.
+Descargue las compilaciones listas solo desde el release Stable oficial y verifique SHA-256 con `SHA256SUMS_v10_29_r9.txt`. No desactive Defender ni SmartScreen globalmente. Si Windows bloquea o pone un archivo en cuarentena, verifique primero el checksum y revise **Seguridad de Windows → Historial de protección**. Omita una advertencia de SmartScreen solo para un archivo verificado del release oficial; si SHA-256 no coincide, no lo ejecute.
 
 ## macOS bloquea la aplicación
 
@@ -37,11 +47,3 @@ No extraiga manualmente un backup sobre un workspace activo ni sustituya archivo
 ## Logs y datos seguros para diagnóstico
 
 Los logs técnicos están en la carpeta `Logs` del workspace; revise también `Taxo_errors.log` cuando haya un error. Normalmente bastan la versión de Taxo, SO/arquitectura, pasos exactos, texto/captura del error y el log correspondiente. No publique la base SQLite de trabajo, escaneos ni documentos personales en un issue público.
-
-
-## Stable 10.29-r8 — actualización
-
-- Stable/Latest es **v10.29-r8**, fuente exacta `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`, con 8 assets canónicos.
-- Se restauraron los accesos directos **Parte de horas / Horarios / Informes**; **Empleados → Registro / Planificación / Parte / Informes** sigue disponible como ruta adicional.
-- Los nombres de los assets Stable en GitHub usan el formato limpio `Taxo_v10_29_r8_...`, pero los **ZIP portables** publicados todavía crean, al extraerse, una carpeta superior con `candidate_r8` en el nombre. Es un problema conocido de empaquetado de 10.29-r8 detectado por la auditoría final de release-readiness; `Taxo.exe` / `Taxo.app` siguen informando la versión 10.29-r8.
-- Los datos del workspace quedan fuera del release. Haga backup antes de actualizar; 10.29-r8 no requiere migración de datos.

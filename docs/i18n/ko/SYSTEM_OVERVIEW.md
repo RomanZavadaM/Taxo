@@ -1,19 +1,16 @@
 # Taxo 시스템 개요
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **릴리스 상태 — 2026-12-10:** **Stable/Latest = v10.29-r8**, 변경 불가한 정확한 소스 `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`, 이름이 정리된 Stable 자산 8개, prerelease=false, GitHub Latest입니다. **이전 Stable / rollback = v10.29-r1**. 현재 더 새로운 Current Test는 없습니다. Stable promotion publisher #48631111429 / run #159 SUCCESS; tag와 product source는 이동하지 않았고 제품을 다시 빌드하지 않았습니다. Exact-source START **2007/2007 PASS**, Windows/Windows 7/macOS Intel+ARM SUCCESS, Defender/무결성 PASS. r8은 동작을 유지하는 Issue #290 단계이며 UI, DB/schema, plan/fact, 계산/보고서, storage/backup, 공식 서식, 사용자 데이터는 변경되지 않았습니다. Issues #164/#290/#556은 OPEN 상태입니다.
+> **[안정 버전 10.29-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r9)** · 2026-12-16 · [이전 버전 10.29-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r8)
 <!-- TAXO_RELEASE_STATE_END -->
 
-## Historical Current Test 10.28-r8 — 작은 viewport의 차량 문서 보고서
+차량 서류 보고서에서 PDF 또는 Excel을 선택하고 저장하세요. ‘최근 파일 열기’는 현재 창에서 마지막으로 저장에 성공한 파일을 엽니다. 형식을 바꾸거나 저장을 취소해도 이전 파일을 다시 열 수 있습니다.
 
-**차량 문서 상태** 창에서 날짜, 두 필터, 요약, 작업을 각각 별도 행에 배치해 deterministic Tk 900×540 stress viewport에서도 확인된 컨트롤에 접근할 수 있습니다. 보고서 데이터, 문서 만료 규칙, PDF/XLSX 내용, 파일명 helper, storage는 변경되지 않으며 #556은 실제 DPI 및 더 넓은 수동 UI 검수를 위해 열린 상태입니다.
+명령서 미리보기에서 본문을 스크롤하세요. 문서 생성, 인쇄 및 닫기 버튼은 계속 표시됩니다. 수정이 허용된 명령서만 편집할 수 있습니다.
 
+노선, 정비, 수리 또는 타코그래프 구간을 변경하고 창을 닫거나 취소하면 확인 메시지가 나타납니다. 계속 편집하려면 ‘아니요’, 변경을 버리려면 ‘예’를 선택하세요.
 
-## Historical Current Test 10.28-r6 — 보고서 저장 흐름 통일
-
-P-5, **차량 문서 상태**, 근무시간 보고서에서는 먼저 **PDF — 인쇄용** 또는 **Excel — 편집용**을 선택한 뒤 하나의 **저장…** 동작을 사용합니다. P-5의 **마지막 파일 열기**는 현재 선택한 형식의 마지막 파일을 엽니다. 저장 대화상자의 Control №340 명칭도 통일되었습니다. 보고서 내용과 계산은 변경되지 않습니다.
-
-Taxo는 운송 사업자를 위한 데스크톱 정보 시스템입니다. 인사, 차량, 일정, 근로시간, 운행 문서, 명령, 서신, 교육, 문서, 정비, 운행기록계, 보고서, 백업을 하나의 작업공간에서 관리합니다.
+업데이트 전에 작업 폴더를 백업하세요. 데이터베이스 구조가 그대로 유지되므로 데이터 이전이 필요하지 않습니다.
 
 ## 주요 모듈
 1. **인사** — 직원 카드, 기간이 있는 역할, 문서/유효기간, 일정, 근태, 보고서.
@@ -42,3 +39,19 @@ route schedule/time helper는 이제 `src/taxo/route_schedule.py`에 속하며 �
 
 ## Historical Test 10.28-r4 — 아키텍처 경계
 Duration-value 변환 helper는 이제 `src/taxo/duration_values.py`에 있으며 기존 `main.<name>` 접근은 유지됩니다. `main.py`는 15,414줄입니다. UI/업무 동작과 데이터/저장 계약은 변경되지 않습니다.
+
+<details>
+<summary>버전 기록</summary>
+
+## Historical Current Test 10.28-r8 — 작은 viewport의 차량 문서 보고서
+
+**차량 문서 상태** 창에서 날짜, 두 필터, 요약, 작업을 각각 별도 행에 배치해 deterministic Tk 900×540 stress viewport에서도 확인된 컨트롤에 접근할 수 있습니다. 보고서 데이터, 문서 만료 규칙, PDF/XLSX 내용, 파일명 helper, storage는 변경되지 않으며 #556은 실제 DPI 및 더 넓은 수동 UI 검수를 위해 열린 상태입니다.
+
+
+## Historical Current Test 10.28-r6 — 보고서 저장 흐름 통일
+
+P-5, **차량 문서 상태**, 근무시간 보고서에서는 먼저 **PDF — 인쇄용** 또는 **Excel — 편집용**을 선택한 뒤 하나의 **저장…** 동작을 사용합니다. P-5의 **마지막 파일 열기**는 현재 선택한 형식의 마지막 파일을 엽니다. 저장 대화상자의 Control №340 명칭도 통일되었습니다. 보고서 내용과 계산은 변경되지 않습니다.
+
+Taxo는 운송 사업자를 위한 데스크톱 정보 시스템입니다. 인사, 차량, 일정, 근로시간, 운행 문서, 명령, 서신, 교육, 문서, 정비, 운행기록계, 보고서, 백업을 하나의 작업공간에서 관리합니다.
+
+</details>

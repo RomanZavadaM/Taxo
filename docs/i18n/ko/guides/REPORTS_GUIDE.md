@@ -1,9 +1,16 @@
 # 보고서 및 인쇄
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **릴리스 상태 — 2026-12-10:** **Stable/Latest = v10.29-r8**, 변경 불가한 정확한 소스 `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`, 이름이 정리된 Stable 자산 8개, prerelease=false, GitHub Latest입니다. **이전 Stable / rollback = v10.29-r1**. 현재 더 새로운 Current Test는 없습니다. Stable promotion publisher #48631111429 / run #159 SUCCESS; tag와 product source는 이동하지 않았고 제품을 다시 빌드하지 않았습니다. Exact-source START **2007/2007 PASS**, Windows/Windows 7/macOS Intel+ARM SUCCESS, Defender/무결성 PASS. r8은 동작을 유지하는 Issue #290 단계이며 UI, DB/schema, plan/fact, 계산/보고서, storage/backup, 공식 서식, 사용자 데이터는 변경되지 않았습니다. Issues #164/#290/#556은 OPEN 상태입니다.
+> **[안정 버전 10.29-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r9)** · 2026-12-16 · [이전 버전 10.29-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r8)
 <!-- TAXO_RELEASE_STATE_END -->
 
+차량 서류 보고서에서 PDF 또는 Excel을 선택하고 저장하세요. ‘최근 파일 열기’는 현재 창에서 마지막으로 저장에 성공한 파일을 엽니다. 형식을 바꾸거나 저장을 취소해도 이전 파일을 다시 열 수 있습니다.
+
+파일을 저장했지만 열리지 않으면 메시지의 경로를 확인하세요. 해당 폴더에서 열거나 보고서 창에서 다시 시도하세요.
+
+업데이트 전에 작업 폴더를 백업하세요. 데이터베이스 구조가 그대로 유지되므로 데이터 이전이 필요하지 않습니다.
+
+- 최상위 직접 진입점 **근무시간표 / 일정 / 보고서**가 복원되었고 **직원 → 등록부 / 계획 / 근무시간표 / 보고서**는 추가 경로로 유지됩니다.
 
 **차량 문서 상태** 창에서 날짜, 두 필터, 요약, 작업을 각각 별도 행에 배치해 deterministic Tk 900×540 stress viewport에서도 확인된 컨트롤에 접근할 수 있습니다. 보고서 데이터, 문서 만료 규칙, PDF/XLSX 내용, 파일명 helper, storage는 변경되지 않으며 #556은 실제 DPI 및 더 넓은 수동 UI 검수를 위해 열린 상태입니다.
 
@@ -41,10 +48,3 @@ Taxo는 `<원본이름>_копія-для-редагування.docx`를 제안
 
 ## Prepared PDF 파일명 — 10.28-r2
 관리된 prepared-document PDF 사본에는 `<제목>_YYYY-MM-DD_HH-MM-SS_редакція-N.pdf`가 제안됩니다. 오래된 시간 값을 읽을 수 없으면 `дата-невідома`를 사용합니다. 내부 문서 ID는 더 이상 표시되지 않으며 PDF 내용과 provenance는 변경되지 않습니다.
-
-## Stable 10.29-r8 — 업데이트
-
-- Stable/Latest는 **v10.29-r8**, exact product source는 `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`, canonical asset은 8개입니다.
-- 최상위 직접 진입점 **근무시간표 / 일정 / 보고서**가 복원되었고 **직원 → 등록부 / 계획 / 근무시간표 / 보고서**는 추가 경로로 유지됩니다.
-- GitHub의 Stable asset 파일명은 깔끔한 `Taxo_v10_29_r8_...` 형식을 사용하지만, 공개된 **portable ZIP**을 압축 해제하면 최상위 폴더 이름에 여전히 `candidate_r8`이 포함됩니다. 이는 최종 release-readiness 감사에서 확인된 10.29-r8의 알려진 패키징 문제이며, `Taxo.exe` / `Taxo.app` 자체 버전은 계속 10.29-r8입니다.
-- Workspace 데이터는 release에 포함되지 않습니다. 업데이트 전에 backup을 만들고, 10.29-r8에는 데이터 마이그레이션이 필요하지 않습니다.

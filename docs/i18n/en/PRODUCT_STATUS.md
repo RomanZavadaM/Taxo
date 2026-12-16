@@ -1,8 +1,29 @@
 # Taxo product status
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **Release state — 2026-12-10:** **Stable/Latest = v10.29-r8**, exact immutable source `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`, 8 clean Stable assets, prerelease=false, GitHub Latest. **Previous Stable / rollback = v10.29-r1**. There is no newer Current Test at this time. Stable promotion publisher #48631111429 / run #159 SUCCESS; the tag and product source were not moved and the product was not rebuilt. Exact-source START **2007/2007 PASS**, Windows/Windows 7/macOS Intel+ARM SUCCESS, Defender/integrity PASS. r8 is a behavior-preserving Issue #290 step; UI, DB/schema, plan/fact, calculations/reports, storage/backup, official forms, and user data are unchanged. Issues #164/#290/#556 remain OPEN.
+> **[Stable release 10.29-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r9)** · 2026-12-16 · [Previous release 10.29-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r8)
 <!-- TAXO_RELEASE_STATE_END -->
+
+In the vehicle document report, choose PDF or Excel and save. Open latest reopens the last file successfully saved in this window. Switching formats or cancelling a save leaves that file available.
+
+Scroll through the order preview. Document creation, printing and closing remain accessible. Editing is available only for orders that allow changes.
+
+When you change a route, maintenance or repair form, or a tachograph interval, closing or cancelling asks for confirmation. Choose No to keep editing or Yes to discard changes.
+
+Back up your workspace before upgrading. The database schema is unchanged and no migration is required.
+
+## Current functional state
+Taxo includes personnel and driver records, working-time planning and fact, routes and waybills, orders, correspondence, briefings/internships, vehicle records and document control, STOIR, analogue tachograph work, reports, document storage and workspace backup/restore.
+
+The unified document catalog presents existing source-owned files without creating a second physical document database. OCR/AI follows ANALYZE → PROPOSE → REVIEW → explicit APPLY; no automatic APPLY, duplicate merging or physical resorting is enabled.
+
+TCC vehicle assignments are many-to-many: one employee may be assigned to several vehicles; a vehicle may have zero, one or several TCC employees. Operational driver↔vehicle assignment remains separate.
+
+## Localization
+Runtime UI and Windows/Windows 7 installers support uk/en/de/es/fr/ko/ja/zh-CN. Localization is display-only: persisted canonical business values, arbitrary user/entity data and official Ukrainian output forms are not silently rewritten or translated.
+
+<details>
+<summary>Release history</summary>
 
 ## 10.28-r9 — worklog-segment architecture extraction
 - 12 pure normalization/integrity helpers moved from `main.py` to `src/taxo/worklog_segments.py`.
@@ -19,7 +40,6 @@
 - Report contents/calculations, DB/schema, plan/fact, storage/backup, filename helpers and navigation routes are unchanged.
 - Stable/Latest remains v10.28-r3; r5 is the Current Test prerelease.
 
-**Stable / Latest:** **10.29-r8**, exact immutable source `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`, 8 clean Stable assets, prerelease=false, GitHub Latest; Stable promotion #48631111429 / run #159 SUCCESS. **Previous Stable / rollback:** 10.29-r1. **Current Test:** none newer than Stable 10.29-r8.
 
 ## 10.28-r4 — duration-value architecture
 - Seven duration conversion helpers moved from `main.py` to `src/taxo/duration_values.py`.
@@ -96,12 +116,4 @@
 - no DB/schema, plan/fact, storage or frozen participant snapshot change;
 - Issue #553 is closed as completed after explicit owner acceptance.
 
-## Current functional state
-Taxo includes personnel and driver records, working-time planning and fact, routes and waybills, orders, correspondence, briefings/internships, vehicle records and document control, STOIR, analogue tachograph work, reports, document storage and workspace backup/restore.
-
-The unified document catalog presents existing source-owned files without creating a second physical document database. OCR/AI follows ANALYZE → PROPOSE → REVIEW → explicit APPLY; no automatic APPLY, duplicate merging or physical resorting is enabled.
-
-TCC vehicle assignments are many-to-many: one employee may be assigned to several vehicles; a vehicle may have zero, one or several TCC employees. Operational driver↔vehicle assignment remains separate.
-
-## Localization
-Runtime UI and Windows/Windows 7 installers support uk/en/de/es/fr/ko/ja/zh-CN. Localization is display-only: persisted canonical business values, arbitrary user/entity data and official Ukrainian output forms are not silently rewritten or translated.
+</details>

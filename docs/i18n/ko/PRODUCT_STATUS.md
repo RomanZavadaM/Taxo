@@ -1,8 +1,33 @@
 # Taxo 제품 상태
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **릴리스 상태 — 2026-12-10:** **Stable/Latest = v10.29-r8**, 변경 불가한 정확한 소스 `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`, 이름이 정리된 Stable 자산 8개, prerelease=false, GitHub Latest입니다. **이전 Stable / rollback = v10.29-r1**. 현재 더 새로운 Current Test는 없습니다. Stable promotion publisher #48631111429 / run #159 SUCCESS; tag와 product source는 이동하지 않았고 제품을 다시 빌드하지 않았습니다. Exact-source START **2007/2007 PASS**, Windows/Windows 7/macOS Intel+ARM SUCCESS, Defender/무결성 PASS. r8은 동작을 유지하는 Issue #290 단계이며 UI, DB/schema, plan/fact, 계산/보고서, storage/backup, 공식 서식, 사용자 데이터는 변경되지 않았습니다. Issues #164/#290/#556은 OPEN 상태입니다.
+> **[안정 버전 10.29-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r9)** · 2026-12-16 · [이전 버전 10.29-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r8)
 <!-- TAXO_RELEASE_STATE_END -->
+
+차량 서류 보고서에서 PDF 또는 Excel을 선택하고 저장하세요. ‘최근 파일 열기’는 현재 창에서 마지막으로 저장에 성공한 파일을 엽니다. 형식을 바꾸거나 저장을 취소해도 이전 파일을 다시 열 수 있습니다.
+
+명령서 미리보기에서 본문을 스크롤하세요. 문서 생성, 인쇄 및 닫기 버튼은 계속 표시됩니다. 수정이 허용된 명령서만 편집할 수 있습니다.
+
+노선, 정비, 수리 또는 타코그래프 구간을 변경하고 창을 닫거나 취소하면 확인 메시지가 나타납니다. 계속 편집하려면 ‘아니요’, 변경을 버리려면 ‘예’를 선택하세요.
+
+업데이트 전에 작업 폴더를 백업하세요. 데이터베이스 구조가 그대로 유지되므로 데이터 이전이 필요하지 않습니다.
+
+## 10.27-r4 — 참여자 편집 보호
+- 역할/메모 저장 직전에 활성 명령을 다시 확인합니다.
+- 레지스트리 선택이 바뀐 뒤 오래된 편집 창이 이전 명령에 쓰지 못합니다.
+- 추가/검색/편집/삭제/재열기/preview/DOCX/PDF/JPG/backup→restore 기존 커버리지는 유지됩니다.
+- DB/schema, plan/fact, storage, 고정 participant snapshot 변경 없음.
+- Issue #553은 소유자의 명시적 승인 후 completed로 닫혔습니다.
+
+Taxo는 인사/운전자, 근로시간 계획/실적, 노선/운행 문서, 명령, 서신, 교육/실습, 차량/문서, STOIR, 아날로그 운행기록계, 보고서, 문서 저장, 백업/복원을 포함합니다.
+
+통합 문서 카탈로그는 모듈 소유 파일을 두 번째 물리 DB 없이 표시합니다. OCR/AI는 ANALYZE → PROPOSE → REVIEW → 명시적 APPLY만 허용합니다.
+
+## 현지화
+runtime UI와 Windows/Windows 7 설치 프로그램은 uk/en/de/es/fr/ko/ja/zh-CN을 지원합니다. 현지화는 표시 전용이며 저장된 canonical 업무 값, 자유 사용자 데이터, 공식 우크라이나어 출력 문서를 조용히 다시 쓰거나 번역하지 않습니다.
+
+<details>
+<summary>버전 기록</summary>
 
 ## 10.28-r5 — 보고서 UX 및 용어
 - P-5: 형식 선택 + 하나의 **저장…** + 하나의 **마지막 파일 열기**.
@@ -12,7 +37,6 @@
 - 내용/계산, DB/schema, plan/fact, storage/backup, 파일명 helper와 navigation route는 변경되지 않습니다.
 - Stable/Latest는 v10.28-r3, r5는 Current Test입니다.
 
-**Stable / Latest:** **10.29-r8**, 변경 불가한 정확한 소스 `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`, 이름이 정리된 Stable 자산 8개, prerelease=false, GitHub Latest; Stable promotion #48631111429 / run #159 SUCCESS. **Previous Stable / rollback:** 10.29-r1. **Current Test:** Stable 10.29-r8보다 새로운 테스트 버전이 없습니다.
 
 ## 10.28-r4 — duration-value 아키텍처
 - 7개의 duration helper를 `main.py`에서 `src/taxo/duration_values.py`로 이동했습니다.
@@ -82,16 +106,4 @@
 - 제안 파일명만 바뀌며 P-5 내용, plan/fact, DB/storage/backup은 그대로입니다;
 - Issue #164는 더 넓은 UX 작업을 위해 열려 있습니다.
 
-## 10.27-r4 — 참여자 편집 보호
-- 역할/메모 저장 직전에 활성 명령을 다시 확인합니다.
-- 레지스트리 선택이 바뀐 뒤 오래된 편집 창이 이전 명령에 쓰지 못합니다.
-- 추가/검색/편집/삭제/재열기/preview/DOCX/PDF/JPG/backup→restore 기존 커버리지는 유지됩니다.
-- DB/schema, plan/fact, storage, 고정 participant snapshot 변경 없음.
-- Issue #553은 소유자의 명시적 승인 후 completed로 닫혔습니다.
-
-Taxo는 인사/운전자, 근로시간 계획/실적, 노선/운행 문서, 명령, 서신, 교육/실습, 차량/문서, STOIR, 아날로그 운행기록계, 보고서, 문서 저장, 백업/복원을 포함합니다.
-
-통합 문서 카탈로그는 모듈 소유 파일을 두 번째 물리 DB 없이 표시합니다. OCR/AI는 ANALYZE → PROPOSE → REVIEW → 명시적 APPLY만 허용합니다.
-
-## 현지화
-runtime UI와 Windows/Windows 7 설치 프로그램은 uk/en/de/es/fr/ko/ja/zh-CN을 지원합니다. 현지화는 표시 전용이며 저장된 canonical 업무 값, 자유 사용자 데이터, 공식 우크라이나어 출력 문서를 조용히 다시 쓰거나 번역하지 않습니다.
+</details>

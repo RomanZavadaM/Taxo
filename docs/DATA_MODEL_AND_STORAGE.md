@@ -1,10 +1,8 @@
 # Дані, зберігання та резервування — Taxo 10.x
 
-**Актуально 10.12.2026:** Stable/Latest — **10.29-r8**, exact immutable product source `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`, 8 clean Stable assets, prerelease=false, GitHub Latest; exact-source START 2007/2007 + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; Stable publisher #48631111429 / run #159 SUCCESS. Previous Stable / rollback — **10.29-r1**; новішого Current Test немає. r8 не змінює data/storage contract.
+**16.12.2026 · [Стабільна 10.29-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r9) · [Попередня 10.29-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r8)**
 
-## Stable 10.29-r8: storage contract unchanged
-
-Stable 10.29-r8 не змінює storage contract: її власний крок є behavior-preserving architecture extraction. Схема БД, каталоги workspace, backup/restore, ownership документів і правила цілісності **не змінюються**. Захист stale-редагування учасника наказу з 10.27-r4, усі подальші source families та architecture-only slices збережені. Issue #289 завершений після fresh inventory.
+Перед оновленням зробіть резервну копію робочої папки. Схема бази не змінилася, міграція даних не потрібна. Шлях останнього звіту зберігається тільки у відкритому вікні. Підтвердження закриття не записує чернетки до бази.
 
 ## Previous Test 10.26-r9: документи exact заявки СТОІР
 
@@ -20,7 +18,7 @@ Stable 10.29-r8 не змінює storage contract: її власний крок
 
 r9 also keeps new code modular: request persistence and STOIR file dialogs live outside monolithic `main.py`.
 
-## Current Test 10.26-r8: STOІР як реальний file-bearing domain
+## Історія 10.26-r8: STOІР як реальний file-bearing domain
 
 - реальні файли факту ТО/ремонту зберігаються у `Data/STOIRDocuments/event_<event_id>/...`;
 - metadata owner — **наявна основна БД** `Data/driver_worktime.sqlite3`, таблиця `vehicle_maintenance_documents`; другої БД документів не створено;
@@ -31,7 +29,7 @@ r9 also keeps new code modular: request persistence and STOIR file dialogs live 
 - full workspace backup/restore включає STOIR files разом із metadata та перевіряє їх до/після копіювання;
 - `Output` не є document domain: generated шляхові листи, бланки підтвердження діяльності, звіти, відомості й графіки не індексуються лише за filename/date.
 
-## Current Test 10.26-r7: тахографічні скани як джерело каталогу
+## Історія 10.26-r7: тахографічні скани як джерело каталогу
 
 - `tachograph_scan` індексує існуючі тахографічні скани read-only за stable `discs.id`;
 - bytes не переносяться з `Data/TachographScans` і не дублюються в PaperDocuments/DocumentVault;
@@ -106,7 +104,7 @@ UI має окрему дію **«Перейти до джерела»**. Вон
 Робочі бази, скани та документи з персональними даними не входять до GitHub-репозиторію та не повинні прикріплюватися до відкритих issues. Релізні пакети перевіряються на відсутність SQLite-баз користувача.
 
 
-## Сховище документів (актуально для Stable 10.29-r8; базова реалізація успадкована з 10.23-r1/10.24-r3)
+## Сховище документів (актуально для Stable 10.29-r9; базова реалізація успадкована з 10.23-r1/10.24-r3)
 
 Готові контрольовані редакції, скани, історія заміни/прибирання, позначка паперового підпису та логічні папки зберігаються у робочому сховищі; повне резервування і відновлення зберігає їхні зв'язки. Логічна папка не створює фізичної копії документа. Не відновлюйте поверх неперевіреного робочого сховища.
 

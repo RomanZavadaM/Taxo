@@ -1,5 +1,11 @@
 # Datenmodell und Speicherung
 
+<!-- TAXO_RELEASE_STATE_START -->
+> **[Stabile Version 10.29-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r9)** · 2026-12-16 · [Vorherige Version 10.29-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r8)
+<!-- TAXO_RELEASE_STATE_END -->
+
+Der letzte Berichtspfad bleibt verfügbar, solange das Fenster geöffnet ist. Erneutes Öffnen erzeugt keinen Katalogeintrag. Speichern Sie den Bericht in einem gesicherten Ordner. Sichern Sie vor dem Update den Arbeitsordner. Das Datenbankschema bleibt gleich. Eine Migration ist nicht erforderlich.
+
 ## Grundsätze
 Taxo trennt Programmcode und Arbeitsdaten. Geschäftsdaten liegen in Workspace-Datenbanken; verwaltete Dateien liegen in Workspace-Unterverzeichnissen und werden über stabile Taxo-IDs referenziert.
 

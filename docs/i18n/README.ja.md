@@ -1,21 +1,49 @@
 # Taxo / Driver Worktime
 
-<!-- TAXO_RELEASE_STATE_START -->
-> **リリース状態 — 2026-12-10:** **Stable/Latest = v10.29-r8**、不変の正確なソースは `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`、クリーンな Stable アセットは 8 個、prerelease=false、GitHub Latest です。**以前の Stable / rollback = v10.29-r1**。現在、より新しい Current Test はありません。Stable promotion publisher #48631111429 / run #159 SUCCESS。tag と product source は移動せず、再ビルドもしていません。Exact-source START **2007/2007 PASS**、Windows/Windows 7/macOS Intel+ARM SUCCESS、Defender/整合性 PASS。r8 は動作を変えない Issue #290 のステップで、UI、DB/schema、plan/fact、計算/レポート、storage/backup、公式帳票、ユーザーデータは変更していません。Issues #164/#290/#556 は OPEN のままです。
-<!-- TAXO_RELEASE_STATE_END -->
-
 🇺🇦 [Українська](../../README.md) · 🇬🇧 [English](README.en.md) · 🇩🇪 [Deutsch](README.de.md) · 🇪🇸 [Español](README.es.md) · 🇫🇷 [Français](README.fr.md) · 🇰🇷 [한국어](README.ko.md) · 🇯🇵 [日本語](README.ja.md) · 🇨🇳 [简体中文](README.zh-CN.md)
 
 Taxo は運送事業者向けのデスクトップシステムです。従業員と車両、勤務表と労働時間、運行書類、命令書、文書、通信文書、整備、レポート、TCC 車両帳票、バックアップを扱います。
 
-## 現在の状態
+<!-- TAXO_RELEASE_STATE_START -->
+> **[安定版 10.29-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r9)** · 2026-12-16 · [前のバージョン 10.29-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r8)
+<!-- TAXO_RELEASE_STATE_END -->
 
-**Stable / Latest:** [Taxo 10.29-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r8)、不変の正確な製品ソース `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`、クリーンな Stable アセット 8 個、prerelease=false、GitHub Latest。
+## ダウンロード · 10.29-r9
 
-**Current Test:** r8 より新しい Current Test はなく、r8 はすでに Stable/Latest です。
+[Windows x64 Portable](https://github.com/RomanZavadaM/Taxo/releases/download/v10.29-r9/Taxo_v10_29_r9_Windows_x64_Portable.zip) · [Windows x64 Setup](https://github.com/RomanZavadaM/Taxo/releases/download/v10.29-r9/Taxo_v10_29_r9_Setup_Windows_x64.exe) · [Windows 7 x64 Portable](https://github.com/RomanZavadaM/Taxo/releases/download/v10.29-r9/Taxo_v10_29_r9_Windows7_x64_Portable.zip) · [Windows 7 x64 Setup](https://github.com/RomanZavadaM/Taxo/releases/download/v10.29-r9/Taxo_v10_29_r9_Setup_Windows7_x64.exe) · [macOS Apple Silicon](https://github.com/RomanZavadaM/Taxo/releases/download/v10.29-r9/Taxo_v10_29_r9_macOS_arm64_Portable.zip) · [macOS Intel](https://github.com/RomanZavadaM/Taxo/releases/download/v10.29-r9/Taxo_v10_29_r9_macOS_x86_64_Portable.zip) · [START](https://github.com/RomanZavadaM/Taxo/releases/download/v10.29-r9/Taxo_v10_29_r9_START.zip) · [SHA-256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.29-r9/SHA256SUMS_v10_29_r9.txt)
 
+Windows ではポータブル版の ZIP 全体を別のフォルダーに展開し、Taxo.exe を起動します。Windows 7 には専用版があります。Mac は Apple Silicon なら arm64、Intel なら x86_64 を選びます。
 
-**以前の Stable / rollback:** [Taxo 10.29-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r1)。
+更新前に作業フォルダーをバックアップしてください。データベースの構造は変わらず、データ移行は不要です。
+
+## Taxo 10.29-r9
+
+車両書類レポートで PDF または Excel を選んで保存します。「最新のファイルを開く」で、このウィンドウで最後に保存に成功したファイルを開けます。形式の変更や保存のキャンセル後も同じファイルを開けます。
+
+指示書のプレビューでは本文をスクロールしても、文書作成、印刷、閉じるボタンを利用できます。編集が許可された指示書だけに編集ボタンが表示されます。
+
+経路、整備、修理、タコグラフの区間を変更して閉じるかキャンセルすると、確認画面が表示されます。「いいえ」で編集を続け、「はい」で変更を破棄します。
+
+## 言語サポート
+
+Taxo 10.29-r9 はアプリケーション UI を **ウクライナ語、英語、ドイツ語、スペイン語、フランス語、韓国語、日本語、簡体字中国語**で提供します。言語セレクターはアプリケーションメニューにあり、選択内容は保存され、Taxo の再起動後に適用されます。
+
+保存される業務値の正規言語は引き続きウクライナ語です。ローカライズは表示専用で、SQLite の値、計画/実績データ、ユーザーファイルを書き換えません。Windows / Windows 7 インストーラーも同じ 8 言語に対応します。現在のユーザー/管理者向けドキュメントは、すべてのプロジェクト言語で維持されます。
+
+## データと文書
+
+データベースと文書は別のワークスペースに保存し、更新前にバックアップしてください。ユーザーデータベース、スキャン、個人文書は release に含まれません。
+
+[ユーザーガイド（ウクライナ語）](../guides/USER_MANUAL.md) · [クイックスタート（ウクライナ語）](../guides/QUICK_START.md) · [リリース履歴](../releases/RELEASE_INDEX.md)
+
+開発/recovery は [START_HERE.md](../../START_HERE.md) から開始します。ウクライナ語 README と実際の GitHub 状態が正本です。
+
+[日本語ドキュメント](ja/README.md)
+
+Copyright © 2026 Roman Zavada (Роман Завада). All rights reserved. [LICENSE](../../LICENSE.md).
+
+<details>
+<summary>更新履歴</summary>
 
 ## 10.28-r6 の変更
 
@@ -66,24 +94,4 @@ r1 は動作を変えない分離です。`waybill_date_range_label` と `waybil
 
 r1 では DB schema、plan/fact、storage、ユーザーデータは変更されません。前の r10 のオドメーター/走行距離分離は `src/taxo/waybill_odometer.py` に残り、文書カタログと source-owned 文書機能も変更されません。
 
-## 言語サポート
-
-Taxo 10.28-r6 はアプリケーション UI を **ウクライナ語、英語、ドイツ語、スペイン語、フランス語、韓国語、日本語、簡体字中国語**で提供します。言語セレクターはアプリケーションメニューにあり、選択内容は保存され、Taxo の再起動後に適用されます。
-
-保存される業務値の正規言語は引き続きウクライナ語です。ローカライズは表示専用で、SQLite の値、計画/実績データ、ユーザーファイルを書き換えません。Windows / Windows 7 インストーラーも同じ 8 言語に対応します。現在のユーザー/管理者向けドキュメントは、すべてのプロジェクト言語で維持されます。
-
-## ダウンロード — Stable 10.28-r3
-
-[START ZIP](https://github.com/RomanZavadaM/Taxo/releases/download/v10.29-r8/Taxo_v10_29_r8_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.29-r8/SHA256SUMS_v10_29_r8.txt) · [完全なリリース](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r8)
-
-## データと文書
-
-データベースと文書は別のワークスペースに保存し、更新前にバックアップしてください。ユーザーデータベース、スキャン、個人文書は release に含まれません。
-
-[ユーザーガイド（ウクライナ語）](../guides/USER_MANUAL.md) · [クイックスタート（ウクライナ語）](../guides/QUICK_START.md) · [リリース履歴](../releases/RELEASE_INDEX.md)
-
-開発/recovery は [START_HERE.md](../../START_HERE.md) から開始します。ウクライナ語 README と実際の GitHub 状態が正本です。
-
-[日本語ドキュメント](ja/README.md)
-
-Copyright © 2026 Roman Zavada (Роман Завада). All rights reserved. [LICENSE](../../LICENSE.md).
+</details>

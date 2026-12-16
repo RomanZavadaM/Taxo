@@ -1,9 +1,16 @@
 # レポートと印刷
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **リリース状態 — 2026-12-10:** **Stable/Latest = v10.29-r8**、不変の正確なソースは `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`、クリーンな Stable アセットは 8 個、prerelease=false、GitHub Latest です。**以前の Stable / rollback = v10.29-r1**。現在、より新しい Current Test はありません。Stable promotion publisher #48631111429 / run #159 SUCCESS。tag と product source は移動せず、再ビルドもしていません。Exact-source START **2007/2007 PASS**、Windows/Windows 7/macOS Intel+ARM SUCCESS、Defender/整合性 PASS。r8 は動作を変えない Issue #290 のステップで、UI、DB/schema、plan/fact、計算/レポート、storage/backup、公式帳票、ユーザーデータは変更していません。Issues #164/#290/#556 は OPEN のままです。
+> **[安定版 10.29-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r9)** · 2026-12-16 · [前のバージョン 10.29-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r8)
 <!-- TAXO_RELEASE_STATE_END -->
 
+車両書類レポートで PDF または Excel を選んで保存します。「最新のファイルを開く」で、このウィンドウで最後に保存に成功したファイルを開けます。形式の変更や保存のキャンセル後も同じファイルを開けます。
+
+保存したファイルが開かない場合は、表示されたパスを確認してください。そのフォルダーから開くか、レポート画面で再試行します。
+
+更新前に作業フォルダーをバックアップしてください。データベースの構造は変わらず、データ移行は不要です。
+
+- トップレベルの直接入口 **タイムシート / スケジュール / レポート**を復元し、**従業員 → 登録 / 計画 / タイムシート / レポート**は追加経路として維持します。
 
 **車両書類の状態** では、日付、2つのフィルター、概要、操作を別々の行に配置し、deterministic Tk 900×540 stress viewport でも確認済みのコントロールへ到達できるようにしました。レポートデータ、書類期限ルール、PDF/XLSX 内容、ファイル名 helper、storage は変更されず、#556 は実機 DPI とより広い手動 UI 受け入れ確認のため継続します。
 
@@ -41,10 +48,3 @@ Taxo は `<元の名前>_копія-для-редагування.docx` を提�
 
 ## Prepared PDF ファイル名 — 10.28-r2
 管理された prepared-document PDF コピーには `<タイトル>_YYYY-MM-DD_HH-MM-SS_редакція-N.pdf` を提案します。古い日時を読めない場合は `дата-невідома` を使用します。内部文書 ID は表示されず、PDF 内容と provenance は変更されません。
-
-## Stable 10.29-r8 — 更新
-
-- Stable/Latest は **v10.29-r8**、exact product source は `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`、canonical asset は 8 個です。
-- トップレベルの直接入口 **タイムシート / スケジュール / レポート**を復元し、**従業員 → 登録 / 計画 / タイムシート / レポート**は追加経路として維持します。
-- GitHub 上の Stable asset のファイル名はクリーンな `Taxo_v10_29_r8_...` 形式ですが、公開済みの **portable ZIP** を展開すると、最上位フォルダー名にはまだ `candidate_r8` が含まれます。これは最終 release-readiness 監査で確認された 10.29-r8 の既知のパッケージング問題です。`Taxo.exe` / `Taxo.app` 自体のバージョンは引き続き 10.29-r8 です。
-- Workspace データは release に含まれません。更新前に backup を作成してください。10.29-r8 ではデータ移行は不要です。

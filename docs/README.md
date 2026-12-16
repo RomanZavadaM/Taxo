@@ -1,21 +1,12 @@
 # Документація Taxo
 
-## Актуальний стан — 10.12.2026
+**16.12.2026 · [Стабільна 10.29-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r9) · [Попередня 10.29-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r8)**
 
-- **Current Test:** новішої за Stable 10.29-r8 тестової ревізії немає.
-- **Stable / Latest:** **10.29-r8**, exact immutable source `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`, 8 clean Stable assets, prerelease=false, GitHub Latest; START **2007/2007 PASS** + Windows/Win7/macOS Intel+ARM + Defender/integrity PASS; Stable publisher #48631111429 / run #159 SUCCESS.
-- **Stable asset names:** зовнішні GitHub assets мають clean `Taxo_v10_29_r8_...` names. Водночас portable ZIP після розпакування все ще створює верхню папку з `candidate_r8`; це відома проблема пакування, зафіксована фінальним release-readiness аудитом.
-- **Previous Stable / rollback:** 10.29-r1, exact source `f91b204013de3eed8ce475dd88cfb422e39dffdf`.
-- r5 — clock-duration helpers moved from `main.py` to `src/taxo/clock_durations.py`; `main.py` 15 041 → 15 018; no behavior/data change.
-- r4 — personnel employment/name helpers moved from `main.py` to `src/taxo/personnel_values.py`; `main.py` 15 057 → 15 041; no behavior/data change.
-- r3 — historical monthly-shift helper extraction; `main.py` 15 120 → 15 057.
-- r1 — owner-reported navigation regression repair: direct **Табель обліку / Графіки / Звіти** restored; Personnel local navigation preserved; regression tests now require primary routes.
-- explicit menu comparison against Stable r3 found no missing primary section.
-- r10/r9/r4/r3 remain historical Issue #290 architecture slices; their behavior/data boundaries are unchanged.
-- r8 remains historical Issue #556 small-viewport work.
-- r7/r6 remain historical Issue #164 decisions, but their “hide duplicate primary routes” UX contract was **superseded by 10.29-r1**.
-- Stable localization boundary: uk/en/de/es/fr/ko/ja/zh-CN, display-only.
-- Історичні release notes/audits не переписуються як поточний стан.
+- У звіті документів авто виберіть PDF або Excel і натисніть «Зберегти…». «Відкрити останній» відкриває останній успішно записаний файл у цьому вікні. Зміна формату або скасування запису не замінює його.
+- У перегляді наказу прокручуйте текст. Кнопки створення документів, друку й закриття залишаються доступними. Редагувати можна лише накази, для яких дозволено зміни.
+- У формах маршрутів, ТО, ремонту та інтервалів тахографа хрестик і «Скасувати» запитують підтвердження, якщо дані змінено. Виберіть «Ні», щоб продовжити редагування, або «Так», щоб відкинути зміни.
+
+Код випуску `ba884eb92404ca0953cc8a2103af9314bc969e9d`. Вісім файлів. Перевірено 2013 тестів, збірки Windows, Windows 7, macOS Intel та Apple Silicon, Microsoft Defender і цілісність пакетів. Схему бази не змінено. Новішої тестової версії немає.
 
 ## Користувацькі довідки
 - [Короткий старт](guides/QUICK_START.md)
@@ -38,14 +29,15 @@
 - [HANDOFF_CURRENT](../HANDOFF_CURRENT.md)
 - [PROJECT_STATE](../PROJECT_STATE.md)
 - [Release index](releases/RELEASE_INDEX.md)
-- [Release notes 10.29-r8 — Stable/Latest](releases/RELEASE_NOTES_v10.29-r8.md)
+- [Опис 10.29-r9 — стабільна](releases/RELEASE_NOTES_v10.29-r9.md)
+- [Опис 10.29-r8 — попередня стабільна](releases/RELEASE_NOTES_v10.29-r8.md)
 - [Historical release notes 10.29-r7](releases/RELEASE_NOTES_v10.29-r7.md)
 - [Historical release notes 10.29-r6](releases/RELEASE_NOTES_v10.29-r6.md)
 - [Historical release notes 10.29-r5](releases/RELEASE_NOTES_v10.29-r5.md)
 - [Release notes 10.29-r4 — historical Test](releases/RELEASE_NOTES_v10.29-r4.md)
 - [Release notes 10.29-r3 — historical Test](releases/RELEASE_NOTES_v10.29-r3.md)
 - [Release notes 10.29-r2 — historical Test](releases/RELEASE_NOTES_v10.29-r2.md)
-- [Release notes 10.29-r1 — previous Stable / rollback](releases/RELEASE_NOTES_v10.29-r1.md)
+- [Release notes 10.29-r1 — архів](releases/RELEASE_NOTES_v10.29-r1.md)
 - [Release notes 10.28-r10 — historical Test](releases/RELEASE_NOTES_v10.28-r10.md)
 - [Release notes 10.28-r7 — Test](releases/RELEASE_NOTES_v10.28-r7.md)
 - [Release notes 10.28-r6 — historical Test](releases/RELEASE_NOTES_v10.28-r6.md)
