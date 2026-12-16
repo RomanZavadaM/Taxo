@@ -175,7 +175,7 @@ def open_vehicle_documents_report(
 
     last_export = None
 
-    def open_last():
+    def open_last(*, just_saved=False):
         if last_export is None:
             return
         kind, actual_path = last_export
@@ -185,9 +185,11 @@ def open_vehicle_documents_report(
             else:
                 open_external(actual_path)
         except Exception as exc:
+            reason = ("Файл створено, але не вдалося відкрити його автоматично:"
+                      if just_saved else "Не вдалося відкрити файл:")
             messagebox.showwarning(
                 "Звіт документів авто",
-                f"Не вдалося відкрити файл:\n{actual_path}\n\n{exc}",
+                f"{reason}\n{actual_path}\n\n{exc}",
                 parent=win,
             )
 
@@ -228,13 +230,21 @@ def open_vehicle_documents_report(
             return
         last_export = (kind, actual_path)
         reopen_button.state(["!disabled"])
-        open_last()
+        open_last(just_saved=True)
 
     reopen_button = ttk.Button(
         summary_row, text="Відкрити останній", command=open_last, state="disabled"
     )
     reopen_button.pack(side="right", pady=(0, 4))
     summary_label.pack(side="left", fill="x", expand=True, pady=(0, 4))
+
+    def wrap_summary(event):
+        # Keep the counts visible even with large fonts and long translations.
+        available = max(1, event.width - reopen_button.winfo_reqwidth() - 16)
+        if str(summary_label.cget("wraplength")) != str(available):
+            summary_label.configure(wraplength=available)
+
+    summary_row.bind("<Configure>", wrap_summary, add="+")
 
     ttk.Button(
         footer_actions, text="Оновити", command=refresh

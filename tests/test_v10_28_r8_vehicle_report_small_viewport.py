@@ -195,6 +195,8 @@ class VehicleDocumentReportSmallViewportProbeTests(TestCase):
                                and "Позицій у таблиці" in str(w.cget("text")))
                 assert_inside(summary, "summary")
                 self.assertGreaterEqual(summary.winfo_width() + 2, summary.winfo_reqwidth())
+                self.assertGreaterEqual(summary.winfo_height() + 2, summary.winfo_reqheight())
+                self.assertIn("Позицій у таблиці: 100", str(summary.cget("text")))
                 issues = by_text(win, "Тільки проблемні / попередження")
                 issues.invoke()
                 app.update()
@@ -225,6 +227,19 @@ class VehicleDocumentReportSmallViewportProbeTests(TestCase):
                     self.assertEqual(excel.call_count, 2)
                     excel.assert_called_with("actual.xlsx")
                     self.assertEqual(save.call_count, 3)
+                    save.side_effect = None
+                    save.return_value = "saved.pdf"
+                    pdf.side_effect = OSError("test")
+                    with patch.object(report_ui.filedialog, "asksaveasfilename", return_value="d.pdf"), \
+                         patch.object(report_ui.messagebox, "showwarning") as warn:
+                        save_button.invoke()
+                        self.assertIn("Файл створено", warn.call_args[0][1])
+                        self.assertIn("saved.pdf", warn.call_args[0][1])
+                        reopen.invoke()
+                        self.assertEqual(warn.call_count, 2)
+                        self.assertNotIn("Файл створено", warn.call_args[0][1])
+                        self.assertIn("saved.pdf", warn.call_args[0][1])
+                        self.assertEqual(save.call_count, 4)
         finally:
             try:
                 app.tk.call("tk", "scaling", original_scaling)
