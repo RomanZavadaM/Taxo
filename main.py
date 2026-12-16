@@ -197,7 +197,7 @@ from schedule_audit_values import (
 )
 
 
-APP_VERSION = "10.29-r8"
+APP_VERSION = "10.29-r9"
 COPYRIGHT_OWNER = "Roman Zavada (Роман Завада)"
 COPYRIGHT_NOTICE = "© 2026 Roman Zavada. All rights reserved."
 LICENSE_LABEL = "Proprietary / All rights reserved"

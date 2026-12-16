@@ -1,3 +1,4 @@
+# Test 10.29-r9 — publish verified UI fixes from the exact candidate commit. Stable remains 10.29-r8.
 # Stable packaging maintenance documentation refresh: 2026-12-11; exact v10.29-r8 tag/source unchanged; refresh release body after clean Portable roots.
 # Stable description refresh trigger: Taxo 10.29-r8 exact product source 7b0138dd6fa384024a6400bba85aa05b76d5ecc0; reuse existing Stable release/assets; refresh body from final release notes.
 name: Publish current Taxo release
