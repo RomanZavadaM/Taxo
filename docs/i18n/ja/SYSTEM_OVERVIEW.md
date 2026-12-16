@@ -1,19 +1,16 @@
 # Taxo システム概要
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **リリース状態 — 2026-12-10:** **Stable/Latest = v10.29-r8**、不変の正確なソースは `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`、クリーンな Stable アセットは 8 個、prerelease=false、GitHub Latest です。**以前の Stable / rollback = v10.29-r1**。現在、より新しい Current Test はありません。Stable promotion publisher #48631111429 / run #159 SUCCESS。tag と product source は移動せず、再ビルドもしていません。Exact-source START **2007/2007 PASS**、Windows/Windows 7/macOS Intel+ARM SUCCESS、Defender/整合性 PASS。r8 は動作を変えない Issue #290 のステップで、UI、DB/schema、plan/fact、計算/レポート、storage/backup、公式帳票、ユーザーデータは変更していません。Issues #164/#290/#556 は OPEN のままです。
+> **[安定版 10.29-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r9)** · 2026-12-16 · [前のバージョン 10.29-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r8)
 <!-- TAXO_RELEASE_STATE_END -->
 
-## Historical Current Test 10.28-r8 — 小さい viewport での車両書類レポート
+車両書類レポートで PDF または Excel を選んで保存します。「最新のファイルを開く」で、このウィンドウで最後に保存に成功したファイルを開けます。形式の変更や保存のキャンセル後も同じファイルを開けます。
 
-**車両書類の状態** では、日付、2つのフィルター、概要、操作を別々の行に配置し、deterministic Tk 900×540 stress viewport でも確認済みのコントロールへ到達できるようにしました。レポートデータ、書類期限ルール、PDF/XLSX 内容、ファイル名 helper、storage は変更されず、#556 は実機 DPI とより広い手動 UI 受け入れ確認のため継続します。
+指示書のプレビューでは本文をスクロールしても、文書作成、印刷、閉じるボタンを利用できます。編集が許可された指示書だけに編集ボタンが表示されます。
 
+経路、整備、修理、タコグラフの区間を変更して閉じるかキャンセルすると、確認画面が表示されます。「いいえ」で編集を続け、「はい」で変更を破棄します。
 
-## Historical Current Test 10.28-r6 — レポート保存フローの統一
-
-P-5、**車両文書状態**、勤務時間レポートでは、まず **PDF — 印刷用** または **Excel — 編集用** を選び、その後 1 つの **保存…** 操作を使います。P-5 の **最後を開く** は現在選択されている形式の最新ファイルを開きます。Control №340 の保存ダイアログ表記も統一しました。レポート内容と計算は変更していません。
-
-Taxo は運送事業者向けデスクトップ情報システムです。人員、車両、スケジュール、労働時間、運行票、命令、文書通信、安全教育、文書、整備、タコグラフ、レポート、バックアップを一つのワークスペースで扱います。
+更新前に作業フォルダーをバックアップしてください。データベースの構造は変わらず、データ移行は不要です。
 
 ## 主なモジュール
 1. **人員** — 従業員カード、期間付き役割、文書、有効期限、計画、勤務実績、レポート。
@@ -42,3 +39,19 @@ route schedule/time helper は `src/taxo/route_schedule.py` に属し、従来�
 
 ## Historical Test 10.28-r4 — アーキテクチャ境界
 Duration-value 変換 helper は `src/taxo/duration_values.py` に属し、従来の `main.<name>` アクセスは維持されます。`main.py` は 15,414 行です。UI/業務動作およびデータ/保存契約は変更していません。
+
+<details>
+<summary>更新履歴</summary>
+
+## Historical Current Test 10.28-r8 — 小さい viewport での車両書類レポート
+
+**車両書類の状態** では、日付、2つのフィルター、概要、操作を別々の行に配置し、deterministic Tk 900×540 stress viewport でも確認済みのコントロールへ到達できるようにしました。レポートデータ、書類期限ルール、PDF/XLSX 内容、ファイル名 helper、storage は変更されず、#556 は実機 DPI とより広い手動 UI 受け入れ確認のため継続します。
+
+
+## Historical Current Test 10.28-r6 — レポート保存フローの統一
+
+P-5、**車両文書状態**、勤務時間レポートでは、まず **PDF — 印刷用** または **Excel — 編集用** を選び、その後 1 つの **保存…** 操作を使います。P-5 の **最後を開く** は現在選択されている形式の最新ファイルを開きます。Control №340 の保存ダイアログ表記も統一しました。レポート内容と計算は変更していません。
+
+Taxo は運送事業者向けデスクトップ情報システムです。人員、車両、スケジュール、労働時間、運行票、命令、文書通信、安全教育、文書、整備、タコグラフ、レポート、バックアップを一つのワークスペースで扱います。
+
+</details>

@@ -1,21 +1,15 @@
 # Taxo 문서 — 한국어
 
 <!-- TAXO_RELEASE_STATE_START -->
-- **Stable / Latest:** **10.29-r8**, 변경 불가한 정확한 소스 `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`, 이름이 정리된 Stable 자산 8개, prerelease=false, GitHub Latest; Stable promotion #48631111429 / run #159 SUCCESS.
+> **[안정 버전 10.29-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r9)** · 2026-12-16 · [이전 버전 10.29-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r8)
 <!-- TAXO_RELEASE_STATE_END -->
 
-이 트리는 Taxo의 현재 한국어 문서입니다. 업무 데이터의 기준 언어는 우크라이나어이며, 현지화는 표시만 바꿉니다.
+차량 서류 보고서에서 PDF 또는 Excel을 선택하고 저장하세요. ‘최근 파일 열기’는 현재 창에서 마지막으로 저장에 성공한 파일을 엽니다. 형식을 바꾸거나 저장을 취소해도 이전 파일을 다시 열 수 있습니다.
 
-- r5는 Issue #164 UX 변경입니다. P-5, 차량 문서 상태, 근무시간 보고서에서 형식 선택 + 하나의 저장 동작을 사용하며 Control №340 명칭을 통일합니다.
-- r4는 Issue #290의 아키텍처 전용 변경입니다. duration-value helper를 `src/taxo/duration_values.py`로 옮겼고 `main.py`는 15,473 → 15,414줄입니다. 동작과 데이터 계약은 변경되지 않았습니다.
-- r3은 Issue #290의 아키텍처 전용 변경입니다. route schedule/time helper를 `src/taxo/route_schedule.py`로 옮겼고 `main.py`는 15,580 → 15,473줄로 줄었습니다. 동작, DB/schema, storage는 변경되지 않았습니다.
+명령서 미리보기에서 본문을 스크롤하세요. 문서 생성, 인쇄 및 닫기 버튼은 계속 표시됩니다. 수정이 허용된 명령서만 편집할 수 있습니다.
 
-## 현재 릴리스 상태
-- **Stable / Latest:** **10.29-r8**, 변경 불가한 정확한 소스 `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`, 이름이 정리된 Stable 자산 8개, prerelease=false, GitHub Latest; Stable promotion #48631111429 / run #159 SUCCESS.
-- **Previous Stable / rollback:** 10.29-r1.
-- r1은 준비된 DOCX 제안 파일명에서 내부 snapshot ID를 제거하고 읽기 쉬운 시간 + 편집 revision을 사용합니다.
-- Issue #164는 더 넓은 UX/파일명 작업을 위해 열려 있고, Issue #556은 수동 DPI/탐색 검증을 위해 열려 있습니다.
-- **Current Test:** Stable 10.29-r8보다 새로운 테스트 버전이 없습니다.
+노선, 정비, 수리 또는 타코그래프 구간을 변경하고 창을 닫거나 취소하면 확인 메시지가 나타납니다. 계속 편집하려면 ‘아니요’, 변경을 버리려면 ‘예’를 선택하세요.
+
 ## 가이드
 - [빠른 시작](guides/QUICK_START.md)
 - [사용자 설명서](guides/USER_MANUAL.md)

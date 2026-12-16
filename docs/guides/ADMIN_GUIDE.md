@@ -1,13 +1,18 @@
-# Адміністрування, робоче сховище і резервні копії — Taxo Stable 10.29-r8
+# Адміністрування, робоче сховище і резервні копії — Taxo Stable 10.29-r9
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **Стан релізів — 10.12.2026:** **Stable/Latest = v10.29-r8**, exact immutable source `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`, 8 clean Stable assets, prerelease=false, GitHub Latest. **Previous Stable / rollback = v10.29-r1**. Новішого Current Test зараз немає. Stable promotion publisher #48631111429 / run #159 — SUCCESS; tag і product source не пересувались, продукт не перебудовувався. Exact-source START **2007/2007 PASS**, Windows/Windows 7/macOS Intel+ARM — SUCCESS, Defender/integrity — PASS. r8 — behavior-preserving крок Issue #290; UI, DB/schema, plan/fact, розрахунки/звіти, storage/backup, офіційні форми та дані користувача не змінені. Issues #164/#290/#556 лишаються OPEN.
+> **[Стабільна версія 10.29-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r9)** · 2026-12-16 · [Попередня версія 10.29-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r8)
 <!-- TAXO_RELEASE_STATE_END -->
 
->
-> Runtime UI та Windows/Windows 7 installer підтримують uk/en/de/es/fr/ko/ja/zh-CN. Українська лишається канонічною мовою persisted business values; локалізація є display-only.
+Перед оновленням зробіть резервну копію робочої папки. Схема бази не змінилася, міграція даних не потрібна.
 
-> **Stable 10.29-r8:** користувацька логіка storage/backup цього розділу не змінювалася. Захист редагування учасників наказу, доданий у 10.27-r4, збережений; документні можливості та backup/restore без змін.
+У Windows розпакуйте весь Portable ZIP в окрему папку й запустіть Taxo.exe. Для Windows 7 виберіть окрему збірку. На Mac виберіть arm64 для Apple Silicon або x86_64 для Intel.
+
+У формах маршрутів, ТО, ремонту та інтервалів тахографа хрестик і «Скасувати» запитують підтвердження, якщо дані змінено. Виберіть «Ні», щоб продовжити редагування, або «Так», щоб відкинути зміни.
+
+- Повернуто прямі **«Табель обліку» / «Графіки» / «Звіти»**; внутрішні **Працівники → Реєстр / Планування / Табель / Звіти** лишаються додатковим шляхом.
+
+> Runtime UI та Windows/Windows 7 installer підтримують uk/en/de/es/fr/ko/ja/zh-CN. Українська лишається канонічною мовою persisted business values; локалізація є display-only.
 
 
 ### r9: документи заявки також не створюють другого сховища
@@ -115,13 +120,4 @@ Taxo відокремлює програму від робочих даних. �
 
 ## Перевірка файлів релізу
 
-Завантажуйте пакети лише з [офіційного релізу](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r8). Перевіряйте SHA256 за `SHA256SUMS_v10_29_r8.txt`. Перед оновленням зробіть резервну копію робочого сховища; бази даних користувача не входять у пакет програми.
-
-
-
-## Stable 10.29-r8 — що важливо після оновлення
-
-- Stable/Latest — **v10.29-r8**, exact product source `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`, 8 canonical assets.
-- Повернуто прямі **«Табель обліку» / «Графіки» / «Звіти»**; внутрішні **Працівники → Реєстр / Планування / Табель / Звіти** лишаються додатковим шляхом.
-- Зовнішні назви Stable assets на GitHub мають чистий формат `Taxo_v10_29_r8_...`, але опубліковані **portable ZIP** після розпакування все ще створюють верхню папку з `candidate_r8` у назві. Це відома проблема пакування 10.29-r8, виявлена фінальним release-readiness аудитом; `Taxo.exe` / `Taxo.app` лишаються версії 10.29-r8.
-- Дані workspace не входять у release. Перед оновленням зробіть backup; міграція даних для 10.29-r8 не потрібна.
+Завантажуйте пакети лише з [офіційного релізу](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r9). Перевіряйте SHA256 за `SHA256SUMS_v10_29_r9.txt`. Перед оновленням зробіть резервну копію робочого сховища; бази даних користувача не входять у пакет програми.

@@ -1,10 +1,14 @@
-# Огляд системи Taxo — Stable/Latest 10.29-r8 / rollback 10.29-r1
+# Огляд системи Taxo
 
-> **Актуально 10.12.2026:** **Stable/Latest — 10.29-r8** (`7b0138dd6fa384024a6400bba85aa05b76d5ecc0`), 8 clean Stable assets, prerelease=false, GitHub Latest; stable publisher #48631111429 / run #159 SUCCESS. **Previous Stable / rollback — 10.29-r1**. Новішого Current Test немає.
+**16.12.2026 · [Стабільна 10.29-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r9) · [Попередня 10.29-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r8)**
 
-> **Stable assets:** файли 10.29-r8 мають чисті назви без `candidate`; tag/exact product source незмінні, 7 ZIP/EXE assets не перебудовувались і зберегли ID/SHA-256, checksum-маніфест оновлено лише під нові filenames.
+- У звіті документів авто виберіть PDF або Excel і натисніть «Зберегти…». «Відкрити останній» відкриває останній успішно записаний файл у цьому вікні. Зміна формату або скасування запису не замінює його.
+- У перегляді наказу прокручуйте текст. Кнопки створення документів, друку й закриття залишаються доступними. Редагувати можна лише накази, для яких дозволено зміни.
+- У формах маршрутів, ТО, ремонту та інтервалів тахографа хрестик і «Скасувати» запитують підтвердження, якщо дані змінено. Виберіть «Ні», щоб продовжити редагування, або «Так», щоб відкинути зміни.
 
-## Stable / Latest 10.29-r8
+Код випуску `ba884eb92404ca0953cc8a2103af9314bc969e9d`. Вісім файлів. Перевірено 2013 тестів, збірки Windows, Windows 7, macOS Intel та Apple Silicon, Microsoft Defender і цілісність пакетів. Схему бази не змінено. Новішої тестової версії немає.
+
+## Попередня стабільна 10.29-r8
 - Issue #290: `schedule_audit_day_status_text` винесено у `src/taxo/schedule_audit_values.py`.
 - `main.py` 14 968 → 14 957 рядків; історичний `main.schedule_audit_day_status_text` збережено.
 - START 2007/2007 PASS; Windows/Win7/macOS Intel+ARM + Defender/integrity PASS.
@@ -43,7 +47,7 @@ Taxo — настільна інформаційна система для об�
 
 r2 був bounded Issue #290 extraction: `MONTH_NAMES_UA`, `fmt_date`, `month_dates`, `month_name_ua` винесено у `src/taxo/calendar_values.py`; `main.py` 15 141 → 15 120 рядків. Exact source `a91e96f5ebac7c792f7358156914079babd7a669`; 8 assets; publisher #48036247867 SUCCESS. Поведінка користувача та дані не змінювались.
 
-## Previous Stable / rollback 10.29-r1
+## Архів 10.29-r1
 
 r1 restores direct top-level **«Табель обліку»**, **«Графіки»** and **«Звіти»** after owner acceptance identified the r6/r7 consolidation as a navigation regression. Personnel **Реєстр / Планування / Табель / Звіти** remains as an additional path. The primary menu set was compared with Stable 10.28-r3 and no section is missing. Regression guards now require the direct routes to remain available. DB/schema, plan/fact, calculations, storage/backup and official forms are unchanged.
 
@@ -76,11 +80,11 @@ r4 виніс сім helper-функцій тривалості в `src/taxo/dur
 
 ## Поточний Stable
 
-Stable/Latest — **10.29-r8**, exact product source `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`, 8 clean Stable assets, prerelease=false, GitHub Latest. Stable publisher #48631111429 / run #159 SUCCESS; tag/source unchanged, no rebuild. Previous Stable / rollback — **10.29-r1**; новішого Current Test немає.
+**16.12.2026 · [Стабільна 10.29-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r9) · [Попередня 10.29-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r8)**
 
 **Прийнята зміна r4:**** у «Накази → Учасники / ТЗ» stale edit-dialog перед збереженням повторно перевіряє active order і не може записати роль/примітку в попередній наказ. Issue #553 закрито як completed після прямого owner acceptance.
 
-**Локалізація Stable 10.29-r8:** runtime UI і Windows/Windows 7 installer — **uk/en/de/es/fr/ko/ja/zh-CN**. Українська лишається канонічною мовою persisted business values; переклад виконується на display-рівні. Вибір мови зберігається й застосовується після перезапуску. Довільні дані користувача та офіційні українські вихідні форми автоматично не перекладаються.
+**Локалізація Stable 10.29-r9:** runtime UI і Windows/Windows 7 installer — **uk/en/de/es/fr/ko/ja/zh-CN**. Українська лишається канонічною мовою persisted business values; переклад виконується на display-рівні. Вибір мови зберігається й застосовується після перезапуску. Довільні дані користувача та офіційні українські вихідні форми автоматично не перекладаються.
 
 ## Попередні architecture-only slices
 
@@ -275,7 +279,7 @@ Taxo розповсюджується як proprietary software. Публічн�
 - Для документа зі сховища «Відкрити вибране» відкриває перевірену тимчасову DOCX-копію. Перед оновленням перевірте резервну копію сховища, включно з папками, історією й вкладеннями.
 - Явні пари водій–ТЗ можна редагувати в наявному наказі; довгі рядки PDF-додатка переносяться в межах колонок. У шляхівках доступний календар.
 
-У чинній Stable 10.29-r8 (функціональність успадкована з попередніх випусків) реалізовано окремий модуль ділової кореспонденції: журнали «Вхідні»/«Вихідні», річна нумерація, контрольовані вкладення, пошук, дата/календар, сортування, картка листа, створення вхідного/вихідного та відповіді. Реєстрація або наявність вкладення не означає автоматично «надіслано/отримано». Редагування ролі/примітки учасника наказу, накопичення вибору при пошуку та адаптивний перегляд наказу також входять у Stable. Наскрізний контур наказів #553 уже прийнятий і закритий; відкритим лишається ширше ручне UI/DPI/навігаційне приймання #556.
+У чинній Stable 10.29-r9 (функціональність успадкована з попередніх випусків) реалізовано окремий модуль ділової кореспонденції: журнали «Вхідні»/«Вихідні», річна нумерація, контрольовані вкладення, пошук, дата/календар, сортування, картка листа, створення вхідного/вихідного та відповіді. Реєстрація або наявність вкладення не означає автоматично «надіслано/отримано». Редагування ролі/примітки учасника наказу, накопичення вибору при пошуку та адаптивний перегляд наказу також входять у Stable. Наскрізний контур наказів #553 уже прийнятий і закритий; відкритим лишається ширше ручне UI/DPI/навігаційне приймання #556.
 
 ### Test 10.24-r6 — контроль доступності дій
 

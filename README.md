@@ -4,34 +4,65 @@
 
 **Taxo — настільна система для роботи автотранспортного підприємства:** працівники й транспорт, графіки та робочий час, шляхові листи, накази, документи, кореспонденція, інструктажі, технічне обслуговування, звіти, ТЦК-відомість та резервування.
 
-## Поточний стан
+<!-- TAXO_RELEASE_STATE_START -->
+> **[Стабільна версія 10.29-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r9)** · 2026-12-16 · [Попередня версія 10.29-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r8)
+<!-- TAXO_RELEASE_STATE_END -->
 
-### Stable / Latest — 10.29-r8
+## Завантажити · 10.29-r9
 
-**[Taxo 10.29-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r8)** — поточний **Stable / Latest** випуск.
+[Windows x64 Portable](https://github.com/RomanZavadaM/Taxo/releases/download/v10.29-r9/Taxo_v10_29_r9_Windows_x64_Portable.zip) · [Windows x64 Setup](https://github.com/RomanZavadaM/Taxo/releases/download/v10.29-r9/Taxo_v10_29_r9_Setup_Windows_x64.exe) · [Windows 7 x64 Portable](https://github.com/RomanZavadaM/Taxo/releases/download/v10.29-r9/Taxo_v10_29_r9_Windows7_x64_Portable.zip) · [Windows 7 x64 Setup](https://github.com/RomanZavadaM/Taxo/releases/download/v10.29-r9/Taxo_v10_29_r9_Setup_Windows7_x64.exe) · [macOS Apple Silicon](https://github.com/RomanZavadaM/Taxo/releases/download/v10.29-r9/Taxo_v10_29_r9_macOS_arm64_Portable.zip) · [macOS Intel](https://github.com/RomanZavadaM/Taxo/releases/download/v10.29-r9/Taxo_v10_29_r9_macOS_x86_64_Portable.zip) · [START](https://github.com/RomanZavadaM/Taxo/releases/download/v10.29-r9/Taxo_v10_29_r9_START.zip) · [SHA-256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.29-r9/SHA256SUMS_v10_29_r9.txt)
 
-- exact immutable product source: `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`;
-- 8 clean Stable assets; `prerelease=false`, `draft=false`, GitHub Latest;
-- exact-source START #48562874685 — **2007/2007 PASS**;
-- Windows #48562874825 / Windows 7 #48562874697 / macOS #48562874746 — SUCCESS;
-- Windows/Win7 Defender та post-scan integrity — PASS;
-- Current Test publisher #48566023401 / run #158 — SUCCESS;
-- Stable promotion publisher #48631111429 / run #159 — **SUCCESS**;
-- tag і exact product source не пересувались, продукт не перебудовувався;
-- 7 package assets зберегли asset ID/SHA-256; checksum manifest оновлено лише під clean Stable filenames;
-- `.release/full-current = 10.29-r8`; `.release/stable-current = 10.29-r8`.
+У Windows розпакуйте весь Portable ZIP в окрему папку й запустіть Taxo.exe. Для Windows 7 виберіть окрему збірку. На Mac виберіть arm64 для Apple Silicon або x86_64 для Intel.
 
-### Current Test
+Перед оновленням зробіть резервну копію робочої папки. Схема бази не змінилася, міграція даних не потрібна.
 
-Новішого Current Test зараз **немає**: остання повністю перевірена ревізія `10.29-r8` уже прийнята як Stable/Latest.
+## Taxo 10.29-r9
 
-### Previous Stable / rollback — 10.29-r1
+У звіті документів авто виберіть PDF або Excel і натисніть «Зберегти…». «Відкрити останній» відкриває останній успішно записаний файл у цьому вікні. Зміна формату або скасування запису не замінює його.
 
-**[Taxo 10.29-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r1)** — попередній Stable / rollback checkpoint.
+У перегляді наказу прокручуйте текст. Кнопки створення документів, друку й закриття залишаються доступними. Редагувати можна лише накази, для яких дозволено зміни.
 
-- exact immutable product source: `f91b204013de3eed8ce475dd88cfb422e39dffdf`;
-- 8 clean Stable assets;
-- збережений як попередня контрольна точка повернення після promotion `10.29-r8`.
+У формах маршрутів, ТО, ремонту та інтервалів тахографа хрестик і «Скасувати» запитують підтвердження, якщо дані змінено. Виберіть «Ні», щоб продовжити редагування, або «Так», щоб відкинути зміни.
+
+## Мови
+
+- **Інтерфейс застосунку Stable 10.28-r3:** українська, English, Deutsch, Español, Français, 한국어, 日本語, 简体中文. Українська лишається канонічною мовою бізнес-значень; переклад є display-only.
+- **Перемикач мови:** у меню застосунку; вибір зберігається у робочому сховищі й застосовується після перезапуску Taxo.
+- **Windows / Windows 7 installer:** ті самі 8 мов.
+- **Документація:** усі поточні користувацькі/адміністративні матеріали підтримуються всіма мовами проєкту.
+
+Переклад інтерфейсу не змінює значення у SQLite, plan/fact, канонічні статуси або файли користувача. Офіційні українські вихідні форми не перекладаються автоматично.
+
+## Дані й оновлення
+
+Робочі SQLite-бази, скани, персональні документи та робочі архіви **не входять у release**. Taxo зберігає робочі дані в окремому workspace, тому оновлення програми не повинно вимагати повторного введення даних.
+
+Перед оновленням або масовими змінами зробіть резервну копію. Для перенесення використовуйте штатну **«Повна копія / перенесення…»**.
+
+## Документація
+
+[Огляд системи](docs/SYSTEM_OVERVIEW.md) · [Стан продукту](docs/PRODUCT_STATUS.md) · [Збереження документів](docs/DOCUMENT_STORAGE_AND_AI_CLASSIFICATION.md) · [Інструкція користувача](docs/guides/USER_MANUAL.md) · [Короткий старт](docs/guides/QUICK_START.md) · [Адміністрування і backup](docs/guides/ADMIN_GUIDE.md) · [Персонал](docs/guides/PERSONNEL_GUIDE.md) · [Звіти](docs/guides/REPORTS_GUIDE.md) · [Тахограф](docs/guides/TACHOGRAPH_GUIDE.md) · [Типові проблеми](docs/guides/TROUBLESHOOTING.md) · [Експлуатація та СТОІР](docs/guides/OPERATIONS_STOIR_GUIDE.md) · [Історія випусків](docs/releases/RELEASE_INDEX.md)
+
+Для відновлення розробки джерелом істини є [START_HERE.md](START_HERE.md), актуальні state/handoff-файли та live GitHub.
+
+Taxo is **proprietary software**. Copyright © 2026 Roman Zavada (Роман Завада). All rights reserved. [LICENSE.md](LICENSE.md).
+
+## Мови документації
+
+Основна документація проєкту ведеться українською. Повні локалізовані дерева довідки:
+
+- [English](docs/i18n/en/README.md)
+- [Deutsch](docs/i18n/de/README.md)
+- [Español](docs/i18n/es/README.md)
+- [Français](docs/i18n/fr/README.md)
+- [한국어](docs/i18n/ko/README.md)
+- [日本語](docs/i18n/ja/README.md)
+- [简体中文](docs/i18n/zh-CN/README.md)
+
+Перемикання мови інтерфейсу не змінює канонічні бізнес-дані в базі та не перекладає офіційні українські вихідні форми.
+
+<details>
+<summary>Історія змін</summary>
 
 ## Що змінилось у 10.29-r8
 
@@ -387,54 +418,4 @@ r6 зберігає read-only модель r5 для **кореспонденц�
 - **Тахограф:** аналогові тахокарти, перевірені інтервали, протоколи.
 - **Резервування:** легкі backup-и та повне перенесення робочого сховища.
 
-## Мови
-
-- **Інтерфейс застосунку Stable 10.28-r3:** українська, English, Deutsch, Español, Français, 한국어, 日本語, 简体中文. Українська лишається канонічною мовою бізнес-значень; переклад є display-only.
-- **Перемикач мови:** у меню застосунку; вибір зберігається у робочому сховищі й застосовується після перезапуску Taxo.
-- **Windows / Windows 7 installer:** ті самі 8 мов.
-- **Документація:** усі поточні користувацькі/адміністративні матеріали підтримуються всіма мовами проєкту.
-
-Переклад інтерфейсу не змінює значення у SQLite, plan/fact, канонічні статуси або файли користувача. Офіційні українські вихідні форми не перекладаються автоматично.
-
-## Попередній Test 10.26-r8
-
-[Сторінка Test-релізу v10.26-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.26-r8) — для перевірки документів факту ТО/ремонту у СТОІР та їх появи в єдиному read-only каталозі. Для щоденної роботи використовуйте поточний Stable/Latest 10.29-r8.
-
-## Завантаження Stable 10.29-r8
-
-**Windows 10/11 x64:** [інсталятор](https://github.com/RomanZavadaM/Taxo/releases/download/v10.29-r8/Taxo_v10_29_r8_Setup_Windows_x64.exe) · [portable](https://github.com/RomanZavadaM/Taxo/releases/download/v10.29-r8/Taxo_v10_29_r8_Windows_x64_Portable.zip)
-
-**Windows 7 SP1 x64:** [інсталятор](https://github.com/RomanZavadaM/Taxo/releases/download/v10.29-r8/Taxo_v10_29_r8_Setup_Windows7_x64.exe) · [portable](https://github.com/RomanZavadaM/Taxo/releases/download/v10.29-r8/Taxo_v10_29_r8_Windows7_x64_Portable.zip)
-
-**macOS:** [Apple Silicon](https://github.com/RomanZavadaM/Taxo/releases/download/v10.29-r8/Taxo_v10_29_r8_macOS_arm64_Portable.zip) · [Intel](https://github.com/RomanZavadaM/Taxo/releases/download/v10.29-r8/Taxo_v10_29_r8_macOS_x86_64_Portable.zip)
-
-**START / source:** [START ZIP](https://github.com/RomanZavadaM/Taxo/releases/download/v10.29-r8/Taxo_v10_29_r8_START.zip) · [SHA256](https://github.com/RomanZavadaM/Taxo/releases/download/v10.29-r8/SHA256SUMS_v10_29_r8.txt)
-
-## Дані й оновлення
-
-Робочі SQLite-бази, скани, персональні документи та робочі архіви **не входять у release**. Taxo зберігає робочі дані в окремому workspace, тому оновлення програми не повинно вимагати повторного введення даних.
-
-Перед оновленням або масовими змінами зробіть резервну копію. Для перенесення використовуйте штатну **«Повна копія / перенесення…»**.
-
-## Документація
-
-[Огляд системи](docs/SYSTEM_OVERVIEW.md) · [Стан продукту](docs/PRODUCT_STATUS.md) · [Збереження документів](docs/DOCUMENT_STORAGE_AND_AI_CLASSIFICATION.md) · [Інструкція користувача](docs/guides/USER_MANUAL.md) · [Короткий старт](docs/guides/QUICK_START.md) · [Адміністрування і backup](docs/guides/ADMIN_GUIDE.md) · [Персонал](docs/guides/PERSONNEL_GUIDE.md) · [Звіти](docs/guides/REPORTS_GUIDE.md) · [Тахограф](docs/guides/TACHOGRAPH_GUIDE.md) · [Типові проблеми](docs/guides/TROUBLESHOOTING.md) · [Експлуатація та СТОІР](docs/guides/OPERATIONS_STOIR_GUIDE.md) · [Історія випусків](docs/releases/RELEASE_INDEX.md)
-
-Для відновлення розробки джерелом істини є [START_HERE.md](START_HERE.md), актуальні state/handoff-файли та live GitHub.
-
-Taxo is **proprietary software**. Copyright © 2026 Roman Zavada (Роман Завада). All rights reserved. [LICENSE.md](LICENSE.md).
-
-## Мови документації
-
-Основна документація проєкту ведеться українською. Повні локалізовані дерева довідки:
-
-- [English](docs/i18n/en/README.md)
-- [Deutsch](docs/i18n/de/README.md)
-- [Español](docs/i18n/es/README.md)
-- [Français](docs/i18n/fr/README.md)
-- [한국어](docs/i18n/ko/README.md)
-- [日本語](docs/i18n/ja/README.md)
-- [简体中文](docs/i18n/zh-CN/README.md)
-
-Перемикання мови інтерфейсу не змінює канонічні бізнес-дані в базі та не перекладає офіційні українські вихідні форми.
-
+</details>

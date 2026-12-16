@@ -1,17 +1,21 @@
 # Taxo — стан продукту
 
-**Актуально 11.12.2026:** **Stable/Latest — v10.29-r8**, exact source `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`, 8 clean Stable assets, prerelease=false, GitHub Latest; Stable publisher #48631111429 / run #159 SUCCESS. **Previous Stable / rollback — v10.29-r1**. Новішого Current Test немає.
+**16.12.2026 · [Стабільна 10.29-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r9) · [Попередня 10.29-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r8)**
 
-> **Stable assets:** після owner-authorized packaging maintenance 11.12.2026 усі 4 Portable ZIP мають clean Stable names і зовні, і в кореневій папці всередині. Payload bytes preserved; tag/exact product source незмінні; Setup/START не змінені. Portable ZIP SHA-256 та checksum manifest оновилися лише через зміну ZIP container paths.
+- У звіті документів авто виберіть PDF або Excel і натисніть «Зберегти…». «Відкрити останній» відкриває останній успішно записаний файл у цьому вікні. Зміна формату або скасування запису не замінює його.
+- У перегляді наказу прокручуйте текст. Кнопки створення документів, друку й закриття залишаються доступними. Редагувати можна лише накази, для яких дозволено зміни.
+- У формах маршрутів, ТО, ремонту та інтервалів тахографа хрестик і «Скасувати» запитують підтвердження, якщо дані змінено. Виберіть «Ні», щоб продовжити редагування, або «Так», щоб відкинути зміни.
+
+Код випуску `ba884eb92404ca0953cc8a2103af9314bc969e9d`. Вісім файлів. Перевірено 2013 тестів, збірки Windows, Windows 7, macOS Intel та Apple Silicon, Microsoft Defender і цілісність пакетів. Схему бази не змінено. Новішої тестової версії немає.
 
 ## Architecture policy #290 — актуально 11.12.2026
 - #290 більше не означає «продовжувати зменшувати `main.py` кожною ревізією».
-- Fresh inventory: `main.py` 14 957 lines / ~748 KiB; `src/taxo` 213 Python modules; 113 < 10 KiB; 62 < 5 KiB; 53 version-specific/historical modules.
+- Оцінка на 11.12.2026: `main.py` 14 957 lines / ~748 KiB; `src/taxo` 213 Python modules; 113 < 10 KiB; 62 < 5 KiB; 53 version-specific/historical modules.
 - Поточний ризик двосторонній: великий legacy `main.py` ще існує, але механічне дроблення вже може погіршити орієнтацію через надмірну кількість дрібних файлів.
 - Активний контракт: нові функції — у змістовний домен; старий блок — виносити лише цілісно й за практичної потреби; version-specific residue — поступово консолідувати, коли це безпечно.
 - #290 = PAUSED / maintenance guard. Нову product revision лише заради extraction не створювати.
 
-## 10.29-r8 — Stable / Latest / schedule-audit values architecture extraction
+## 10.29-r8 — попередня стабільна / schedule-audit values architecture extraction
 - Issue #290 bounded behavior-preserving slice.
 - `schedule_audit_day_status_text` moved to `src/taxo/schedule_audit_values.py`.
 - `main.py` 14 968 → **14 957** lines; historical `main.schedule_audit_day_status_text` remains available via import/re-export.
@@ -150,14 +154,9 @@
 - Stable/Latest лишається v10.28-r3; r4 — Test prerelease.
 
 ## Версії
-- **Stable / Latest:** [v10.29-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r8)
-- exact immutable product source: `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`
-- 8 clean Stable assets; prerelease=false; GitHub Latest
-- exact-source START **2007/2007 PASS**
-- Windows / Windows 7 / macOS Intel+ARM — SUCCESS; Defender/integrity — PASS
-- Stable promotion publisher #48631111429 / run #159 — SUCCESS; packaging maintenance publisher #48755222568 / run #162 — SUCCESS
-- **Previous Stable / rollback:** [v10.29-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r1)
-- **Current Test:** новішої тестової ревізії немає; r8 уже Stable/Latest.
+
+[Індекс випусків](releases/RELEASE_INDEX.md) · [Опис 10.29-r9](releases/RELEASE_NOTES_v10.29-r9.md)
+
 ## Поточний функціональний стан
 
 ### Архітектура route schedule — 10.28-r3
@@ -325,38 +324,9 @@
 
 ## Перевірки
 
-### r1 Test / exact-source verification
-- immutable release source `2aed24532792c5c94a6a235ab69961891f1e30da`;
-- START #46646174114 — 1839/1839 PASS;
-- Windows #46646174016, Win7 #46646173968, macOS Intel/ARM #46646173956 — SUCCESS;
-- Windows/Win7 Defender/integrity — PASS;
-- publisher #46648148140 — SUCCESS; 8 canonical assets; prerelease=true.
+Код випуску `ba884eb92404ca0953cc8a2103af9314bc969e9d`. Вісім файлів. Перевірено 2013 тестів, збірки Windows, Windows 7, macOS Intel та Apple Silicon, Microsoft Defender і цілісність пакетів. Схему бази не змінено. Новішої тестової версії немає.
 
-### r8 Test / exact-source verification
-- immutable release source `a4e135f5a620b131d981649090dd31f7da731103`;
-- START #46493101879 — 1823/1823 PASS;
-- Windows #46493100956, Win7 #46493100866, macOS Intel/ARM #46493101025 — SUCCESS;
-- Windows/Win7 Defender/integrity — PASS;
-- publisher #46495365505 — SUCCESS; 8 canonical assets; prerelease=true.
-
-### Stable r4
-- exact-source START — 1795/1795 PASS;
-- Windows, Win7, macOS Intel/ARM — SUCCESS;
-- Windows/Win7 Defender + integrity — PASS;
-- promotion publisher #46393378846 — SUCCESS.
-
-### r7 Test / exact-source verification
-- product candidate `14a649d33f36f736707943447be67901d33a4672`: START #46465249536, Windows #46465249745, Win7 #46465249592, macOS #46465249965 — SUCCESS;
-- final immutable source `b411ba4e982a97fa2892e8b9dfcef7785959cb05`: START #46471877930, Windows #46471878052, Win7 #46471878583, macOS #46471878116 — SUCCESS;
-- Windows/Win7 Defender/integrity — PASS;
-- publisher #46474095549 — SUCCESS.
-
-### r6 Test / historical verification
-- exact release source `f1ff1428b350f4b6d6879f94c94cfe1375531f63`;
-- final exact-source START #46437287366, Windows #46437287484, Win7 #46437287340, macOS #46437287470 — SUCCESS;
-- publisher #46443441180 — SUCCESS.
-
-## Локалізація — 10.27-r3 candidate
+## Локалізація
 - runtime UI: **uk/en/de/es/fr/ko/ja/zh-CN**;
 - видимий language selector у меню; вибір зберігається й застосовується після restart;
 - українська — канонічна мова persisted business values;
@@ -394,4 +364,3 @@ Issue #769 (повна локалізація) завершений і вход�
 - contents and formulas of P-5 unchanged;
 - plan/fact, DB/schema/storage/backup unchanged;
 - Issue #164 remains open for the broader UX line.
-

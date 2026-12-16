@@ -1,8 +1,33 @@
 # Taxo — estado del producto
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **Estado de la versión — 10.12.2026:** **Stable/Latest = v10.29-r8**, fuente exacta e inmutable `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`, 8 assets Stable con nombres limpios, prerelease=false, GitHub Latest. **Stable anterior / rollback = v10.29-r1**. Actualmente no hay un Current Test más nuevo. Publisher de promoción Stable #48631111429 / ejecución #159 SUCCESS; no se movieron el tag ni la fuente del producto y no se recompiló el producto. START exact-source **2007/2007 PASS**, Windows/Windows 7/macOS Intel+ARM SUCCESS, Defender/integridad PASS. r8 es un paso de Issue #290 que conserva el comportamiento; UI, DB/esquema, plan/real, cálculos/informes, almacenamiento/copias, formularios oficiales y datos del usuario no cambian. Issues #164/#290/#556 siguen OPEN.
+> **[Versión estable 10.29-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r9)** · 2026-12-16 · [Versión anterior 10.29-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r8)
 <!-- TAXO_RELEASE_STATE_END -->
+
+En el informe de documentos de vehículos, elija PDF o Excel y guarde. «Abrir último» recupera el último archivo guardado correctamente en esta ventana. Cambiar el formato o cancelar el guardado mantiene esa referencia.
+
+Desplácese por la vista previa de la orden. Los controles para crear, imprimir y cerrar siguen disponibles. Solo se pueden editar las órdenes que admiten cambios.
+
+Al cerrar o cancelar una ruta, un formulario de mantenimiento o reparación o un intervalo del tacógrafo con cambios, elija No para seguir editando o Sí para descartarlos.
+
+Haga una copia de seguridad de la carpeta de trabajo antes de actualizar. El esquema de la base de datos no cambia y no se requiere migración.
+
+## 10.27-r4 — protección al editar participantes
+- antes de guardar rol/nota, Taxo vuelve a comprobar la orden activa;
+- un diálogo antiguo no puede escribir en la orden anterior después de cambiar la selección del registro;
+- se mantiene la cobertura existente de añadir/buscar/editar/eliminar/reabrir/preview/DOCX/PDF/JPG/backup→restore;
+- sin cambios en DB/esquema, plan/real, almacenamiento ni snapshot congelado de participantes;
+- Issue #553 está cerrado como completado tras la aceptación explícita del propietario.
+
+Taxo incluye personal, conductores, plan/real de tiempo, rutas y hojas de ruta, órdenes, correspondencia, instrucciones/prácticas, vehículos y documentos, STOIR, tacógrafo analógico, informes, almacenamiento documental y backup/restore.
+
+El catálogo unificado muestra archivos que pertenecen a sus módulos sin crear una segunda base física. OCR/IA sigue ANALYZE → PROPOSE → REVIEW → APPLY explícito.
+
+## Localización
+La UI runtime y los instaladores Windows/Windows 7 admiten uk/en/de/es/fr/ko/ja/zh-CN. La localización es solo de presentación: no reescribe silenciosamente valores canónicos persistidos, datos libres del usuario ni documentos oficiales ucranianos de salida.
+
+<details>
+<summary>Historial de versiones</summary>
 
 ## 10.28-r9 — arquitectura de segmentos de trabajo
 - 12 helpers puros de normalización/integridad pasaron de `main.py` a `src/taxo/worklog_segments.py`.
@@ -19,7 +44,6 @@
 - Contenido/cálculos, DB/esquema, plan/fact, storage/backup, helpers de nombre y rutas de navegación no cambian.
 - Stable/Latest sigue en v10.28-r3; r5 es Current Test.
 
-**Stable / Latest:** **10.29-r8**, fuente exacta e inmutable `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`, 8 assets Stable con nombres limpios, prerelease=false, GitHub Latest; promoción Stable #48631111429 / ejecución #159 SUCCESS. **Stable anterior / rollback:** 10.29-r1. **Current Test:** no hay una versión de prueba más nueva que Stable 10.29-r8.
 
 ## 10.28-r4 — arquitectura de duración
 - Siete helpers de duración se movieron de `main.py` a `src/taxo/duration_values.py`.
@@ -89,16 +113,4 @@
 - solo cambia el nombre sugerido; contenido P-5, plan/real, DB/almacenamiento/backup siguen iguales;
 - Issue #164 sigue abierto para la línea UX más amplia.
 
-## 10.27-r4 — protección al editar participantes
-- antes de guardar rol/nota, Taxo vuelve a comprobar la orden activa;
-- un diálogo antiguo no puede escribir en la orden anterior después de cambiar la selección del registro;
-- se mantiene la cobertura existente de añadir/buscar/editar/eliminar/reabrir/preview/DOCX/PDF/JPG/backup→restore;
-- sin cambios en DB/esquema, plan/real, almacenamiento ni snapshot congelado de participantes;
-- Issue #553 está cerrado como completado tras la aceptación explícita del propietario.
-
-Taxo incluye personal, conductores, plan/real de tiempo, rutas y hojas de ruta, órdenes, correspondencia, instrucciones/prácticas, vehículos y documentos, STOIR, tacógrafo analógico, informes, almacenamiento documental y backup/restore.
-
-El catálogo unificado muestra archivos que pertenecen a sus módulos sin crear una segunda base física. OCR/IA sigue ANALYZE → PROPOSE → REVIEW → APPLY explícito.
-
-## Localización
-La UI runtime y los instaladores Windows/Windows 7 admiten uk/en/de/es/fr/ko/ja/zh-CN. La localización es solo de presentación: no reescribe silenciosamente valores canónicos persistidos, datos libres del usuario ni documentos oficiales ucranianos de salida.
+</details>

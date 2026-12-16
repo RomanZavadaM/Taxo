@@ -1,19 +1,16 @@
 # Taxo system overview
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **Release state — 2026-12-10:** **Stable/Latest = v10.29-r8**, exact immutable source `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`, 8 clean Stable assets, prerelease=false, GitHub Latest. **Previous Stable / rollback = v10.29-r1**. There is no newer Current Test at this time. Stable promotion publisher #48631111429 / run #159 SUCCESS; the tag and product source were not moved and the product was not rebuilt. Exact-source START **2007/2007 PASS**, Windows/Windows 7/macOS Intel+ARM SUCCESS, Defender/integrity PASS. r8 is a behavior-preserving Issue #290 step; UI, DB/schema, plan/fact, calculations/reports, storage/backup, official forms, and user data are unchanged. Issues #164/#290/#556 remain OPEN.
+> **[Stable release 10.29-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r9)** · 2026-12-16 · [Previous release 10.29-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r8)
 <!-- TAXO_RELEASE_STATE_END -->
 
-## Historical Current Test v10.28-r9 — vehicle-document report on small viewports
+In the vehicle document report, choose PDF or Excel and save. Open latest reopens the last file successfully saved in this window. Switching formats or cancelling a save leaves that file available.
 
-In **Vehicle document status**, the date, two filters, summary and actions now use separate rows, so the confirmed controls remain reachable in the deterministic Tk 900×540 stress viewport. This does not change report data, document-expiry rules, PDF/XLSX content, filename helper or storage; #556 remains open for physical DPI and broader manual UI acceptance.
+Scroll through the order preview. Document creation, printing and closing remain accessible. Editing is available only for orders that allow changes.
 
+When you change a route, maintenance or repair form, or a tachograph interval, closing or cancelling asks for confirmation. Choose No to keep editing or Yes to discard changes.
 
-## Historical Current Test 10.28-r6 — unified report saving
-
-For P-5, **Vehicle document status**, and work-timesheet reports, first choose **PDF — for printing** or **Excel — for editing**, then use one **Save…** action. In P-5, **Open last** opens the latest file for the currently selected format. Control №340 save dialogs no longer call the document “analysis №340”. Report contents and calculations are unchanged.
-
-Taxo is a desktop information system for a transport company. It combines personnel, vehicles, schedules, working time, waybills, orders, correspondence, briefings, document storage, maintenance, tachograph records, reports and backup in one workspace.
+Back up your workspace before upgrading. The database schema is unchanged and no migration is required.
 
 ## Main modules
 1. **Personnel** — employee cards, roles with date ranges, employee documents, validity control, schedules, timesheets and reports.
@@ -42,3 +39,19 @@ Route-schedule/time helpers now belong to `src/taxo/route_schedule.py`; historic
 
 ## Historical Test 10.28-r4 architecture boundary
 Duration-value conversion helpers now belong to `src/taxo/duration_values.py`; historical `main.<name>` access remains via import/re-export. `main.py` is 15,414 lines. UI/business behavior and data/storage contracts are unchanged.
+
+<details>
+<summary>Release history</summary>
+
+## Historical Current Test v10.28-r9 — vehicle-document report on small viewports
+
+In **Vehicle document status**, the date, two filters, summary and actions now use separate rows, so the confirmed controls remain reachable in the deterministic Tk 900×540 stress viewport. This does not change report data, document-expiry rules, PDF/XLSX content, filename helper or storage; #556 remains open for physical DPI and broader manual UI acceptance.
+
+
+## Historical Current Test 10.28-r6 — unified report saving
+
+For P-5, **Vehicle document status**, and work-timesheet reports, first choose **PDF — for printing** or **Excel — for editing**, then use one **Save…** action. In P-5, **Open last** opens the latest file for the currently selected format. Control №340 save dialogs no longer call the document “analysis №340”. Report contents and calculations are unchanged.
+
+Taxo is a desktop information system for a transport company. It combines personnel, vehicles, schedules, working time, waybills, orders, correspondence, briefings, document storage, maintenance, tachograph records, reports and backup in one workspace.
+
+</details>

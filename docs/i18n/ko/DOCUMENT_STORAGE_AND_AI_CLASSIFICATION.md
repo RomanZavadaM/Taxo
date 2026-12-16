@@ -1,5 +1,11 @@
 # 문서 저장 및 AI 분류
 
+<!-- TAXO_RELEASE_STATE_START -->
+> **[안정 버전 10.29-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r9)** · 2026-12-16 · [이전 버전 10.29-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r8)
+<!-- TAXO_RELEASE_STATE_END -->
+
+최근 보고서 경로는 창이 열려 있을 때만 유지됩니다. 다시 열어도 문서 목록에 자동 등록되지 않습니다. 파일은 백업 대상 폴더에 저장하세요. 업데이트 전에 작업 폴더를 백업하세요. 데이터베이스 구조가 그대로 유지되므로 데이터 이전이 필요하지 않습니다.
+
 Taxo는 여러 모듈 소유 저장소 위에 논리 카탈로그를 제공합니다. 모든 파일을 한 폴더/새 DB로 옮기지 않습니다.
 
 현재 원본 유형: PaperDocuments/DocumentVault, 명령, 서신, 직원 문서, 차량 문서, 운행기록계 스캔, STOIR 이벤트/수리요청 문서. 안정적인 Taxo ID로 식별합니다.

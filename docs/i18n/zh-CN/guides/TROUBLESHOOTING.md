@@ -1,8 +1,18 @@
 # 故障排除
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **发布状态 — 2026-12-10：** **Stable/Latest = v10.29-r8**，不可变精确源 `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`，8 个名称整洁的 Stable 资产，prerelease=false，GitHub Latest。**上一 Stable / rollback = v10.29-r1**。目前没有更新的 Current Test。Stable promotion publisher #48631111429 / run #159 SUCCESS；tag 和 product source 均未移动，产品未重新构建。Exact-source START **2007/2007 PASS**，Windows/Windows 7/macOS Intel+ARM SUCCESS，Defender/完整性 PASS。r8 是保持行为不变的 Issue #290 步骤；UI、DB/schema、plan/fact、计算/报告、storage/backup、正式表单和用户数据均未改变。Issues #164/#290/#556 仍为 OPEN。
+> **[稳定版 10.29-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r9)** · 2026-12-16 · [上一版本 10.29-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r8)
 <!-- TAXO_RELEASE_STATE_END -->
+
+如果文件已保存但未能打开，请检查消息中的路径。从相应文件夹打开文件，或在报告窗口中重试。
+
+在车辆证件报告中选择 PDF 或 Excel 并保存。点击“打开最新文件”可重新打开当前窗口中最后一次成功保存的文件。切换格式或取消保存后，仍可打开该文件。
+
+修改路线、保养、维修表单或行驶记录仪时间段后，关闭窗口或取消时会提示确认。选择“否”继续编辑，选择“是”放弃更改。
+
+更新前请备份工作文件夹。数据库结构未变，无需迁移数据。
+
+- 已恢复顶层直接入口 **工时表 / 排班 / 报表**；**员工 → 登记 / 计划 / 工时表 / 报表**继续作为附加路径保留。
 
 **Taxo 无法启动：** 确认完整安装/解压；不要在 ZIP 内运行 START.bat。
 
@@ -20,7 +30,7 @@
 
 ## Windows Defender / SmartScreen
 
-仅从官方 Stable release 下载可运行构建，并用 `SHA256SUMS_v10_29_r8.txt` 核对 SHA-256。不要全局关闭 Defender 或 SmartScreen。如果 Windows 阻止或隔离文件，请先核对 checksum，并查看 **Windows 安全中心 → 保护历史记录**。只有在文件来自官方 release 且校验通过时才考虑绕过 SmartScreen 警告；SHA-256 不一致时不要运行。
+仅从官方 Stable release 下载可运行构建，并用 `SHA256SUMS_v10_29_r9.txt` 核对 SHA-256。不要全局关闭 Defender 或 SmartScreen。如果 Windows 阻止或隔离文件，请先核对 checksum，并查看 **Windows 安全中心 → 保护历史记录**。只有在文件来自官方 release 且校验通过时才考虑绕过 SmartScreen 警告；SHA-256 不一致时不要运行。
 
 ## macOS 阻止应用运行
 
@@ -37,11 +47,3 @@
 ## Logs 与可安全提供的诊断信息
 
 技术日志位于 workspace 的 `Logs` 文件夹；发生错误时也请检查 `Taxo_errors.log`。通常提供 Taxo 版本、操作系统/架构、准确步骤、错误文本/截图以及相关 log 文件即可诊断。不要在公开 issue 中上传实际工作 SQLite 数据库、扫描件或含个人信息的文档。
-
-
-## Stable 10.29-r8 — 更新
-
-- Stable/Latest 为 **v10.29-r8**，exact product source 为 `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`，共有 8 个 canonical assets。
-- 已恢复顶层直接入口 **工时表 / 排班 / 报表**；**员工 → 登记 / 计划 / 工时表 / 报表**继续作为附加路径保留。
-- GitHub 上的 Stable asset 文件名使用整洁的 `Taxo_v10_29_r8_...` 格式，但已发布的 **portable ZIP** 解压后，顶层文件夹名称中仍包含 `candidate_r8`。这是最终 release-readiness 审核发现的 10.29-r8 已知打包问题；`Taxo.exe` / `Taxo.app` 本身仍报告版本 10.29-r8。
-- Workspace 数据不包含在 release 中。更新前请创建 backup；10.29-r8 不需要数据迁移。

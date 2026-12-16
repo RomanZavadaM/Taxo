@@ -1,6 +1,8 @@
 # Maintenance / контрольні матеріали Taxo
 
-- **10.29-r8 Stable / Issue #290:** `schedule_audit_day_status_text` → `src/taxo/schedule_audit_values.py`; `main.py` 14 968 → 14 957; Stable/Latest r8; 2007/2007 + full platform/security gate PASS; exact source `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`; Current Test publisher #48566023401; Stable publisher #48631111429; no rebuild/tag move; no UI/DB/storage/forms behavior change.
+**16.12.2026 · [Стабільна 10.29-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r9) · [Попередня 10.29-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r8)**
+
+- **10.29-r8 Previous Stable / Issue #290:** `schedule_audit_day_status_text` → `src/taxo/schedule_audit_values.py`; `main.py` 14 968 → 14 957; Stable/Latest r8; 2007/2007 + full platform/security gate PASS; exact source `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`; Current Test publisher #48566023401; Stable publisher #48631111429; no rebuild/tag move; no UI/DB/storage/forms behavior change.
 
 - **10.29-r7 architecture / Issue #290:** UI-input helpers → `src/taxo/ui_input_values.py`; `main.py` 15 004 → 14 968; Current Test r7; 1999/1999 + full platform/security gate PASS; exact source `37746c603665ba10be3bd238f595f7d832c35753`; publisher #48409222176 SUCCESS; no UI/DB/storage/forms behavior change.
 
@@ -31,12 +33,15 @@
 
 ## Актуальний стан
 
-- **Stable/Latest:** [10.29-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r8), exact source `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`, 8 clean Stable assets, prerelease=false, GitHub Latest.
-- **Current Test:** новішої тестової ревізії немає.
-- **Stable promotion:** PR #937 → `e04a5c7f07bd746450c26988e7c04fb378a73ded`; publisher #48631111429 / run #159 SUCCESS; same tag/product source/assets reused, no rebuild/tag move.
-- **Exact product proof:** START 2007/2007 PASS; Windows/Win7/macOS Intel/ARM SUCCESS; Defender/integrity PASS.
-- **Previous Stable / rollback:** [10.29-r1](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r1).
-- **Stable recovery #63:** CLOSED / COMPLETE; Drive checkpoint `63_CURRENT_DOCS_2026-12-10_10.29-r8_STABLE` contains exactly 10 standard recovery documents and the final source-vs-Drive read-back is 10/10 exact PASS.
+**16.12.2026 · [Стабільна 10.29-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r9) · [Попередня 10.29-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r8)**
+
+- У звіті документів авто виберіть PDF або Excel і натисніть «Зберегти…». «Відкрити останній» відкриває останній успішно записаний файл у цьому вікні. Зміна формату або скасування запису не замінює його.
+- У перегляді наказу прокручуйте текст. Кнопки створення документів, друку й закриття залишаються доступними. Редагувати можна лише накази, для яких дозволено зміни.
+- У формах маршрутів, ТО, ремонту та інтервалів тахографа хрестик і «Скасувати» запитують підтвердження, якщо дані змінено. Виберіть «Ні», щоб продовжити редагування, або «Так», щоб відкинути зміни.
+
+Код випуску `ba884eb92404ca0953cc8a2103af9314bc969e9d`. Вісім файлів. Перевірено 2013 тестів, збірки Windows, Windows 7, macOS Intel та Apple Silicon, Microsoft Defender і цілісність пакетів. Схему бази не змінено. Новішої тестової версії немає.
+
+[Перевірка інтерфейсу](AUDIT_UI_2026-12-16.md). Архітектурне завдання #290 залишається на паузі.
 
 - [Поточний стан](../../PROJECT_STATE.md)
 - [Поточна контрольна точка](CHECKPOINT_CURRENT.md)
@@ -47,15 +52,6 @@
 - [Стан продукту](../PRODUCT_STATUS.md)
 - [Правила розробки](DEVELOPMENT_RULES.md)
 
-## Поточна лінія — Issue #290
-
-r10 виніс одометр/пробіг шляхівки у `waybill_odometer.py`; 10.27-r1 — форматування дати/часу в `waybill_datetime.py`; 10.27-r2 — helpers періоду підтвердження діяльності в `attestation_period.py`; 10.28-r3 — route schedule у `route_schedule.py`; 10.28-r4 — duration helpers у `duration_values.py`; 10.28-r9 — 12 pure worklog-segment helpers у `worklog_segments.py`; 10.28-r10 — два pure datetime interval helpers у `datetime_intervals.py`; 10.29-r2 — calendar/date helpers у `calendar_values.py`; 10.29-r3 — monthly-shift helpers у `monthly_shift_values.py`; 10.29-r4 — personnel helpers у `personnel_values.py`. 10.29-r5 додав `clock_durations.py`, r6 — `report_export_values.py`, r7 — `ui_input_values.py`, r8 — `schedule_audit_values.py`. Поточний r8 `main.py`: **14 957** рядків; compatibility збережено import/re-export.
-
-Issue #290 лишається OPEN для наступних малих behavior-preserving extraction після повного recovery. Issue #289 завершений; Stable/Latest = 10.29-r8.
-
-Історичні аудити не переписувати заднім числом; актуальний стан — у CHECKPOINT_CURRENT/PROJECT_STATE.
-
 ## Docs-only CI policy
 
 Після maintenance #251 звичайні зміни `README/HANDOFF/STATE/WORKLOG/docs/**`, включно з release notes та release index, не запускають повне пакування START, Windows 7 або macOS. Обов'язковий Windows PR check лишається і для docs-only виконує lightweight перевірку документації. Зміни product code, tests, build/release/security inputs або самих workflow лишаються full-CI sensitive.
-

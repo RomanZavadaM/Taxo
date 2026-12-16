@@ -1,5 +1,11 @@
 # 文書保存と AI 分類
 
+<!-- TAXO_RELEASE_STATE_START -->
+> **[安定版 10.29-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r9)** · 2026-12-16 · [前のバージョン 10.29-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r8)
+<!-- TAXO_RELEASE_STATE_END -->
+
+最後に保存したレポートのパスはウィンドウを閉じるまで保持されます。再表示しても台帳に登録されません。ファイルはバックアップ対象のフォルダーに保存してください。 更新前に作業フォルダーをバックアップしてください。データベースの構造は変わらず、データ移行は不要です。
+
 Taxo は複数のモジュール所有ストレージの上に論理カタログを提供します。全ファイルを一つのフォルダーや新 DB に移動しません。
 
 現在のソース: PaperDocuments/DocumentVault、命令、文書通信、従業員文書、車両文書、タコグラフスキャン、STOIR イベント/修理依頼文書。安定した Taxo ID で識別します。

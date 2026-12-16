@@ -1,5 +1,11 @@
 # Document storage and AI classification
 
+<!-- TAXO_RELEASE_STATE_START -->
+> **[Stable release 10.29-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r9)** · 2026-12-16 · [Previous release 10.29-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r8)
+<!-- TAXO_RELEASE_STATE_END -->
+
+The last report path is available while its window remains open. Reopening does not add a catalog entry. Save the file in a folder included in your backups. Back up your workspace before upgrading. The database schema is unchanged and no migration is required.
+
 Taxo uses one logical document catalog over several source-owned stores; it does not move all files into one physical folder or one new database.
 
 ## Source ownership

@@ -1,14 +1,21 @@
 # Working with personnel
 
 <!-- TAXO_RELEASE_STATE_START -->
-> **Release state — 2026-12-10:** **Stable/Latest = v10.29-r8**, exact immutable source `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`, 8 clean Stable assets, prerelease=false, GitHub Latest. **Previous Stable / rollback = v10.29-r1**. There is no newer Current Test at this time. Stable promotion publisher #48631111429 / run #159 SUCCESS; the tag and product source were not moved and the product was not rebuilt. Exact-source START **2007/2007 PASS**, Windows/Windows 7/macOS Intel+ARM SUCCESS, Defender/integrity PASS. r8 is a behavior-preserving Issue #290 step; UI, DB/schema, plan/fact, calculations/reports, storage/backup, official forms, and user data are unchanged. Issues #164/#290/#556 remain OPEN.
+> **[Stable release 10.29-r9](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r9)** · 2026-12-16 · [Previous release 10.29-r8](https://github.com/RomanZavadaM/Taxo/releases/tag/v10.29-r8)
 <!-- TAXO_RELEASE_STATE_END -->
 
+Create one record per employee. Assign roles with effective dates in that record. Check the month and actual hours before generating P-5.
 
-Use the single top-level **Personnel** entry. Inside it, switch between **Registry / Planning / Timesheet / Reports**. The existing Driver schedule remains available through **Personnel → Planning**. Legacy/core/service routes are preserved internally for compatibility; employee data, plan/fact rules and calculations are unchanged.
+In the P-5 timesheet, choose a format and save the report. Use Open latest to view the saved file again.
+
+Scroll through the order preview. Document creation, printing and closing remain accessible. Editing is available only for orders that allow changes.
+
+Back up your workspace before upgrading. The database schema is unchanged and no migration is required.
+
+- Direct **Timesheet / Schedules / Reports** entries are restored; **Employees → Registry / Planning / Timesheet / Reports** remains available as an additional route.
 
 
-## P-5 report UX from 10.28-r5 (still current in r6)
+## P-5
 
 In Personnel → Reports, choose **PDF — for printing** or **Excel — for editing** and use one **Save…** button. **Open last** follows the selected format. P-5 data, plan/fact substitution rules and report contents are unchanged.
 
@@ -33,10 +40,3 @@ Work regimes define the norm; do not assume eight hours is universal. Absences h
 
 ## P-5 and balances
 P-5 reports distinguish plan and fact. If plan exists without fact, the user explicitly decides whether to substitute plan for the output. Weekly/monthly balances show norm, plan, fact and deviations.
-
-## Stable 10.29-r8 — update
-
-- Stable/Latest is **v10.29-r8**, exact product source `7b0138dd6fa384024a6400bba85aa05b76d5ecc0`, with 8 canonical assets.
-- Direct **Timesheet / Schedules / Reports** entries are restored; **Employees → Registry / Planning / Timesheet / Reports** remains available as an additional route.
-- The GitHub Stable asset filenames use the clean `Taxo_v10_29_r8_...` format, but the published **portable ZIPs** still create a top-level folder containing `candidate_r8` after extraction. This is a known 10.29-r8 packaging issue found by the final release-readiness audit; `Taxo.exe` / `Taxo.app` still report version 10.29-r8.
-- Workspace data stays outside the release. Make a backup before upgrading; 10.29-r8 requires no data migration.
