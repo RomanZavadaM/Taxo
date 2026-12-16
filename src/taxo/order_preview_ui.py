@@ -29,7 +29,7 @@ def open_order_preview(core, ops, win, row, _order_print_data,
     text_frame.rowconfigure(0,weight=1); text_frame.columnconfigure(0,weight=1)
     viewer=core.tk.Text(
         text_frame,wrap="word",font=("TkDefaultFont",11),padx=12,pady=12,
-        width=1,height=10,
+        width=1,height=1,
     )
     sy=core.ttk.Scrollbar(text_frame,orient="vertical",command=viewer.yview)
     viewer.configure(yscrollcommand=sy.set)
@@ -111,7 +111,8 @@ def open_order_preview(core, ops, win, row, _order_print_data,
             )
 
     formats_box=core.ttk.LabelFrame(frm,text="Документи наказу",padding=(8,6))
-    formats_box.pack(fill="x",pady=(8,0))
+    # Reserve the action rows before the expandable, scrollable preview.
+    formats_box.pack(side="bottom",before=text_frame,fill="x",pady=(8,0))
     for col in range(2):
         formats_box.columnconfigure(col,weight=1)
     for index,(title,kinds) in enumerate((
@@ -142,7 +143,7 @@ def open_order_preview(core, ops, win, row, _order_print_data,
         status_label.configure(wraplength=wrap)
     frm.bind("<Configure>",adjust_preview_wrap,add="+")
 
-    bar=core.ttk.Frame(frm); bar.pack(fill="x",pady=(8,0))
+    bar=core.ttk.Frame(frm); bar.pack(side="bottom",before=formats_box,fill="x",pady=(8,0))
     bar.columnconfigure(0,weight=1); bar.columnconfigure(1,weight=1)
     core.ttk.Button(
         bar,text="Оновити зміст",command=refresh_preview_content

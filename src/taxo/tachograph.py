@@ -16,6 +16,7 @@ from pathlib import Path
 import tkinter as tk
 from tkinter import ttk, filedialog, messagebox
 
+from form_close import guard_form_close
 from workspace import (
     ensure_workspace,
     load_workspace_root,
@@ -1201,7 +1202,8 @@ class TachographModule:
             con.commit();con.close();w.destroy();self.load_intervals()
         actions=ttk.Frame(w)
         actions.grid(row=5,column=0,columnspan=2,sticky="e",padx=10,pady=12)
-        ttk.Button(actions,text="Скасувати",command=w.destroy).pack(side="left",padx=(0,8))
+        cancel = guard_form_close(w, sv, ev, av, nv)
+        ttk.Button(actions,text="Скасувати",command=cancel).pack(side="left",padx=(0,8))
         ttk.Button(actions,text="Зберегти",command=save).pack(side="left")
 
     def delete_interval(self):

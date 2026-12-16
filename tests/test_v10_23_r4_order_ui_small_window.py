@@ -40,9 +40,10 @@ class OrderSmallWindowR4Tests(TestCase):
     def test_order_preview_format_controls_fit_760px_and_are_usable(self):
         root=tk.Tk()
         root.geometry("900x700+10+10")
+        preview = "\n".join(f"Рядок {n}" for n in range(1, 101))
         row={"id":41,"order_no":"41"}
         ops=SimpleNamespace(
-            order_preview_text=lambda *_a,**_k:"Тестовий зміст наказу\nРядок 2",
+            order_preview_text=lambda *_a,**_k:preview,
         )
         messages=SimpleNamespace(
             showinfo=lambda *a,**k:None,
@@ -96,7 +97,46 @@ class OrderSmallWindowR4Tests(TestCase):
                     container=dlg,
                 )
                 root.update_idletasks()
-                self.assertTrue(button(dlg,"Закрити").winfo_ismapped())
+                self.assertIsNone(button(dlg, "Редагувати наказ"))
+                for label in ("Оновити зміст", "Закрити", "Сформувати PDF / друк", *expected):
+                    control = button(dlg, label)
+                    self.assertTrue(control.winfo_ismapped(), label)
+                    self.assertGreaterEqual(control.winfo_rooty(), dlg.winfo_rooty(), label)
+                    self.assertLessEqual(
+                        control.winfo_rooty() + control.winfo_height(),
+                        dlg.winfo_rooty() + dlg.winfo_height() + 2, label,
+                    )
+                viewer = next(w for w in walk(dlg) if isinstance(w, tk.Text))
+                scroll = next(w for w in walk(dlg) if isinstance(w, ttk.Scrollbar))
+                for size in ("1100x700", "760x560"):
+                    dlg.geometry(size + "+10+10")
+                    root.update()
+                    button(dlg, "Оновити зміст").invoke()
+                    root.update_idletasks()
+                    self.assertTrue(scroll.winfo_ismapped())
+                    self.assertTrue(viewer.winfo_ismapped())
+                    self.assertEqual(viewer.get("1.0", "end-1c"), preview)
+                    viewer.yview_moveto(0)
+                    root.update_idletasks()
+                    self.assertIsNotNone(viewer.dlineinfo("1.0"))
+                    viewer.yview_moveto(1)
+                    root.update_idletasks()
+                    self.assertIsNotNone(viewer.dlineinfo("100.0"))
+                button(dlg, "Закрити").invoke()
+                self.assertFalse(dlg.winfo_exists())
+
+                edited = []
+                dlg = order_preview_ui.open_order_preview(
+                    core, ops, root, row, lambda current: (current, [], [], {}, ""),
+                    lambda *_: None, lambda *_: "", edited.append,
+                )
+                dlg.geometry("760x560+10+10")
+                root.update()
+                edit = button(dlg, "Редагувати наказ")
+                self.assertTrue(edit.winfo_ismapped())
+                edit.invoke()
+                self.assertEqual(edited, [row])
+                self.assertFalse(dlg.winfo_exists())
         finally:
             root.destroy()
 

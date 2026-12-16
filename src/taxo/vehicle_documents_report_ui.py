@@ -129,8 +129,10 @@ def open_vehicle_documents_report(
     tree.tag_configure("warning", background="#FFF4D6")
 
     footer = ttk.Frame(win, padding=(10, 4, 10, 10))
-    footer.pack(fill="x")
-    ttk.Label(footer, textvariable=summary, anchor="w").pack(fill="x", pady=(0, 4))
+    footer.pack(side="bottom", before=table_frame, fill="x")
+    summary_row = ttk.Frame(footer)
+    summary_row.pack(fill="x")
+    summary_label = ttk.Label(summary_row, textvariable=summary, anchor="w")
     footer_actions = ttk.Frame(footer)
     footer_actions.pack(fill="x")
 
@@ -171,7 +173,28 @@ def open_vehicle_documents_report(
             )
         summary.set(summary_text)
 
+    last_export = None
+
+    def open_last(*, just_saved=False):
+        if last_export is None:
+            return
+        kind, actual_path = last_export
+        try:
+            if kind == "pdf":
+                open_document(win, actual_path, external_opener=open_external)
+            else:
+                open_external(actual_path)
+        except Exception as exc:
+            reason = ("Файл створено, але не вдалося відкрити його автоматично:"
+                      if just_saved else "Не вдалося відкрити файл:")
+            messagebox.showwarning(
+                "Звіт документів авто",
+                f"{reason}\n{actual_path}\n\n{exc}",
+                parent=win,
+            )
+
     def export_report(kind):
+        nonlocal last_export
         rows = load_rows()
         if rows is None:
             return
@@ -205,17 +228,23 @@ def open_vehicle_documents_report(
         )
         if actual_path is None:
             return
-        try:
-            if kind == "pdf":
-                open_document(win, actual_path, external_opener=open_external)
-            else:
-                open_external(actual_path)
-        except Exception as exc:
-            messagebox.showwarning(
-                "Звіт документів авто",
-                f"Файл створено, але не вдалося відкрити його автоматично:\n{actual_path}\n\n{exc}",
-                parent=win,
-            )
+        last_export = (kind, actual_path)
+        reopen_button.state(["!disabled"])
+        open_last(just_saved=True)
+
+    reopen_button = ttk.Button(
+        summary_row, text="Відкрити останній", command=open_last, state="disabled"
+    )
+    reopen_button.pack(side="right", pady=(0, 4))
+    summary_label.pack(side="left", fill="x", expand=True, pady=(0, 4))
+
+    def wrap_summary(event):
+        # Keep the counts visible even with large fonts and long translations.
+        available = max(1, event.width - reopen_button.winfo_reqwidth() - 16)
+        if str(summary_label.cget("wraplength")) != str(available):
+            summary_label.configure(wraplength=available)
+
+    summary_row.bind("<Configure>", wrap_summary, add="+")
 
     ttk.Button(
         footer_actions, text="Оновити", command=refresh

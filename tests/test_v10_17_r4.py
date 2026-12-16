@@ -33,11 +33,11 @@ class StoirDialogCancellationR4Tests(unittest.TestCase):
         ]
         for body, positive_action in sections:
             with self.subTest(action=positive_action):
-                self.assertIn('text="Скасувати", command=dialog.destroy', body)
+                self.assertIn('text="Скасувати", command=guard_form_close(', body)
                 self.assertIn(positive_action, body)
                 self.assertIn("dialog.destroy()", body)
         # One Cancel on each of four forms, with no connection to Save.
-        self.assertEqual(source.count('text="Скасувати", command=dialog.destroy'), 4)
+        self.assertEqual(source.count('text="Скасувати", command=guard_form_close('), 4)
 
     def test_write_paths_are_only_explicit_save_callbacks(self):
         source = inspect.getsource(vehicle_maintenance_ui.open_maintenance_center)

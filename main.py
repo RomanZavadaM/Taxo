@@ -185,6 +185,7 @@ from report_export_values import (
     format_hours,
 )
 
+from form_close import guard_form_close
 from ui_input_values import (
     _apply_date_to_ui,
     _extract_date_from_ui,
@@ -12795,7 +12796,7 @@ class App(tk.Tk):
                     redraw_stops(direction); refresh_stops_summary(); sync_route_bounds(force=False)
                     qw.destroy()
                 ttk.Button(buttons,text="Замінити графік цим списком",command=apply_quick).pack(side="right")
-                ttk.Button(buttons,text="Скасувати",command=qw.destroy).pack(side="right",padx=(0,8))
+                ttk.Button(buttons,text="Скасувати",command=guard_form_close(qw, draft=lambda: editor.get("1.0", "end-1c"))).pack(side="right",padx=(0,8))
 
             def quick_fill_both():
                 qw=tk.Toplevel(sw); qw.title("Швидке заповнення маршруту")
@@ -12847,7 +12848,7 @@ class App(tk.Tk):
                     redraw_stops("outbound"); redraw_stops("return")
                     refresh_stops_summary(); sync_route_bounds(force=True); qw.destroy()
                 ttk.Button(buttons,text="Зберегти обидва напрямки",command=apply_both).pack(side="right")
-                ttk.Button(buttons,text="Скасувати",command=qw.destroy).pack(side="right",padx=(0,8))
+                ttk.Button(buttons,text="Скасувати",command=guard_form_close(qw, draft=lambda: tuple(e.get("1.0", "end-1c") for e in editors.values()))).pack(side="right",padx=(0,8))
 
             def copy_reverse_names():
                 if not stop_data["outbound"]:
@@ -12906,7 +12907,7 @@ class App(tk.Tk):
                     else: stop_data[direction][index]=item
                     redraw_stops(direction); refresh_stops_summary(); fw.destroy()
                 stop_actions=ttk.Frame(fw); stop_actions.grid(row=7,column=0,columnspan=2,sticky="e",padx=10,pady=12)
-                ttk.Button(stop_actions,text="Скасувати",command=fw.destroy).pack(side="left",padx=(0,8))
+                ttk.Button(stop_actions,text="Скасувати",command=guard_form_close(fw, *values.values())).pack(side="left",padx=(0,8))
                 ttk.Button(stop_actions,text="Зберегти",command=save_stop).pack(side="left")
 
             for col,(direction,title) in enumerate((("outbound","Прямий напрямок"),("return","Зворотний напрямок"))):
@@ -13074,7 +13075,7 @@ class App(tk.Tk):
                     seg_data[index]=item
                 redraw(); sw.destroy()
             segment_actions=ttk.Frame(sw); segment_actions.grid(row=8,column=0,columnspan=2,sticky="e",padx=10,pady=10)
-            ttk.Button(segment_actions,text="Скасувати",command=sw.destroy).pack(side="left",padx=(0,8))
+            ttk.Button(segment_actions,text="Скасувати",command=guard_form_close(sw, *x.values())).pack(side="left",padx=(0,8))
             ttk.Button(segment_actions,text="Зберегти",command=save_seg).pack(side="left")
 
         button_row=ttk.Frame(win); button_row.grid(row=10,column=1,columnspan=3,sticky="w",padx=10,pady=5)
@@ -13205,7 +13206,7 @@ class App(tk.Tk):
             win.destroy(); self.load_route_catalog()
 
         route_actions=ttk.Frame(win); route_actions.grid(row=11,column=1,columnspan=3,sticky="e",padx=10,pady=10)
-        ttk.Button(route_actions,text="Скасувати",command=win.destroy).pack(side="left",padx=(0,8))
+        ttk.Button(route_actions,text="Скасувати",command=guard_form_close(win, *vv.values(), active, draft=lambda: (stop_data, seg_data))).pack(side="left",padx=(0,8))
         ttk.Button(route_actions,text="Зберегти маршрут",command=save).pack(side="left")
 
     def edit_route_catalog(self):
